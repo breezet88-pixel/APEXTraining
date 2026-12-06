@@ -137,3 +137,12 @@ test('words that only fit one exercise together are matched; ambiguous ones ask'
   const rows = questions.find((q) => q.key === 'match' && d.exercises[q.index].name === 'Rows');
   assert.ok(rows && rows.options.some((o) => o.name === 'Barbell bent-over row') && rows.options.some((o) => o.name === 'Kettlebell single-arm row'), 'rows: asks which row');
 });
+
+test('the plank, side plank, glute bridge and reverse lunge go to the right exercise', () => {
+  const { draft: d } = draft('side plank 30 sec, glute bridge 15, reverse lunges 10 each side, forearm plank 1 min, side plank hip lift 10 each side');
+  assert.deepEqual(d.exercises.map(nameOf), ['Side plank', 'Glute bridge', 'Reverse lunge', 'Forearm plank', 'Side plank hip lift']);
+  assert.equal(d.exercises[2].reps, '10 each side');
+  const { draft: p, questions } = draft('plank 45 seconds');
+  assert.equal(nameOf(p.exercises[0]), 'own: Plank', 'a plain "plank" is not guessed');
+  assert.ok(['Side plank', 'Forearm plank', 'High plank hold'].every((n) => questions.find((q) => q.key === 'match').options.some((o) => o.name === n)), 'it offers the planks');
+});
