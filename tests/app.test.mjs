@@ -42,7 +42,7 @@ test('class schedule: the coach\'s timetable loads, bad entries are refused', ()
   const cls = cleanClasses(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/classes.json'), 'utf8')));
   assert.deepEqual(cls.weekly.map((c) => `${c.day} ${c.time} ${c.type} ${c.club.replace('Virgin Active ', '')}`), [
     '1 06:30 Grid Rosebank', '2 06:00 Lift Club Melrose Arch', '3 17:30 Lift Club Melrose Arch', '3 18:30 Hyrox Melrose Arch',
-    '5 05:30 Grid Rosebank', '5 06:30 Grid Rosebank', '0 09:00 Grid Rosebank', '0 10:00 Hyrox Rosebank'], 'Breeze Kobola\'s weekly timetable');
+    '5 05:30 Grid Rosebank', '5 06:30 Grid Rosebank', '5 17:30 Grid Rosebank', '0 09:00 Grid Rosebank', '0 10:00 Hyrox Rosebank'], 'Breeze Kobola\'s weekly timetable');
   assert.ok(cls.types.every((t) => t.description), 'every class type has a short description');
   assert.ok(cls.weekly.every((c) => typeInfo(cls, c.type)), 'every timetable class has a known class type');
   assert.equal(cls.weekly[0].day, 1, 'Monday first');
