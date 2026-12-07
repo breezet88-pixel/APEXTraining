@@ -180,3 +180,8 @@ test('how the class ran is not a club or an exercise: per exercise, rest in betw
   assert.deepEqual(draft('We did it in pairs, 10 burpees, 12 lunges').draft.exercises.map(nameOf).slice(0, 1), ['Burpee']);
   assert.equal(draft('Class in the studio, 10 burpees').draft.club, 'Studio', 'a real place still counts');
 });
+
+test('side planks: forearm, high, and hip dips', () => {
+  const { draft: d } = draft('side plank 30 seconds, side high plank 30 seconds, side plank dips 10 each side');
+  assert.deepEqual(d.exercises.map(nameOf), ['Side plank', 'Side high plank', 'Side plank hip dip']);
+});

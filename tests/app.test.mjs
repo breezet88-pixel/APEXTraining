@@ -156,21 +156,21 @@ test('donations and comments settings', () => {
   assert.equal(cleanSettings({}).comments.enabled, false);
 });
 
-test('exercise library: the coach\'s 150 exercises load, with equipment groups and sources', () => {
+test('exercise library: the coach\'s 151 exercises load, with equipment groups and sources', () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  assert.equal(lib.exercises.length, 150);
-  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 150);
+  assert.equal(lib.exercises.length, 151);
+  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 151);
   for (let id = 1; id <= 97; id++) {
     const x = lib.exercises.find((e) => e.id === id);
     assert.ok(x.image && x.movement && x.image_cue, `exercise ${id} has a picture, movement and image cue`);
   }
   const count = (q) => lib.exercises.filter((x) => x.equipment === q).length;
-  assert.deepEqual(['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Rower', 'Sandbag', 'Medicine ball', 'Mat and bodyweight'].map(count), [27, 37, 18, 7, 5, 2, 3, 2, 49]);
+  assert.deepEqual(['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Rower', 'Sandbag', 'Medicine ball', 'Mat and bodyweight'].map(count), [27, 37, 18, 7, 5, 2, 3, 2, 50]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.equal(lib.exercises.at(-1).name, 'Single-leg glute bridge');
-  for (const id of [1, 2, 12, 17, 26, 28, 31, 42, 43, 48, 49, 51, 72, 80, 89, 90, 91, 92, 40, 45, 50, 55, 93, 94, 95, 96, 97, 5, 7, 9, 10, 11, 104, 78, 79, 81, 83, 84, 56, 57, 67, 74, 75, 46, 47, 52, 53, 54, 20, 21, 22, 23, 24, 25, 27, 29, 30, 58, 59, 60, 61, 63, 70, 71, 73, 86, 87, 88, 3, 4, 6, 8, 13, 14, 15, 16, 18, 19, 77, 82, 145, 146, 147, 148, 149, 150, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 109, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144]) assert.match(lib.exercises.find((e) => e.id === id).image, /\.webp$/, `exercise ${id} has its moving demo`);
+  for (const id of [1, 2, 12, 17, 26, 28, 31, 42, 43, 48, 49, 51, 72, 80, 89, 90, 91, 92, 40, 45, 50, 55, 93, 94, 95, 96, 97, 5, 7, 9, 10, 11, 110, 151, 104, 78, 79, 81, 83, 84, 56, 57, 67, 74, 75, 46, 47, 52, 53, 54, 20, 21, 22, 23, 24, 25, 27, 29, 30, 58, 59, 60, 61, 63, 70, 71, 73, 86, 87, 88, 3, 4, 6, 8, 13, 14, 15, 16, 18, 19, 77, 82, 145, 146, 147, 148, 149, 150, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 109, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144]) assert.match(lib.exercises.find((e) => e.id === id).image, /\.webp$/, `exercise ${id} has its moving demo`);
   for (const x of lib.exercises.filter((e) => e.image)) assert.ok(fs.existsSync(path.join(ROOT, 'site', x.image)), `${x.name}: picture file exists`);
-  assert.deepEqual(lib.exercises.filter((e) => !e.image).map((e) => e.name), ['Dumbbell skull crusher'], 'only this one still waits for its picture');
+  assert.deepEqual(lib.exercises.filter((e) => !e.image).map((e) => e.name), [], 'every exercise has a picture');
   assert.ok(lib.exercises.every((x) => x.movement && x.image_cue), 'every exercise has a movement and an image cue');
   assert.ok(lib.exercises.every((x) => x.summary && x.summary.length <= 200), 'every exercise has a short description');
   assert.ok(lib.exercises.every((x) => x.key_points.length >= 2 && x.key_points.every((k) => k.length <= 150)), 'every exercise has short key points');

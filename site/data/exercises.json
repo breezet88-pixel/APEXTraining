@@ -935,7 +935,7 @@
       ],
       "movement": "Lie on your back on the mat or a bench with the knees bent, holding a dumbbell in each hand with straight arms above the chest and palms facing each other. Keeping the upper arms still, bend the elbows to lower the dumbbells slowly beside the head. Straighten the arms to press them back up. Do not let the elbows flare out.",
       "image_cue": "Side view lying down showing straight arms above the chest, then the elbows bent with the dumbbells beside the head.",
-      "image": "",
+      "image": "images/2070ab45aacf598de966c941620b96ce.webp",
       "sources": []
     },
     {
@@ -1714,7 +1714,7 @@
       ],
       "movement": "Begin in a high plank with hands slightly wider than the shoulders and the body aligned from head to heels. Bend the elbows diagonally backwards, lowering the chest towards the floor while the shoulders and hips descend together. Push through the palms to return to straight arms. Keep the abdomen engaged throughout.",
       "image_cue": "Front three-quarter view showing the high-plank start and lowered position, with elbows angled backwards and the body remaining aligned.",
-      "image": "images/bb9a7a06bb449b5eba4d1ed27bb32b67.webp",
+      "image": "images/53fa6eb755a9ac591e3959e2fc9794a9.webp",
       "sources": []
     },
     {
@@ -1744,7 +1744,7 @@
       ],
       "movement": "Begin on hands and knees, with hands beneath shoulders and knees beneath hips. Tuck the toes and lift the knees a few centimetres off the floor. Move the right hand and left foot forwards together, then the left hand and right foot. Use small steps, keeping the back approximately level and knees hovering.",
       "image_cue": "Side three-quarter view showing bent knees hovering above the floor and opposite hand-foot pairs moving forwards.",
-      "image": "images/e23d5432b54673cad761f47e7a197794.webp",
+      "image": "images/ece0608b3e14b8a187bf51446526b26e.webp",
       "sources": [
         {
           "title": "ACE - Obstacle course-inspired workout",
@@ -1799,7 +1799,7 @@
       ],
       "movement": "Lie on your back with arms pointing towards the ceiling, thighs vertical and knees bent to approximately 90 degrees. Slowly reach the right arm overhead while extending the left leg away from the body. Stop before the lower back begins to arch. Return to the start and switch to the left arm and right leg.",
       "image_cue": "Elevated three-quarter view showing the bent-knee starting position and an opposite arm-leg extension, with the unused arm vertical and unused knee bent.",
-      "image": "images/5478ffcd1136ac9f0b96f65f3a08edfd.webp",
+      "image": "images/5f53b369437f2cc29f333ea0fe6f830f.webp",
       "sources": []
     },
     {
@@ -1834,7 +1834,7 @@
       ],
       "movement": "Lie on the right side with the right elbow beneath the shoulder and legs extended, with feet stacked or slightly staggered. Press through the forearm and feet to lift the hips until the shoulders, hips and ankles align. Lower the hips a small distance, then lift back to alignment. Keep the chest facing sideways and repeat on the other side.",
       "image_cue": "View facing the athlete's chest, showing the supporting forearm on the mat and two positions: hips slightly lowered, then the body aligned in a side plank.",
-      "image": "images/cda53bc10a0e26b20a78f0722f6aaeb7.webp",
+      "image": "images/de5f7244e880eebd753eff37fc2e90a6.webp",
       "sources": [
         {
           "title": "ACE - Three core moves to improve running form",
@@ -1854,7 +1854,7 @@
       ],
       "movement": "Stand with the feet about shoulder-width apart and the toes turned out slightly. Push the hips backwards and bend the knees to lower, keeping the chest lifted and the heels on the floor; the arms can reach forwards for balance. Lower as far as you can keep the back steady and the knees tracking over the toes. Drive through the whole foot to stand tall again.",
       "image_cue": "Front three-quarter view showing a tall standing start and the bottom of the squat, with the hips back, the heels down and the arms reaching forwards.",
-      "image": "images/e42ea032ac360fb0ec3d22ac83a357ca.webp",
+      "image": "images/1bd70a3c73625ebf67c2538947285f90.webp",
       "sources": []
     },
     {
@@ -1914,7 +1914,7 @@
       ],
       "movement": "Stand tall and run on the spot, driving one knee up towards hip height at a time. Land lightly on the balls of the feet and swing the arms in time with the legs. Keep the chest lifted and avoid leaning back. Slow the pace or march if you need to reduce the impact.",
       "image_cue": "Front three-quarter view showing one knee driven up to hip height with the opposite arm forwards.",
-      "image": "images/5cefb91cb4d9dd21b65e8d2d85d9577a.webp",
+      "image": "images/8d275a58c3101633426b181574fcceb7.webp",
       "sources": []
     },
     {
@@ -2049,7 +2049,7 @@
       ],
       "movement": "Stand tall with the feet together and the hands at the chest. Take a wide step to one side, push the hips back and bend that knee while keeping the other leg straight and both feet flat. Push through the bent leg to return to standing and alternate sides.",
       "image_cue": "Front view showing a wide side lunge with one knee bent and the other leg straight, then standing tall with feet together.",
-      "image": "images/151f9ee4669a9b96494b3b5c8c8930b6.webp",
+      "image": "images/d6b9a1be9fb708ba645d1ca6a0586b4e.webp",
       "sources": []
     },
     {
@@ -2128,6 +2128,21 @@
       "sources": []
     },
     {
+      "id": 151,
+      "name": "Side high plank",
+      "equipment": "Mat and bodyweight",
+      "summary": "Lie on your side, push up onto one straight arm and lift your hips so your body forms a straight line.",
+      "key_points": [
+        "Hand under the shoulder, arm straight",
+        "Body straight from head to feet",
+        "Hips up, top hand on the hip"
+      ],
+      "movement": "Lie on one side with the legs straight and the feet stacked or one in front of the other. Place the bottom hand on the floor directly beneath the shoulder and push up onto a straight arm, lifting the hips until the head, hips and feet form a straight line. Rest the top hand on the hip, keep the chest facing sideways and breathe steadily. Hold for the set time, lower with control and change sides.",
+      "image_cue": "View facing the athlete's chest, showing the straight supporting arm with the hand under the shoulder, top hand on the hip and a straight line from head to feet.",
+      "image": "images/0c33a7132b93259d8e99fa8192267bb6.webp",
+      "sources": []
+    },
+    {
       "id": 90,
       "name": "Forearm plank",
       "equipment": "Mat and bodyweight",
@@ -2139,7 +2154,7 @@
       ],
       "movement": "Place the forearms on the mat with the elbows beneath the shoulders, then step the feet back so the body forms a straight line from head to heels. Press the forearms into the floor, brace the stomach and squeeze the glutes so the hips neither sag nor lift. Keep the neck long, looking at the floor just ahead of the hands. Breathe steadily and hold for the set time; lower the knees to rest.",
       "image_cue": "Side view showing the forearms flat on the mat, elbows under the shoulders and a straight line from the head through the hips to the heels.",
-      "image": "images/d15ad1d35e2aebe5fd7a171c7fbe3b4a.webp",
+      "image": "images/7bdbd0714dc4f781335394dddea462c3.webp",
       "sources": []
     },
     {
