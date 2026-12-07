@@ -18,10 +18,20 @@ export function bytesToBase64(bytes) {
 }
 const textToBase64 = (s) => bytesToBase64(new TextEncoder().encode(s));
 
-export function createGitHub({ token, repo, branch = 'main', fetchImpl = (...a) => fetch(...a), apiUrl = API }) {
+export function createGitHub({ token, repo, branch = 'main', fetchImpl = (...a) => fetch(...a), apiUrl = API, retryDelay = 1500 }) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new GitHubError('The repository name in config.js is not valid.');
 
-  async function call(method, path, body, accept = 'application/vnd.github+json') {
+  // Phone signal drops and GitHub has the odd hiccup: try again (up to 3 times) when the request did not
+  // get through or GitHub answered 5xx/429. Every call here is safe to repeat.
+  async function call(method, path, body, accept, tries = 3) {
+    for (let i = 1; ; i++) {
+      try { return await callOnce(method, path, body, accept); } catch (e) {
+        if (i >= tries || !(e.status === 0 || e.status === 429 || e.status >= 500)) throw e;
+        await new Promise((r) => setTimeout(r, retryDelay * i));
+      }
+    }
+  }
+  async function callOnce(method, path, body, accept = 'application/vnd.github+json') {
     let res;
     try {
       res = await fetchImpl(`${apiUrl}${path}`, {
@@ -81,16 +91,20 @@ export function createGitHub({ token, repo, branch = 'main', fetchImpl = (...a) 
     // One commit with every change. files: [{ path, text } | { path, base64 }]; deletes: [path].
     // expectedHead: the commit the coach's data was loaded from. If the branch has moved since,
     // nothing is saved and a 409 error is thrown, so changes made elsewhere are never overwritten.
-    async commit({ message, files = [], deletes = [], expectedHead }) {
+    async commit({ message, files = [], deletes = [], expectedHead, progress = () => {} }) {
       const head = await this.headSha();
       if (expectedHead && head !== expectedHead) throw new GitHubError('The data changed on GitHub since this page loaded (another device or tab?). Reload to continue.', 409);
       const base = await call('GET', `${r}/git/commits/${head}`);
       const tree = [];
+      const pictures = files.filter((f) => f.base64).length;
+      let done = 0;
       for (const f of files) {
+        if (f.base64 && pictures) progress(`Uploading picture ${++done} of ${pictures}…`);
         const blob = await call('POST', `${r}/git/blobs`, { content: f.base64 ?? textToBase64(f.text), encoding: 'base64' });
         tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
       }
       for (const path of deletes) tree.push({ path, mode: '100644', type: 'blob', sha: null });
+      progress('Saving to GitHub…');
       const newTree = await call('POST', `${r}/git/trees`, { base_tree: base.tree.sha, tree });
       const newCommit = await call('POST', `${r}/git/commits`, { message, tree: newTree.sha, parents: [head] });
       try {

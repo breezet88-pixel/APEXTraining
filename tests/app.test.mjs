@@ -244,6 +244,33 @@ test('GitHub: never overwrites changes made on another device', async () => {
   } finally { await gh0.close(); }
 });
 
+test('GitHub: a dropped connection or a GitHub hiccup is tried again; progress is reported', async () => {
+  const gh0 = await fakeGitHub({ files: seed() });
+  try {
+    let n = 0;
+    const flaky = (url, init) => {
+      n++;
+      if (n === 3) return Promise.reject(new TypeError('Failed to fetch')); // signal drop
+      if (n === 5) return Promise.resolve(new Response('{"message":"Server Error"}', { status: 502 }));
+      return fetch(url, init);
+    };
+    const gh = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url, fetchImpl: flaky, retryDelay: 1 });
+    const head = await gh.headSha();
+    const said = [];
+    const pic = `site/images/${'c'.repeat(32)}.png`;
+    await gh.commit({ message: 'Coach: flaky', expectedHead: head, progress: (m) => said.push(m),
+      files: [{ path: pic, base64: bytesToBase64(new Uint8Array(PNG)) }, { path: `site/images/${'d'.repeat(32)}.png`, base64: bytesToBase64(new Uint8Array(PNG)) }] });
+    assert.ok(gh0.file(pic).equals(PNG));
+    assert.deepEqual(said, ['Uploading picture 1 of 2…', 'Uploading picture 2 of 2…', 'Saving to GitHub…']);
+    const down = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url, fetchImpl: () => Promise.reject(new TypeError('offline')), retryDelay: 1 });
+    await assert.rejects(down.headSha(), (e) => e.status === 0 && /internet/.test(e.message));
+    const ro = createGitHub({ token: 'nope', repo: gh0.repo, apiUrl: gh0.url, fetchImpl: (u, i) => { n++; return fetch(u, i); }, retryDelay: 1 });
+    const before = n;
+    await assert.rejects(ro.headSha(), (e) => e.status === 401);
+    assert.equal(n - before, 1, 'a refused key is not tried again');
+  } finally { await gh0.close(); }
+});
+
 test('GitHub: wrong, expired or read-only keys cannot save', async () => {
   const gh0 = await fakeGitHub({ files: seed() });
   try {

@@ -77,7 +77,9 @@ function playlist(w) {
   return h('section', { class: 'playlist' },
     h('h2', {}, '🎵 Class playlist'),
     h('p', { class: 'muted note' }, 'The music played in this class, on YouTube.'),
-    h('ul', {}, w.playlist.map((p, i) => h('li', {}, h('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer' }, p.title || (w.playlist.length > 1 ? `Playlist ${i + 1}` : 'Open the playlist'))))));
+    h('div', { class: 'music-list' }, w.playlist.map((p, i) => h('div', { class: 'music-item' }, h('a', { class: 'music-play', href: p.url, target: '_blank', rel: 'noopener noreferrer' },
+      h('span', { class: 'music-dot', 'aria-hidden': 'true' }, '▶'),
+      h('span', {}, h('strong', {}, p.title || (w.playlist.length > 1 ? `Playlist ${i + 1}` : 'Class playlist')), h('span', { class: 'sub muted' }, 'Tap to play it on YouTube')))))));
 }
 
 // Short cues for doing an exercise correctly

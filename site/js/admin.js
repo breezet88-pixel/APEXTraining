@@ -35,6 +35,35 @@ const picSrc = (path) => state.previews.get(path) || path;
 let fieldSeq = 0;
 function field(label, input) { const id = `f${++fieldSeq}`; input.id = id; return h('div', {}, h('label', { for: id }, label), input); }
 
+// ---------- unsaved workouts are kept on this phone ----------
+// Phones sometimes close the page while the camera is open, or a tap leaves the page by mistake. The workout
+// being edited, with its new pictures, is kept on this device (IndexedDB) every few seconds until it is saved.
+let onPictureAdded = () => {};
+let stopEditor = () => {};
+function draftOp(mode, fn) {
+  return new Promise((resolve) => {
+    let req;
+    try { req = indexedDB.open('apex-admin', 1); } catch { resolve(undefined); return; }
+    req.onupgradeneeded = () => req.result.createObjectStore('drafts');
+    req.onerror = () => resolve(undefined);
+    req.onsuccess = () => {
+      const db = req.result;
+      try {
+        const tx = db.transaction('drafts', mode);
+        const r = fn(tx.objectStore('drafts'));
+        tx.oncomplete = () => { db.close(); resolve(r?.result); };
+        tx.onerror = tx.onabort = () => { db.close(); resolve(undefined); };
+      } catch { db.close(); resolve(undefined); }
+    };
+  });
+}
+const draftGet = (k) => draftOp('readonly', (st) => st.get(k));
+const draftPut = (k, v) => draftOp('readwrite', (st) => st.put(v, k));
+const draftDel = (k) => draftOp('readwrite', (st) => st.delete(k));
+const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
+const base64ToBlob = (b64, type) => new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type });
+const workoutImages = (w) => [w.timer?.image, ...(w.photos || []).map((p) => p.image), ...(w.exercises || []).map((e) => e.image)].filter(Boolean);
+
 // ---------- image prompt (paste into your AI image tool) ----------
 const DEFAULT_STYLE =
   'Clean flat vector illustration in a consistent style: the same adult athlete in every picture, plain face, dark grey fitted sportswear, ' +
@@ -81,46 +110,86 @@ function sniff(b) {
   return null;
 }
 
-// Big photos and screenshots are made smaller before upload (longest side 1600 px), so pages stay fast
-// on phone data and the repository stays small. Returns a new picture path, waiting to be saved.
+// Phone photos in Apple/Samsung "high efficiency" format (HEIC/HEIF): an ISO box file with a heic-type brand.
+const isHeic = (b) => b.length > 12 && String.fromCharCode(...b.subarray(4, 8)) === 'ftyp'
+  && /^(heic|heix|heim|heis|hevc|hevx|mif1|msf1|avif)$/.test(String.fromCharCode(...b.subarray(8, 12)));
+
+// Opens a picture the way the phone shows it (the right way up), in whatever format this browser can read.
+function openPicture(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve({ img, url });
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('cannot open')); };
+    img.src = url;
+  });
+}
+
+// Photos from the camera or the gallery and screenshots are made smaller before upload (longest side
+// 1600 px, JPEG), so pages stay fast on phone data and the repository stays small. Photos in a format
+// the site cannot show (e.g. HEIC) are converted to JPEG when this phone can open them.
+// Returns a new picture path, waiting to be saved.
 const MAX_SIDE = 1600;
 async function addPicture(file) {
-  let bytes = new Uint8Array(await file.arrayBuffer());
-  let kind = sniff(bytes);
-  if (!kind) throw new DataError(`“${file.name}” is not a PNG, JPG, WebP or GIF picture.`);
-  if (bytes.length > 20 * 1024 * 1024) throw new DataError(`“${file.name}” is over 20 MB.`);
+  const raw = new Uint8Array(await file.arrayBuffer());
+  const name = file.name || 'This picture';
+  let kind = sniff(raw);
+  let bytes = raw;
   let blob = file;
   if (kind !== 'gif') {
-    try {
-      const bmp = await createImageBitmap(file);
-      const scale = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
-      if (scale < 1 || bytes.length > 1024 * 1024) {
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(bmp.width * scale);
-        canvas.height = Math.round(bmp.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-        const out = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
-        if (out && out.size < bytes.length) { blob = out; bytes = new Uint8Array(await out.arrayBuffer()); kind = 'jpg'; }
-      }
-      bmp.close?.();
-    } catch { /* keep the original */ }
+    let opened = null;
+    try { opened = await openPicture(file); } catch { /* this browser cannot open it */ }
+    if (opened) {
+      const { img, url } = opened;
+      try {
+        const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        if (!kind || scale < 1 || raw.length > 1024 * 1024) {
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const out = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+          if (out && out.size && (!kind || out.size < raw.length)) { blob = out; bytes = new Uint8Array(await out.arrayBuffer()); kind = 'jpg'; }
+        }
+      } catch { /* keep the original */ }
+      URL.revokeObjectURL(url);
+    }
   }
-  if (bytes.length > MAX_PICTURE) throw new DataError(`“${file.name}” is still over 5 MB. Use a smaller picture.`);
-  const name = `images/${[...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')}.${kind}`;
-  state.pending.set(name, bytesToBase64(bytes));
-  state.previews.set(name, URL.createObjectURL(blob));
-  return name;
+  if (!kind) {
+    throw new DataError(isHeic(raw)
+      ? `“${name}” is a HEIC photo, which this browser cannot open. Take a screenshot of the photo and upload the screenshot, or set your camera to save JPG (iPhone: Settings → Camera → Formats → Most Compatible).`
+      : `“${name}” is not a picture this page can use. Use a photo (JPG or PNG) or a screenshot.`);
+  }
+  if (bytes.length > MAX_PICTURE) throw new DataError(`“${name}” is too big to upload (over 5 MB) and this phone could not make it smaller. Take a screenshot of it and upload that instead.`);
+  const path = `images/${[...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')}.${kind}`;
+  state.pending.set(path, bytesToBase64(bytes));
+  state.previews.set(path, URL.createObjectURL(blob));
+  onPictureAdded();
+  return path;
+}
+
+// Two buttons: take a photo now with the camera, or choose from the gallery (several at once where allowed).
+// The file inputs stay in the page (not display:none) so phones open them reliably.
+function picturePicker(label, onFiles, { multiple = false } = {}) {
+  const input = (camera) => h('input', { type: 'file', accept: 'image/*', class: 'pick-input',
+    capture: camera ? 'environment' : null, multiple: multiple && !camera,
+    'aria-label': camera ? `${label}: take a photo` : label,
+    onchange: async (e) => { const files = [...e.target.files]; e.target.value = ''; if (files.length) await onFiles(files); } });
+  return h('div', { class: 'pick' },
+    h('p', { class: 'pick-label' }, label),
+    h('div', { class: 'toolrow' },
+      h('label', { class: 'btn ghost pick-btn' }, '📷 Take a photo', input(true)),
+      h('label', { class: 'btn ghost pick-btn' }, multiple ? '🖼 Choose from gallery' : '🖼 Choose a picture', input(false))));
 }
 
 // Picture upload + preview + remove, for any object with an `image` field.
 function pictureEditor(obj, label, status, redraw) {
   const preview = h('img', { class: 'thumb', alt: 'Picture', hidden: !obj.image, src: obj.image ? picSrc(obj.image) : undefined });
-  const input = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', onchange: async (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
+  const picker = picturePicker(label, async ([f]) => {
+    say(status, 'Adding the picture…');
     let name;
     try { name = await addPicture(f); } catch (err) { say(status, err.message, true); return; }
     obj.image = name;
@@ -128,9 +197,9 @@ function pictureEditor(obj, label, status, redraw) {
     preview.hidden = false;
     remove.hidden = false;
     say(status, 'Picture added. It goes online when you save.');
-  } });
+  });
   const remove = h('button', { class: 'btn danger small', type: 'button', hidden: !obj.image, onclick: () => { obj.image = ''; redraw(); } }, 'Remove picture');
-  return h('div', {}, field(label, input), preview, remove);
+  return h('div', {}, picker, preview, remove);
 }
 
 // "✨ Create image prompt" button with a copyable box.
@@ -166,7 +235,7 @@ async function loadAll() {
 }
 
 // Apply a change to copies of the data, check it, and save it all as one commit.
-async function save(message, change) {
+async function save(message, change, progress = () => {}) {
   const next = { workouts: clone(state.workouts), classes: clone(state.classes), settings: clone(state.settings), library: clone(state.library) };
   change(next);
   const workouts = cleanWorkouts(next.workouts);
@@ -188,7 +257,7 @@ async function save(message, change) {
   ];
   const deletes = stored.filter((p) => IMAGE_PATH.test(p) && !used.has(p)).map((p) => `${SITE.root}/${p}`);
 
-  const sha = await state.gh.commit({ message: `Coach: ${message}`, files, deletes, expectedHead: state.head });
+  const sha = await state.gh.commit({ message: `Coach: ${message}`, files, deletes, expectedHead: state.head, progress });
   Object.assign(state, { head: sha, workouts, classes, settings, library });
   for (const [p] of [...state.pending]) if (used.has(p)) state.pending.delete(p);
 }
@@ -197,8 +266,18 @@ async function save(message, change) {
 let lastSaved = '';
 async function trySave(status, message, change, okText) {
   say(status, 'Saving to GitHub…');
+  const progress = (m) => say(status, m);
   try {
-    await save(message, change);
+    try {
+      await save(message, change, progress);
+    } catch (e) {
+      // something else was saved since this page loaded (another device, or an app update):
+      // load the latest data and apply this change to it, instead of losing it
+      if (!(e instanceof GitHubError && e.status === 409)) throw e;
+      say(status, 'Getting the latest data from GitHub, then saving again…');
+      await loadAll();
+      await save(message, change, progress);
+    }
     lastSaved = okText || 'Saved. Members see it in about a minute, once GitHub Pages has updated.';
     say(status, lastSaved);
     return true;
@@ -296,7 +375,7 @@ function confirmButton(label, question, onYes) {
   return wrap;
 }
 
-function editView(id) {
+function editView(id, restored = null) {
   const existing = id ? state.workouts.workouts.find((w) => w.id === id) : null;
   if (id && !existing) { show(h('p', { class: 'pad' }, 'Workout not found.'), h('a', { href: '#/workouts' }, '← All workouts')); return; }
   const now = nowIn(SITE.timezone);
@@ -304,12 +383,63 @@ function editView(id) {
   // a new workout starts from your class schedule: the class you picked, or the latest class without a workout yet
   const pre = existing ? null : presetClass || suggestClass(state.classes, state.workouts.workouts, now);
   presetClass = null;
-  const wk = existing ? clone(existing) : {
+  const fresh = existing ? clone(existing) : {
     id: 0, title: pre ? autoTitle(pre) : '', description: '', category: pre?.type || '', level: '', duration_min: '',
     date: pre?.date || today, time: pre?.time || '', club: pre?.club || '', playlist: [], published: true, exercises: [], timer: { type: '' } };
-  wk.playlist = wk.playlist || [];
-  wk.timer = wk.timer || { type: '' };
-  wk.photos = wk.photos || [];
+  const wk = restored ? clone(restored) : fresh;
+  for (const x of [fresh, wk]) {
+    x.playlist = x.playlist || [];
+    x.timer = x.timer || { type: '' };
+    x.photos = x.photos || [];
+  }
+
+  // keep unsaved changes on this phone (see draftOp)
+  let draftKey = `workout:${id || 'new'}`;
+  let baseline = JSON.stringify(fresh);
+  let lastKept = restored ? '' : baseline;
+  const keep = () => {
+    const now = JSON.stringify(wk);
+    if (now === lastKept) return;
+    lastKept = now;
+    if (now === baseline) { draftDel(draftKey); return; }
+    const pictures = {};
+    for (const p of workoutImages(wk)) if (state.pending.has(p)) pictures[p] = state.pending.get(p);
+    draftPut(draftKey, { wk: JSON.parse(now), pictures, savedAt: Date.now() });
+  };
+  const timerId = setInterval(keep, 2000);
+  const onHide = () => { if (document.visibilityState === 'hidden') keep(); };
+  const onLeave = (e) => { keep(); if (JSON.stringify(wk) !== baseline) { e.preventDefault(); e.returnValue = ''; } };
+  document.addEventListener('visibilitychange', onHide);
+  addEventListener('beforeunload', onLeave);
+  onPictureAdded = () => setTimeout(keep, 300);
+  stopEditor = () => {
+    keep();
+    clearInterval(timerId);
+    document.removeEventListener('visibilitychange', onHide);
+    removeEventListener('beforeunload', onLeave);
+    onPictureAdded = () => {};
+    stopEditor = () => {};
+  };
+  const restoreBox = h('div');
+  if (!restored) {
+    draftGet(draftKey).then((d) => {
+      if (!d?.wk || JSON.stringify(d.wk) === baseline || !app.contains(restoreBox)) return;
+      const when = new Intl.DateTimeFormat('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(d.savedAt));
+      fill(restoreBox, h('div', { class: 'panel restore' },
+        h('h2', {}, '📝 You have unsaved changes'),
+        h('p', {}, `“${d.wk.title || 'Untitled workout'}” from ${when} was not saved (the page may have closed while you were taking a photo). It was kept on this phone.`),
+        h('div', { class: 'toolrow' },
+          h('button', { class: 'btn', type: 'button', onclick: () => {
+            for (const [p, b64] of Object.entries(d.pictures || {})) {
+              state.pending.set(p, b64);
+              if (!state.previews.has(p)) state.previews.set(p, URL.createObjectURL(base64ToBlob(b64, MIME[p.split('.').pop()] || 'image/jpeg')));
+            }
+            stopEditor();
+            editView(id, d.wk);
+          } }, 'Carry on with it'),
+          h('button', { class: 'btn ghost', type: 'button', onclick: () => { draftDel(draftKey); fill(restoreBox); } }, 'Discard it'))));
+    });
+  }
   const clubs = clubsOf(state.classes, state.workouts.workouts);
   const types = state.classes.types.map((t) => t.name);
   const status = h('p', { role: 'status', class: 'muted' });
@@ -584,21 +714,20 @@ function editView(id) {
   function photoEditor() {
     const box = h('div');
     const photoStatus = h('p', { role: 'status', class: 'muted' });
-    const input = h('input', { type: 'file', multiple: true, accept: 'image/png,image/jpeg,image/webp,image/gif', 'aria-label': 'Add pictures or screenshots', onchange: async (e) => {
-      const files = [...e.target.files];
-      e.target.value = '';
-      if (!files.length) return;
+    const picker = picturePicker('Add pictures or screenshots', async (files) => {
       const room = 20 - wk.photos.length;
       if (room <= 0) { say(photoStatus, 'A workout can have up to 20 pictures.', true); return; }
       say(photoStatus, `Adding ${Math.min(files.length, room)} picture${files.length === 1 ? '' : 's'}…`);
       const problems = [];
-      for (const f of files.slice(0, room)) {
+      const todo = files.slice(0, room);
+      for (const [n, f] of todo.entries()) {
+        if (todo.length > 1) say(photoStatus, `Adding picture ${n + 1} of ${todo.length}…`);
         try { wk.photos.push({ image: await addPicture(f), caption: '' }); } catch (err) { problems.push(err.message); }
       }
       draw();
       if (files.length > room) problems.push(`Only the first ${room} were added: a workout can have up to 20 pictures.`);
       say(photoStatus, problems.length ? problems.join(' ') : 'Added. Write a caption if it helps, then save the workout.', problems.length > 0);
-    } });
+    }, { multiple: true });
     const move = (i, d) => () => { const j = i + d; if (j < 0 || j >= wk.photos.length) return; [wk.photos[i], wk.photos[j]] = [wk.photos[j], wk.photos[i]]; draw(); };
     const draw = () => fill(box, wk.photos.map((p, i) => h('div', { class: 'photo-row' },
       h('img', { class: 'thumb', src: picSrc(p.image), alt: `Picture ${i + 1}` }),
@@ -611,7 +740,7 @@ function editView(id) {
     draw();
     return h('div', { class: 'panel' }, h('h2', {}, '📷 Pictures & screenshots'),
       h('p', { class: 'muted' }, 'Add as many as you need (up to 20): the whiteboard, your timer, your notes, the class. Choose several at once. Members see them on the workout and in downloads. Big photos are made smaller automatically.'),
-      field('Add pictures or screenshots', input), photoStatus, box);
+      picker, photoStatus, box);
   }
 
   function playlistEditor() {
@@ -673,6 +802,12 @@ function editView(id) {
     }, wk.published ? 'Saved. It appears in the Workout Library in about a minute.' : 'Saved as hidden: members do not see it.');
     if (!ok && isNew) wk.id = 0;
     saveBtn.disabled = false;
+    if (ok) {
+      draftDel(draftKey);
+      draftKey = `workout:${wk.id}`;
+      draftDel(draftKey);
+      baseline = lastKept = JSON.stringify(wk);
+    }
     if (ok && isNew) history.replaceState(null, '', `#/workouts/${wk.id}`);
   } }, 'Save workout');
 
@@ -682,13 +817,13 @@ function editView(id) {
   show(
     h('a', { class: 'back', href: '#/workouts' }, '← All workouts'),
     h('h1', {}, existing ? `Edit: ${existing.title}` : 'New workout'),
+    restoreBox,
     classBox,
     timerBox,
     talkPanel,
     questionsBox,
     bodyBox,
-    h('div', { class: 'toolrow' }, saveBtn),
-    status);
+    h('div', { class: 'save-bar' }, h('div', { class: 'toolrow' }, saveBtn), status));
 }
 
 // ---------- exercise library ----------
@@ -832,8 +967,7 @@ function classesView(saved = '') {
     h('h2', {}, 'Class types'),
     h('p', { class: 'muted' }, 'A short description of each type of class. Members see it on the workouts, so they know what the class is about.'),
     typesBox,
-    h('div', { class: 'toolrow' }, saveBtn),
-    status,
+    h('div', { class: 'save-bar' }, h('div', { class: 'toolrow' }, saveBtn), status),
     h('p', { class: 'muted note' }, 'The schedule is saved in your public repository, like the workouts.'));
 }
 
@@ -964,6 +1098,7 @@ function donationsView() {
 
 // ---------- routing ----------
 function route() {
+  stopEditor();
   if (!state.gh) return;
   tabs.hidden = false;
   const path = (location.hash || '#/workouts').slice(1);
