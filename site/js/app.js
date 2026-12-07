@@ -314,8 +314,10 @@ function homeView() {
   const music = data.settings.music;
   show(
     h('section', { class: 'home-hero' },
+      // the Apex logo, exactly as supplied, on a white disc inside the red circle
+      h('span', { class: 'hero-logo' }, h('img', { src: 'icons/apex-logo.jpg', alt: 'Apex by Breeze logo', width: 1000, height: 916 })),
       h('p', { class: 'kicker' }, 'Apex Training'),
-      h('h1', {}, `${SITE.coach}’s classes.`, h('br'), h('span', { class: 'hl' }, 'Any time. Free.')),
+      h('h1', {}, h('span', { class: 'hero-first' }, 'Breeze’s classes.'), h('span', { class: 'hl' }, 'Any time. Free.')),
       h('p', { class: 'hero-sub' }, 'Loved a class? Redo it with the timer, the music and how to do every move.'),
       h('a', { class: 'btn hero-go', href: latest ? `#/w/${latest.id}` : '#/workouts' }, latest ? '▶  Start the latest class' : 'See the classes'),
       strip.length ? h('div', { class: 'strip', 'aria-label': 'Some of the moves' }, strip.map((x) =>
