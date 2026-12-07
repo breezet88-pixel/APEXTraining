@@ -39,7 +39,7 @@ const byId = (id) => data?.workouts.find((w) => w.id === id) || savedAll()[id] |
 // ---------- small bits ----------
 function setBanner(msg) { banner.textContent = msg || ''; banner.hidden = !msg; }
 function setTab(name) {
-  for (const t of ['home', 'week', 'workouts', 'exercises', 'comments']) {
+  for (const t of ['home', 'classes', 'exercises', 'comments']) {
     const a = document.getElementById(`tab-${t}`);
     a.classList.toggle('on', t === name);
     if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -54,6 +54,11 @@ export function niceDate(iso) {
 const classLine = (w) => [niceDate(w.date), w.time, w.club].filter(Boolean).join(' · ');
 const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(`${q} exercise how to`)}`;
 const googleLink = (q, label) => h('a', { href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, label || `Search Google for “${q}”`);
+// The three parts of Classes: the weekly timetable, the workouts uploaded after each class, and their playlists.
+function classNav(active) {
+  return h('nav', { class: 'seg', 'aria-label': 'Classes' }, [['week', 'See all classes'], ['workouts', 'See all workouts'], ['music', '🎵 Playlists']]
+    .map(([k, label]) => h('a', { href: `#/${k}`, class: k === active ? 'on' : '', 'aria-current': k === active ? 'page' : null }, label)));
+}
 const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || b.id - a.id;
 
 function card(w) {
@@ -63,7 +68,8 @@ function card(w) {
     h('div', { class: 'card-body' },
       h('h3', {}, w.title),
       [w.time, w.club].some(Boolean) ? h('p', { class: 'class-line' }, [w.time, w.club && `📍 ${w.club}`].filter(Boolean).join(' · ')) : null, // the date is the group heading
-      h('p', { class: 'muted' }, [w.category, metaLine(w)].filter(Boolean).join(' · '))));
+      h('p', { class: 'muted' }, [w.category, metaLine(w)].filter(Boolean).join(' · ')),
+      w.playlist?.length ? h('p', { class: 'card-music' }, '🎵 Playlist') : null));
 }
 
 function playlist(w) {
@@ -222,7 +228,7 @@ function groupedByDay(workouts) {
 
 // The Workout Library: every class the coach has run, newest first. Loved a class? Redo it any time.
 function listView() {
-  setTab('workouts');
+  setTab('classes');
   setBanner('');
   const workouts = data.workouts;
   let query = '';
@@ -242,8 +248,9 @@ function listView() {
     fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c || 'All classes', (v) => { type = v; })));
   };
   show(
-    h('h1', {}, 'Workout Library'),
-    h('p', { class: 'muted' }, 'Every class, newest first. Tap one to redo it.'),
+    classNav('workouts'),
+    h('h1', {}, 'All workouts'),
+    h('p', { class: 'muted' }, `Every workout ${SITE.coach} has uploaded, by the day of the class, newest first. Tap one to redo it.`),
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search by name, club, date or exercise', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
       clubs.length > 1 ? chips : null,
@@ -255,7 +262,7 @@ function listView() {
 
 // Offline: the workouts saved on this device
 function offlineView() {
-  setTab('workouts');
+  setTab('classes');
   const saved = Object.values(savedAll());
   setBanner('You are offline. Showing the workouts saved on this device.');
   show(h('h1', {}, 'Saved workouts'),
@@ -263,12 +270,12 @@ function offlineView() {
 }
 
 function detailView(id) {
-  setTab('workouts');
+  setTab('classes');
   const w = byId(id);
   setBanner(!data && w ? 'You are offline. Showing your saved copy.' : '');
-  if (!w) { show(h('p', { class: 'pad' }, 'This workout is not available.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workout Library')); return; }
+  if (!w) { show(h('p', { class: 'pad' }, 'This workout is not available.'), h('a', { class: 'pad', href: '#/workouts' }, '← All workouts')); return; }
   show(
-    h('a', { class: 'back', href: '#/workouts' }, '← Workout Library'),
+    h('a', { class: 'back', href: '#/workouts' }, '← All workouts'),
     h('article', { class: 'detail' },
       h('h1', {}, w.title),
       w.date || w.time ? h('p', { class: 'class-line' }, '📅 ', [niceDate(w.date), w.time].filter(Boolean).join(' · ')) : null,
@@ -345,7 +352,7 @@ function musicItems() {
   return items;
 }
 function musicView() {
-  setTab('');
+  setTab('classes');
   setBanner('');
   const today = data.settings.music;
   const items = musicItems();
@@ -362,7 +369,8 @@ function musicView() {
       : h('p', { class: 'muted' }, items.length ? 'No playlists match.' : `${SITE.coach} adds the playlist to each class after it has been run.`));
   };
   show(
-    h('h1', {}, '🎵 Music'),
+    classNav('music'),
+    h('h1', {}, '🎵 Playlists'),
     h('p', { class: 'muted' }, 'Tap a playlist to play it on YouTube. If you are signed in to YouTube, it opens in your own account.'),
     today?.url ? [h('h2', {}, 'Today'), musicCard(today)] : null,
     h('h2', {}, 'From the classes'),
@@ -382,7 +390,7 @@ function nextClass() {
   return null;
 }
 function weekView() {
-  setTab('week');
+  setTab('classes');
   setBanner('');
   const now = nowIn(SITE.timezone);
   const monday = addDays(now.date, -((weekdayOf(now.date) + 6) % 7));
@@ -390,8 +398,9 @@ function weekView() {
   const shortDay = (d) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(`${d}T00:00:00Z`));
   const count = days.reduce((a, d) => a + classesOn(data.classes, d).length, 0);
   show(
-    h('h1', {}, 'This week'),
-    h('p', { class: 'muted' }, count ? `${count} classes with ${SITE.coach}. Tap one to see what it is.` : 'No classes on the timetable this week.'),
+    classNav('week'),
+    h('h1', {}, 'Weekly classes'),
+    h('p', { class: 'muted' }, count ? `${SITE.coach}’s weekly timetable: ${count} classes this week. Tap one to see what it is.` : 'No classes on the timetable this week.'),
     days.map((d) => {
       const list = classesOn(data.classes, d);
       const today = d === now.date;
@@ -442,10 +451,10 @@ function timerPanel(w) {
 
 let stopTimer = null; // cleans up a running timer when you leave the page
 function timerView(id) {
-  setTab('workouts');
+  setTab('classes');
   const w = byId(id);
   const segs = w ? buildSegments(w.timer, w.exercises.map((e) => e.name)) : [];
-  if (!w || !segs.length) { show(h('p', { class: 'pad' }, 'This workout has no timer.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workout Library')); return; }
+  if (!w || !segs.length) { show(h('p', { class: 'pad' }, 'This workout has no timer.'), h('a', { class: 'pad', href: '#/workouts' }, '← All workouts')); return; }
   setBanner('');
   let i = 0;
   let left = segs[0].sec;       // seconds left in this step (or seconds so far, for a stopwatch)
@@ -619,7 +628,7 @@ function supportView() {
   setBanner('');
   const d = data.settings.donate || {};
   if (!d.url) {
-    show(h('h1', {}, 'Apex Training is free'), h('p', {}, 'Everything here is free to use. Thank you for training with us.'), h('a', { class: 'btn ghost', href: '#/workouts' }, 'Back to the workout library'));
+    show(h('h1', {}, 'Apex Training is free'), h('p', {}, 'Everything here is free to use. Thank you for training with us.'), h('a', { class: 'btn ghost', href: '#/workouts' }, 'See all workouts'));
     return;
   }
   const out = { target: '_blank', rel: 'noopener noreferrer' };
@@ -645,7 +654,7 @@ async function route() {
   else if (!data) offlineView();                       // offline and nothing cached: show what is saved
   else if (path === '/' || path === '') homeView();
   else if (path === '/workouts') listView();
-  else if (path === '/week') weekView();
+  else if (path === '/week' || path === '/classes') weekView();
   else if (path === '/music') musicView();
   else if (path === '/exercises') libraryView();
   else if ((m = path.match(/^\/e\/(\d+)$/))) exerciseView(Number(m[1]));
