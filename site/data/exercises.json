@@ -284,6 +284,36 @@
       "sources": []
     },
     {
+      "id": 93,
+      "name": "Kettlebell high pull",
+      "equipment": "Kettlebell",
+      "summary": "Hinge and hike the bell back, drive the hips forward, then pull it to chest height with the elbow high.",
+      "key_points": [
+        "Hinge at the hips with a flat back",
+        "Snap the hips forward to float the bell",
+        "Pull with the elbow high and back, then let it swing down"
+      ],
+      "movement": "Stand with the feet shoulder-width apart and the kettlebell on the mat just in front. Hinge at the hips with a flat back, grip the handle with one hand and hike it back between the legs. Drive the hips forward to stand tall and let the bell float up, then pull it towards the chest with the elbow leading, high and out to the side. Let the bell swing back down between the legs and go straight into the next rep. Change hands after the set.",
+      "image_cue": "Side three-quarter view showing the hinge with the bell between the legs, then standing tall with the elbow pulled high and the bell at chest height.",
+      "image": "images/c6f6ac49bac90abbb0112f59583dbf59.webp",
+      "sources": []
+    },
+    {
+      "id": 94,
+      "name": "Kettlebell clean and press",
+      "equipment": "Kettlebell",
+      "summary": "Clean the bell to your shoulder, press it overhead, lower it back to the shoulder, then swing it down.",
+      "key_points": [
+        "Hinge and clean the bell close to the body",
+        "Rack it at the shoulder, wrist straight, then press straight up",
+        "Lower to the shoulder before swinging it back down"
+      ],
+      "movement": "Stand with the feet shoulder-width apart and the kettlebell on the mat in front. Hinge at the hips with a flat back, hike the bell back between the legs, then drive the hips forward and keep the elbow close so the bell rolls onto the back of the forearm at the shoulder. Brace the stomach and glutes and press the bell straight overhead until the arm is locked, biceps by the ear. Lower it back to the shoulder, then let it drop between the legs into the next rep. Change hands after the set.",
+      "image_cue": "Front three-quarter view showing the hinge, the bell racked at the shoulder, and the arm locked out overhead.",
+      "image": "images/324e7c39f586a3702a975d11d760a700.webp",
+      "sources": []
+    },
+    {
       "id": 13,
       "name": "Dumbbell thruster",
       "equipment": "Dumbbell",
@@ -669,6 +699,36 @@
       "sources": []
     },
     {
+      "id": 95,
+      "name": "Hammer curl",
+      "equipment": "Dumbbell",
+      "summary": "Hold the dumbbells with palms facing in and curl them to your shoulders, keeping the elbows at your sides.",
+      "key_points": [
+        "Palms face each other the whole time",
+        "Elbows stay pinned to your sides",
+        "Lower slowly, no swinging"
+      ],
+      "movement": "Stand tall with a dumbbell in each hand, arms by your sides and palms facing in. Keeping the elbows close to the body and the shoulders still, bend the elbows to curl the dumbbells up towards the shoulders, keeping the palms facing each other. Pause at the top, then lower slowly until the arms are straight. Do not swing the body to lift the weight.",
+      "image_cue": "Front three-quarter view showing the arms straight with palms facing in, then the dumbbells curled to the shoulders with the elbows at the sides.",
+      "image": "images/3a37b0233ae8cf6133c7bd1c60429225.webp",
+      "sources": []
+    },
+    {
+      "id": 96,
+      "name": "Arnold press",
+      "equipment": "Dumbbell",
+      "summary": "Start with the dumbbells at your shoulders, palms facing you, then rotate the palms forward as you press overhead.",
+      "key_points": [
+        "Start palms facing you at shoulder height",
+        "Turn the palms forward as you press up",
+        "Reverse the turn on the way down; ribs stay down"
+      ],
+      "movement": "Stand tall with a dumbbell in each hand at shoulder height, elbows bent in front of the body and palms facing you. Brace the stomach and squeeze the glutes. Press the dumbbells overhead, opening the elbows out to the sides and turning the palms to face forward as the arms straighten. Reverse the movement on the way down, turning the palms back to face you at the start. Keep the ribs down and do not lean back.",
+      "image_cue": "Front three-quarter view showing the dumbbells at the shoulders with palms in, then pressed overhead with palms facing forward.",
+      "image": "images/307c542699272c10d4679ab8bee16a32.webp",
+      "sources": []
+    },
+    {
       "id": 25,
       "name": "Barbell deadlift",
       "equipment": "Light barbell",
@@ -1009,7 +1069,7 @@
       ],
       "movement": "Start balanced on the left leg with the knee slightly bent. Push sideways and land on the right foot, bending the right hip and knee. Allow the left leg to trail diagonally behind without bearing weight. Push back towards the left, using the arms to help balance and controlling each landing.",
       "image_cue": "Front three-quarter view showing alternating left-foot and right-foot landings, with the free leg trailing behind the supporting leg.",
-      "image": "images/4d363bb8517ef18ff10e993449aeee09.jpg",
+      "image": "images/f1a085d8128e0c1ba904fda7846f5d15.webp",
       "sources": []
     },
     {
@@ -1084,7 +1144,7 @@
       ],
       "movement": "Begin on hands and knees, with hands beneath shoulders and knees beneath hips. Tuck the toes and lift the knees a few centimetres off the floor. Move the right hand and left foot forwards together, then the left hand and right foot. Use small steps, keeping the back approximately level and knees hovering.",
       "image_cue": "Side three-quarter view showing bent knees hovering above the floor and opposite hand-foot pairs moving forwards.",
-      "image": "images/d7ad3f28019864a1f6f9242210a7c17d.jpg",
+      "image": "images/e23d5432b54673cad761f47e7a197794.webp",
       "sources": [
         {
           "title": "ACE - Obstacle course-inspired workout",
@@ -1164,7 +1224,7 @@
     },
     {
       "id": 50,
-      "name": "Side plank hip lift",
+      "name": "Side plank hip dip",
       "equipment": "Mat and bodyweight",
       "summary": "In a forearm side plank, lower your hips a little, then lift them back into line.",
       "key_points": [
@@ -1174,7 +1234,7 @@
       ],
       "movement": "Lie on the right side with the right elbow beneath the shoulder and legs extended, with feet stacked or slightly staggered. Press through the forearm and feet to lift the hips until the shoulders, hips and ankles align. Lower the hips a small distance, then lift back to alignment. Keep the chest facing sideways and repeat on the other side.",
       "image_cue": "View facing the athlete's chest, showing the supporting forearm on the mat and two positions: hips slightly lowered, then the body aligned in a side plank.",
-      "image": "images/7b4841468f1b809681819931b4276bcb.jpg",
+      "image": "images/cda53bc10a0e26b20a78f0722f6aaeb7.webp",
       "sources": [
         {
           "title": "ACE - Three core moves to improve running form",
@@ -1254,7 +1314,7 @@
       ],
       "movement": "Stand tall and run on the spot, driving one knee up towards hip height at a time. Land lightly on the balls of the feet and swing the arms in time with the legs. Keep the chest lifted and avoid leaning back. Slow the pace or march if you need to reduce the impact.",
       "image_cue": "Front three-quarter view showing one knee driven up to hip height with the opposite arm forwards.",
-      "image": "images/b38e715d8484e3e5f3632b5e9ad9fee9.jpg",
+      "image": "images/5cefb91cb4d9dd21b65e8d2d85d9577a.webp",
       "sources": []
     },
     {
@@ -1510,6 +1570,21 @@
       "movement": "Stand tall with the feet hip-width apart. Take a long step back with one foot and lower until the back knee is just above the floor and the front thigh is about level, keeping the front knee over the ankle and the chest up. Push through the front heel to bring the back foot forward and stand. Repeat on the other side.",
       "image_cue": "Side three-quarter view showing standing tall, then the bottom of the lunge with the back knee just above the floor.",
       "image": "images/e39339bda1ee82c99364802dac816e81.webp",
+      "sources": []
+    },
+    {
+      "id": 97,
+      "name": "Woodchopper",
+      "equipment": "Mat and bodyweight",
+      "summary": "Clasp your hands with straight arms, chop them down towards your knees as you squat, then lift them back to shoulder height.",
+      "key_points": [
+        "Arms long, hands clasped",
+        "Sit back into a squat as the hands come down",
+        "Stand tall and lift the arms back up with control"
+      ],
+      "movement": "Stand with the feet shoulder-width apart and clasp the hands in front of you with straight arms at shoulder height. Push the hips back and bend the knees into a squat while chopping the hands down towards the knees, keeping the back flat and the chest up. Drive through the feet to stand and lift the arms back to shoulder height. For a diagonal chop, start the hands above one shoulder and finish outside the opposite knee, then change sides.",
+      "image_cue": "Front three-quarter view showing standing with clasped hands at shoulder height, then squatting with the hands chopped down to the knees.",
+      "image": "images/88eedf61c47f43be89b7f36f24cd9c09.webp",
       "sources": []
     }
   ]

@@ -139,10 +139,16 @@ test('words that only fit one exercise together are matched; ambiguous ones ask'
 });
 
 test('the plank, side plank, glute bridge and reverse lunge go to the right exercise', () => {
-  const { draft: d } = draft('side plank 30 sec, glute bridge 15, reverse lunges 10 each side, forearm plank 1 min, side plank hip lift 10 each side');
-  assert.deepEqual(d.exercises.map(nameOf), ['Side plank', 'Glute bridge', 'Reverse lunge', 'Forearm plank', 'Side plank hip lift']);
+  const { draft: d } = draft('side plank 30 sec, glute bridge 15, reverse lunges 10 each side, forearm plank 1 min, side plank hip dips 10 each side');
+  assert.deepEqual(d.exercises.map(nameOf), ['Side plank', 'Glute bridge', 'Reverse lunge', 'Forearm plank', 'Side plank hip dip']);
   assert.equal(d.exercises[2].reps, '10 each side');
   const { draft: p, questions } = draft('plank 45 seconds');
   assert.equal(nameOf(p.exercises[0]), 'own: Plank', 'a plain "plank" is not guessed');
   assert.ok(['Side plank', 'Forearm plank', 'High plank hold'].every((n) => questions.find((q) => q.key === 'match').options.some((o) => o.name === n)), 'it offers the planks');
+});
+
+test('clean and press, skater jumps, side plank dips, hammer curls, Arnold press, woodchoppers', () => {
+  const { draft: d } = draft('kettlebell high pulls 10, KB clean & press 8 each side, skater jumps 20, hammer curls 12, arnold press 10, side plank dips 10 each side, woodchoppers 15, kettlebell cleans 6');
+  assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell high pull', 'Kettlebell clean and press', 'Lateral skater bound', 'Hammer curl', 'Arnold press', 'Side plank hip dip', 'Woodchopper', 'Clean']);
+  assert.equal(d.exercises[1].reps, '8 each side');
 });

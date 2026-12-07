@@ -28,7 +28,8 @@ const STOP = new Set(['a', 'an', 'the', 'and', 'of', 'to', 'with', 'for', 'on', 
   'hard', 'easy', 'tough', 'fun', 'quick', 'main', 'part', 'block', 'stretch', 'stretching', 'start', 'started', 'finish', 'finished', 'with', 'using']);
 const SYNONYMS = [[/\bkb\b/g, 'kettlebell'], [/\bdb\b/g, 'dumbbell'], [/\bbb\b/g, 'barbell'], [/\brdls?\b/g, 'romanian deadlift'],
   [/\bpush[\s-]?ups?\b/g, 'pushup'], [/'s\b/g, ''], [/\bski[\s-]?erg\b/g, 'skierg'], [/\bskill[\s-]?mill\b/g, 'skillmill'], [/\bsit[\s-]?ups?\b/g, 'sit up'],
-  [/\bbird[\s-]?dogs?\b/g, 'bird dog'], [/\bdead[\s-]?bugs?\b/g, 'dead bug'], [/\bin[\s-]?chworms?\b/g, 'inchworm']];
+  [/\bbird[\s-]?dogs?\b/g, 'bird dog'], [/\bdead[\s-]?bugs?\b/g, 'dead bug'], [/\bin[\s-]?chworms?\b/g, 'inchworm'],
+  [/\bclean\s*(?:(?:and|&|n)\s*)?(press|jerk)(?:es)?\b/g, 'clean$1'], [/\bskater\s*jumps?\b|\bskaters\b/g, 'skater bound']];
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const isoDay = (d) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
@@ -83,12 +84,14 @@ function buildMatcher(library) {
       // distinctive: a rare word was said, or the words said together fit only one exercise ("front squat")
       const distinctive = hit.some((t) => (df.get(t) || 0) <= 3) || entries.filter((o) => hit.every((t) => o.toks.includes(t))).length === 1
         || entryCov === 1; // every word of the exercise's name was said
-      return { e, score: 0.5 * entryCov + 0.5 * clauseCov, distinctive, all: clauseCov > 0.999 };
+      return { e, score: 0.5 * entryCov + 0.5 * clauseCov, distinctive, all: clauseCov > 0.999, entryCov };
     }).filter((s) => s.score > 0).sort((a, b) => b.score - a.score);
     const [first, second] = scored;
     const options = scored.slice(0, 4).filter((s) => s.score >= 0.3).map((s) => ({ id: s.e.x.id, name: s.e.x.name }));
     // clear winner, or the only exercise that covers every word said ("hang cleans" -> the hang clean, not "Clean")
-    if (first && first.distinctive && first.score >= 0.5 && (!second || first.score - second.score >= 0.1 || (first.all && !second.all))) return { best: first.e.x, options };
+    if (first && first.distinctive && first.score >= 0.5 && (!second || first.score - second.score >= 0.1 || (first.all && !second.all)
+      // both cover every word said: the one with fewer extra words ("side plank dips" -> not the one "with reach")
+      || (first.all && second.all && first.entryCov - second.entryCov >= 0.15))) return { best: first.e.x, options };
     return { best: null, options };
   };
 }
