@@ -152,3 +152,9 @@ test('clean and press, skater jumps, side plank dips, hammer curls, Arnold press
   assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell high pull', 'Kettlebell clean and press', 'Lateral skater bound', 'Hammer curl', 'Arnold press', 'Side plank hip dip', 'Woodchopper', 'Clean']);
   assert.equal(d.exercises[1].reps, '8 each side');
 });
+
+test('HYROX and the new exercises: rowing, wall balls, sandbag lunges, burpee broad jumps, ski', () => {
+  const { draft: d } = draft('row 500 metres, wall balls 20, sandbag lunges 20 metres, burpee broad jumps 10, sit ups 20, wall sit 45 sec, devil press 8, bulgarian split squats 8 each leg, dumbbell rows 10, ski 500 m');
+  assert.deepEqual(d.exercises.slice(0, 9).map(nameOf), ['Rowing', 'Wall ball', 'Sandbag walking lunge', 'Burpee broad jump', 'Sit-up', 'Wall sit', 'Dumbbell devil press', 'Bulgarian split squat', 'Dumbbell bent-over row']);
+  assert.equal(d.exercises[0].reps, '500 m');
+});
