@@ -61,7 +61,7 @@ function singular(w) {
   return w;
 }
 
-const tokens = (s) => normalise(s).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 1).map(singular).filter((w) => !STOP.has(w) && !/^\d+$/.test(w));
+const tokens = (s) => normalise(s).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w)).map(singular).filter((w) => !STOP.has(w) && !/^\d+$/.test(w));
 
 // ---------------------------------------------------------------- exercise matching
 function buildMatcher(library) {
@@ -162,11 +162,17 @@ function findClub(raw, t, clubs) {
   if (!m) return null;
   const name = m[1].trim().replace(/\s+(at|on|in|for|with|and)$/, '').trim();
   if (!name || /^(the )?(morning|afternoon|evening|end|start|gym|class|beginning|middle)$/.test(name) || name.split(' ').length > 5) return null;
+  // "rest in between each exercise", "in a circle", "in pairs": how the class ran, not where
+  if (/^(between|each|every|a row|a circle|a line|total|order|pairs?|partners?|teams?|groups?|turns?|sync|place)\b/.test(name)
+    || /\b(exercis\w*|rounds?|sets?|reps?|rest|seconds?|secs?|minutes?|mins?|stations?|intervals?)\b/.test(name)) return null;
   // keep the speaker's own capitals if the text had them
   const i = raw.toLowerCase().indexOf(name);
   const original = i >= 0 ? raw.slice(i, i + name.length) : name;
   return { value: original === name ? titleCase(name) : original, text: m[0] };
 }
+
+// words that describe how the class ran, never an exercise's name
+const FORMAT = /\b(exercis\w*|rounds?|between|after|intervals?|stations?|worked|working|total|pairs?|partners?|teams?|groups?)\b/;
 
 // ---------------------------------------------------------------- one exercise clause
 const UNIT = '(seconds?|secs?|minutes?|mins?|metres?|meters?|m|calories|cals?|kilometres?|km)';
@@ -233,6 +239,21 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
   const dur = t.match(/\b(\d+)\s*(?:minute|min)s?\s*(?:long\s*)?(?:class|session|workout)\b/) || t.match(/\b(?:class|session|workout)\s+(?:was\s+|of\s+)?(\d+)\s*(?:minute|min)s?\b/);
   if (dur) { draft.duration_min = Number(dur[1]); cut({ text: dur[0] }); }
 
+  // how the class was run, in words: "2 minutes per exercise", "10 seconds rest in between each exercise"
+  // (speech-to-text may hear "each" as "H": any one word is allowed before "exercise")
+  const EX = '(?:exercis\\w*|stations?|moves?)';
+  const secs = (n, u) => Number(n) * (/^m/.test(u) ? 60 : 1);
+  const say = (n, u) => `${n} ${/^m/.test(u) ? 'minute' : 'second'}${Number(n) === 1 ? '' : 's'}`;
+  const perEx = t.match(new RegExp(`\\b(\\d+)\\s*(seconds?|secs?|minutes?|mins?)\\s+(?:of\\s+work\\s+)?(?:per|on each|for each|each|every)\\s+${EX}`));
+  if (perEx) cut({ text: perEx[0] });
+  let restEx = t.match(new RegExp(`\\b(?:rest(?:ing)?\\s+(?:for\\s+)?)?(\\d+)\\s*(seconds?|secs?|minutes?|mins?)\\s+(?:of\\s+)?(?:rest\\s+)?(?:in\\s+)?between\\s+(?:\\w+\\s+)?${EX}`));
+  if (!restEx) { // "rest in between each exercise was 10 seconds"
+    const m = t.match(new RegExp(`\\brest(?:ing)?\\s+(?:in\\s+)?between\\s+(?:\\w+\\s+)?${EX}\\s+(?:(?:was|is|of|for)\\s+)?(\\d+)\\s*(seconds?|secs?|minutes?|mins?)`));
+    if (m) restEx = [m[0], m[1], m[2]];
+  }
+  if (restEx) cut({ text: restEx[0] });
+  const format = [perEx && `${say(perEx[1], perEx[2])} per exercise`, restEx && `${say(restEx[1], restEx[2])} rest between exercises`].filter(Boolean);
+
   // whole-class patterns: rounds and intervals apply to every exercise that does not say otherwise
   const defaults = {};
   // "40 on 20 off", or in notes "40/20" (optionally "x 4" rounds)
@@ -243,16 +264,27 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
     if (sl && Number(sl[1]) >= 5 && Number(sl[1]) <= 300 && Number(sl[2]) <= 300) { interval = sl; slashRounds = sl[3] || ''; }
   }
   if (interval) { defaults.reps = `${interval[1]} sec`; defaults.rest_sec = Number(interval[2]); cut({ text: interval[0] }); }
+  else {
+    if (perEx) defaults.reps = /^m/.test(perEx[2]) ? `${perEx[1]} min` : `${perEx[1]} sec`;
+    if (restEx) defaults.rest_sec = secs(restEx[1], restEx[2]);
+  }
   const rounds = slashRounds ? [`${slashRounds} rounds`, slashRounds] : t.match(/\b(\d+)\s*rounds?\b(?!\s+of\s+\d)/);
   if (rounds) { defaults.sets = rounds[1]; draft.description = `${rounds[1]} rounds${interval ? `, ${interval[1]} seconds on and ${interval[2]} off` : ''}.`; cut({ text: rounds[0] }); }
   else if (interval) draft.description = `${interval[1]} seconds on, ${interval[2]} seconds off.`;
+  if (format.length && !interval) {
+    const said = format.join(', ');
+    draft.description = rounds ? `${rounds[1]} rounds, ${said}.` : `${said[0].toUpperCase()}${said.slice(1)}.`;
+  }
   const between = t.match(/\brest\s+(\d+)\s*(seconds?|secs?|minutes?|mins?)\s+between\s+rounds\b/);
   if (between) { draft.description += ` Rest ${between[1]} ${between[2]} between rounds.`; cut({ text: between[0] }); }
-  draft.timer = findTimer(t, interval && { work: Number(interval[1]), rest: Number(interval[2]) }, rounds?.[1],
+  const timed = interval ? { work: Number(interval[1]), rest: Number(interval[2]) }
+    : perEx ? { work: secs(perEx[1], perEx[2]), rest: restEx ? secs(restEx[1], restEx[2]) : '' } : null;
+  draft.timer = findTimer(t, timed, rounds?.[1],
     between ? Number(between[1]) * (/^m/.test(between[2]) ? 60 : 1) : 0);
   t = t.replace(/\btimer\b\s*:?/g, ' ');
 
   const match = buildMatcher(library);
+  const notes = []; // things said about how the class ran ("after 6 exercises we did cardio"): kept in the description
   const sentences = t.split(/[.;\n]/);
   for (const sentence of sentences) {
     let section = '';
@@ -280,6 +312,9 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
       };
       if (best) {
         draft.exercises.push({ library_id: best.id, ...item });
+      } else if (FORMAT.test(rest)) {
+        // not an exercise but how the class ran: keep it as a note if it says more than that ("we worked" alone does not)
+        if (words.some((w) => !FORMAT.test(w))) notes.push(clause.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, ''));
       } else {
         const name = titleCase(rest.replace(/[^a-z0-9' -]+/g, ' ').replace(/\b(we did|we do|do|did|some|then|and|the|of|with|for|warm up|cool down|finisher|rounds?)\b/g, ' ').replace(/\s+/g, ' ').trim());
         if (!name || name.length < 3) continue;
@@ -292,6 +327,7 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
     }
   }
   for (const e of draft.exercises) delete e._set;
+  if (notes.length) draft.description = [draft.description, ...notes.map((n) => `${n[0].toUpperCase()}${n.slice(1)}.`)].filter(Boolean).join(' ');
 
   // questions for anything missing
   if (!draft.exercises.length) questions.unshift({ key: 'none', text: 'I couldn’t pick out any exercises. Try naming them one at a time, e.g. “10 kettlebell swings, then 12 goblet squats”.' });

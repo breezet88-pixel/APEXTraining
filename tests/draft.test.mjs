@@ -158,3 +158,25 @@ test('HYROX and the new exercises: rowing, wall balls, sandbag lunges, burpee br
   assert.deepEqual(d.exercises.slice(0, 9).map(nameOf), ['Rowing', 'Wall ball', 'Sandbag walking lunge', 'Burpee broad jump', 'Sit-up', 'Wall sit', 'Dumbbell devil press', 'Bulgarian split squat', 'Dumbbell bent-over row']);
   assert.equal(d.exercises[0].reps, '500 m');
 });
+
+test('how the class ran is not a club or an exercise: per exercise, rest in between, after 6 exercises', () => {
+  const clubs = ['Virgin Active Rosebank', 'Virgin Active Melrose Arch'];
+  // exactly what the phone heard for the Monday 06:30 Grid class ("each" heard as "H")
+  const heard = draft('We worked 2 rounds of 2 min per exercise, 10 sec rest in between H exercise is. After 6 exercise is aid more cardiovasculates exercises 8 sec. This 2 rounds.', clubs);
+  assert.equal(heard.draft.club, '', '"in between each exercise" is not a club');
+  assert.deepEqual(heard.draft.exercises, [], 'no exercises made out of "we worked", "per exercise" or "this"');
+  assert.match(heard.draft.description, /^2 rounds, 2 minutes per exercise, 10 seconds rest between exercises\. After 6 exercise/);
+  assert.deepEqual(heard.draft.timer, { type: 'intervals', work_sec: 120, rest_sec: 10, rounds: 2, round_rest_sec: '' });
+  assert.ok(heard.questions.some((q) => q.key === 'none'), 'asks for the exercises');
+
+  const { draft: d, questions } = draft('Monday at Rosebank 6:30. 2 rounds, 2 minutes per exercise, 10 seconds rest in between each exercise: kettlebell swings, goblet squats, burpees, push ups, wall balls, rowing. After 6 exercises we did a 1 minute cardio burst.', clubs);
+  assert.equal(d.club, 'Virgin Active Rosebank');
+  assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell swing', 'Goblet squat', 'Burpee', 'Push-up', 'Wall ball', 'Rowing']);
+  assert.ok(d.exercises.every((e) => e.sets === '2' && e.reps === '2 min' && e.rest_sec === 10));
+  assert.equal(d.description, '2 rounds, 2 minutes per exercise, 10 seconds rest between exercises. After 6 exercises we did a 1 minute cardio burst.');
+  assert.ok(!questions.some((q) => q.key === 'match'));
+
+  assert.equal(draft('rest in between each exercise was 10 seconds, kettlebell swings 2 minutes').draft.description, '10 seconds rest between exercises.');
+  assert.deepEqual(draft('We did it in pairs, 10 burpees, 12 lunges').draft.exercises.map(nameOf).slice(0, 1), ['Burpee']);
+  assert.equal(draft('Class in the studio, 10 burpees').draft.club, 'Studio', 'a real place still counts');
+});
