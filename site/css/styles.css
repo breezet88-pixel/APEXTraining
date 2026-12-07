@@ -152,9 +152,10 @@ details.how summary{cursor:pointer;color:var(--accent-ink);font-weight:600;margi
 .home-hero{background:var(--bar);color:#fff;border-radius:24px;padding:22px 18px 18px;margin:0 0 14px;overflow:hidden;position:relative}
 .home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--accent);opacity:.9}
 .home-hero>*{position:relative;z-index:1}
-.home-hero>.hero-logo{position:absolute;top:20px;right:20px;width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.hero-logo img{width:68px;height:auto;display:block}
-.home-hero .kicker,.home-hero .hero-first{padding-right:104px}
+/* the logo file is unchanged: "multiply" lets its white background take on the red, so the black logo sits in the circle */
+.home-hero>.hero-logo{position:absolute;top:22px;right:20px;width:88px;mix-blend-mode:multiply}
+.hero-logo img{width:100%;height:auto;display:block}
+.home-hero .kicker,.home-hero .hero-first{padding-right:100px}
 .home-hero .hero-first,.home-hero h1 .hl{display:block}
 .kicker{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:var(--accent-ink);margin:0 0 6px}
 .home-hero .kicker{color:#fff;opacity:.8}

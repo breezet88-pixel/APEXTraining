@@ -314,7 +314,7 @@ function homeView() {
   const music = data.settings.music;
   show(
     h('section', { class: 'home-hero' },
-      // the Apex logo, exactly as supplied, on a white disc inside the red circle
+      // the Apex logo, exactly as supplied, merged into the red circle
       h('span', { class: 'hero-logo' }, h('img', { src: 'icons/apex-logo.jpg', alt: 'Apex by Breeze logo', width: 1000, height: 916 })),
       h('p', { class: 'kicker' }, 'Apex Training'),
       h('h1', {}, h('span', { class: 'hero-first' }, 'Breeze’s classes.'), h('span', { class: 'hl' }, 'Any time. Free.')),
