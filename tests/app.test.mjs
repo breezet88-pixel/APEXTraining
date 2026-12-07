@@ -168,9 +168,10 @@ test('exercise library: the coach\'s 150 exercises load, with equipment groups a
   assert.deepEqual(['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Rower', 'Sandbag', 'Medicine ball', 'Mat and bodyweight'].map(count), [27, 37, 18, 7, 5, 2, 3, 2, 49]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.equal(lib.exercises.at(-1).name, 'Single-leg glute bridge');
-  for (const id of [1, 2, 12, 17, 26, 28, 31, 42, 43, 48, 49, 51, 72, 80, 89, 90, 91, 92, 40, 45, 50, 55, 93, 94, 95, 96, 97, 5, 7, 9, 10, 11]) assert.match(lib.exercises.find((e) => e.id === id).image, /\.webp$/, `exercise ${id} has its moving demo`);
+  for (const id of [1, 2, 12, 17, 26, 28, 31, 42, 43, 48, 49, 51, 72, 80, 89, 90, 91, 92, 40, 45, 50, 55, 93, 94, 95, 96, 97, 5, 7, 9, 10, 11, 98, 99, 100, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136]) assert.match(lib.exercises.find((e) => e.id === id).image, /\.webp$/, `exercise ${id} has its moving demo`);
   for (const x of lib.exercises.filter((e) => e.image)) assert.ok(fs.existsSync(path.join(ROOT, 'site', x.image)), `${x.name}: picture file exists`);
-  assert.ok(lib.exercises.filter((e) => e.id >= 98).every((e) => !e.image && e.key_points.length === 3), 'the 53 new exercises wait for their pictures');
+  const demos = new Set([98, 99, 100, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136]);
+  assert.ok(lib.exercises.filter((e) => e.id >= 98 && !demos.has(e.id)).every((e) => !e.image && e.key_points.length === 3), 'the other new exercises wait for their pictures');
   assert.ok(lib.exercises.every((x) => x.movement && x.image_cue), 'every exercise has a movement and an image cue');
   assert.ok(lib.exercises.every((x) => x.summary && x.summary.length <= 200), 'every exercise has a short description');
   assert.ok(lib.exercises.every((x) => x.key_points.length >= 2 && x.key_points.every((k) => k.length <= 150)), 'every exercise has short key points');
