@@ -245,7 +245,7 @@
       ],
       "movement": "Stand upright, holding a light kettlebell by the sides of its handle in front of the chest. Guide the bell over the right shoulder, around the back of the head and over the left shoulder, returning it to the chest. Keep the trunk still and use a smooth, comfortable circle. Reverse direction. Perform this as a controlled movement.",
       "image_cue": "Three panels showing the bell at the chest, beside one side of the head and behind the head, with a curved directional arrow.",
-      "image": "images/d1b65c744c62fc454c0d2c9e59b3363b.webp",
+      "image": "images/1899eebb4ac2c480a35c961c34eeaa20.webp",
       "sources": [
         {
           "title": "ACE - Kettlebell halo",
@@ -422,15 +422,15 @@
       "id": 104,
       "name": "Kettlebell around-the-world",
       "equipment": "Kettlebell",
-      "summary": "Stand tall and pass the bell around your waist from hand to hand, keeping your hips still.",
+      "summary": "Hold the bell by the handle at your hips and circle it up around your head and back down the other side.",
       "key_points": [
-        "Stand tall, stomach braced",
-        "Pass the bell hand to hand behind and in front",
-        "Hips stay still; change direction halfway"
+        "Both hands on the handle, stomach braced",
+        "Lift it past one shoulder, around the head, down the other side",
+        "Body stays still; change direction halfway"
       ],
-      "movement": "Stand tall with the feet hip-width apart and hold the kettlebell by the handle in front of you. Pass it around one hip, swap it to the other hand behind your back, and bring it round to the front again, keeping the hips and shoulders still and the stomach braced. Keep going for the set time and change direction halfway.",
-      "image_cue": "Rear three-quarter view showing the bell being passed from one hand to the other behind the back.",
-      "image": "",
+      "movement": "Stand tall with the feet hip-width apart, holding the kettlebell by the handle with both hands in front of the hips. Lift it up past one shoulder, circle it around the back of the head and bring it down past the other shoulder to the hips again, in one smooth circle. Keep the stomach braced and the hips and shoulders still. Keep going for the set time and change direction halfway.",
+      "image_cue": "Front view: the bell travels from the hips, up past one shoulder, around the head and back down the other side, with a circular arrow.",
+      "image": "images/4f914b2ecce7fdf90b4cbff3f4fe11fc.webp",
       "sources": []
     },
     {
