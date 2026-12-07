@@ -1,4 +1,70 @@
 {
   "version": 1,
-  "workouts": []
+  "workouts": [
+    {
+      "id": 1,
+      "title": "Monday 06:30 Grid",
+      "description": "2 rounds.",
+      "category": "",
+      "level": "",
+      "date": "2026-12-07",
+      "time": "06:30",
+      "club": "between H exercise is",
+      "playlist": [],
+      "timer": {
+        "type": ""
+      },
+      "photos": [
+        {
+          "image": "images/5c936d6f2dbaaf4f2048259db5afa72b.png",
+          "caption": "intervals"
+        }
+      ],
+      "duration_min": null,
+      "published": true,
+      "updated_at": "2026-12-07T11:57:52.258Z",
+      "exercises": [
+        {
+          "name": "We Worked",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        },
+        {
+          "name": "Per Exercise",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "10 sec",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        },
+        {
+          "name": "After 6 Exercise Is Aid More Cardiovasculates Exercises",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "8 sec",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        },
+        {
+          "name": "This",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        }
+      ]
+    }
+  ]
 }

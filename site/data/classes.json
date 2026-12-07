@@ -9,8 +9,8 @@
     {
       "name": "Lift Club",
       "description": "A 45-minute barbell strength class for all levels. You learn safe lifting technique and build strength and muscle, in 6-week blocks so you can see your progress, and you can join at any time. Bring a towel and water.",
-      "link": "https://www.virginactive.co.za/gym-classes/lift-club",
-      "minutes": 45
+      "minutes": 45,
+      "link": "https://www.virginactive.co.za/gym-classes/lift-club"
     },
     {
       "name": "Hyrox",
