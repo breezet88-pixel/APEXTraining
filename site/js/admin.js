@@ -839,7 +839,8 @@ function libraryView(saved = '') {
   const chips = h('div', { class: 'chips' });
   const draw = () => {
     fill(chips, ['', 'missing', ...groups].map((g) => h('button', { class: `chip${g === filter ? ' on' : ''}`, onclick: () => { filter = g; draw(); } },
-      g === '' ? 'All' : g === 'missing' ? `No picture (${lib.length - done})` : g)));
+      g === '' ? 'All' : g === 'missing' ? 'No picture' : g, ' ',
+      h('span', { class: 'chip-n' }, String(g === '' ? lib.length : g === 'missing' ? lib.length - done : lib.filter((x) => (x.equipment || 'Other') === g).length)))));
     const shown = lib.filter((x) => !filter || (filter === 'missing' ? !x.image : (x.equipment || 'Other') === filter));
     fill(listBox, h('div', { class: 'panel' }, shown.length ? shown.map((x) => h('div', { class: 'list-item' },
       h('div', {}, h('strong', {}, `${x.id}. ${x.name}`), ' ', x.image ? h('span', { class: 'tag' }, 'Picture ✓') : h('span', { class: 'tag draft' }, 'No picture'),

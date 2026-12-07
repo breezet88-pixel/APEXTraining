@@ -589,7 +589,8 @@ function libraryView() {
     });
     fill(list, sections.some(Boolean) ? sections : h('p', { class: 'muted pad' }, lib.exercises.length ? 'That exercise is not in the library.' : 'The exercise library is empty.'));
     fill(online, query.trim() ? h('p', { class: 'google-search' }, 'Not what you need? ', googleLink(query.trim())) : null);
-    fill(chips, ['', ...groups].map((g) => h('button', { class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': g === group ? 'true' : 'false', onclick: () => { group = g; draw(); } }, g || 'All')));
+    fill(chips, ['', ...groups].map((g) => h('button', { class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': g === group ? 'true' : 'false', onclick: () => { group = g; draw(); } },
+      g || 'All', ' ', h('span', { class: 'chip-n' }, String(g ? lib.exercises.filter((x) => x.equipment === g).length : lib.exercises.length)))));
   };
   show(
     h('h1', {}, 'Exercise library'),
