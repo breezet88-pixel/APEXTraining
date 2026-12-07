@@ -14,7 +14,7 @@
     },
     {
       "name": "Hyrox",
-      "description": "Training for HYROX fitness racing through Virgin Active's HYROX partnership. Structured, progressive sessions build your running, strength and endurance on the race stations: SkiErg, sled push and pull, burpee broad jumps, rowing, farmer's carry, sandbag lunges and wall balls.",
+      "description": "A HYROX race simulation, through Virgin Active's HYROX partnership. You run and work through the race stations: SkiErg, sled push and pull, burpee broad jumps, rowing, farmer's carry, sandbag lunges and wall balls, building running, strength and endurance for race day.",
       "link": "https://hello.virginactive.co.za/support/solutions/articles/201000127146-hyrox-partnership"
     }
   ],
@@ -34,13 +34,13 @@
     },
     {
       "day": 3,
-      "time": "17:30",
+      "time": "16:30",
       "type": "Lift Club",
       "club": "Virgin Active Melrose Arch"
     },
     {
       "day": 3,
-      "time": "18:30",
+      "time": "17:30",
       "type": "Hyrox",
       "club": "Virgin Active Melrose Arch"
     },
@@ -54,13 +54,6 @@
     {
       "day": 5,
       "time": "06:30",
-      "type": "Grid",
-      "club": "Virgin Active Rosebank",
-      "place": "GRID studio"
-    },
-    {
-      "day": 5,
-      "time": "17:30",
       "type": "Grid",
       "club": "Virgin Active Rosebank",
       "place": "GRID studio"
