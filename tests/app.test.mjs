@@ -279,7 +279,14 @@ test('GitHub: wrong, expired or read-only keys cannot save', async () => {
     await assert.rejects(bad.check(), (e) => e.status === 401 && /expired/.test(e.message));
     const ro = createGitHub({ token: gh0.readOnlyToken, repo: gh0.repo, apiUrl: gh0.url });
     assert.equal((await ro.check()).canSave, false);
-    await assert.rejects(ro.commit({ message: 'x', files: [{ path: 'a', text: 'b' }] }), (e) => e.status === 403);
+    await assert.rejects(ro.commit({ message: 'x', files: [{ path: 'a', text: 'b' }] }), (e) => e.status === 403 && /Read and write/.test(e.message) && /Resource not accessible/.test(e.message));
+    // GitHub's "too many requests at once" also comes as 403: that is retried, not blamed on the key
+    let tries = 0;
+    const busy = createGitHub({ token: 'x', repo: gh0.repo, retryDelay: 1, fetchImpl: async () => (++tries < 3
+      ? new Response(JSON.stringify({ message: 'You have exceeded a secondary rate limit.' }), { status: 403, headers: { 'retry-after': '60' } })
+      : new Response(JSON.stringify({ object: { sha: 'abc' } }), { status: 200 })) });
+    assert.equal(await busy.headSha(), 'abc');
+    assert.equal(tries, 3);
     assert.throws(() => createGitHub({ token: 'x', repo: 'not a repo' }), /not valid/);
   } finally { await gh0.close(); }
 });

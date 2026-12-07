@@ -30,7 +30,7 @@ export async function fakeGitHub({ repo = 'coach/apex-training', branch = 'main'
     const body = req.method === 'GET' ? null : JSON.parse((await readBody(req)) || '{}');
     const p = u.pathname;
     let m;
-    if (req.method === 'GET' && p === base) return send(200, { private: false, node_id: 'R_fake', has_discussions: true, permissions: { push: canWrite, admin: canWrite, pull: true } });
+    if (req.method === 'GET' && p === base) return send(200, { private: false, node_id: 'R_fake', has_discussions: true, permissions: { push: true, admin: true, pull: true } }); // like GitHub: the account's rights, whatever the key may do
     if (req.method === 'GET' && p === `${base}/git/ref/heads/${branch}`) return send(200, { object: { sha: refs.get(branch) } });
     if (req.method === 'GET' && (m = p.match(new RegExp(`^${base}/contents/(.+)$`)))) {
       const buf = fileAt(u.searchParams.get('ref') === branch ? refs.get(branch) : u.searchParams.get('ref'), decodeURIComponent(m[1]));

@@ -18,6 +18,11 @@ export function bytesToBase64(bytes) {
 }
 const textToBase64 = (s) => bytesToBase64(new TextEncoder().encode(s));
 
+// What to change on GitHub when the key can read the repository but not save to it.
+export const keyFix = (repo) => `Your GitHub key cannot save to ${repo}. On GitHub go to Settings → Developer settings → ` +
+  `Fine-grained tokens → your Apex Training key → Edit. Check ${repo} is selected, set Repository permissions → ` +
+  `Contents to "Read and write" (GitHub picks "Read-only" by default), press Update, then try again.`;
+
 export function createGitHub({ token, repo, branch = 'main', fetchImpl = (...a) => fetch(...a), apiUrl = API, retryDelay = 1500 }) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new GitHubError('The repository name in config.js is not valid.');
 
@@ -48,7 +53,14 @@ export function createGitHub({ token, repo, branch = 'main', fetchImpl = (...a) 
     } catch { throw new GitHubError('Cannot reach GitHub. Check your internet connection.', 0); }
     if (res.status === 401) throw new GitHubError('GitHub did not accept the key. It may have expired: create a new one and connect again.', 401);
     if (res.status === 403 || res.status === 404) {
-      throw new GitHubError(`GitHub refused (${res.status}). Check the key has "Contents: Read and write" access to ${repo}.`, res.status);
+      let said = '';
+      try { said = (await res.json()).message || ''; } catch { /* no body */ }
+      const header = (n) => (res.headers && res.headers.get ? res.headers.get(n) : null);
+      // GitHub also answers 403 when too many saves arrive at once (a "secondary rate limit"): wait and retry
+      if (res.status === 403 && (/rate limit/i.test(said) || header('retry-after') || header('x-ratelimit-remaining') === '0')) {
+        throw new GitHubError('GitHub is busy (too many saves in a short time). Wait a minute, then save again. Your changes are kept.', 429);
+      }
+      throw new GitHubError(`GitHub refused (${res.status}). ${keyFix(repo)}${said ? ` (GitHub said: ${said})` : ''}`, res.status);
     }
     if (!res.ok) {
       let msg = '';
@@ -67,7 +79,12 @@ export function createGitHub({ token, repo, branch = 'main', fetchImpl = (...a) 
     // Who is signed in, and may they save to this repository?
     async check() {
       const info = await call('GET', r);
-      const canSave = !!(info.permissions && (info.permissions.push || info.permissions.admin));
+      // "permissions" describes the GitHub account, not the key: a key with Contents "Read-only" still
+      // shows push: true. So also try a harmless write: storing an empty file that nothing points to.
+      let canSave = !!(info.permissions && (info.permissions.push || info.permissions.admin));
+      if (canSave) {
+        try { await call('POST', `${r}/git/blobs`, { content: '', encoding: 'utf-8' }); } catch (e) { if (e.status === 403 || e.status === 404) canSave = false; else throw e; }
+      }
       return { canSave, isPublic: !info.private, nodeId: info.node_id, hasDiscussions: !!info.has_discussions };
     },
 

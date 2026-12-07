@@ -5,7 +5,7 @@ import { h, fill, todayIn, nowIn, libraryIndex } from './common.js';
 import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, IMAGE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
 import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective } from './timer.js';
-import { createGitHub, bytesToBase64, GitHubError } from './github.js';
+import { createGitHub, bytesToBase64, GitHubError, keyFix } from './github.js';
 import { draftWorkout } from './draft.js';
 
 const app = document.getElementById('app');
@@ -291,9 +291,11 @@ async function trySave(status, message, change, okText) {
 }
 
 // ---------- connect ----------
-function connectView(message) {
+function connectView(message, canRetry = false) {
   tabs.hidden = true;
   const msg = h('p', { class: 'err', role: 'alert' }, message || '');
+  // the same key works again once its permissions are fixed on GitHub, so no need to paste it again
+  const retry = canRetry && keyGet() ? h('div', { class: 'toolrow' }, h('button', { class: 'btn', type: 'button', onclick: () => start() }, "I've fixed the key: try again")) : null;
   const key = h('input', { type: 'password', autocomplete: 'off', spellcheck: 'false', required: true, placeholder: 'github_pat_…' });
   // in the installed Apex Training Admin app on your own phone, stay signed in by default
   const remember = h('input', { type: 'checkbox', id: 'remember', checked: matchMedia('(display-mode: standalone)').matches || !!navigator.standalone });
@@ -304,7 +306,7 @@ function connectView(message) {
     try {
       const gh = createGitHub({ token: key.value.trim(), repo: SITE.repo, branch: SITE.branch });
       const c = await gh.check();
-      if (!c.canSave) { say(msg, `That key cannot save to ${SITE.repo}. Give it "Contents: Read and write" for this repository.`, true); return; }
+      if (!c.canSave) { say(msg, keyFix(SITE.repo), true); return; }
       keySet(key.value.trim(), remember.checked);
       await start();
     } catch (err) { say(msg, err.message, true); }
@@ -315,11 +317,11 @@ function connectView(message) {
     h('li', {}, 'Open ', h('a', { href: tokenUrl, target: '_blank', rel: 'noopener noreferrer' }, 'GitHub → new fine-grained token'), ' (signed in as the repository owner).'),
     h('li', {}, 'Name it "Apex Training Admin". Pick an expiry date (for example 1 year).'),
     h('li', {}, 'Repository access: ', h('b', {}, 'Only select repositories'), ' → ', h('code', {}, SITE.repo), '.'),
-    h('li', {}, 'Permissions → Repository: ', h('b', {}, 'Contents: Read and write'), ' and ', h('b', {}, 'Discussions: Read'), '.'),
+    h('li', {}, 'Permissions → Repository: add ', h('b', {}, 'Contents'), ' and change it from Read-only to ', h('b', {}, 'Read and write'), '. Add ', h('b', {}, 'Discussions: Read'), '.'),
     h('li', {}, 'Generate, copy the key and paste it here.')),
   field('GitHub key', key),
   h('p', {}, remember, ' ', h('label', { for: 'remember' }, 'Remember on this device (only on your own phone or computer)')),
-  h('div', { class: 'toolrow' }, h('button', { class: 'btn', type: 'submit' }, 'Sign in')), msg));
+  h('div', { class: 'toolrow' }, h('button', { class: 'btn', type: 'submit' }, 'Sign in')), msg, retry));
   key.focus();
 }
 
@@ -1129,11 +1131,13 @@ async function start() {
   show(h('p', { class: 'muted pad' }, 'Loading your workouts from GitHub…'));
   try {
     state.gh = createGitHub({ token: key, repo: SITE.repo, branch: SITE.branch });
-    await loadAll();
+    const [c] = await Promise.all([state.gh.check(), loadAll()]);
+    // find out now, not after a workout has been typed in, if this key can only read
+    if (!c.canSave) throw new GitHubError(keyFix(SITE.repo), 403);
   } catch (e) {
     state.gh = null;
     if (e instanceof GitHubError && e.status === 401) keyClear();
-    return connectView(e.message);
+    return connectView(e.message, e instanceof GitHubError && e.status === 403);
   }
   route();
 }
