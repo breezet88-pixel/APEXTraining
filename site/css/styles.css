@@ -308,6 +308,10 @@ details.panel>summary{padding:4px 0}
 .top-list{padding-left:22px}
 /* coach: add from the library by searching */
 .lib-adder{display:grid;gap:10px;margin-bottom:12px}
+.lib-picker{display:grid;gap:10px}
+.lib-change{display:grid;gap:10px;border:2px solid var(--accent);border-radius:14px;padding:10px;margin:8px 0}
+.lib-change .note{margin:0}
+.ex-current{font-weight:700;overflow-wrap:anywhere}
 .lib-adder h3{margin:0}
 .lib-results{display:grid;gap:6px}
 .lib-hit{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;cursor:pointer;min-height:56px}
@@ -315,3 +319,4 @@ details.panel>summary{padding:4px 0}
 .lib-hit img,.lib-ph{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#fff;display:grid;place-items:center}
 .lib-name strong{display:block;overflow-wrap:anywhere}
 .lib-add{color:var(--accent-ink);font-weight:700;white-space:nowrap}
+.ex-choose{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}

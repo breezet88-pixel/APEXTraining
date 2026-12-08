@@ -664,16 +664,26 @@ function editView(id, restored = null) {
       drawExercises();
     };
     const lib = ex.library_id ? libraryIndex(state.library).get(ex.library_id) : null;
-    // dropdown: pick or change the exercise from the library, or make it your own
-    const choose = libSelect(lib ? String(lib.id) : 'own', `Exercise ${i + 1}`);
-    choose.addEventListener('change', () => {
-      const keep = { sets: ex.sets, reps: ex.reps, rest_sec: ex.rest_sec, cues: ex.cues };
-      wk.exercises[i] = choose.value === 'own'
-        ? { name: lib ? lib.name : ex.name || '', muscles: '', equipment: lib ? lib.equipment : '', image: '', ...keep }
-        : { library_id: Number(choose.value), ...keep };
-      drawExercises();
-    });
-    const head = h('div', { class: 'list-item' }, h('div', { class: 'ex-choose' }, h('strong', {}, `Exercise ${i + 1}`), choose),
+    // Change: search the library for another exercise (sets, reps, rest and notes are kept), or make it your own
+    const keep = () => ({ sets: ex.sets, reps: ex.reps, rest_sec: ex.rest_sec, cues: ex.cues });
+    const changeBox = h('div');
+    const openChange = () => {
+      const picker = libraryPicker({ label: `Exercise ${i + 1}: search for the exercise`, verb: 'Use',
+        otherwise: lib ? 'Tap “Make it my own exercise” below to type your own.' : 'Keep it as your own exercise: tap Cancel.', onPick: (x) => { wk.exercises[i] = { library_id: x.id, ...keep() }; drawExercises(); } });
+      fill(changeBox, h('div', { class: 'lib-change' },
+        h('p', { class: 'muted note' }, `Change “${lib ? lib.name : ex.name || 'this exercise'}” to:`),
+        picker.el,
+        h('div', { class: 'toolrow' },
+          lib ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
+            wk.exercises[i] = { name: lib.name, muscles: '', equipment: lib.equipment || '', image: '', ...keep() };
+            drawExercises();
+          } }, 'Make it my own exercise (not in the library)') : null,
+          h('button', { class: 'btn ghost small', type: 'button', onclick: () => fill(changeBox) }, 'Cancel'))));
+      picker.input.focus();
+    };
+    const head = h('div', { class: 'list-item' }, h('div', { class: 'ex-choose' }, h('strong', {}, `Exercise ${i + 1}`),
+      h('span', { class: 'ex-current' }, lib ? lib.name : ex.name || 'My own exercise'),
+      h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Exercise ${i + 1}: change the exercise`, onclick: openChange }, 'Change')),
       h('div', { class: 'toolrow' },
         h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Move up', onclick: move(-1) }, '↑'),
         h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Move down', onclick: move(1) }, '↓'),
@@ -683,14 +693,14 @@ function editView(id, restored = null) {
       field('Reps or time', text(ex, 'reps', { placeholder: '10-12 or 40 sec', maxlength: 40 })),
       field('Rest (seconds)', text(ex, 'rest_sec', { inputmode: 'numeric', placeholder: '60' })));
     if (lib) {
-      return h('div', { class: 'panel' }, head,
+      return h('div', { class: 'panel' }, head, changeBox,
         h('p', { class: 'muted' }, lib.equipment || 'Library exercise', ' · ', h('a', { href: `#/library/${lib.id}` }, 'see in the library'),
           lib.image ? '' : h('span', { class: 'muted' }, ' · no picture yet')),
         lib.image ? h('img', { class: 'thumb', src: picSrc(lib.image), alt: `${lib.name} picture` }) : null,
         setsRow,
         field('Notes for this workout (optional)', bind(ex, 'cues', h('textarea', { maxlength: 1500, value: ex.cues || '', placeholder: 'e.g. Warm-up, or go light this week' }))));
     }
-    return h('div', { class: 'panel' }, head,
+    return h('div', { class: 'panel' }, head, changeBox,
       h('div', { class: 'row' },
         field('Exercise name', text(ex, 'name', { required: true, maxlength: 120 })),
         field('Muscles worked', text(ex, 'muscles', { placeholder: 'Quads, glutes' })),
@@ -702,27 +712,20 @@ function editView(id, restored = null) {
       upStatus);
   }
 
-  // Add from the library: type a few letters (or tap a group) and tap the exercise. No scrolling through the list.
-  function libraryAdder() {
+  // A search over the exercise library: type a few letters (or tap a group), then tap the exercise.
+  // Used to add an exercise and to change one, so the coach never scrolls through the whole list.
+  function libraryPicker({ label, onPick, verb = '+ Add', otherwise = 'Use “+ Exercise not in the library” below.' }) {
     let query = '';
     let group = '';
     let all = false;
     const groups = [...new Set(state.library.exercises.map((x) => x.equipment || 'Other'))];
-    const status = h('p', { role: 'status', class: 'muted' });
     const results = h('div', { class: 'lib-results' });
     const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Equipment' });
-    const input = h('input', { type: 'search', placeholder: 'Search, e.g. swing, lunge, sandbag', 'aria-label': 'Search the exercise library',
+    const input = h('input', { type: 'search', placeholder: 'Search, e.g. swing, lunge, sandbag', 'aria-label': label,
       autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done',
       oninput: (e) => { query = e.target.value; all = false; draw(); },
-      onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); results.querySelector('.lib-hit')?.click(); } } }); // Enter adds the top match
-    const add = (x) => {
-      wk.exercises.push({ library_id: x.id, sets: '', reps: '', rest_sec: '', cues: '' });
-      drawExercises();
-      say(status, `✓ Added ${x.name} as exercise ${wk.exercises.length}. Search for the next one.`);
-      input.value = ''; query = ''; all = false;
-      draw();
-      input.focus();
-    };
+      onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); results.querySelector('.lib-hit')?.click(); } } }); // Enter picks the top match
+    const pick = (x) => { input.value = ''; query = ''; all = false; draw(); onPick(x); };
     function draw() {
       fill(chips, ['', ...groups].map((g) => h('button', { type: 'button', class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': String(g === group),
         onclick: () => { group = g === group ? '' : g; all = false; draw(); } },
@@ -731,23 +734,27 @@ function editView(id, restored = null) {
       const found = searchLibrary(state.library.exercises, query, group);
       const shown = all ? found : found.slice(0, 12);
       fill(results,
-        found.length ? shown.map((x) => h('button', { type: 'button', class: 'lib-hit', onclick: () => add(x) },
+        found.length ? shown.map((x) => h('button', { type: 'button', class: 'lib-hit', onclick: () => pick(x) },
           x.image ? h('img', { src: picSrc(x.image), alt: '', loading: 'lazy' }) : h('span', { class: 'lib-ph', 'aria-hidden': 'true' }, '🏋️'),
           h('span', { class: 'lib-name' }, h('strong', {}, x.name), h('span', { class: 'sub muted' }, x.equipment || '')),
-          h('span', { class: 'lib-add', 'aria-hidden': 'true' }, '+ Add')))
-          : h('p', { class: 'muted' }, `“${query.trim()}” is not in the library${group ? ` under ${group}` : ''}. Use “+ Exercise not in the library” below.`),
+          h('span', { class: 'lib-add', 'aria-hidden': 'true' }, verb)))
+          : h('p', { class: 'muted' }, `“${query.trim()}” is not in the library${group ? ` under ${group}` : ''}. ${otherwise}`),
         found.length > shown.length ? h('button', { type: 'button', class: 'btn ghost small', onclick: () => { all = true; draw(); } }, `Show all ${found.length}`) : null);
     }
     draw();
-    return h('div', { class: 'lib-adder' }, h('h3', {}, 'Add from the library'), input, chips, results, status);
+    return { el: h('div', { class: 'lib-picker' }, input, chips, results), input };
   }
-  function libSelect(value, label) {
-    const sel = h('select', { 'aria-label': `${label}: choose the exercise` },
-      h('option', { value: 'own' }, 'My own exercise (not in the library)'),
-      [...new Set(state.library.exercises.map((x) => x.equipment || 'Other'))].map((g) => h('optgroup', { label: g },
-        state.library.exercises.filter((x) => (x.equipment || 'Other') === g).map((x) => h('option', { value: x.id }, x.name)))));
-    sel.value = value;
-    return sel;
+
+  // Add from the library; the search clears and stays ready for the next one
+  function libraryAdder() {
+    const status = h('p', { role: 'status', class: 'muted' });
+    const picker = libraryPicker({ label: 'Search the exercise library', onPick: (x) => {
+      wk.exercises.push({ library_id: x.id, sets: '', reps: '', rest_sec: '', cues: '' });
+      drawExercises();
+      say(status, `✓ Added ${x.name} as exercise ${wk.exercises.length}. Search for the next one.`);
+      picker.input.focus();
+    } });
+    return h('div', { class: 'lib-adder' }, h('h3', {}, 'Add from the library'), picker.el, status);
   }
 
   // ---- pictures and screenshots for the class: choose several at once ----
