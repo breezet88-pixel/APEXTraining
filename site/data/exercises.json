@@ -255,7 +255,7 @@
     },
     {
       "id": 68,
-      "name": "Clean",
+      "name": "Kettlebell clean",
       "equipment": "Kettlebell",
       "summary": "Hinge to grab the bell, drive your hips and guide it up to rest on your forearm at your shoulder.",
       "key_points": [
@@ -1014,6 +1014,21 @@
       "sources": []
     },
     {
+      "id": 152,
+      "name": "Dumbbell clean (single hand)",
+      "equipment": "Dumbbell",
+      "summary": "Hinge to grab one dumbbell between your feet, drive your hips and pull it up to rest at your shoulder.",
+      "key_points": [
+        "Flat back as you hinge down",
+        "Drive the hips, keep the bell close",
+        "Catch it softly at the shoulder, elbow down"
+      ],
+      "movement": "Stand with the feet hip-width apart and one dumbbell on the floor between them. Push the hips back with a flat back and grip the dumbbell in one hand, the other arm out for balance. Drive through the legs and hips to stand up fast, pulling the elbow up and keeping the dumbbell close to the body. As it rises, turn the wrist and catch it softly at the shoulder with the elbow pointing down, knees slightly bent. Stand tall, lower it back down with control and repeat. Change hands halfway.",
+      "image_cue": "Side view: hinge with one dumbbell between the feet, hips driving up, dumbbell caught at the shoulder.",
+      "image": "images/e845fc7bafcfa488d418dc3e1d196b29.webp",
+      "sources": []
+    },
+    {
       "id": 116,
       "name": "Dumbbell devil press",
       "equipment": "Dumbbell",
@@ -1206,6 +1221,21 @@
       "movement": "Stand holding the bar at mid-thigh with the hands just outside the thighs and the arms straight. Hinge slightly at the hips, then drive the hips and legs to stand tall quickly, letting the bar travel close to the body. Pull yourself under the bar, turning the elbows quickly forwards to catch it on the fronts of the shoulders in a partial squat, then stand tall. Lower the bar to the thighs with control. Learn this with a very light bar and an experienced coach before adding speed.",
       "image_cue": "Side view showing the bar at mid-thigh, then caught on the fronts of the shoulders with the elbows high and the knees slightly bent.",
       "image": "images/3671241c5b716e3f3dcbfbbc5839190e.webp",
+      "sources": []
+    },
+    {
+      "id": 153,
+      "name": "Barbell clean",
+      "equipment": "Light barbell",
+      "summary": "Pull a light bar from the floor in one fast move and catch it on the front of your shoulders.",
+      "key_points": [
+        "Bar over the middle of the feet, flat back",
+        "Push the floor away, then drive the hips",
+        "Fast elbows, catch with knees soft"
+      ],
+      "movement": "Stand with the feet hip-width apart and the bar over the middle of the feet. Hinge and bend the knees to grip the bar just outside the legs, chest up and back flat. Push the floor away to lift the bar past the knees, then drive the hips forward hard so the bar keeps rising close to the body. Pull yourself under it, whipping the elbows forward, and catch the bar on the front of the shoulders with the knees slightly bent. Stand tall, then lower the bar to the thighs and back to the floor with control. Use a light bar and keep it close the whole way.",
+      "image_cue": "Side view: bar on the floor, bar rising past the thighs with hips driving forward, bar caught on the front of the shoulders.",
+      "image": "images/bb31d67fd0e057c9816331cd0ba6a1a1.webp",
       "sources": []
     },
     {
@@ -1499,7 +1529,7 @@
       ],
       "movement": "Stand facing the machine with one foot a short step ahead of the other, keeping some width between the feet. Begin with both handles raised and elbows bent. Hinge forwards and pull both handles towards the thighs, then recover upright. Keep the feet planted and change the leading foot between sets. This is a stance variation of the double-pole pull.",
       "image_cue": "Side three-quarter view showing the staggered feet and both handles moving down together, with a small knee bend.",
-      "image": "images/b2366d8e7e7dd283efea621c14f224ef.webp",
+      "image": "images/c4a20219bb4b37d5d4fcda5052be3d48.webp",
       "sources": [
         {
           "title": "Concept2 Singapore - SkiErg technique and stance variations",

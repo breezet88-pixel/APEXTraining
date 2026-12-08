@@ -133,7 +133,7 @@ test('notes: one exercise per line, bullets and numbering, "40/20 x 4" timer', (
 
 test('words that only fit one exercise together are matched; ambiguous ones ask', () => {
   const { draft: d, questions } = draft('front squat, lateral raises, kettlebell cleans, hang cleans, dumbbell rows, rows');
-  assert.deepEqual(d.exercises.slice(0, 5).map(nameOf), ['Front squat', 'Lateral raise', 'Clean', 'Hang clean', 'Dumbbell bent-over row']);
+  assert.deepEqual(d.exercises.slice(0, 5).map(nameOf), ['Front squat', 'Lateral raise', 'Kettlebell clean', 'Hang clean', 'Dumbbell bent-over row']);
   const rows = questions.find((q) => q.key === 'match' && d.exercises[q.index].name === 'Rows');
   assert.ok(rows && rows.options.some((o) => o.name === 'Barbell bent-over row') && rows.options.some((o) => o.name === 'Kettlebell single-arm row'), 'rows: asks which row');
 });
@@ -149,7 +149,7 @@ test('the plank, side plank, glute bridge and reverse lunge go to the right exer
 
 test('clean and press, skater jumps, side plank dips, hammer curls, Arnold press, woodchoppers', () => {
   const { draft: d } = draft('kettlebell high pulls 10, KB clean & press 8 each side, skater jumps 20, hammer curls 12, arnold press 10, side plank dips 10 each side, woodchoppers 15, kettlebell cleans 6');
-  assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell high pull', 'Kettlebell clean and press', 'Lateral skater bound', 'Hammer curl', 'Arnold press', 'Side plank hip dip', 'Woodchopper', 'Clean']);
+  assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell high pull', 'Kettlebell clean and press', 'Lateral skater bound', 'Hammer curl', 'Arnold press', 'Side plank hip dip', 'Woodchopper', 'Kettlebell clean']);
   assert.equal(d.exercises[1].reps, '8 each side');
 });
 
@@ -184,4 +184,10 @@ test('how the class ran is not a club or an exercise: per exercise, rest in betw
 test('side planks: forearm, high, and hip dips', () => {
   const { draft: d } = draft('side plank 30 seconds, side high plank 30 seconds, side plank dips 10 each side');
   assert.deepEqual(d.exercises.map(nameOf), ['Side plank', 'Side high plank', 'Side plank hip dip']);
+});
+
+test('cleans: kettlebell, barbell, single-hand dumbbell, hang; a plain "cleans" asks', () => {
+  const { draft: d, questions } = draft('kettlebell cleans 6, barbell cleans 5, dumbbell cleans 8 each side, hang cleans 5, cleans 10');
+  assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell clean', 'Barbell clean', 'Dumbbell clean (single hand)', 'Hang clean', 'own: Cleans']);
+  assert.ok(questions.find((q) => q.key === 'match' && q.index === 4).options.some((o) => o.name === 'Barbell clean'));
 });
