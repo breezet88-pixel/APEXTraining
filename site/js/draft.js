@@ -31,7 +31,8 @@ const SYNONYMS = [[/\bkb\b/g, 'kettlebell'], [/\bdb\b/g, 'dumbbell'], [/\bbb\b/g
   [/\bbird[\s-]?dogs?\b/g, 'bird dog'], [/\bdead[\s-]?bugs?\b/g, 'dead bug'], [/\bin[\s-]?chworms?\b/g, 'inchworm'],
   [/\bclean\s*(?:(?:and|&|n)\s*)?(press|jerk)(?:es)?\b/g, 'clean$1'], [/\bskater\s*jumps?\b|\bskaters\b/g, 'skater bound'],
   // 'row 500 metres' and 'the rower' are the rowing machine; 'rows' on their own are a weights row
-  [/\brow(?=\s+\d+\s*(?:m|metres?|meters?|km|k|cals?|calories)\b)/g, 'rowing'], [/\browers?\b/g, 'rowing'], [/\bski\b(?![\s-]?erg)/g, 'skierg']];
+  [/\brow(?=\s+\d+\s*(?:m|metres?|meters?|km|k|cals?|calories)\b)/g, 'rowing'], [/\browers?\b/g, 'rowing'], [/\bski\b(?![\s-]?erg)/g, 'skierg'],
+  [/\b(?:kettlebell\s+)?around[\s-]the[\s-]worlds?\b/g, 'halo'], [/\bhalos\b/g, 'halo']]; // "around the world" is the coach's word for a halo
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const isoDay = (d) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;

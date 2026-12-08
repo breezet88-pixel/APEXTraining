@@ -191,3 +191,7 @@ test('cleans: kettlebell, barbell, single-hand dumbbell, hang; a plain "cleans" 
   assert.deepEqual(d.exercises.map(nameOf), ['Kettlebell clean', 'Barbell clean', 'Dumbbell clean (single hand)', 'Hang clean', 'own: Cleans']);
   assert.ok(questions.find((q) => q.key === 'match' && q.index === 4).options.some((o) => o.name === 'Barbell clean'));
 });
+
+test('"around the world" is the halo', () => {
+  assert.deepEqual(draft('kettlebell around the world 10 each way, halos 8').draft.exercises.map(nameOf), ['Halo', 'Halo']);
+});
