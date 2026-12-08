@@ -2,7 +2,7 @@
 // Each save is a commit to the GitHub repository (see github.js); GitHub Pages republishes the site.
 import { SITE } from './config.js';
 import { h, fill, todayIn, nowIn, libraryIndex } from './common.js';
-import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, IMAGE_PATH, DataError } from './validate.js';
+import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, addOnce, IMAGE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
 import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective } from './timer.js';
 import { createGitHub, bytesToBase64, GitHubError, keyFix } from './github.js';
@@ -268,15 +268,17 @@ async function trySave(status, message, change, okText) {
   say(status, 'Saving to GitHub…');
   const progress = (m) => say(status, m);
   try {
-    try {
-      await save(message, change, progress);
-    } catch (e) {
-      // something else was saved since this page loaded (another device, or an app update):
-      // load the latest data and apply this change to it, instead of losing it
-      if (!(e instanceof GitHubError && e.status === 409)) throw e;
-      say(status, 'Getting the latest data from GitHub, then saving again…');
-      await loadAll();
-      await save(message, change, progress);
+    // If something else was saved since this page loaded (another device, an app update, or this phone's own
+    // save whose answer was lost on weak signal), load the latest data and apply this change to it, up to 3 times.
+    for (let tries = 1; ; tries++) {
+      try {
+        await save(message, change, progress);
+        break;
+      } catch (e) {
+        if (!(e instanceof GitHubError && e.status === 409) || tries === 3) throw e;
+        say(status, 'Getting the latest data from GitHub, then saving again…');
+        await loadAll();
+      }
     }
     lastSaved = okText || 'Saved. Members see it in about a minute, once GitHub Pages has updated.';
     say(status, lastSaved);
@@ -796,13 +798,17 @@ function editView(id, restored = null) {
   const saveBtn = h('button', { class: 'btn', type: 'button', onclick: async () => {
     saveBtn.disabled = true;
     const isNew = !wk.id;
+    const stamp = new Date().toISOString();
     const ok = await trySave(status, `${isNew ? 'add' : 'update'} workout ${wk.title || ''}`.trim(), (d) => {
-      const item = { ...wk, updated_at: new Date().toISOString(), playlist: wk.playlist.filter((p) => p.url.trim()),
+      const list = d.workouts.workouts;
+      const { attempt, ...rest } = wk;
+      const item = { ...rest, updated_at: stamp, playlist: wk.playlist.filter((p) => p.url.trim()),
         exercises: wk.exercises.map((e) => ({ ...e, rest_sec: e.rest_sec === '' ? null : e.rest_sec })) };
-      if (isNew) { item.id = Math.max(0, ...d.workouts.workouts.map((x) => x.id)) + 1; d.workouts.workouts.push(item); wk.id = item.id; }
-      else d.workouts.workouts = d.workouts.workouts.map((x) => (x.id === wk.id ? item : x));
+      if (!isNew) { d.workouts.workouts = list.map((x) => (x.id === wk.id ? item : x)); return; }
+      wk.attempt = { id: addOnce(list, item, attempt?.id, (x) => x.updated_at === attempt.stamp), stamp }; // kept with the unsaved draft too
     }, wk.published ? 'Saved. It appears in the Workout Library in about a minute.' : 'Saved as hidden: members do not see it.');
-    if (!ok && isNew) wk.id = 0;
+    if (ok && isNew) wk.id = wk.attempt.id;
+    if (ok) delete wk.attempt;
     saveBtn.disabled = false;
     if (ok) {
       draftDel(draftKey);
@@ -873,11 +879,13 @@ function libraryEditView(id, saved = '') {
     saveBtn.disabled = true;
     const isNew = !x.id;
     const ok = await trySave(status, `${isNew ? 'add' : 'update'} library exercise ${x.name}`, (d) => {
-      const item = clone(x);
-      if (isNew) { item.id = Math.max(0, ...d.library.exercises.map((e) => e.id)) + 1; d.library.exercises.push(item); x.id = item.id; }
-      else d.library.exercises = d.library.exercises.map((e) => (e.id === x.id ? item : e));
+      const list = d.library.exercises;
+      const { tried, ...item } = clone(x);
+      if (!isNew) { d.library.exercises = list.map((e) => (e.id === x.id ? item : e)); return; }
+      x.tried = addOnce(list, item, tried, (e) => e.name === x.name);
     });
-    if (!ok && isNew) x.id = 0;
+    if (ok && isNew) x.id = x.tried;
+    if (ok) delete x.tried;
     saveBtn.disabled = false;
     // a new exercise now has an id: redraw so the Delete button and "see in the library" links work
     if (ok && isNew) { history.replaceState(null, '', `#/library/${x.id}`); libraryEditView(x.id, status.textContent); }

@@ -315,6 +315,15 @@ export function cleanSettings(s) {
 
 // Every picture the data uses (exercise pictures, timer pictures, library pictures). Anything else in
 // site/images is unused and is removed when the coach saves.
+// Adds a new workout or exercise to a list exactly once. `tried` is the id an earlier save of the same item used:
+// on weak signal GitHub can save it without the phone hearing back, so that copy is updated instead of added again.
+export function addOnce(list, item, tried, isSame) {
+  const i = tried ? list.findIndex((x) => x.id === tried && isSame(x)) : -1;
+  const id = i >= 0 ? tried : Math.max(0, ...list.map((x) => x.id)) + 1;
+  if (i >= 0) list[i] = { ...item, id }; else list.push({ ...item, id });
+  return id;
+}
+
 export const usedImages = (workouts, library) => new Set([
   ...workouts.workouts.flatMap((w) => [...w.exercises.map((e) => e.image), w.timer?.image, ...(w.photos || []).map((p) => p.image)]),
   ...library.exercises.map((x) => x.image),

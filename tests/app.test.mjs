@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
+import { cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
 import { libraryIndex, resolveWorkout } from '../site/js/common.js';
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, fileName } from '../site/js/download.js';
@@ -36,6 +36,22 @@ test('workouts: bad data is refused with a clear message', () => {
     [{ nope: [] }, /"workouts" list/],
   ];
   for (const [data, msg] of bad) assert.throws(() => cleanWorkouts(data), (e) => e instanceof DataError && msg.test(e.message), JSON.stringify(data));
+});
+
+test('saving a new workout twice on weak signal adds it once', () => {
+  const list = [{ id: 1, title: 'Old' }, { id: 4, title: 'Other' }];
+  // first try: GitHub saved it, but the phone never heard back
+  const first = addOnce(list, { title: 'New', updated_at: 'T1' }, undefined, () => false);
+  assert.equal(first, 5);
+  // second press: the earlier copy is found and updated, not added again
+  const second = addOnce(list, { title: 'New', updated_at: 'T2' }, first, (x) => x.updated_at === 'T1');
+  assert.equal(second, 5);
+  assert.deepEqual(list.map((x) => x.id), [1, 4, 5]);
+  assert.equal(list[2].updated_at, 'T2');
+  // the earlier try never reached GitHub, and another phone has since used that id: add it with a fresh id
+  const other = [{ id: 1 }, { id: 5, title: 'From the laptop', updated_at: 'L' }];
+  assert.equal(addOnce(other, { title: 'New', updated_at: 'T3' }, 5, (x) => x.updated_at === 'T2'), 6);
+  assert.deepEqual(other.map((x) => x.id), [1, 5, 6]);
 });
 
 test('class schedule: the coach\'s timetable loads, bad entries are refused', () => {
