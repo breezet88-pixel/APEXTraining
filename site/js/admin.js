@@ -343,6 +343,7 @@ function workoutsView(saved = '') {
   const days = new Map();
   for (const w of list) { const k = w.date || ''; if (!days.has(k)) days.set(k, []); days.get(k).push(w); }
   show(
+    reportsBanner(),
     h('div', { class: 'list-item' }, h('h1', {}, 'Workout Library'), h('a', { class: 'btn', href: '#/workouts/new' }, '+ New workout')),
     h('p', { class: 'muted' }, 'After a class, tap “+ Add workout” on it below.'),
     recent.length ? h('div', { class: 'panel' }, h('h2', {}, 'Your classes'),
@@ -1113,8 +1114,8 @@ function route() {
   if (!state.gh) return;
   tabs.hidden = false;
   const path = (location.hash || '#/workouts').slice(1);
-  const tab = ['library', 'classes', 'music', 'comments', 'social', 'donations', 'more'].find((t) => path.startsWith(`/${t}`)) || 'workouts';
-  const navTab = ['comments', 'social', 'donations'].includes(tab) ? 'more' : tab; // these live under More
+  const tab = ['library', 'classes', 'music', 'comments', 'social', 'donations', 'members', 'more'].find((t) => path.startsWith(`/${t}`)) || 'workouts';
+  const navTab = ['comments', 'social', 'donations', 'members'].includes(tab) ? 'more' : tab; // these live under More
   tabs.querySelectorAll('[data-tab]').forEach((a) => {
     a.classList.toggle('on', a.dataset.tab === navTab);
     if (a.dataset.tab === navTab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -1131,6 +1132,7 @@ function route() {
   else if (tab === 'social') socialView();
   else if (tab === 'comments') commentsView();
   else if (tab === 'donations') donationsView();
+  else if (tab === 'members') membersView();
   else workoutsView();
 }
 
@@ -1143,6 +1145,7 @@ async function start() {
     const [c] = await Promise.all([state.gh.check(), loadAll()]);
     // find out now, not after a workout has been typed in, if this key can only read
     if (!c.canSave) throw new GitHubError(keyFix(SITE.repo), 403);
+    loadInbox().catch(() => {}); // new problem reports are flagged on the More tab
   } catch (e) {
     state.gh = null;
     if (e instanceof GitHubError && e.status === 401) keyClear();
@@ -1158,6 +1161,107 @@ function signOut() {
   connectView('Signed out. The key is removed from this device.');
 }
 
+// ---------- members: problem reports and visit counts, from the Apex Training inbox (worker/inbox.js) ----------
+// The inbox checks the coach's GitHub key with GitHub to make sure only the coach can read them.
+const inboxState = { summary: null };
+async function inboxCall(method, path, body) {
+  let res;
+  try {
+    res = await fetch(`${SITE.inbox}${path}`, { method, headers: { authorization: `Bearer ${keyGet()}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  } catch { throw new Error('Cannot reach the reports inbox. Check your internet connection.'); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(res.status === 401 ? 'The inbox did not accept your key. Only the coach’s own GitHub key can open the reports.' : data.error || `The inbox said ${res.status}.`);
+  return data;
+}
+async function loadInbox() {
+  if (!SITE.inbox) return null;
+  inboxState.summary = await inboxCall('GET', '/coach/summary');
+  flagMore();
+  return inboxState.summary;
+}
+const newReports = () => (inboxState.summary?.reports || []).filter((r) => r.status === 'new').length;
+function flagMore() {
+  const more = tabs.querySelector('[data-tab=more]');
+  more.querySelector('.badge')?.remove();
+  if (newReports()) more.append(h('span', { class: 'badge', 'aria-label': `${newReports()} new problem reports` }, String(newReports())));
+  const b = document.getElementById('reports-banner');
+  if (b) b.replaceWith(reportsBanner());
+}
+function reportsBanner() {
+  const n = newReports();
+  return n ? h('a', { id: 'reports-banner', class: 'flag-banner', href: '#/members' }, `⚑ ${n} new problem report${n === 1 ? '' : 's'} from members. See ${n === 1 ? 'it' : 'them'} →`) : h('span', { id: 'reports-banner' });
+}
+
+const KIND_LABEL = { demo: 'Demo or picture wrong', workout: 'Mistake in a workout', app: 'App not working', other: 'Something else' };
+const PAGE_LABEL = { home: 'Home', week: 'Weekly classes', workouts: 'All workouts', music: 'Playlists', exercises: 'Exercise library', comments: 'Comments', support: 'Support', progress: 'My progress', report: 'Report a problem', privacy: 'Privacy' };
+function pageName(page) {
+  const m = /^([wet]):(\d+)$/.exec(page || '');
+  if (!m) return PAGE_LABEL[page] || page || '';
+  const id = Number(m[2]);
+  if (m[1] === 'e') return state.library.exercises.find((x) => x.id === id)?.name || `Exercise ${id} (deleted)`;
+  const title = state.workouts.workouts.find((x) => x.id === id)?.title || `Workout ${id} (deleted)`;
+  return m[1] === 't' ? `${title}: timer` : title;
+}
+const memberLink = (page) => { const m = /^([wet]):(\d+)$/.exec(page || ''); return m ? `./#/${m[1]}/${m[2]}` : ''; };
+const when = (iso) => new Intl.DateTimeFormat('en-ZA', { timeZone: SITE.timezone, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+
+async function membersView(saved = '') {
+  const back = h('a', { class: 'back', href: '#/more' }, '← More');
+  if (!SITE.inbox) { show(back, h('h1', {}, 'Members'), h('p', { class: 'panel muted' }, 'Problem reports and visitor counts are not switched on yet.')); return; }
+  show(back, h('h1', {}, 'Members'), h('p', { class: 'muted pad' }, 'Loading reports and visitors…'));
+  let s;
+  try { s = await loadInbox(); } catch (e) {
+    if (!location.hash.startsWith('#/members')) return;
+    show(back, h('h1', {}, 'Members'), h('p', { class: 'err' }, e.message), h('button', { class: 'btn', type: 'button', onclick: () => membersView() }, 'Try again'));
+    return;
+  }
+  if (!location.hash.startsWith('#/members')) return; // the coach moved on while it loaded
+  const status = h('p', { role: 'status', class: 'muted' }, saved);
+  const act = async (fn, done) => {
+    say(status, 'Saving…');
+    try { await fn(); await membersView(done); } catch (e) { say(status, e.message, true); }
+  };
+  const reportCard = (r) => h('div', { class: `report-card${r.status === 'new' ? ' new' : ''}` },
+    h('div', { class: 'report-top' }, h('span', { class: `tag${r.status === 'new' ? '' : ' draft'}` }, r.status === 'new' ? 'New' : 'Fixed'), ' ', h('strong', {}, KIND_LABEL[r.kind] || 'Report'), h('span', { class: 'muted' }, ` · ${when(r.created_at)}`)),
+    r.page ? h('p', { class: 'muted' }, 'About: ', memberLink(r.page) ? h('a', { href: memberLink(r.page), target: '_blank', rel: 'noopener' }, pageName(r.page)) : pageName(r.page)) : null,
+    h('p', { class: 'report-msg' }, r.message),
+    r.device ? h('p', { class: 'muted note' }, `Phone: ${r.device}`) : null,
+    h('div', { class: 'toolrow' },
+      r.status === 'new'
+        ? h('button', { class: 'btn small', type: 'button', onclick: () => act(() => inboxCall('POST', `/coach/reports/${r.id}`, { status: 'done' }), 'Marked as fixed.') }, '✓ Mark as fixed')
+        : h('button', { class: 'btn ghost small', type: 'button', onclick: () => act(() => inboxCall('POST', `/coach/reports/${r.id}`, { status: 'new' }), 'Marked as not fixed.') }, 'Not fixed after all'),
+      confirmButton('Delete', 'Delete this report?', () => act(() => inboxCall('DELETE', `/coach/reports/${r.id}`), 'Deleted.'))));
+  const open = s.reports.filter((r) => r.status === 'new');
+  const fixed = s.reports.filter((r) => r.status !== 'new');
+
+  // visitors: today, last 7 days, last 30 days
+  const since = (n) => addDays(s.today, -(n - 1));
+  const sum = (n, k) => s.days.filter((d) => d.day >= since(n)).reduce((a, d) => a + (d[k] || 0), 0);
+  const row = (label, n) => h('tr', {}, h('th', { scope: 'row' }, label), h('td', {}, String(sum(n, 'visitors'))), h('td', {}, String(sum(n, 'new_visitors'))), h('td', {}, String(sum(n, 'views'))));
+  const top = (k) => s.pages.filter((p) => p.page.startsWith(`${k}:`)).slice(0, 10);
+  const topList = (title, list) => (list.length ? h('div', {}, h('h3', {}, title), h('ol', { class: 'top-list' }, list.map((p) => h('li', {}, pageName(p.page), h('span', { class: 'muted' }, ` · ${p.views} view${p.views === 1 ? '' : 's'}`))))) : null);
+  show(
+    back,
+    h('h1', {}, 'Members'),
+    status,
+    h('div', { class: 'panel' },
+      h('h2', {}, `⚑ Problem reports${open.length ? ` (${open.length} new)` : ''}`),
+      open.length ? open.map(reportCard) : h('p', { class: 'muted' }, 'No new reports. Members can send one from “Report a problem” at the bottom of every page.'),
+      fixed.length ? h('details', {}, h('summary', {}, `Fixed (${fixed.length})`), fixed.map(reportCard)) : null,
+      h('p', { class: 'muted note' }, 'Reports are anonymous and are deleted after 12 months.')),
+    h('div', { class: 'panel' },
+      h('h2', {}, '👀 Visitors'),
+      h('table', { class: 'stats' },
+        h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', { scope: 'col' }, 'Visitors'), h('th', { scope: 'col' }, 'New'), h('th', { scope: 'col' }, 'Pages opened'))),
+        h('tbody', {}, row('Today', 1), row('Last 7 days', 7), row('Last 30 days', 30))),
+      s.days.length ? h('details', {}, h('summary', {}, 'Day by day'), h('table', { class: 'stats' },
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Day'), h('th', { scope: 'col' }, 'Visitors'), h('th', { scope: 'col' }, 'New'), h('th', { scope: 'col' }, 'Pages opened'))),
+        h('tbody', {}, s.days.slice(0, 30).map((d) => h('tr', {}, h('th', { scope: 'row' }, niceDay(d.day)), h('td', {}, String(d.visitors)), h('td', {}, String(d.new_visitors)), h('td', {}, String(d.views || 0))))))) : null,
+      topList('Most opened workouts (30 days)', top('w')),
+      topList('Most opened exercises (30 days)', top('e')),
+      h('p', { class: 'muted note' }, 'Counted without cookies or personal details (POPIA): only which page was opened, and whether it was a phone’s first visit that day. A visitor is one phone on one day, so someone who trains three days counts three times. “New” is a phone’s first visit ever. Members can switch counting off on the Privacy page.')));
+}
+
 // ---------- More: everything that is not used every day ----------
 function moreView() {
   const item = (href, icon, title, sub, attrs = {}) => h('a', { class: 'more-item', href, ...attrs },
@@ -1165,6 +1269,7 @@ function moreView() {
   show(
     h('h1', {}, 'More'),
     h('div', { class: 'more-list' },
+      item('#/members', '📣', 'Members: problem reports & visitors', newReports() ? `${newReports()} new problem report${newReports() === 1 ? '' : 's'}` : 'What members report, and how many visit', newReports() ? { class: 'more-item flagged' } : {}),
       item('#/social', '💬', 'Comments: Facebook & Instagram', 'Where members tap to comment'),
       item('#/donations', '♥', 'Donations', 'Your payment link for optional donations'),
       item('./', '📱', 'Open the members’ app', 'See Apex Training as your members do'),

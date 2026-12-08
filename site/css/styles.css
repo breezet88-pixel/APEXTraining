@@ -260,3 +260,49 @@ details.panel>summary{padding:4px 0}
 .save-bar [role=status]{margin:6px 0 0}
 .save-bar [role=status]:empty{display:none}
 @media (max-width:700px){.save-bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
+/* ---------- my progress (kept on the phone) ---------- */
+.log-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0}
+.log-panel h2{margin-top:0}
+.field{display:grid;gap:4px;margin:10px 0;font-weight:600}
+.field-label{font-weight:600;margin:4px 0}
+.log-rows{display:grid;gap:6px;margin:10px 0}
+.log-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:6px;align-items:center}
+.log-row>span{font-weight:600;overflow-wrap:anywhere}
+.log-row input{padding:8px;min-height:40px}
+.log-head span{font-size:.8rem;color:var(--muted);font-weight:600}
+.last-time{color:var(--accent-ink);font-weight:600;margin:4px 0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid}
+.tile strong{font-size:2rem;line-height:1.1;color:var(--fg)}
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:120px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.wk{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;text-align:center}
+.wk .bar{display:block;background:var(--accent);border-radius:4px 4px 0 0;min-height:3px}
+.wk.zero .bar{background:var(--line)}
+.wk-n{font-size:.75rem;color:var(--muted);line-height:1.2;min-height:1.2em}
+.weeks-axis{display:flex;justify-content:space-between;font-size:.8rem;margin:4px 2px 0}
+.pbs{padding-left:20px}.pbs li{margin:4px 0}
+.history{display:grid;gap:8px}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.hist p{margin:4px 0}
+.confirm{margin:6px 0}
+.mine{background:var(--soft);border-radius:14px;padding:4px 14px;margin:14px 0}
+.backup{margin-top:22px}
+/* report a problem, privacy */
+.report-line{margin:18px 0 4px;font-size:.95rem}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.about-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.foot-links{display:flex;gap:14px;font-size:.9rem}
+/* coach: members' reports and visitors */
+.appnav a{position:relative}
+.badge{position:absolute;top:0;right:calc(50% - 22px);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;line-height:20px;text-align:center}
+.flag-banner{display:block;background:var(--accent);color:#fff;font-weight:700;border-radius:14px;padding:12px 14px;margin:0 0 14px;text-decoration:none}
+.more-item.flagged{border:2px solid var(--accent)}
+.report-card{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--bg)}
+.report-card.new{border-left:5px solid var(--accent)}
+.report-card p{margin:4px 0}
+.report-msg{white-space:pre-wrap;overflow-wrap:anywhere}
+.stats{width:100%;border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+.stats th,.stats td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.stats th:first-child{text-align:left}
+.top-list{padding-left:22px}

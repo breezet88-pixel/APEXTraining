@@ -6,6 +6,8 @@ import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn } fro
 import { buildWorkoutPage, fileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel } from './timer.js';
+import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday } from './progress.js';
+import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
 
 const app = document.getElementById('app');
 const banner = document.getElementById('banner');
@@ -39,7 +41,7 @@ const byId = (id) => data?.workouts.find((w) => w.id === id) || savedAll()[id] |
 // ---------- small bits ----------
 function setBanner(msg) { banner.textContent = msg || ''; banner.hidden = !msg; }
 function setTab(name) {
-  for (const t of ['home', 'classes', 'exercises', 'comments']) {
+  for (const t of ['home', 'classes', 'exercises', 'progress', 'comments']) {
     const a = document.getElementById(`tab-${t}`);
     a.classList.toggle('on', t === name);
     if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -97,6 +99,7 @@ function exerciseList(w) {
       keyPointList(e.key_points),
       e.movement ? h('details', { class: 'how' }, h('summary', {}, 'Full description'), h('p', {}, e.movement)) : null,
       e.cues ? h('p', {}, e.movement ? h('b', {}, 'Coach’s notes: ') : null, e.cues) : null,
+      lastTimeLine(e),
       !e.library_id && e.name ? h('p', { class: 'muted note' }, 'Not sure how? ', googleLink(e.name, 'Look it up on Google')) : null);
   }));
 }
@@ -271,7 +274,7 @@ function offlineView() {
     saved.length ? groupedByDay(saved) : h('p', { class: 'muted' }, 'Nothing is saved on this device yet. When you are online, open a workout and tap “Save for offline use”.'));
 }
 
-function detailView(id) {
+function detailView(id, openLog = false) {
   setTab('classes');
   const w = byId(id);
   setBanner(!data && w ? 'You are offline. Showing your saved copy.' : '');
@@ -290,8 +293,11 @@ function detailView(id) {
       photoGallery(w),
       playlist(w),
       exerciseList(w),
+      logPanel(w, openLog),
       h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this class'), socialButtons()),
-      data ? comments(w) : null));
+      data ? comments(w) : null,
+      reportLink(`w:${w.id}`, 'Something wrong in this workout? Report it')));
+  if (openLog) document.getElementById('log')?.scrollIntoView();
 }
 
 // ---------- home: what Apex Training is, at a glance ----------
@@ -507,6 +513,7 @@ function timerView(id) {
     step.textContent = '';
     beep(660, 700);
     startBtn.textContent = '↺ Start again';
+    logBtn.hidden = false;
     lock?.release?.().catch(() => {}); lock = null;
   };
   const loop = () => {
@@ -540,6 +547,7 @@ function timerView(id) {
     else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; }
     startBtn.textContent = running ? '⏸ Pause' : '▶ Resume';
   } }, '▶ Start');
+  const logBtn = h('a', { class: 'btn log-done', href: `#/w/${w.id}/log`, hidden: true }, '✓ Log this workout');
   const soundBtn = h('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'true', onclick: () => {
     sound = !sound; soundBtn.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; soundBtn.setAttribute('aria-pressed', String(sound));
   } }, '🔊 Sound on');
@@ -555,7 +563,229 @@ function timerView(id) {
       startBtn,
       h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1) }, '⏭'),
       soundBtn),
+    logBtn,
     h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it.'));
+}
+
+// ---------- my progress: kept only on this phone (no sign-in, no profile) ----------
+const niceShort = (iso) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(new Date(`${iso}T00:00:00Z`));
+const setLine = (s) => [s.weight && (/^\d+([.,]\d+)?$/.test(s.weight.trim()) ? `${s.weight.trim()} kg` : s.weight), s.reps && `× ${s.reps}`].filter(Boolean).join(' ');
+const label = (text, input) => h('label', { class: 'field' }, h('span', {}, text), input);
+
+function lastTimeLine(e) {
+  if (!e.name) return null;
+  const [last] = history(readLog(), exKey(e));
+  return last ? h('p', { class: 'last-time' }, `Your last time: ${setLine(last)} · ${niceShort(last.day)}`) : null;
+}
+
+// "Did this workout?": log it with the weights used
+function logPanel(w, open = false) {
+  const box = h('section', { class: 'log-panel', id: 'log' });
+  const draw = (msg = '') => {
+    const done = readLog().log.filter((x) => x.workout_id === w.id);
+    fill(box, h('h2', {}, '✅ Did this workout?'),
+      h('p', { class: 'muted' }, done.length ? `You have done it ${done.length === 1 ? 'once' : `${done.length} times`}, last on ${niceDate(done[0].day)}.` : 'Log it to see your progress. It stays on this phone.'),
+      msg ? h('p', { class: 'okline', role: 'status' }, msg) : null,
+      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: form }, done.length ? '✓ Log it again' : '✓ I did this workout'),
+        h('a', { class: 'btn ghost', href: '#/progress' }, 'My progress')));
+  };
+  function form() {
+    const log = readLog();
+    const day = h('input', { type: 'date', value: saToday(), max: saToday() });
+    const rows = w.exercises.filter((e) => e.name).slice(0, 40).map((e) => {
+      const [last] = history(log, exKey(e));
+      const weight = h('input', { type: 'text', inputmode: 'decimal', maxlength: 30, placeholder: last?.weight ? `last ${last.weight}` : 'kg', 'aria-label': `${e.name}: weight` });
+      const reps = h('input', { type: 'text', maxlength: 30, placeholder: last?.reps ? `last ${last.reps}` : 'reps', 'aria-label': `${e.name}: reps` });
+      return { e, weight, reps };
+    });
+    const note = h('textarea', { rows: 2, maxlength: 500, placeholder: 'How did it go? (optional)' });
+    const status = h('p', { role: 'status', class: 'err' });
+    fill(box, h('h2', {}, '✅ Log this workout'),
+      label('Date', day),
+      rows.length ? h('div', { class: 'log-rows' },
+        h('p', { class: 'muted note' }, 'Weights and reps are optional: fill in what you want to track.'),
+        h('div', { class: 'log-row log-head', 'aria-hidden': 'true' }, h('span', {}, 'Exercise'), h('span', {}, 'Weight'), h('span', {}, 'Reps')),
+        rows.map((r) => h('div', { class: 'log-row' }, h('span', {}, r.e.name), r.weight, r.reps))) : null,
+      label('Note', note),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn', type: 'button', onclick: () => {
+          if (!/^\d{4}-\d\d-\d\d$/.test(day.value) || day.value > saToday()) { status.textContent = 'Pick a date up to today.'; return; }
+          const sets = {};
+          for (const r of rows) if (r.weight.value.trim() || r.reps.value.trim()) sets[exKey(r.e)] = { name: r.e.name, weight: r.weight.value, reps: r.reps.value };
+          const before = new Map(bests(log).map((b) => [b.key, b.kg]));
+          if (!writeLog(addEntry(log, { day: day.value, workout: w, sets, note: note.value }))) { status.textContent = 'Your browser would not let us save on this phone.'; return; }
+          navigator.storage?.persist?.().catch(() => {}); // ask the phone not to clear it when space runs low
+          const pbs = Object.entries(sets).filter(([k, x]) => kgOf(x.weight) !== null && before.has(k) && kgOf(x.weight) > before.get(k)).map(([, x]) => `${x.name} ${kgOf(x.weight)} kg`);
+          draw(`Logged for ${niceDate(day.value)}. Well done!${pbs.length ? ` 🏆 New personal best: ${pbs.join(', ')}.` : ''}`);
+        } }, 'Save'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => draw() }, 'Cancel')),
+      status);
+  }
+  if (open) form(); else draw();
+  return box;
+}
+
+// On an exercise page: your best and your last few times
+function myExercise(x) {
+  const list = history(readLog(), `l:${x.id}`);
+  if (!list.length) return null;
+  const best = bests(readLog()).find((b) => b.key === `l:${x.id}`);
+  return h('section', { class: 'mine' }, h('h2', {}, 'Your record'),
+    best ? h('p', {}, h('b', {}, '🏆 Your best: '), `${best.kg} kg`, best.reps ? ` × ${best.reps}` : '', ` · ${niceDate(best.day)}`) : null,
+    h('ul', {}, list.slice(0, 5).map((r) => h('li', {}, `${niceShort(r.day)}: ${setLine(r) || 'done'}`, r.title ? h('span', { class: 'muted' }, ` · ${r.title}`) : null))));
+}
+
+function progressView() {
+  setTab('progress');
+  setBanner('');
+  const d = readLog();
+  const s = stats(d);
+  const status = h('p', { role: 'status', class: 'muted' });
+  const tile = (n, text, sub) => h('div', { class: 'tile' }, h('strong', {}, String(n)), h('span', {}, text), sub ? h('span', { class: 'sub muted' }, sub) : null);
+  const max = Math.max(1, ...s.last12.map((x) => x.count));
+  const known = (id) => data?.workouts.some((w) => w.id === id) || isSaved(id);
+  const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr-only', id: 'backup-file', onchange: async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const r = mergeBackup(readLog(), await f.text());
+      writeLog(r.data);
+      progressView();
+      setBanner(r.added ? `Loaded ${r.added} workout${r.added === 1 ? '' : 's'} from the backup.` : 'Everything in that backup was already on this phone.');
+    } catch (err) { status.textContent = err.message; status.className = 'err'; }
+  } });
+  const saveBackup = () => {
+    const url = URL.createObjectURL(new Blob([backupFile(readLog())], { type: 'application/json' }));
+    const a = h('a', { href: url, download: `apex-progress-${saToday()}.json` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    status.textContent = 'Backup saved. Keep it somewhere safe, for example Google Drive, or send it to yourself on WhatsApp.';
+  };
+  show(
+    h('h1', {}, 'My progress'),
+    h('p', { class: 'muted' }, '🔒 Kept only on this phone. No sign-in, and nobody else can see it.'),
+    d.log.length ? [
+      h('div', { class: 'tiles' },
+        tile(s.week, 'this week'), tile(s.month, 'this month'),
+        tile(s.streak, s.streak === 1 ? 'week in a row' : 'weeks in a row', s.best > s.streak ? `best: ${s.best}` : null),
+        tile(s.total, 'in total')),
+      h('h2', {}, 'Last 12 weeks'),
+      h('div', { class: 'weeks', role: 'img', 'aria-label': `Workouts per week, oldest first: ${s.last12.map((x) => x.count).join(', ')}` },
+        s.last12.map((x) => h('div', { class: `wk${x.count ? '' : ' zero'}` }, h('span', { class: 'wk-n' }, x.count ? String(x.count) : ''), h('span', { class: 'bar', style: `height:${Math.max(4, Math.round((x.count / max) * 100))}%` })))),
+      h('p', { class: 'weeks-axis muted' }, h('span', {}, '12 weeks ago'), h('span', {}, 'This week')),
+      (() => {
+        const pb = bests(d);
+        return pb.length ? h('section', {}, h('h2', {}, '🏆 Personal bests'), h('ul', { class: 'pbs' }, pb.map((b) => h('li', {},
+          /^l:\d+$/.test(b.key) && data?.index.get(Number(b.key.slice(2))) ? h('a', { href: `#/e/${b.key.slice(2)}` }, b.name) : b.name,
+          h('strong', {}, ` ${b.kg} kg`), b.reps ? ` × ${b.reps}` : '', h('span', { class: 'muted' }, ` · ${niceShort(b.day)}`))))) : null;
+      })(),
+      h('h2', {}, 'History'),
+      h('div', { class: 'history' }, d.log.map((x) => h('div', { class: 'hist' },
+        h('div', { class: 'hist-head' }, h('strong', {}, niceDate(x.day)), ' ', x.workout_id && known(x.workout_id) ? h('a', { href: `#/w/${x.workout_id}` }, x.title) : h('span', {}, x.title)),
+        Object.values(x.sets).length ? h('p', { class: 'muted' }, Object.values(x.sets).map((v) => `${v.name}: ${setLine(v)}`).join(' · ')) : null,
+        x.note ? h('p', {}, x.note) : null,
+        confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); })))),
+    ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer. Add the weights you used to see your personal bests.'),
+      h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
+    h('section', { class: 'backup' },
+      h('h2', {}, 'Backup'),
+      h('p', { class: 'muted' }, 'Your progress is only on this phone, so if you clear your browser or change phones it is gone. Save a backup file now and then, and load it on your new phone.'),
+      h('div', { class: 'actions' },
+        d.log.length ? h('button', { class: 'btn ghost', type: 'button', onclick: saveBackup }, 'Save a backup file') : null,
+        h('label', { class: 'btn ghost', for: 'backup-file' }, 'Load a backup file'), file),
+      d.log.length ? confirmDelete('Delete all my progress', 'Delete everything on this phone? This cannot be undone.', () => { writeLog({ log: [] }); progressView(); }) : null,
+      status));
+}
+
+// A delete button that asks "Are you sure?" inside the page
+function confirmDelete(text, question, onYes) {
+  const box = h('div', { class: 'confirm' });
+  const ask = () => fill(box, h('span', { class: 'err' }, `${question} `),
+    h('button', { class: 'btn danger small', type: 'button', onclick: onYes }, 'Yes, delete'), ' ',
+    h('button', { class: 'btn ghost small', type: 'button', onclick: idle }, 'Cancel'));
+  function idle() { fill(box, h('button', { class: 'btn ghost small', type: 'button', onclick: ask }, text)); }
+  idle();
+  return box;
+}
+
+// ---------- report a problem: goes to the coach page ----------
+const KINDS = [['demo', 'A demo or picture is wrong'], ['workout', 'A workout has a mistake'], ['app', 'The app is not working'], ['other', 'Something else']];
+function reportLink(page, text) { return inboxOn() ? h('p', { class: 'report-line' }, h('a', { href: `#/report/${page}` }, `⚑ ${text}`)) : null; }
+function aboutName(page) {
+  const [k, id] = page.split(':');
+  const n = Number(id);
+  if (k === 'w' || k === 't') return byId(n)?.title || 'a workout';
+  if (k === 'e') return data?.index.get(n)?.name || 'an exercise';
+  return '';
+}
+function reportView(page) {
+  setTab('');
+  setBanner('');
+  if (!inboxOn()) { show(h('h1', {}, 'Report a problem'), h('p', {}, `Please tell ${SITE.coach} on Facebook or Instagram.`), socialButtons()); return; }
+  let kind = page.startsWith('e:') ? 'demo' : page.startsWith('w:') ? 'workout' : '';
+  let about = page;
+  const msg = h('textarea', { rows: 5, maxlength: 2000, 'aria-required': 'true', placeholder: 'What is wrong? For example: “The video for Kettlebell swing shows a squat.”' });
+  const trap = h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', class: 'trap', 'aria-hidden': 'true' }); // only robots fill this in
+  const status = h('p', { role: 'status', class: 'muted' });
+  const kinds = h('div', { class: 'chips', role: 'group', 'aria-label': 'What kind of problem?' });
+  const aboutBox = h('div');
+  const drawKinds = () => fill(kinds, KINDS.map(([k, text]) => h('button', { type: 'button', class: `chip${k === kind ? ' on' : ''}`, 'aria-pressed': String(k === kind), onclick: () => { kind = k; drawKinds(); } }, text)));
+  const drawAbout = () => fill(aboutBox, about ? h('p', { class: 'about-line' }, 'About: ', h('strong', {}, aboutName(about)), ' ',
+    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { about = ''; drawAbout(); } }, 'Not about this')) : null);
+  const send = h('button', { class: 'btn', type: 'submit' }, 'Send');
+  drawKinds();
+  drawAbout();
+  show(
+    h('h1', {}, 'Report a problem'),
+    h('p', {}, `Something not working, a wrong demo, or a mistake in a workout? Tell ${SITE.coach} here.`),
+    h('form', { class: 'panel report', onsubmit: async (e) => {
+      e.preventDefault();
+      if (msg.value.trim().length < 3) { status.textContent = 'Please say what is wrong.'; status.className = 'err'; return; }
+      send.disabled = true;
+      status.className = 'muted'; status.textContent = 'Sending…';
+      try {
+        const r = await sendReport({ kind: kind || 'other', message: msg.value, page: about, website: trap.value });
+        status.className = 'okline';
+        status.textContent = r === 'sent' ? `Thank you! ${SITE.coach} will see it.` : 'You are offline. Your report is kept on this phone and sent when you are back online.';
+        msg.value = '';
+      } catch (err) { status.className = 'err'; status.textContent = err.message; }
+      send.disabled = false;
+    } },
+      h('p', { class: 'field-label' }, 'What kind of problem?'), kinds,
+      aboutBox,
+      label('What happened?', msg),
+      trap,
+      h('p', { class: 'muted note' }, '🔒 Reports do not say who sent them. Please don’t put your name, phone number or health details in. Your phone type (for example “Android · Chrome”) is added to help fix app problems. ', h('a', { href: '#/privacy' }, 'Privacy')),
+      h('div', { class: 'actions' }, send),
+      status),
+    waitingReports() ? h('p', { class: 'muted' }, `${waitingReports()} report(s) waiting to be sent when you are online.`) : null);
+}
+
+// ---------- privacy (POPIA) ----------
+function privacyView() {
+  setTab('');
+  setBanner('');
+  const off = countingOff();
+  const gpc = navigator.globalPrivacyControl === true;
+  const box = h('input', { type: 'checkbox', id: 'count-me', checked: !off, disabled: gpc, onchange: (e) => { setCounting(e.target.checked); privacyView(); } });
+  show(
+    h('h1', {}, 'Privacy'),
+    h('p', {}, `Apex Training is run by ${SITE.coach}. It is free and needs no sign-in. This page explains, in plain words, what the app keeps and why (as the Protection of Personal Information Act, POPIA, asks).`),
+    h('h2', {}, 'Counting visits'),
+    h('p', {}, 'To know which workouts and exercises are useful, the app counts how many times each page is opened per day, and how many phones visited that day. It sends only the page (for example “workout 12”) and whether this is the phone’s first visit today.'),
+    h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.'),
+      h('li', {}, 'Your internet address (IP address) is not stored, and nothing can link a count back to you or your phone.')),
+    inboxOn() ? h('p', { class: 'panel' }, box, ' ', h('label', { for: 'count-me' }, 'Count my visits on this phone'),
+      gpc ? h('span', { class: 'muted note' }, ' Your browser asks websites not to track you (Global Privacy Control), so this phone is never counted.') : null) : h('p', { class: 'muted' }, 'Visit counting is not switched on yet.'),
+    h('h2', {}, 'Problem reports'),
+    h('p', {}, `When you use “Report a problem”, ${SITE.coach} receives what you type, the page it is about, the date, and your phone type (for example “Android · Chrome”). Reports do not say who sent them, so please don’t put personal details in them. They are deleted after 12 months, or sooner once the problem is fixed.`),
+    h('h2', {}, 'My progress'),
+    h('p', {}, 'The workouts you log and the weights you use are kept only on your phone. They are never sent to anyone, including Apex Training. You can delete them at any time on the My progress page.'),
+    h('h2', {}, 'Where it is kept'),
+    h('p', {}, 'The visit counts and reports are kept on Cloudflare (an internet company whose servers may be outside South Africa). The app itself is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub follow those companies’ own privacy rules.'),
+    h('h2', {}, 'Questions'),
+    h('p', {}, `Ask ${SITE.coach} on Facebook or Instagram, for example to have a report you sent deleted.`),
+    socialButtons());
 }
 
 // ---------- exercise library ----------
@@ -625,7 +855,9 @@ function exerciseView(id) {
       h('p', {}, x.movement),
       note?.note ? h('p', { class: 'support-card' }, h('b', {}, `${x.equipment}: `), note.note) : null,
       sourceLinks(x.sources),
-      usedIn.length ? h('div', {}, h('h2', {}, 'In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null));
+      myExercise(x),
+      usedIn.length ? h('div', {}, h('h2', {}, 'In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null,
+      reportLink(`e:${x.id}`, 'Demo or description wrong? Report it')));
 }
 
 function supportView() {
@@ -654,7 +886,10 @@ async function route() {
   stopTimer?.(); stopTimer = null;
   if (!data) await loadData();
   let m;
-  if ((m = path.match(/^\/w\/(\d+)$/))) detailView(Number(m[1]));
+  if ((m = path.match(/^\/w\/(\d+)(\/log)?$/))) detailView(Number(m[1]), !!m[2]);
+  else if (path === '/progress') progressView();         // these three work offline too
+  else if (path === '/privacy') privacyView();
+  else if ((m = path.match(/^\/report(?:\/([a-z]+:\d+))?$/))) reportView(m[1] || '');
   else if ((m = path.match(/^\/t\/(\d+)$/))) timerView(Number(m[1]));
   else if (!data) offlineView();                       // offline and nothing cached: show what is saved
   else if (path === '/' || path === '') homeView();
@@ -670,10 +905,16 @@ async function route() {
   const ml = document.getElementById('music-link'); // the music library, on every page
   ml.hidden = !musicItems().length && !data?.settings.music?.url;
   ml.classList.toggle('on', path === '/music');
-  window.scrollTo(0, 0);
+  const rl = document.getElementById('report-link'); // "Report a problem" on every page, about the page you are on
+  rl.hidden = !inboxOn();
+  rl.href = pageOf(path) && /:/.test(pageOf(path)) ? `#/report/${pageOf(path)}` : '#/report';
+  if (!(path.endsWith('/log'))) window.scrollTo(0, 0);
+  countVisit(path);
 }
 addEventListener('hashchange', route);
 route();
+sendWaiting();
+addEventListener('online', () => sendWaiting());
 
 // ---------- install + offline ----------
 const installBtn = document.getElementById('install');

@@ -30,6 +30,7 @@ export async function fakeGitHub({ repo = 'coach/apex-training', branch = 'main'
     const body = req.method === 'GET' ? null : JSON.parse((await readBody(req)) || '{}');
     const p = u.pathname;
     let m;
+    if (req.method === 'GET' && p === '/user') return send(200, { login: repo.split('/')[0] }); // whose key this is
     if (req.method === 'GET' && p === base) return send(200, { private: false, node_id: 'R_fake', has_discussions: true, permissions: { push: true, admin: true, pull: true } }); // like GitHub: the account's rights, whatever the key may do
     if (req.method === 'GET' && p === `${base}/git/ref/heads/${branch}`) return send(200, { object: { sha: refs.get(branch) } });
     if (req.method === 'GET' && (m = p.match(new RegExp(`^${base}/contents/(.+)$`)))) {
@@ -79,6 +80,6 @@ export async function fakeGitHub({ repo = 'coach/apex-training', branch = 'main'
       const ts = id('t'); trees.set(ts, t);
       const cs = id('c'); commits.set(cs, { tree: ts, parents: [refs.get(branch)], message: 'elsewhere' }); refs.set(branch, cs);
     },
-    close: () => new Promise((r) => server.close(r)),
+    close: () => new Promise((r) => { server.close(r); server.closeAllConnections(); }),
   };
 }

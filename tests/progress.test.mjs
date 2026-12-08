@@ -1,0 +1,74 @@
+// My progress: kept only on the member's phone
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { kgOf, exKey, cleanLog, addEntry, removeEntry, stats, bests, history, backupFile, mergeBackup, readLog, writeLog, saToday } from '../site/js/progress.js';
+
+const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
+
+test('progress: weights are read the way members type them', () => {
+  assert.equal(kgOf('16'), 16);
+  assert.equal(kgOf('16kg'), 16);
+  assert.equal(kgOf('12,5 kg'), 12.5);
+  assert.equal(kgOf('2 x 12kg'), 12);
+  assert.equal(kgOf('2×16'), 16);
+  assert.equal(kgOf('band'), null);
+  assert.equal(kgOf(''), null);
+  assert.equal(kgOf('0'), null);
+  assert.equal(exKey({ library_id: 7, name: 'Goblet squat' }), 'l:7');
+  assert.equal(exKey({ name: ' Burpee Broad Jump ' }), 'n:burpee broad jump');
+});
+
+test('progress: log workouts, see totals, the week streak and personal bests', () => {
+  let d = { v: 1, log: [] };
+  const w = { id: 3, title: 'Monday Grid' };
+  const swing = (weight, reps = '15') => ({ 'l:1': { name: 'Kettlebell swing', weight, reps } });
+  d = addEntry(d, { day: '2026-11-02', workout: w, sets: swing('16kg') });   // week of 2 Nov
+  d = addEntry(d, { day: '2026-11-10', workout: w, sets: swing('20kg') });   // week of 9 Nov
+  d = addEntry(d, { day: '2026-11-12', workout: w, sets: swing('16kg') });
+  d = addEntry(d, { day: '2026-11-17', workout: w, sets: { ...swing('18'), 'n:sled push': { name: 'Sled push', weight: '', reps: '20m' } } }); // week of 16 Nov
+  d = addEntry(d, { day: '2026-12-01', workout: w, note: 'felt strong' }); // week of 30 Nov (a gap week before it)
+  const s = stats(d, '2026-12-03');
+  assert.deepEqual([s.total, s.week, s.month, s.streak, s.best], [5, 1, 1, 1, 3]);
+  assert.equal(s.last12.length, 12);
+  assert.deepEqual(s.last12.slice(-5).map((x) => x.count), [1, 2, 1, 0, 1]);
+  // Monday with no workout yet: last week's streak still stands
+  const s2 = stats(addEntry({ v: 1, log: [] }, { day: '2026-11-30', workout: w }), '2026-12-07');
+  assert.equal(s2.streak, 1);
+  assert.equal(stats(addEntry({ v: 1, log: [] }, { day: '2026-11-23', workout: w }), '2026-12-07').streak, 0);
+  const b = bests(d);
+  assert.deepEqual(b.map((x) => [x.name, x.kg, x.day]), [['Kettlebell swing', 20, '2026-11-10']]);
+  const hist = history(d, 'l:1');
+  assert.deepEqual(hist.map((x) => [x.day, x.weight]), [['2026-11-17', '18'], ['2026-11-12', '16kg'], ['2026-11-10', '20kg'], ['2026-11-02', '16kg']]);
+  const gone = removeEntry(d, d.log[0].id);
+  assert.equal(gone.log.length, 4);
+});
+
+test('progress: stays on this phone, and survives broken data', () => {
+  const store = memory();
+  assert.deepEqual(readLog(store), { v: 1, log: [] });
+  store.setItem('apex.progress', '{not json');
+  assert.deepEqual(readLog(store), { v: 1, log: [] });
+  const d = addEntry({ v: 1, log: [] }, { day: '2026-12-08', workout: { id: 1, title: 'T' }, sets: { 'l:2': { name: 'Push-up', weight: '', reps: '12' } } });
+  assert.ok(writeLog(d, store));
+  assert.deepEqual(readLog(store), d);
+  const junk = cleanLog({ log: [null, 5, { day: 'yesterday' }, { day: '2026-12-01', title: '<b>x</b>'.repeat(100), sets: { 'bad key': { weight: 1 }, 'l:3': 'no' } }] });
+  assert.equal(junk.log.length, 1);
+  assert.equal(junk.log[0].title.length, 120);
+  assert.deepEqual(junk.log[0].sets, {});
+  assert.match(saToday(Date.UTC(2026, 11, 7, 23, 0)), /^2026-12-08$/); // 01:00 in South Africa
+});
+
+test('progress: a backup file loads on another phone without counting anything twice', () => {
+  let a = { v: 1, log: [] };
+  a = addEntry(a, { day: '2026-12-01', workout: { id: 1, title: 'A' } });
+  a = addEntry(a, { day: '2026-12-02', workout: { id: 2, title: 'B' } });
+  const file = backupFile(a);
+  let b = addEntry({ v: 1, log: [] }, { day: '2026-12-05', workout: { id: 3, title: 'C' } });
+  const r1 = mergeBackup(b, file);
+  assert.equal(r1.added, 2);
+  b = r1.data;
+  assert.equal(mergeBackup(b, file).added, 0);
+  assert.deepEqual(b.log.map((x) => x.title), ['C', 'B', 'A']);
+  assert.throws(() => mergeBackup(b, '{"hello":1}'), /not an Apex Training backup/);
+  assert.throws(() => mergeBackup(b, 'garbage'), /not an Apex Training backup/);
+});

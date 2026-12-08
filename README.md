@@ -9,6 +9,8 @@ It runs entirely on **GitHub**, free, with no server to look after:
 | Website (member app + coach page) | **GitHub Pages**, published from the `site/` folder |
 | Workout Library (the coach's classes), class schedule (weekly timetable, ad hoc classes, class type descriptions), exercise library (88 exercises), donation settings | files in `site/data/` in this repository |
 | Exercise pictures | files in `site/images/` in this repository |
+| Problem reports and visit counts | the **Apex Training inbox**: a small free Cloudflare Worker with a database (`worker/inbox.js`), set up with `tools/deploy-inbox.mjs` |
+| My progress (each member's logged workouts) | only on the member's own phone |
 | Comments & reviews | this repository's **GitHub Discussions**, shown with [giscus](https://giscus.app): a members' **Comments** page for general feedback, plus comments under each workout |
 
 | Who | Can |
@@ -40,6 +42,9 @@ Free to use for everyone; donations are voluntary and unlock nothing. GitHub's P
   3. **📷 Pictures & screenshots**: add as many as you need (up to 20 per workout, choose several at once): whiteboard, timer, notes, the class. Add captions and put them in order. Big photos are made smaller automatically.
   4. Check and edit everything, add the **YouTube playlist** link(s) you played, then *Save*. You can also build or change a workout by hand: *Add from library*, or *Exercise not in the library* (members get a Google link for those). The drafting runs on the phone or computer itself: no account and no cost.
 - Changes reach members **about a minute** after saving, once GitHub Pages has republished.
+- **My progress**: members tap *✓ I did this workout* on a workout (or at the end of the class timer) and can note the weight and reps per exercise. The *Progress* tab shows this week, this month, weeks in a row, the last 12 weeks, personal bests and the history; each exercise shows "your last time" and "your best". No sign-in: it is kept only on the member's phone, with a backup file they can save and load on a new phone.
+- **Report a problem**: at the bottom of every page, and on each workout and exercise ("Something wrong? Report it"). Reports are anonymous (what they type, the page, and the phone type). New reports are flagged on the coach app: a red number on *More* and a banner on the Workout Library. Read them under *More → Members*, mark them fixed or delete them. They are deleted after 12 months.
+- **Visitors**: *More → Members* shows visitors and pages opened today, in the last 7 and 30 days, day by day, and the most opened workouts and exercises. Counted without cookies or personal details (see Privacy below).
 - **Moderating comments**: on GitHub → *Discussions*: delete, hide, lock or block.
 - **Installing on phones**: members open the site and tap *Install app* (Android, Windows, Mac, Chromebook) or Safari → Share → *Add to Home Screen* (iPhone/iPad).
 
@@ -49,7 +54,8 @@ Free to use for everyone; donations are voluntary and unlock nothing. GitHub's P
 - Pictures: PNG, JPG, WebP or GIF up to 5 MB each; around 300 KB each keeps the site fast.
 - Every save is a normal commit, so the full history is kept and any mistake can be undone on GitHub.
 - The coach key lives only in your browser. Use *Sign out* on shared devices; if a key is ever exposed, delete it on GitHub (Settings → Developer settings → Personal access tokens).
-- **Privacy (POPIA)**: the app itself collects no personal data. Comments are posted with the commenter's own GitHub account under GitHub's privacy terms.
+- **Privacy (POPIA)**: members see a plain-English *Privacy* page (footer). Visit counts store only the page and day and whether it was a phone's first visit that day: no names, no IP addresses, no cookies, no device ids, and Cloudflare request logs stay off, so a count cannot be traced to a person. Members can switch counting off on the Privacy page, and phones with Global Privacy Control are never counted. Problem reports are anonymous and deleted after 12 months. *My progress* never leaves the member's phone. Comments are posted under the social network's own privacy terms.
+- **Setting up the inbox** (once): create a free Cloudflare account and an API token (*Edit Cloudflare Workers* template plus *D1 Edit*), then run `CLOUDFLARE_API_TOKEN=… node tools/deploy-inbox.mjs`. Put the address it prints in `site/js/config.js` (`inbox`) and in `connect-src` in `site/index.html` and `site/admin.html`. Until then *Report a problem* and visit counting are switched off.
 
 ## For developers
 
@@ -57,7 +63,7 @@ No dependencies and no build step: plain HTML, CSS and JavaScript modules.
 
 ```
 npm start        # preview at http://localhost:8080/ (coach page: /admin.html)
-npm test         # data rules, GitHub save logic (against a GitHub stand-in), download, site checks
+npm test         # data rules, GitHub save logic (against a GitHub stand-in), drafting, my progress, the inbox (on a local database)
 npm run check    # validates site/data/*.json and pictures, as the publish workflow does
 ```
 
@@ -65,9 +71,11 @@ npm run check    # validates site/data/*.json and pictures, as the publish workf
 site/            the published website
   index.html     member app          admin.html   coach page
   js/            app.js, admin.js, github.js (saving), validate.js (data rules), draft.js (talk/notes → workout),
-                 classes.js (class schedule), timer.js (class timer), download.js, config.js
+                 classes.js (class schedule), timer.js (class timer), download.js, progress.js (my progress),
+                 inbox.js (report a problem, visit counts), config.js
   data/          exercises.json (library), workouts.json, classes.json (class schedule), settings.json
   images/        exercise pictures
-tests/           automated tests     tools/       local preview server, data check
+worker/          inbox.js: the Apex Training inbox (Cloudflare Worker: problem reports, visit counts)
+tests/           automated tests     tools/       local preview server, data check, deploy-inbox.mjs
 docs/            image prompts, donations
 ```

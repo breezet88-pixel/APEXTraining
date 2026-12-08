@@ -313,8 +313,6 @@ export function cleanSettings(s) {
   return { version: 1, donate: cleanDonate(s.donate || {}), comments: cleanComments(s.comments || {}), music: cleanMusic(s.music || {}), social: cleanSocial(s.social || {}) };
 }
 
-// Every picture the data uses (exercise pictures, timer pictures, library pictures). Anything else in
-// site/images is unused and is removed when the coach saves.
 // Adds a new workout or exercise to a list exactly once. `tried` is the id an earlier save of the same item used:
 // on weak signal GitHub can save it without the phone hearing back, so that copy is updated instead of added again.
 export function addOnce(list, item, tried, isSame) {
@@ -324,6 +322,8 @@ export function addOnce(list, item, tried, isSame) {
   return id;
 }
 
+// Every picture the data uses (exercise pictures, timer pictures, library pictures). Anything else in
+// site/images is unused and is removed when the coach saves.
 export const usedImages = (workouts, library) => new Set([
   ...workouts.workouts.flatMap((w) => [...w.exercises.map((e) => e.image), w.timer?.image, ...(w.photos || []).map((p) => p.image)]),
   ...library.exercises.map((x) => x.image),
