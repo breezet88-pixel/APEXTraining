@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
-import { libraryIndex, resolveWorkout, searchLibrary } from '../site/js/common.js';
+import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../site/js/common.js';
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, fileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
@@ -394,4 +394,31 @@ test('coach: searching the library to add an exercise', () => {
   const barbell = searchLibrary(lib, 'clean', 'Light barbell');
   assert.ok(barbell.length >= 2 && barbell.every((x) => x.equipment === 'Light barbell' && /clean/i.test(x.name)), barbell.map((x) => x.name).join());
   assert.equal(names('').length, lib.length);
+});
+
+test('library search: other names coaches use, words run together, and close matches when it is not there', () => {
+  const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'exercises.json'), 'utf8')).exercises;
+  const names = (q) => searchLibrary(lib, q).map((x) => x.name);
+  assert.ok(names('shoulder press').length >= 3 && names('shoulder press').every((n) => /overhead press/i.test(n)), names('shoulder press').join());
+  assert.deepEqual(names('military press'), names('shoulder press'));
+  assert.deepEqual(names('chest press').slice(0, 2), ['Dumbbell chest press', 'Barbell bench press']);
+  assert.deepEqual(names('bench press').slice(0, 2), ['Barbell bench press', 'Dumbbell chest press']);
+  assert.equal(names('press ups')[0], 'Push-up');
+  assert.equal(names('pushups')[0], 'Push-up');
+  assert.equal(names('situps')[0], 'Sit-up');
+  assert.equal(names('deadbug')[0], 'Dead bug');
+  assert.ok(names('rdl').every((n) => /romanian deadlift/i.test(n)) && names('rdl').length >= 3);
+  assert.equal(names('star jumps')[0], 'Jumping jack');
+  assert.equal(names('jump lunges')[0], 'Split jump');
+  assert.equal(names("farmers walk")[0], "Farmer's carry");
+  assert.equal(names('around the world')[0], 'Halo');
+  assert.ok(names('ski erg').every((n) => /^SkiErg/.test(n)) && names('ski erg').length >= 4);
+  assert.ok(names('wood chop').includes('Dumbbell woodchop'));
+  assert.deepEqual(names('upright row'), ['Upright row']);
+  // not in the library: nothing found, but similar ones are offered
+  for (const q of ['pull ups', 'skipping', 'hollow hold', 'box jumps']) assert.deepEqual(names(q), [], q);
+  assert.equal(closeMatches(lib, 'hollow hold')[0].name, 'Hollow rock');
+  assert.ok(closeMatches(lib, 'box jumps').every((x) => /jump/i.test(x.name)));
+  assert.deepEqual(closeMatches(lib, 'skipping'), []);
+  assert.ok(closeMatches(lib, 'x').length === 0, 'too short to guess');
 });

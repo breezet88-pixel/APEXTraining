@@ -320,3 +320,7 @@ details.panel>summary{padding:4px 0}
 .lib-name strong{display:block;overflow-wrap:anywhere}
 .lib-add{color:var(--accent-ink);font-weight:700;white-space:nowrap}
 .ex-choose{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.lib-none{display:grid;gap:8px}
+.lib-none p{margin:0}
+.not-found{display:grid;gap:12px;justify-items:start;padding:8px 0}
+.not-found p{margin:0}

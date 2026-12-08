@@ -1,7 +1,7 @@
 // Apex Training coach page. The only place anything is added, changed or removed.
 // Each save is a commit to the GitHub repository (see github.js); GitHub Pages republishes the site.
 import { SITE } from './config.js';
-import { h, fill, todayIn, nowIn, libraryIndex, searchLibrary } from './common.js';
+import { h, fill, todayIn, nowIn, libraryIndex, searchLibrary, closeMatches, googleUrl } from './common.js';
 import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, addOnce, IMAGE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
 import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective } from './timer.js';
@@ -668,8 +668,9 @@ function editView(id, restored = null) {
     const keep = () => ({ sets: ex.sets, reps: ex.reps, rest_sec: ex.rest_sec, cues: ex.cues });
     const changeBox = h('div');
     const openChange = () => {
-      const picker = libraryPicker({ label: `Exercise ${i + 1}: search for the exercise`, verb: 'Use',
-        otherwise: lib ? 'Tap “Make it my own exercise” below to type your own.' : 'Keep it as your own exercise: tap Cancel.', onPick: (x) => { wk.exercises[i] = { library_id: x.id, ...keep() }; drawExercises(); } });
+      const picker = libraryPicker({ label: `Exercise ${i + 1}: search for the exercise`, verb: 'Use', ownVerb: 'Use',
+        onPick: (x) => { wk.exercises[i] = { library_id: x.id, ...keep() }; drawExercises(); },
+        onOwn: (name) => { wk.exercises[i] = { name, muscles: '', equipment: lib ? '' : ex.equipment || '', image: lib ? '' : ex.image || '', ...keep() }; drawExercises(); } });
       fill(changeBox, h('div', { class: 'lib-change' },
         h('p', { class: 'muted note' }, `Change “${lib ? lib.name : ex.name || 'this exercise'}” to:`),
         picker.el,
@@ -714,7 +715,7 @@ function editView(id, restored = null) {
 
   // A search over the exercise library: type a few letters (or tap a group), then tap the exercise.
   // Used to add an exercise and to change one, so the coach never scrolls through the whole list.
-  function libraryPicker({ label, onPick, verb = '+ Add', otherwise = 'Use “+ Exercise not in the library” below.' }) {
+  function libraryPicker({ label, onPick, onOwn, verb = '+ Add', ownVerb = 'Add' }) {
     let query = '';
     let group = '';
     let all = false;
@@ -725,7 +726,12 @@ function editView(id, restored = null) {
       autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done',
       oninput: (e) => { query = e.target.value; all = false; draw(); },
       onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); results.querySelector('.lib-hit')?.click(); } } }); // Enter picks the top match
-    const pick = (x) => { input.value = ''; query = ''; all = false; draw(); onPick(x); };
+    const reset = () => { input.value = ''; query = ''; all = false; draw(); };
+    const pick = (x) => { reset(); onPick(x); };
+    const hit = (x) => h('button', { type: 'button', class: 'lib-hit', onclick: () => pick(x) },
+      x.image ? h('img', { src: picSrc(x.image), alt: '', loading: 'lazy' }) : h('span', { class: 'lib-ph', 'aria-hidden': 'true' }, '🏋️'),
+      h('span', { class: 'lib-name' }, h('strong', {}, x.name), h('span', { class: 'sub muted' }, x.equipment || '')),
+      h('span', { class: 'lib-add', 'aria-hidden': 'true' }, verb));
     function draw() {
       fill(chips, ['', ...groups].map((g) => h('button', { type: 'button', class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': String(g === group),
         onclick: () => { group = g === group ? '' : g; all = false; draw(); } },
@@ -733,12 +739,18 @@ function editView(id, restored = null) {
       if (!query.trim() && !group) { fill(results); return; }
       const found = searchLibrary(state.library.exercises, query, group);
       const shown = all ? found : found.slice(0, 12);
+      const q = query.trim().replace(/\s+/g, ' ').slice(0, 120);
+      // not in the library: similar exercises, or make it your own (members get a Google link for it)
+      const close = found.length || !q ? [] : closeMatches(state.library.exercises, q, group);
+      const own = q.charAt(0).toUpperCase() + q.slice(1);
       fill(results,
-        found.length ? shown.map((x) => h('button', { type: 'button', class: 'lib-hit', onclick: () => pick(x) },
-          x.image ? h('img', { src: picSrc(x.image), alt: '', loading: 'lazy' }) : h('span', { class: 'lib-ph', 'aria-hidden': 'true' }, '🏋️'),
-          h('span', { class: 'lib-name' }, h('strong', {}, x.name), h('span', { class: 'sub muted' }, x.equipment || '')),
-          h('span', { class: 'lib-add', 'aria-hidden': 'true' }, verb)))
-          : h('p', { class: 'muted' }, `“${query.trim()}” is not in the library${group ? ` under ${group}` : ''}. ${otherwise}`),
+        found.length ? shown.map(hit) : h('div', { class: 'lib-none' },
+          h('p', {}, h('strong', {}, `“${q}” is not in the library${group ? ` under ${group}` : ''}.`)),
+          close.length ? h('div', { class: 'lib-results' }, h('p', { class: 'muted note' }, 'Similar exercises in the library:'), close.map(hit)) : null,
+          h('div', { class: 'toolrow' },
+            onOwn && q ? h('button', { class: 'btn small', type: 'button', onclick: () => { reset(); onOwn(own); } }, `${ownVerb} “${own}” as your own exercise`) : null,
+            q ? h('a', { class: 'btn ghost small', href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, 'Search Google') : null),
+          onOwn && q ? h('p', { class: 'muted note' }, 'Members see your own exercises with a “Look it up on Google” link.') : null),
         found.length > shown.length ? h('button', { type: 'button', class: 'btn ghost small', onclick: () => { all = true; draw(); } }, `Show all ${found.length}`) : null);
     }
     draw();
@@ -752,6 +764,11 @@ function editView(id, restored = null) {
       wk.exercises.push({ library_id: x.id, sets: '', reps: '', rest_sec: '', cues: '' });
       drawExercises();
       say(status, `✓ Added ${x.name} as exercise ${wk.exercises.length}. Search for the next one.`);
+      picker.input.focus();
+    }, onOwn: (name) => {
+      wk.exercises.push({ name, muscles: '', equipment: '', sets: '', reps: '', rest_sec: '', cues: '', image: '' });
+      drawExercises();
+      say(status, `✓ Added ${name} as your own exercise ${wk.exercises.length}. Members get a Google link for it.`);
       picker.input.focus();
     } });
     return h('div', { class: 'lib-adder' }, h('h3', {}, 'Add from the library'), picker.el, status);

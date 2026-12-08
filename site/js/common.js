@@ -54,24 +54,60 @@ export function nowIn(timezone, date = new Date()) {
   return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
 }
 
-// Search the exercise library as you type: "swing", "kb swings", "push up", "sandbag". Every word must start a
-// word of the exercise (plurals and kb/db/bb are fine); an exact name comes first, then names starting with the search.
+// Search the exercise library as you type: "swing", "kb swings", "push-ups", "shoulder press". Every word must start a
+// word of the exercise (plurals and kb/db/bb are fine, and so are words run together: "pushups", "skierg"). Other
+// names coaches use are searched too ("shoulder press" finds the overhead presses). An exact name comes first,
+// then names starting with the search.
 const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 const SHORT = { kb: 'kettlebell', db: 'dumbbell', bb: 'barbell', bw: 'bodyweight', med: 'medicine' };
 const stem = (w) => (w.length > 3 && /ies$/.test(w) ? `${w.slice(0, -3)}y` : w.length > 3 && /(ch|sh|ss|x)es$/.test(w) ? w.slice(0, -2) : w.length > 2 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
-export function searchLibrary(exercises, query, group = '') {
+// other names for exercises in the library: [what a coach may type, what the library calls it]
+const ALSO_CALLED = [
+  [/\b(?:shoulder|military)\s+press(?:es)?\b|\bohp\b/, 'overhead press'], [/\bchest\s+press/, 'bench press'], [/\bbench\s+press/, 'chest press'],
+  [/\bpress[\s-]?ups?\b/, 'push up'], [/\brdls?\b/, 'romanian deadlift'], [/\bstar[\s-]?jumps?\b/, 'jumping jack'],
+  [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/, 'farmer carry'],
+  [/\baround[\s-]the[\s-]worlds?\b/, 'halo'], [/\bbent\s+rows?\b/, 'bent over row'],
+];
+function search(list, query) {
   const q = words(query).map((w) => SHORT[w] || stem(w));
-  const list = (exercises || []).filter((x) => !group || (x.equipment || 'Other') === group);
-  if (!q.length) return list;
-  const scored = [];
+  if (!q.length) return [];
+  const joinedQ = q.join('');
+  const out = [];
   for (const [i, x] of list.entries()) {
     const name = words(x.name).map(stem);
     const kit = words(x.equipment).map(stem);
+    const joined = name.join('');
     const inName = q.every((w) => name.some((n) => n.startsWith(w)));
     const inAll = inName || q.every((w) => [...name, ...kit].some((n) => n.startsWith(w)));
-    if (!inAll) continue;
+    // words run together or split differently: "pushups" → Push-up, "ski erg" → SkiErg, "wood chop" → Dumbbell woodchop
+    const runTogether = !inAll && joinedQ.length >= 5 && name.some((_, k) => name.slice(k).join('').startsWith(joinedQ));
+    if (!inAll && !runTogether) continue;
     const full = name.join(' ');
-    scored.push({ x, rank: full === q.join(' ') ? 0 : full.startsWith(q.join(' ')) ? 1 : inName ? 2 : 3, i });
+    out.push({ x, rank: full === q.join(' ') || joined === joinedQ ? 0 : full.startsWith(q.join(' ')) ? 1 : inName || runTogether ? 2 : 3, i });
   }
-  return scored.sort((a, b) => a.rank - b.rank || a.i - b.i).map((s) => s.x);
+  return out.sort((a, b) => a.rank - b.rank || a.i - b.i).map((r) => r.x);
 }
+export function searchLibrary(exercises, query, group = '') {
+  const list = (exercises || []).filter((x) => !group || (x.equipment || 'Other') === group);
+  if (!words(query).length) return list;
+  const lower = String(query).toLowerCase();
+  const found = search(list, query);
+  for (const [re, to] of ALSO_CALLED) if (re.test(lower)) for (const x of search(list, lower.replace(re, to))) if (!found.includes(x)) found.push(x);
+  return found;
+}
+// Nothing found: exercises sharing a word with the search ("hollow hold" → Hollow rock), most words first
+const COMMON = new Set(['exercise', 'the', 'and', 'with', 'for', 'single', 'arm', 'leg', 'side']);
+export function closeMatches(exercises, query, group = '', max = 6) {
+  const q = words(query).map((w) => SHORT[w] || stem(w)).filter((w) => w.length >= 3 && !COMMON.has(w) && !['kettlebell', 'dumbbell', 'barbell', 'bodyweight'].includes(w));
+  if (!q.length) return [];
+  const all = (exercises || []).map((x) => ({ x, name: words(x.name).map(stem) }));
+  const has = (e, w) => e.name.some((n) => n.startsWith(w));
+  // rarer words say more, and so does the first word typed ("hollow hold": Hollow rock before High plank hold)
+  const weight = Object.fromEntries(q.map((w, k) => [w, (1 + 0.1 * (q.length - k)) / Math.max(1, all.filter((e) => has(e, w)).length)]));
+  return all.filter((e) => !group || (e.x.equipment || 'Other') === group)
+    .map((e, i) => ({ x: e.x, i, n: q.filter((w) => has(e, w)).reduce((a, w) => a + weight[w], 0) }))
+    .filter((r) => r.n > 0).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, max).map((r) => r.x);
+}
+
+// Search Google for an exercise that is not in the library
+export const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(`${q} exercise how to`)}`;

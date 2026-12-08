@@ -32,7 +32,10 @@ const SYNONYMS = [[/\bkb\b/g, 'kettlebell'], [/\bdb\b/g, 'dumbbell'], [/\bbb\b/g
   [/\bclean\s*(?:(?:and|&|n)\s*)?(press|jerk)(?:es)?\b/g, 'clean$1'], [/\bskater\s*jumps?\b|\bskaters\b/g, 'skater bound'],
   // 'row 500 metres' and 'the rower' are the rowing machine; 'rows' on their own are a weights row
   [/\brow(?=\s+\d+\s*(?:m|metres?|meters?|km|k|cals?|calories)\b)/g, 'rowing'], [/\browers?\b/g, 'rowing'], [/\bski\b(?![\s-]?erg)/g, 'skierg'],
-  [/\b(?:kettlebell\s+)?around[\s-]the[\s-]worlds?\b/g, 'halo'], [/\bhalos\b/g, 'halo']]; // "around the world" is the coach's word for a halo
+  [/\b(?:kettlebell\s+)?around[\s-]the[\s-]worlds?\b/g, 'halo'], [/\bhalos\b/g, 'halo'], // "around the world" is the coach's word for a halo
+  // other names for exercises in the library (the same ones the library search knows)
+  [/\b(?:shoulder|military)\s+press(?:es)?\b|\bohp\b/g, 'overhead press'], [/\bpress[\s-]?ups?\b/g, 'pushup'], [/\bstar[\s-]?jumps?\b/g, 'jumping jack'],
+  [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/g, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/g, 'farmer carry']];
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const isoDay = (d) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
@@ -283,7 +286,18 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
   if (between) { draft.description += ` Rest ${between[1]} ${between[2]} between rounds.`; cut({ text: between[0] }); }
   const timed = interval ? { work: Number(interval[1]), rest: Number(interval[2]) }
     : perEx ? { work: secs(perEx[1], perEx[2]), rest: restEx ? secs(restEx[1], restEx[2]) : '' } : null;
-  draft.timer = findTimer(t, timed, rounds?.[1],
+  // "E2MOM x 6 sets", "E3MOM for 15 minutes": every N minutes on the minute
+  const eNmom = t.match(/\be\s?(\d{1,2})\s?mom\b(?:\s*(?:x|×|for)\s*(\d{1,3})\s*(sets?|rounds?|minutes?|mins?)?\b)?/);
+  if (eNmom) {
+    const every = Number(eNmom[1]);
+    const n = Number(eNmom[2] || rounds?.[1] || 0);
+    const isMin = /^m/.test(eNmom[3] || '');
+    draft.timer = { type: 'emom', work_sec: every * 60, minutes: n ? (isMin ? n : n * every) : '' };
+    if (n && !isMin && !defaults.sets) defaults.sets = String(n);
+    if (!draft.description) draft.description = `Every ${every} minute${every === 1 ? '' : 's'} on the minute${n ? (isMin ? ` for ${n} minutes` : `, ${n} sets`) : ''}.`;
+    if (!draft.category) draft.category = 'HIIT';
+    cut({ text: eNmom[0] });
+  } else draft.timer = findTimer(t, timed, rounds?.[1],
     between ? Number(between[1]) * (/^m/.test(between[2]) ? 60 : 1) : 0);
   t = t.replace(/\btimer\b\s*:?/g, ' ');
 

@@ -2,7 +2,7 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
-import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn } from './common.js';
+import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches } from './common.js';
 import { buildWorkoutPage, fileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel } from './timer.js';
@@ -806,8 +806,12 @@ function libraryView() {
   const online = h('div');
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Equipment' });
   const draw = () => {
-    const q = query.toLowerCase();
-    const shown = lib.exercises.filter((x) => (!group || x.equipment === group) && (!q || `${x.name} ${x.equipment} ${x.summary || ''} ${x.movement}`.toLowerCase().includes(q)));
+    const q = query.trim();
+    // the library's exercises by name (other names and plurals work too); best matches first
+    const shown = q ? searchLibrary(lib.exercises, q, group) : lib.exercises.filter((x) => !group || x.equipment === group);
+    const card = (x) => h('a', { class: 'card', href: `#/e/${x.id}` },
+      x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
+      h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null));
     const sections = groups.filter((g) => !group || g === group).map((g) => {
       const items = shown.filter((x) => x.equipment === g);
       if (!items.length) return null;
@@ -815,12 +819,16 @@ function libraryView() {
       return h('section', { class: 'lib-group' },
         h('h2', {}, g, ' ', h('span', { class: 'muted' }, `(${items.length})`)),
         note ? h('p', { class: 'muted note' }, note) : null,
-        h('div', { class: 'grid' }, items.map((x) => h('a', { class: 'card', href: `#/e/${x.id}` },
-          x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
-          h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null)))));
+        h('div', { class: 'grid' }, items.map(card)));
     });
-    fill(list, sections.some(Boolean) ? sections : h('p', { class: 'muted pad' }, lib.exercises.length ? 'That exercise is not in the library.' : 'The exercise library is empty.'));
-    fill(online, query.trim() ? h('p', { class: 'google-search' }, 'Not what you need? ', googleLink(query.trim())) : null);
+    const close = shown.length || !q ? [] : closeMatches(lib.exercises, q, group);
+    // not in the library: search Google for it, and show anything similar that is
+    fill(list, sections.some(Boolean) ? sections : q ? h('div', { class: 'not-found' },
+      h('p', {}, h('strong', {}, `“${q}” is not in the library${group ? ` under ${group}` : ''}.`)),
+      h('a', { class: 'btn', href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, `Search Google for “${q}”`),
+      close.length ? h('section', { class: 'lib-group' }, h('h2', {}, 'Similar in the library'), h('div', { class: 'grid' }, close.map(card))) : null)
+      : h('p', { class: 'muted pad' }, 'The exercise library is empty.'));
+    fill(online, q && shown.length ? h('p', { class: 'google-search' }, 'Not what you need? ', googleLink(q)) : null);
     fill(chips, ['', ...groups].map((g) => h('button', { class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': g === group ? 'true' : 'false', onclick: () => { group = g; draw(); } },
       g || 'All', ' ', h('span', { class: 'chip-n' }, String(g ? lib.exercises.filter((x) => x.equipment === g).length : lib.exercises.length)))));
   };

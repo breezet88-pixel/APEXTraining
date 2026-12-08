@@ -106,6 +106,11 @@ test('class types, short club names and the class timer', () => {
   assert.deepEqual(r.draft.timer, { type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 4, round_rest_sec: 60 });
   assert.deepEqual(draftWorkout('20 minute AMRAP: 10 burpees, 15 air squats', opts).draft.timer, { type: 'amrap', minutes: 20 });
   assert.deepEqual(draftWorkout('EMOM for 12 minutes: 10 kettlebell swings, 8 push-ups', opts).draft.timer, { type: 'emom', minutes: 12 });
+  r = draftWorkout('E2MOM x 6 sets: chest press 8 reps, upright row 12 reps', opts);
+  assert.deepEqual(r.draft.timer, { type: 'emom', work_sec: 120, minutes: 12 });
+  assert.ok(r.draft.exercises.every((e) => !/mom/i.test(e.name || '')), 'E2MOM is the timer, not an exercise');
+  assert.deepEqual(r.draft.exercises.map((e) => e.sets), ['6', '6']);
+  assert.deepEqual(draftWorkout('E3MOM for 15 minutes: 15 kettlebell swings', opts).draft.timer, { type: 'emom', work_sec: 180, minutes: 15 });
   assert.equal(draftWorkout('Tabata burpees', opts).draft.timer.type, 'tabata');
   assert.equal(draftWorkout('10 burpees', opts).draft.timer, null);
 });
