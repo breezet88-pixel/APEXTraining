@@ -25,28 +25,39 @@
       "photos": [],
       "duration_min": null,
       "published": true,
-      "updated_at": "2026-12-08T17:05:49.756Z",
+      "updated_at": "2026-12-08T19:04:35.329Z",
       "exercises": [
         {
-          "library_id": 13,
+          "library_id": 121,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "6",
-          "reps": "12",
+          "reps": "6-8",
           "rest_sec": null,
-          "cues": "",
+          "cues": "Block A, every 2 minutes. Set 1: empty bar. Set 2: 8 reps at 70%. Sets 3 and 4: 7 reps at 75%. Sets 5 and 6: 6 reps at 80%.",
           "image": ""
         },
         {
-          "library_id": 2,
+          "library_id": 113,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "6",
           "reps": "12",
           "rest_sec": null,
-          "cues": "",
+          "cues": "Block B, every 2 minutes.",
+          "image": ""
+        },
+        {
+          "library_id": 60,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "6",
+          "reps": "12",
+          "rest_sec": null,
+          "cues": "Block B, every 2 minutes.",
           "image": ""
         }
       ]
