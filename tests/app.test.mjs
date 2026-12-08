@@ -11,6 +11,7 @@ import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/j
 import { buildSegments, timerSummary, totalSeconds } from '../site/js/timer.js';
 import { checkData } from '../tools/check-data.mjs';
 import { fakeGitHub } from './fake-github.mjs';
+import { SITE } from '../site/js/config.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -354,7 +355,12 @@ test('pages carry a security policy', () => {
     assert.match(s, /http-equiv="Content-Security-Policy"/, page);
     assert.match(s, /object-src 'none'/, page);
   }
-  assert.match(fs.readFileSync(path.join(ROOT, 'site', 'admin.html'), 'utf8'), /connect-src 'self' https:\/\/api\.github\.com;/);
+  // the pages may only talk to GitHub (coach page) and the Apex Training inbox
+  const connect = (page) => fs.readFileSync(path.join(ROOT, 'site', page), 'utf8').match(/connect-src ([^;]+);/)[1];
+  const inbox = SITE.inbox ? ` ${SITE.inbox}` : '';
+  assert.equal(connect('admin.html'), `'self' https://api.github.com${inbox}`);
+  assert.equal(connect('index.html'), `'self'${inbox}`);
+  if (SITE.inbox) assert.match(SITE.inbox, /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/);
 });
 
 test('published data passes the same check the deploy runs', () => {
