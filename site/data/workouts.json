@@ -1,4 +1,55 @@
 {
   "version": 1,
-  "workouts": []
+  "workouts": [
+    {
+      "id": 1,
+      "title": "Bench Press",
+      "description": "Block A \nE2mom x 6 Sets\n• Chest Press\nSet 1 - Empty Bar Set\nSet 2 - 8 Reps @ 70%\nSet 3 & 4 - 7 Reps @ 75%\nSet 5 & 6 - 6 Reps @ 80%\n\nBlock B\nE2mom x 6 Sets \n• Upright Row x 12 Reps\n• Shoulder Press x 12 Reps",
+      "category": "Lift Club",
+      "level": "",
+      "date": "2026-12-08",
+      "time": "06:00",
+      "club": "Virgin Active Melrose Arch",
+      "playlist": [],
+      "timer": {
+        "type": "emom",
+        "work_sec": 120,
+        "rest_sec": null,
+        "rounds": null,
+        "round_rest_sec": null,
+        "minutes": 36,
+        "order": "circuit",
+        "notes": "",
+        "image": ""
+      },
+      "photos": [],
+      "duration_min": null,
+      "published": true,
+      "updated_at": "2026-12-08T17:05:49.756Z",
+      "exercises": [
+        {
+          "library_id": 13,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "6",
+          "reps": "12",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        },
+        {
+          "library_id": 2,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "6",
+          "reps": "12",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        }
+      ]
+    }
+  ]
 }
