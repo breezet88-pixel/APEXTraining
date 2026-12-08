@@ -306,3 +306,12 @@ details.panel>summary{padding:4px 0}
 .stats th,.stats td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
 .stats th:first-child{text-align:left}
 .top-list{padding-left:22px}
+/* coach: add from the library by searching */
+.lib-adder{display:grid;gap:10px;margin-bottom:12px}
+.lib-adder h3{margin:0}
+.lib-results{display:grid;gap:6px}
+.lib-hit{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;cursor:pointer;min-height:56px}
+.lib-hit:hover,.lib-hit:focus-visible{border-color:var(--accent)}
+.lib-hit img,.lib-ph{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#fff;display:grid;place-items:center}
+.lib-name strong{display:block;overflow-wrap:anywhere}
+.lib-add{color:var(--accent-ink);font-weight:700;white-space:nowrap}

@@ -53,3 +53,25 @@ export function nowIn(timezone, date = new Date()) {
     .formatToParts(date).map((x) => [x.type, x.value]));
   return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
 }
+
+// Search the exercise library as you type: "swing", "kb swings", "push up", "sandbag". Every word must start a
+// word of the exercise (plurals and kb/db/bb are fine); an exact name comes first, then names starting with the search.
+const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+const SHORT = { kb: 'kettlebell', db: 'dumbbell', bb: 'barbell', bw: 'bodyweight', med: 'medicine' };
+const stem = (w) => (w.length > 3 && /ies$/.test(w) ? `${w.slice(0, -3)}y` : w.length > 3 && /(ch|sh|ss|x)es$/.test(w) ? w.slice(0, -2) : w.length > 2 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
+export function searchLibrary(exercises, query, group = '') {
+  const q = words(query).map((w) => SHORT[w] || stem(w));
+  const list = (exercises || []).filter((x) => !group || (x.equipment || 'Other') === group);
+  if (!q.length) return list;
+  const scored = [];
+  for (const [i, x] of list.entries()) {
+    const name = words(x.name).map(stem);
+    const kit = words(x.equipment).map(stem);
+    const inName = q.every((w) => name.some((n) => n.startsWith(w)));
+    const inAll = inName || q.every((w) => [...name, ...kit].some((n) => n.startsWith(w)));
+    if (!inAll) continue;
+    const full = name.join(' ');
+    scored.push({ x, rank: full === q.join(' ') ? 0 : full.startsWith(q.join(' ')) ? 1 : inName ? 2 : 3, i });
+  }
+  return scored.sort((a, b) => a.rank - b.rank || a.i - b.i).map((s) => s.x);
+}

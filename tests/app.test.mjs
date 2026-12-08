@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
-import { libraryIndex, resolveWorkout } from '../site/js/common.js';
+import { libraryIndex, resolveWorkout, searchLibrary } from '../site/js/common.js';
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, fileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
@@ -376,4 +376,22 @@ test('Apex Training stands alone: no file mentions betting', () => {
     const m = fs.readFileSync(f, 'utf8').match(banned);
     assert.equal(m, null, `${path.relative(ROOT, f)} mentions "${m?.[0]}"`);
   }
+});
+
+test('coach: searching the library to add an exercise', () => {
+  const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'exercises.json'), 'utf8')).exercises;
+  const names = (q, g) => searchLibrary(lib, q, g).map((x) => x.name);
+  assert.deepEqual(names('swing'), ['Kettlebell swing', 'Single-arm kettlebell swing']);
+  assert.deepEqual(names('KB Swings'), names('swing'));
+  assert.equal(names('push-ups')[0], 'Push-up');
+  assert.equal(names('push up')[0], 'Push-up');
+  assert.equal(names('burpees')[0], 'Burpee', 'the exact name comes first');
+  assert.equal(names('halo')[0], 'Halo');
+  assert.ok(names('db press').every((n) => /dumbbell|arnold/i.test(n)), names('db press').join());
+  assert.ok(names('lunges').length >= 5);
+  assert.deepEqual(names('zzz'), []);
+  assert.equal(names('', 'Sandbag').length, 3, 'a group on its own lists the group');
+  const barbell = searchLibrary(lib, 'clean', 'Light barbell');
+  assert.ok(barbell.length >= 2 && barbell.every((x) => x.equipment === 'Light barbell' && /clean/i.test(x.name)), barbell.map((x) => x.name).join());
+  assert.equal(names('').length, lib.length);
 });
