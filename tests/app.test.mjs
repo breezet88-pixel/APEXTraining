@@ -9,6 +9,8 @@ import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
 import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor } from '../site/js/timer.js';
+import { FORMATS, quickBlock } from '../site/js/formats.js';
+import { workoutPlan } from '../site/js/plan.js';
 import { checkData } from '../tools/check-data.mjs';
 import { fakeGitHub } from './fake-github.mjs';
 import { SITE } from '../site/js/config.js';
@@ -504,4 +506,27 @@ test('the class timer calls out each step: exercise, block, round, rest and what
   assert.deepEqual(plain.slice(2).map((_, i) => spokenFor(plain, i + 2)), ['Rest. Next: round 2.', 'Round 2 of 2.'], 'the same exercise again: just the round');
   const two = buildSegments({ type: 'blocks', blocks: [{ kind: 'work', name: 'A', sec: 60, exercises: [1] }, { kind: 'work', name: 'B', sec: 60, exercises: [2] }] }, ['Squat', 'Row']);
   assert.equal(spokenFor(two, 2), 'Recovery, 2 minutes. Next: Block B, Row.');
+});
+
+test('quick add: every ready-made format makes a block the checks accept; ladders play each round time', () => {
+  for (const f of FORMATS) {
+    const t = cleanTimer({ type: 'blocks', blocks: [{ ...quickBlock(f.id), exercises: [1] }] });
+    assert.ok(buildSegments(t, ['Squat']).length > 1, `${f.id} plays`);
+    if (f.how) assert.equal(t.blocks[0].format, f.id);
+  }
+  assert.deepEqual(quickBlock('tabata'), { kind: 'work', name: '', sec: 20, rounds: 8, rest_sec: 10, exercises: [], mode: 'together', format: 'tabata' });
+  const t = cleanTimer({ type: 'blocks', blocks: [{ ...quickBlock('pyramid'), exercises: [1] }] });
+  assert.deepEqual(t.blocks[0], { kind: 'work', name: '', sec: 20, rounds: 7, rest_sec: 20, exercises: [1], mode: 'together', ladder: [20, 30, 40, 50, 40, 30, 20], format: 'pyramid' });
+  const segs = buildSegments(t, ['Squat']);
+  assert.deepEqual(segs.filter((s) => s.phase === 'work').map((s) => s.sec), [20, 30, 40, 50, 40, 30, 20]);
+  assert.equal(totalSeconds(segs), 230 + 6 * 20);
+  assert.deepEqual(blockTitles(t.blocks), ['Work 1 · Pyramid'], 'named after its format until the coach names it');
+  // typed by the coach as a list; refused when it is not a list of times
+  assert.deepEqual(cleanTimer({ type: 'blocks', blocks: [{ kind: 'work', ladder: '60, 50, 40', exercises: [] }] }).blocks[0].ladder, [60, 50, 40]);
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'work', sec: 30, ladder: [30, 'x'] }] }), /work times each round/);
+  // members: the format named and explained
+  const plan = workoutPlan({ category: 'Grid', exercises: [{ name: 'Squat' }], timer: t });
+  assert.equal(plan.blocks[0].heading, 'Pyramid');
+  assert.deepEqual(plan.blocks[0].facts.slice(0, 2), [['Format', 'Pyramid'], ['Work', '20 → 30 → 40 → 50 → 40 → 30 → 20 sec']]);
+  assert.match(plan.blocks[0].how, /climbs each round/);
 });

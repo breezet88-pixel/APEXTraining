@@ -1,7 +1,8 @@
 // A workout laid out to scan, not read: what kind of workout it is, how many blocks, each block's timing,
 // and for every exercise its sets, reps, time and rest as separate labelled facts.
 // Pure data (no page code): the members' app and the downloaded workout both use it.
-import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, TIMER_TYPES } from './timer.js';
+import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, ladderLabel, TIMER_TYPES } from './timer.js';
+import { formatOf } from './formats.js';
 
 const SHORT_TYPE = { blocks: 'Blocks', intervals: 'Intervals', tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', fortime: 'For time' };
 
@@ -21,7 +22,7 @@ export function exerciseFacts(e) {
 }
 
 // A block's heading: "Block A" for a letter or number, its own name otherwise ("Warm up"), else "Work 2"
-const headingOf = (b, title) => (!b.name ? title : /^[a-z0-9]{1,2}$/i.test(b.name) ? `Block ${b.name.toUpperCase()}` : b.name);
+const headingOf = (b, title) => { const name = b.name || formatOf(b.format)?.short; return !name ? title : /^[a-z0-9]{1,2}$/i.test(name) ? `Block ${name.toUpperCase()}` : name; };
 
 export function workoutPlan(w) {
   const t = effective(w.timer);
@@ -45,17 +46,21 @@ export function workoutPlan(w) {
       const ex = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length && !inBlock.has(k));
       ex.forEach((k) => inBlock.add(k));
       const rest = Number(b.rest_sec) || 0;
-      const rounds = Math.max(1, Number(b.rounds) || 1);
+      const rounds = Array.isArray(b.ladder) && b.ladder.length ? b.ladder.length : Math.max(1, Number(b.rounds) || 1);
       const turns = b.mode === 'turns' && blockExercises(b, names).length > 1;
       const facts = [];
-      const once = rounds === 1 && !rest && !turns;
-      if (sec) facts.push(rest ? ['Work', secLabel(sec)] : [once ? 'Time' : 'Every', secLabel(sec)]);
+      const fmt = formatOf(b.format);
+      const ladder = Array.isArray(b.ladder) && b.ladder.length > 1;
+      const once = rounds === 1 && !rest && !turns && !ladder;
+      if (fmt?.short) facts.push(['Format', fmt.short]);
+      if (ladder) facts.push(['Work', ladderLabel(b)]);
+      else if (sec) facts.push(rest ? ['Work', secLabel(sec)] : [once ? 'Time' : 'Every', secLabel(sec)]);
       if (rest) facts.push(['Rest', secLabel(rest)]);
       if (!once) facts.push(['Rounds', String(rounds)]);
       if (ex.length > 1) facts.push(['Order', turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
       if (sec && !once) facts.push(['Block time', secLabel(blockSeconds(b, names))]);
       const heading = headingOf(b, titles[i]);
-      blocks.push({ kind: 'work', heading, facts, exercises: ex.map((k) => k - 1),
+      blocks.push({ kind: 'work', heading, facts, how: fmt?.how || '', exercises: ex.map((k) => k - 1),
         notes: ex.length ? [] : notesByBlock(w.description)[keyOf(b.name || '')] || [] });
     });
     const work = blocks.filter((b) => b.kind === 'work').length;

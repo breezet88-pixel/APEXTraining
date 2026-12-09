@@ -423,3 +423,9 @@ body.timer-full{overflow:hidden}
 .tex-one.multi .tex-name{font-size:1.05rem}
 .tex-next .tex-one.multi .tex-name{font-size:.95rem}
 .tex-one.multi .tex-facts{margin-top:0;font-size:.95rem}
+/* coach: quick add a ready-made block, and which format to use */
+.quick-add{border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.how-formats summary{cursor:pointer;color:var(--accent-ink);font-weight:600;margin-top:6px}
+.how-formats table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.how-formats th,.how-formats td{text-align:left;border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.block-how{margin:4px 0 8px;color:var(--muted);font-style:italic}

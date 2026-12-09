@@ -97,10 +97,18 @@ function cleanBlocks(list) {
     if (!b || typeof b !== 'object') fail(`${label} is not valid.`);
     const kind = b.kind === 'rest' || b.kind === 'work' ? b.kind : fail(`${label}: choose work or rest.`);
     const name = text(b.name, 40, `${label} name`);
-    const sec = intOrNull(b.sec, 1, 3600, `${label} time (seconds)`) ?? fail(`${label}: how long is it?`);
+    let ladder = null;
+    if (b.ladder !== undefined && b.ladder !== null && b.ladder !== '') {
+      const raw = Array.isArray(b.ladder) ? b.ladder : String(b.ladder).split(/[\s,;/-]+/).filter(Boolean);
+      ladder = raw.map((x) => Number(x));
+      if (ladder.length < 2 || ladder.length > 50 || ladder.some((x) => !Number.isInteger(x) || x < 1 || x > 3600)) fail(`${label}: the work times each round must be 2 to 50 whole numbers of seconds (1 to 3600).`);
+    }
+    const sec = intOrNull(b.sec, 1, 3600, `${label} time (seconds)`) ?? ladder?.[0] ?? fail(`${label}: how long is it?`);
     if (kind === 'rest') return { kind, name, sec };
+    const format = typeof b.format === 'string' && /^[a-z0-9_]{1,20}$/.test(b.format) ? b.format : '';
     const exercises = [...new Set((Array.isArray(b.exercises) ? b.exercises : []).map(Number).filter((k) => Number.isInteger(k) && k >= 1 && k <= 100))].sort((x, y) => x - y);
-    return { kind, name, sec, rounds: intOrNull(b.rounds, 1, 100, `${label} rounds`) ?? 1, rest_sec: intOrNull(b.rest_sec, 0, 3600, `${label} rest`) ?? 0, exercises, mode: b.mode === 'turns' ? 'turns' : 'together' };
+    return { kind, name, sec: ladder ? ladder[0] : sec, rounds: ladder ? ladder.length : intOrNull(b.rounds, 1, 100, `${label} rounds`) ?? 1, rest_sec: intOrNull(b.rest_sec, 0, 3600, `${label} rest`) ?? 0, exercises, mode: b.mode === 'turns' ? 'turns' : 'together',
+      ...(ladder ? { ladder } : {}), ...(format ? { format } : {}) };
   });
   if (!out.some((b) => b.kind === 'work')) fail('Timer: add at least one work block.');
   return out;

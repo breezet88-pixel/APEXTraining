@@ -4,7 +4,8 @@ import { SITE } from './config.js';
 import { h, fill, todayIn, nowIn, libraryIndex, searchLibrary, closeMatches, googleUrl } from './common.js';
 import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, addOnce, IMAGE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
-import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds, BLOCK_REST_SEC } from './timer.js';
+import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds, BLOCK_REST_SEC, ladderLabel } from './timer.js';
+import { FORMATS, formatOf, quickBlock } from './formats.js';
 import { createGitHub, bytesToBase64, GitHubError, keyFix } from './github.js';
 import { draftWorkout } from './draft.js';
 
@@ -559,6 +560,29 @@ function editView(id, restored = null) {
         if (b[key]) total.textContent = ` (${secLabel(b[key])}${b.kind === 'work' && key === 'sec' ? `; whole block ${secLabel(blockSeconds(b, names))}` : ''})`;
         return out;
       };
+      // Quick add: a ready-made block in one tap (EMOM, AMRAP, Tabata, ratios, ladders, for time); change it after
+      const quickAdd = () => {
+        const groups = [...new Set(FORMATS.map((f) => f.group))];
+        const sel = h('select', { 'aria-label': 'Quick add a block', onchange: (e) => {
+          const b = quickBlock(e.target.value);
+          if (!b) return;
+          t.blocks.push(b);
+          changed();
+          box.querySelectorAll('.block')[t.blocks.length - 1]?.scrollIntoView({ block: 'center' });
+        } },
+        h('option', { value: '' }, '⚡ Quick add a block…'),
+        groups.map((g) => h('optgroup', { label: g }, FORMATS.filter((f) => f.group === g).map((f) => h('option', { value: f.id }, f.label)))));
+        return h('div', { class: 'quick-add' }, field('Quick add', sel),
+          h('details', { class: 'how-formats' }, h('summary', {}, 'Which format should I use?'),
+            h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Format'), h('th', {}, 'Who sets the rest?'), h('th', {}, 'Best for'))),
+              h('tbody', {}, [
+                ['EMOM / E2MOM', 'How fast you finish your reps', 'Skill work, heavy lifting, steady pacing'],
+                ['AMRAP', 'The member (rest as needed)', 'Mental grit, fitness and stamina'],
+                ['Tabata / set work and rest', 'The timer', 'Pure conditioning; beginners who need structure'],
+                ['Ladders (pyramid, descending)', 'The timer', 'Variety; pushing harder as rounds get shorter'],
+                ['For time', 'The member (as fast as possible)', 'Testing fitness, sprint capacity'],
+              ].map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))))));
+      };
       fill(box, t.blocks.map((b, i) => {
         const move = (d) => () => { const j = i + d; if (j < 0 || j >= t.blocks.length) return; [t.blocks[i], t.blocks[j]] = [t.blocks[j], t.blocks[i]]; changed(); };
         const nameIn = field('Name (optional)', h('input', { type: 'text', maxlength: 40, 'aria-label': `${titles[i]}: name (optional)`, value: b.name || '', placeholder: b.kind === 'rest' ? 'e.g. Water break' : 'e.g. A, Warm up',
@@ -580,13 +604,30 @@ function editView(id, restored = null) {
         const mode = h('select', { 'aria-label': `${titles[i]}: how the exercises run`, onchange: (e) => { b.mode = e.target.value; changed(); } },
           h('option', { value: 'together' }, 'All of them in each round'), h('option', { value: 'turns' }, 'One exercise per round, taking turns'));
         mode.value = b.mode === 'turns' ? 'turns' : 'together';
-        return h('div', { class: 'block work' }, head, nameIn,
-          h('div', { class: 'row' }, timeIn(b, 'sec', 'Work time per round', i),
+        const fmt = formatOf(b.format);
+        // a ladder (pyramid, descending): a work time for each round, typed as a list
+        const ladderIn = () => {
+          const total = h('span', { class: 'muted' }, ` (${b.ladder.length} rounds; whole block ${secLabel(blockSeconds(b, names))})`);
+          const inp = h('input', { type: 'text', inputmode: 'numeric', 'aria-label': `${titles[i]}: work time each round, seconds`, value: b.ladder.join(', '), placeholder: 'e.g. 20, 30, 40, 30, 20',
+            onchange: (e) => {
+              const list = e.target.value.split(/[\s,;/-]+/).map(Number).filter((x) => Number.isInteger(x) && x > 0);
+              if (list.length > 1) { b.ladder = list; b.sec = list[0]; b.rounds = list.length; }
+              changed();
+            } });
+          return h('div', {}, field(h('span', {}, 'Work time each round, in seconds', total), inp),
+            h('button', { class: 'btn ghost small', type: 'button', onclick: () => { delete b.ladder; changed(); } }, 'Use the same time every round'));
+        };
+        return h('div', { class: 'block work' }, head,
+          fmt?.how ? h('p', { class: 'muted note block-how' }, h('b', {}, `${fmt.short}: `), fmt.how) : null,
+          nameIn,
+          b.ladder?.length ? ladderIn() : h('div', {}, h('div', { class: 'row' }, timeIn(b, 'sec', 'Work time per round', i),
             field('Rounds', h('input', { type: 'number', min: 1, 'aria-label': `${titles[i]}: rounds`, inputmode: 'numeric', placeholder: '1', value: b.rounds ?? '', onchange: (e) => { b.rounds = e.target.value; changed(); } }))),
+          h('button', { class: 'linkish', type: 'button', onclick: () => { const r = Math.max(2, Number(b.rounds) || 2); b.ladder = Array(r).fill(Number(b.sec) || 30); changed(); } }, 'Change the work time each round (ladder)')),
           timeIn(b, 'rest_sec', 'Rest after each round (optional)', i),
           h('p', { class: 'block-label' }, 'Exercises in this block'), picks,
           b.exercises.length > 1 ? field('How the exercises run', mode) : null);
       }),
+      quickAdd(),
       h('div', { class: 'actions' },
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { t.blocks.push(newBlock('work')); changed(); } }, '+ Add a work block'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { t.blocks.push(newBlock('rest')); changed(); } }, '+ Add a rest block')));

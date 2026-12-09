@@ -144,6 +144,7 @@ function planView(w, plan) {
       : h('section', { class: 'block-sec' },
         h('h2', {}, b.heading),
         kv(b.facts, 'block-facts'),
+        b.how ? h('p', { class: 'block-how' }, b.how) : null,
         b.exercises.length ? cards(b.exercises)
           : b.notes?.length ? h('ul', { class: 'note-lines block-notes' }, b.notes.map((l) => h('li', {}, l)))
             : h('p', { class: 'muted' }, 'See the coach’s notes for this block.')))),

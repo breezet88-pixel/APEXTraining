@@ -11,7 +11,11 @@
 //   sec: work time per round (a work block) or the rest time (a rest block); rest_sec: rest after each round;
 //   exercises: the workout's exercise numbers done in the block; mode 'together': all of them each round,
 //   'turns': one exercise per interval, taking turns.
+//   ladder (optional): the work time of each round, e.g. [20, 30, 40, 30, 20] (a pyramid); rounds = its length.
+//   format (optional): the quick-add format it came from (formats.js), e.g. 'emom', for members' explanation.
 //   block_rest_sec: recovery between blocks (default 2 min; 0 for none). Not added next to a rest block.
+
+import { formatOf } from './formats.js';
 
 export const TIMER_TYPES = {
   '': 'No timer',
@@ -54,7 +58,7 @@ export function effective(t) {
 // Blocks are numbered by kind, in order: Work 1, Rest 1, Work 2... plus the coach's own name ("Work 2 · B").
 export function blockTitles(blocks = []) {
   let w = 0; let r = 0;
-  return blocks.map((b) => { const num = b.kind === 'rest' ? `Rest ${++r}` : `Work ${++w}`; return b.name ? `${num} · ${b.name}` : num; });
+  return blocks.map((b) => { const num = b.kind === 'rest' ? `Rest ${++r}` : `Work ${++w}`; const name = b.name || formatOf(b.format)?.short; return name ? `${num} · ${name}` : num; });
 }
 // The names of the exercises in a work block (numbers that no longer exist are skipped).
 export const blockExercises = (b, names = []) => (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length).map((k) => names[k - 1]);
@@ -67,13 +71,19 @@ export function recoveryAfter(blocks = [], rest = BLOCK_REST_SEC) {
   return rest > 0 ? new Set(on.filter((i, k) => k < on.length - 1 && blocks[i].kind !== 'rest' && blocks[on[k + 1]].kind !== 'rest')) : new Set();
 }
 // How long a block lasts, in seconds.
+// The work time of each round: the ladder when there is one, else the same time every round.
+export const roundTimes = (b) => (Array.isArray(b.ladder) && b.ladder.length ? b.ladder.map(n) : Array(Math.max(1, n(b.rounds))).fill(n(b.sec)));
 export function blockSeconds(b, names = []) {
   const sec = n(b.sec);
   if (b.kind === 'rest') return sec;
   const ex = blockExercises(b, names);
-  const count = Math.max(1, n(b.rounds)) * (takesTurns(b, ex) ? ex.length : 1);
-  return count * sec + (count - 1) * n(b.rest_sec);
+  const each = takesTurns(b, ex) ? ex.length : 1;
+  const times = roundTimes(b);
+  const count = times.length * each;
+  return times.reduce((a, t) => a + t * each, 0) + (count - 1) * n(b.rest_sec);
 }
+// "20 → 30 → 40 → 30 → 20 sec"
+export const ladderLabel = (b) => `${roundTimes(b).join(' → ')} sec`;
 // One line per block for members, e.g. "Work 3 · C: 6 rounds of 40 sec on / 20 sec off, taking turns: Farmer hold (L), Farmer hold (R)".
 export function blockLines(t, names = []) {
   const blocks = (t?.type === 'blocks' && t.blocks) || [];
@@ -84,7 +94,7 @@ export function blockLines(t, names = []) {
     if (b.kind === 'rest') return `${titles[i]}: rest ${secLabel(sec)}`;
     const rounds = Math.max(1, n(b.rounds));
     const ex = blockExercises(b, names);
-    const time = `${secLabel(sec)}${n(b.rest_sec) ? ` on / ${secLabel(n(b.rest_sec))} off` : ''}`;
+    const time = `${b.ladder?.length ? ladderLabel(b) : secLabel(sec)}${n(b.rest_sec) ? ` on / ${secLabel(n(b.rest_sec))} off` : ''}`;
     const what = !ex.length ? '' : takesTurns(b, ex) ? `, taking turns: ${ex.join(', ')}` : ` · ${ex.join(' + ')}`;
     return `${titles[i]}: ${rounds > 1 ? `${rounds} rounds of ${time}` : time}${what}`;
   });
@@ -156,12 +166,13 @@ export function buildSegments(t, names = []) {
       before = bi;
       if (b.kind === 'rest') { segs.push({ phase: 'rest', sec, label: b.name || 'Rest', block: titles[bi] }); return; }
       const idx = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length).map((k) => k - 1);
-      const rounds = Math.max(1, n(b.rounds));
+      const times = roundTimes(b);
+      const rounds = times.length;
       const each = takesTurns(b, idx) ? idx.map((x) => [x]) : [idx];
       const steps = [];
-      for (let r = 0; r < rounds; r++) for (const x of each) steps.push({ label: x.length ? x.map((k) => names[k]).join(' + ') : b.name || 'Work', round: r + 1, ex: x });
+      for (let r = 0; r < rounds; r++) for (const x of each) steps.push({ label: x.length ? x.map((k) => names[k]).join(' + ') : b.name || 'Work', round: r + 1, ex: x, sec: times[r] || sec });
       steps.forEach((x, k) => {
-        segs.push({ phase: 'work', sec, label: x.label, round: x.round, rounds, block: titles[bi], ex: x.ex });
+        segs.push({ phase: 'work', sec: x.sec, label: x.label, round: x.round, rounds, block: titles[bi], ex: x.ex });
         if (n(b.rest_sec) && k < steps.length - 1) segs.push({ phase: 'rest', sec: n(b.rest_sec), label: 'Rest', block: titles[bi] });
       });
     });

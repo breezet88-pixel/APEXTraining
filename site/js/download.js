@@ -42,7 +42,7 @@ async function workoutSection(w, pictureAsDataUrl) {
   };
   const parts = [];
   for (const b of plan.blocks) {
-    let html = `<div class="block${b.kind === 'rest' ? ' rest' : ''}"><h2>${b.kind === 'rest' ? '⏸ ' : ''}${esc(b.heading)}</h2>${kv(b.facts)}`;
+    let html = `<div class="block${b.kind === 'rest' ? ' rest' : ''}"><h2>${b.kind === 'rest' ? '⏸ ' : ''}${esc(b.heading)}</h2>${kv(b.facts)}${b.how ? `<p><i>${esc(b.how)}</i></p>` : ''}`;
     if (b.kind === 'work') { if (b.exercises.length) for (const i of b.exercises) html += await card(i); else html += lines(b.notes || []); }
     parts.push(`${html}</div>`);
   }
