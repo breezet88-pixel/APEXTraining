@@ -167,7 +167,7 @@ export function buildSegments(t, names = []) {
     const recover = recoveryAfter(e.blocks, e.blockRest);
     let before = -1; // the last block that ran
     e.blocks.forEach((b, bi) => {
-      const sec = n(b.sec);
+      const sec = n(b.sec) || (b.kind !== 'rest' && Array.isArray(b.ladder) ? n(b.ladder[0]) : 0);
       if (!sec) return;
       if (recover.has(before)) segs.push({ phase: 'rest', sec: e.blockRest, label: 'Recovery', recovery: true });
       before = bi;
@@ -196,6 +196,11 @@ export function buildSegments(t, names = []) {
   }
   return segs;
 }
+
+// The timer says "Halfway" in the middle of a work step long enough for it not to crowd the 3-2-1 (20 sec or more).
+// Returns the seconds left at which to say it, or null.
+export const HALFWAY_MIN_SEC = 20;
+export const halfwayAt = (s) => (s && s.phase === 'work' && !s.countUp && s.sec >= HALFWAY_MIN_SEC ? s.sec / 2 : null);
 
 // Total length in seconds (a "for time" class with no cap counts as 0).
 export const totalSeconds = (segs) => segs.reduce((a, s) => a + (s.phase === 'prep' ? 0 : s.sec), 0);

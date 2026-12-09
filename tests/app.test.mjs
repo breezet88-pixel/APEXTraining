@@ -8,7 +8,7 @@ import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../si
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
-import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor } from '../site/js/timer.js';
+import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, halfwayAt } from '../site/js/timer.js';
 import { FORMATS, quickBlock } from '../site/js/formats.js';
 import { workoutPlan } from '../site/js/plan.js';
 import { checkData } from '../tools/check-data.mjs';
@@ -548,4 +548,12 @@ test('rest ladder: a different rest after each round (the Hyrox ladder: 30 s to 
   assert.deepEqual(plan.glance.find(([k]) => k === 'Exercises'), ['Exercises', '7'], 'the burpee in every block counts once');
   assert.deepEqual(plan.glance.find(([k]) => k === 'Recovery between blocks'), ['Recovery between blocks', '25 sec']);
   assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'work', sec: 30, rest_ladder: [10, -5] }] }), /rest after each round/);
+});
+
+test('the timer says "Halfway" in the middle of each work round of 20 sec or more', () => {
+  const segs = buildSegments({ type: 'blocks', blocks: [{ kind: 'work', name: 'A', ladder: [30, 60, 90, 120], rest_ladder: [10, 15, 20], exercises: [1] }] }, ['Squat']);
+  assert.deepEqual(segs.map(halfwayAt), [null, 15, null, 30, null, 45, null, 60], 'work rounds only, not the get-ready or rests');
+  assert.equal(halfwayAt({ phase: 'work', sec: 10 }), null, 'too short: the 3-2-1 would crowd it');
+  assert.equal(halfwayAt({ phase: 'work', sec: 600, countUp: true }), null, 'not on a stopwatch');
+  assert.equal(halfwayAt({ phase: 'work', sec: 20 }), 10);
 });
