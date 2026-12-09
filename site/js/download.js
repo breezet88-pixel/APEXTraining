@@ -3,6 +3,7 @@
 import { timerSummary } from './timer.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { HEALTH_NOTE } from './common.js';
+import { kitOf } from './kit.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rest = (sec) => (sec === null || sec === undefined ? '' : sec >= 60 && sec % 60 === 0 ? `${sec / 60} min rest` : `${sec}s rest`);
@@ -19,6 +20,7 @@ const lines = (list) => (list.length ? `<ul class="notes">${list.map((l) => `<li
 async function workoutSection(w, pictureAsDataUrl) {
   const plan = workoutPlan(w);
   const when = [w.date, w.time, w.club].filter(Boolean).join(' · ');
+  const kit = kitOf(w).map((k) => `<li><b>${esc(k.item)}</b>${k.instead ? `<br>${esc(k.instead)}` : ''}</li>`).join('');
   const music = (w.playlist || []).filter((p) => /^https:\/\//.test(p.url)).map((p, i) => `<li><a href="${esc(p.url)}">${esc(p.title || `Playlist ${i + 1}`)}</a></li>`).join('');
   const timer = timerSummary(w.timer);
   const timerPic = w.timer?.image ? await pictureAsDataUrl(w.timer.image).catch(() => null) : null;
@@ -53,11 +55,12 @@ async function workoutSection(w, pictureAsDataUrl) {
   }
   const notes = noteLines(w.description);
   return `<h1>${esc(w.title)}</h1>` +
-    `${when ? `<p class="meta"><b>Class:</b> ${esc(when)}</p>` : ''}` +
+    `${when ? `<p class="meta"><b>${w.kind === 'own' || (!w.kind && !w.club && !w.time) ? 'Date' : 'Class'}:</b> ${esc(when)}</p>` : ''}` +
     `<h2>At a glance</h2>${kv(plan.glance)}${timerHtml}` +
+    `<h2>What you need</h2><ul class="notes">${kit}</ul>` +
     `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}` +
     `${notes.length ? `<p><b>Coach’s notes:</b></p>${lines(notes)}` : ''}` +
-    `${music ? `<p><b>Class playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}<p class="meta">${esc(HEALTH_NOTE)}</p>${parts.join('')}`;
+    `${music ? `<p><b>Playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}<p class="meta">${esc(HEALTH_NOTE)}</p>${parts.join('')}`;
 }
 
 const STYLE = '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#111}h1{margin:0 0 4px}.meta{color:#555;margin:0 0 12px}' +

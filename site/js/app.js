@@ -1,4 +1,5 @@
-// Apex Training member app. Free, no account needed: browse the Workout Library (the coach's classes),
+// Apex Training member app. Free, no account needed: browse the Workout Library (the coach's own workouts, and
+// workouts from the classes the coach runs),
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
@@ -7,6 +8,7 @@ import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './d
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, spokenParts, blockName, halfwayAt, timerName } from './timer.js';
 import { voiceKey } from './voice.js';
+import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
@@ -34,7 +36,7 @@ async function loadData() {
     const index = libraryIndex(lib);
     // "about": the coach's short description of the class type (Grid, Hyrox…), kept with the workout so it also works offline
     const withAbout = (x) => ({ ...x, about: typeInfo(cls, x.category)?.description || '' });
-    data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout(x, index))), settings: st, library: lib, index, classes: cls, voice: voice && typeof voice.clips === 'object' && !Array.isArray(voice.clips) ? voice : { clips: {} } };
+    data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout({ ...x, kind: x.kind || (x.club || x.time ? 'class' : 'own') }, index))), settings: st, library: lib, index, classes: cls, voice: voice && typeof voice.clips === 'object' && !Array.isArray(voice.clips) ? voice : { clips: {} } };
     return true;
   } catch { return false; }
 }
@@ -85,6 +87,7 @@ export function niceDate(iso) {
   if (!iso) return '';
   return new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${iso}T00:00:00Z`));
 }
+const firstName = () => SITE.coach.split(' ')[0]; // "Breeze"
 const classLine = (w) => [niceDate(w.date), w.time, w.club].filter(Boolean).join(' · ');
 const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(`${q} exercise how to`)}`;
 const googleLink = (q, label) => h('a', { href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, label || `Search Google for “${q}”`);
@@ -95,25 +98,41 @@ function classNav(active) {
 }
 const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || b.id - a.id;
 
+// "🧰 No equipment" or "🧰 Dumbbells, a kettlebell"
+function kitLine(w) {
+  const list = kitOf(w);
+  if (noKit(list)) return '🧰 No equipment needed';
+  const items = list.filter((k) => k.item !== 'A mat' && k.item !== 'Water and a towel').map((k) => k.item.replace(/^an? /, ''));
+  return `🧰 ${items.join(', ')}`;
+}
+// What you need, and what to use if you don't have it
+function kitView(w) {
+  const list = kitOf(w);
+  return h('section', { class: 'kit' },
+    h('h2', {}, '🧰 What you need'),
+    noKit(list) ? h('p', { class: 'okline' }, 'No equipment needed: you can do this one anywhere.') : null,
+    h('ul', { class: 'kit-list' }, list.map((k) => h('li', {}, h('strong', {}, k.item), k.instead ? h('span', { class: 'sub' }, k.instead) : null))));
+}
 function card(w) {
   const cover = w.exercises.find((e) => e.image)?.image || w.photos?.[0]?.image;
   return h('a', { class: 'card', href: `#/w/${w.id}` },
     cover ? h('img', { src: cover, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
     h('div', { class: 'card-body' },
       h('h3', {}, w.title),
-      [w.time, w.club].some(Boolean) ? h('p', { class: 'class-line' }, [w.time, w.club && `📍 ${w.club}`].filter(Boolean).join(' · ')) : null, // the date is the group heading
+      w.kind === 'class' && w.club ? h('p', { class: 'class-line' }, `From a class · ${w.club}`) : null, // the date is the group heading
       h('p', { class: 'muted' }, [w.category, metaLine(w)].filter(Boolean).join(' · ')),
+      h('p', { class: 'card-kit' }, kitLine(w)),
       w.playlist?.length ? h('p', { class: 'card-music' }, '🎵 Playlist') : null));
 }
 
 function playlist(w) {
   if (!w.playlist?.length) return null;
   return h('section', { class: 'playlist' },
-    h('h2', {}, '🎵 Class playlist'),
-    h('p', { class: 'muted note' }, 'The music played in this class, on YouTube.'),
+    h('h2', {}, '🎵 Playlist'),
+    h('p', { class: 'muted note' }, 'Music for this workout, on YouTube.'),
     h('div', { class: 'music-list' }, w.playlist.map((p, i) => h('div', { class: 'music-item' }, h('a', { class: 'music-play', href: p.url, target: '_blank', rel: 'noopener noreferrer' },
       h('span', { class: 'music-dot', 'aria-hidden': 'true' }, '▶'),
-      h('span', {}, h('strong', {}, p.title || (w.playlist.length > 1 ? `Playlist ${i + 1}` : 'Class playlist')), h('span', { class: 'sub muted' }, 'Tap to play it on YouTube')))))));
+      h('span', {}, h('strong', {}, p.title || (w.playlist.length > 1 ? `Playlist ${i + 1}` : 'Playlist')), h('span', { class: 'sub muted' }, 'Tap to play it on YouTube')))))));
 }
 
 // Short cues for doing an exercise correctly
@@ -285,7 +304,7 @@ function supportCard() {
 }
 
 // ---------- views ----------
-// Workouts grouped by class date (newest day first); classes on the same day in time order.
+// Workouts grouped by date (newest day first); classes on the same day in time order.
 function groupedByDay(workouts, show1 = card) {
   const days = new Map();
   for (const w of [...workouts].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (a.time || '').localeCompare(b.time || '') || a.id - b.id)) {
@@ -294,7 +313,7 @@ function groupedByDay(workouts, show1 = card) {
     days.get(key).push(w);
   }
   return [...days].map(([day, list]) => h('section', { class: 'day-group' },
-    h('h2', { class: 'day-head' }, day ? niceDate(day) : 'No date', list.length > 1 ? h('span', { class: 'muted' }, ` · ${list.length} classes`) : null),
+    h('h2', { class: 'day-head' }, day ? niceDate(day) : 'No date', list.length > 1 ? h('span', { class: 'muted' }, ` · ${list.length} workouts`) : null),
     h('div', { class: 'grid' }, list.map(show1))));
 }
 
@@ -309,16 +328,18 @@ function listView() {
   markSeen(workouts.map((w) => w.id));
   drawNewBadge();
   let query = '';
-  let club = '';
+  let from = ''; // '', 'own' or 'class'
   let type = '';
+  let bare = false; // only workouts that need no equipment
   let shown = [];
   const box = h('div');
   const bar = h('div', { class: 'dl-bar', role: 'region', 'aria-label': 'Download workouts' });
   const status = h('p', { class: 'muted', role: 'status' });
-  const clubs = [...new Set(workouts.map((w) => w.club).filter(Boolean))].sort();
+  const kinds = new Set(workouts.map((w) => w.kind));
   const types = [...new Set(workouts.map((w) => w.category).filter(Boolean))].sort();
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Club' });
-  const typeChips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Class type' });
+  const anyBare = workouts.some((w) => noKit(kitOf(w))) && workouts.some((w) => !noKit(kitOf(w)));
+  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show' });
+  const typeChips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Workout type' });
   const chip = (value, on, label, pick) => h('button', { class: `chip${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => { pick(value); draw(); } }, label);
   const get = async (list, btn) => {
     if (btn) btn.disabled = true;
@@ -349,19 +370,21 @@ function listView() {
       h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Download ${w.title}`, onclick: (e) => get([w], e.currentTarget) }, '⬇ Download')));
   const draw = () => {
     const q = query.toLowerCase();
-    shown = workouts.filter((w) => (!club || w.club === club) && (!type || w.category === type) && (!q || [w.title, w.category, w.level, w.description, w.club, niceDate(w.date), ...w.exercises.map((e) => e.name)].join(' ').toLowerCase().includes(q)));
-    fill(box, shown.length ? groupedByDay(shown, pickCard) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds each class after it has been run.`));
-    fill(chips, ['', ...clubs].map((c) => chip(c, c === club, c || 'All clubs', (v) => { club = v; })));
-    fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c || 'All classes', (v) => { type = v; })));
+    shown = workouts.filter((w) => (!from || w.kind === from) && (!type || w.category === type) && (!bare || noKit(kitOf(w)))
+      && (!q || [w.title, w.category, w.level, w.description, w.club, niceDate(w.date), ...w.exercises.map((e) => e.name), ...kitOf(w).map((k) => k.item)].join(' ').toLowerCase().includes(q)));
+    fill(box, shown.length ? groupedByDay(shown, pickCard) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds new workouts regularly.`));
+    fill(chips, kinds.size > 1 ? [['', 'All workouts'], ['own', `${firstName()}’s workouts`], ['class', 'From classes']].map(([v, label]) => chip(v, v === from, label, (x) => { from = x; })) : null,
+      anyBare ? chip(true, bare, '🧰 No equipment', () => { bare = !bare; }) : null);
+    fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c || 'All types', (v) => { type = v; })));
     drawBar();
   };
   show(
     h('h1', {}, 'Workouts'),
     fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
-    h('p', { class: 'muted' }, `Every workout ${SITE.coach} has uploaded, newest first. Tap one to redo it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
+    h('p', { class: 'muted' }, `Every workout ${SITE.coach} has put up, newest first. They are for everyone: at home, outdoors or at any gym. Tap one to do it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
     h('div', { class: 'toolbar' },
-      h('input', { type: 'search', placeholder: 'Search by name, club, date or exercise', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
-      clubs.length > 1 ? chips : null,
+      h('input', { type: 'search', placeholder: 'Search by name, type, exercise or equipment', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
+      kinds.size > 1 || anyBare ? chips : null,
       types.length > 1 ? typeChips : null),
     box,
     workouts.length ? bar : null,
@@ -390,9 +413,11 @@ function detailView(id, openLog = false) {
     h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
     h('article', { class: 'detail' },
       h('h1', {}, w.title),
-      w.date || w.time ? h('p', { class: 'class-line' }, '📅 ', [niceDate(w.date), w.time].filter(Boolean).join(' · ')) : null,
-      w.club ? h('p', { class: 'class-line' }, '📍 ', w.club) : null,
+      w.kind === 'class'
+        ? h('p', { class: 'class-line' }, `From ${firstName()}’s class`, w.club ? ` at ${w.club}` : '', w.date ? `, ${niceDate(w.date)}` : '', w.time ? ` · ${w.time}` : '', '. ', h('a', { href: '#/week' }, 'See the classes'))
+        : h('p', { class: 'class-line' }, `By ${SITE.coach}`, w.date ? ` · ${niceDate(w.date)}` : ''),
       h('section', { class: 'glance' }, h('h2', {}, 'At a glance'), kv(plan.glance, 'glance-facts')),
+      kitView(w),
       timerPanel(w),
       workoutActions(w),
       w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
@@ -402,7 +427,7 @@ function detailView(id, openLog = false) {
       photoGallery(w),
       playlist(w),
       logPanel(w, openLog),
-      socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this class'), socialButtons()) : null,
+      socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this workout'), socialButtons()) : null,
       data ? comments(w) : null,
       reportLink(`w:${w.id}`, 'Something wrong in this workout? Report it')));
   if (openLog) document.getElementById('log')?.scrollIntoView();
@@ -431,27 +456,34 @@ function homeView() {
       // the Apex logo, exactly as supplied, merged into the red circle
       h('span', { class: 'hero-logo' }, h('img', { src: 'icons/apex-logo.jpg', alt: 'Apex by Breeze logo', width: 1000, height: 916 })),
       h('p', { class: 'kicker' }, 'Apex Training'),
-      h('h1', {}, h('span', { class: 'hero-first' }, 'Breeze’s classes.'), h('span', { class: 'hl' }, 'Any time. Free.')),
-      h('p', { class: 'hero-sub' }, 'Loved a class? Redo it with the timer, the music and how to do every move.'),
-      h('a', { class: 'btn hero-go', href: latest ? `#/w/${latest.id}` : '#/workouts' }, latest ? '▶  Start the latest class' : 'See the classes'),
+      h('h1', {}, h('span', { class: 'hero-first' }, `${firstName()}’s workouts.`), h('span', { class: 'hl' }, 'Any time. Free.')),
+      h('p', { class: 'hero-sub' }, 'For everyone: at home, outdoors or at any gym. Each workout has a timer, music, what you need and how to do every move.'),
+      h('a', { class: 'btn hero-go', href: latest ? `#/w/${latest.id}` : '#/workouts' }, latest ? '▶  Start the latest workout' : 'See the workouts'),
       strip.length ? h('div', { class: 'strip', 'aria-label': 'Some of the moves' }, strip.map((x) =>
         h('a', { class: 'strip-card', href: `#/e/${x.id}` }, h('img', { src: x.image, alt: x.name, loading: 'lazy' })))) : null),
     music?.url ? musicCard(music) : null,
-    (() => {
-      const c = nextClass();
-      return c ? h('a', { class: 'move next', href: '#/week' },
-        h('span', { class: 'next-time' }, h('span', { class: 'sub' }, c.when), h('strong', {}, c.time)),
-        h('span', {}, h('span', { class: 'kicker' }, 'Next class'), h('strong', {}, c.type),
-          h('span', { class: 'sub' }, `📅 ${c.dateText}`), h('span', { class: 'sub' }, `📍 ${[c.club, c.place].filter(Boolean).join(', ')}`))) : null;
-    })(),
     move ? h('a', { class: 'move', href: `#/e/${move.id}` },
       h('img', { src: move.image, alt: '' }),
       h('span', {}, h('span', { class: 'kicker' }, 'Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
     h('div', { class: 'home-steps' }, [
-      ['1', 'Pick a class', '#/workouts'],
+      ['1', 'Pick a workout', '#/workouts'],
       ['2', 'Press start', latest ? `#/w/${latest.id}` : '#/workouts'],
       ['3', 'Learn the moves', '#/exercises'],
-    ].map(([num, label, href]) => h('a', { class: 'home-step', href }, h('span', { class: 'num', 'aria-hidden': 'true' }, num), h('span', {}, label)))));
+    ].map(([num, label, href]) => h('a', { class: 'home-step', href }, h('span', { class: 'num', 'aria-hidden': 'true' }, num), h('span', {}, label)))),
+    inPerson());
+}
+
+// A small note at the bottom of home: the coach also runs classes in person. The app is for everyone, so this stays low-key.
+function inPerson() {
+  const c = nextClass();
+  const clubs = [...new Set((data.classes.weekly || []).map((x) => x.club).filter(Boolean))];
+  if (!c && !clubs.length) return null;
+  const where = clubs.length && clubs.every((x) => /^Virgin Active/i.test(x)) ? 'Virgin Active' : clubs.length === 1 ? clubs[0] : 'the gym';
+  return h('a', { class: 'move in-person', href: '#/week' },
+    h('span', { class: 'in-icon', 'aria-hidden': 'true' }, '📅'),
+    h('span', {}, h('span', { class: 'kicker' }, `Train with ${firstName()} in person`),
+      h('strong', {}, `${firstName()} also coaches classes at ${where}.`),
+      h('span', { class: 'sub' }, c ? `Next: ${c.type}, ${c.when} ${c.time}. Tap to see the classes.` : 'Tap to see the classes.')));
 }
 
 // ---------- music library: every class's playlist, newest first ----------
@@ -518,7 +550,8 @@ function weekView() {
   show(
     classNav('week'),
     h('h1', {}, 'Weekly classes'),
-    h('p', { class: 'muted' }, count ? `${SITE.coach}’s weekly timetable: ${count} classes this week. Tap one to see what it is.` : 'No classes on the timetable this week.'),
+    h('p', { class: 'muted' }, count ? `${SITE.coach} also coaches classes in person: ${count} this week. Tap one to see what it is.` : 'No classes on the timetable this week.'),
+    h('p', { class: 'muted note' }, 'Can’t make a class, or not a member of the gym? Every workout in this app is for everyone, free: ', h('a', { href: '#/workouts' }, 'see the workouts'), '.'),
     days.map((d) => {
       const list = classesOn(data.classes, d);
       const today = d === now.date;
@@ -548,7 +581,7 @@ function weekView() {
 function photoGallery(w) {
   if (!w.photos?.length) return null;
   return h('section', { class: 'gallery' },
-    h('h2', {}, '📷 From the class'),
+    h('h2', {}, w.kind === 'class' ? '📷 From the class' : '📷 Pictures'),
     w.photos.map((p, i) => h('figure', {},
       h('a', { href: p.image, target: '_blank', rel: 'noopener' }, h('img', { src: p.image, alt: p.caption || `Picture ${i + 1} from the class`, loading: 'lazy' })),
       p.caption ? h('figcaption', { class: 'muted' }, p.caption) : null)));

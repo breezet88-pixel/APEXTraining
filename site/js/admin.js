@@ -9,6 +9,7 @@ import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effec
 import { FORMATS, formatOf, quickBlock } from './formats.js';
 import { createGitHub, bytesToBase64, GitHubError, keyFix } from './github.js';
 import { draftWorkout } from './draft.js';
+import { autoKit } from './kit.js';
 
 const app = document.getElementById('app');
 const tabs = document.getElementById('admin-tabs');
@@ -348,7 +349,7 @@ function workoutsView(saved = '') {
   show(
     reportsBanner(),
     h('div', { class: 'list-item' }, h('h1', {}, 'Workout Library'), h('a', { class: 'btn', href: '#/workouts/new' }, '+ New workout')),
-    h('p', { class: 'muted' }, 'After a class, tap “+ Add workout” on it below.'),
+    h('p', { class: 'muted' }, 'Add your own workouts any time with “+ New workout”. After a class, you can also tap “+ Add workout” on it below.'),
     recent.length ? h('div', { class: 'panel' }, h('h2', {}, 'Your classes'),
       recent.map((c) => {
         const w = all.find((x) => sameClass(x, c));
@@ -360,16 +361,16 @@ function workoutsView(saved = '') {
       h('p', { class: 'muted note' }, 'From your ', h('a', { href: '#/classes' }, 'class schedule'), '.')) : null,
     status,
     list.length ? [...days].map(([day, ws]) => h('div', { class: 'panel' },
-      h('h2', {}, day ? niceDay(day) : 'No date', ws.length > 1 ? h('span', { class: 'muted' }, ` · ${ws.length} classes`) : null),
+      h('h2', {}, day ? niceDay(day) : 'No date', ws.length > 1 ? h('span', { class: 'muted' }, ` · ${ws.length} workouts`) : null),
       ws.map((w) => h('div', { class: 'list-item' },
         h('div', {}, h('strong', {}, w.title), ' ', h('span', { class: `tag${w.published ? '' : ' draft'}` }, w.published ? 'Published' : 'Hidden'),
-          h('div', { class: 'muted' }, [w.time, w.category, w.club, `${w.exercises.length} exercises`, w.timer?.type ? '⏱ timer' : ''].filter(Boolean).join(' · '))),
+          h('div', { class: 'muted' }, [(w.kind || (w.club || w.time ? 'class' : 'own')) === 'own' ? 'My own workout' : 'From a class', w.time, w.category, w.club, `${w.exercises.length} exercises`, w.timer?.type ? '⏱ timer' : ''].filter(Boolean).join(' · '))),
         h('div', { class: 'toolrow' },
           h('a', { class: 'btn ghost small', href: `#/workouts/${w.id}` }, 'Edit'),
           confirmButton('Delete', `Delete “${w.title}”?`, async () => {
             if (await trySave(status, `delete workout ${w.title}`, (d) => { d.workouts.workouts = d.workouts.workouts.filter((x) => x.id !== w.id); })) workoutsView(lastSaved);
           }))))))
-      : h('p', { class: 'panel muted' }, 'No workouts yet. Tap “New workout” to add your first class.'));
+      : h('p', { class: 'panel muted' }, 'No workouts yet. Tap “New workout” to add your first one.'));
 }
 
 // A delete button that asks "Are you sure?" inside the page (no pop-ups).
@@ -388,14 +389,16 @@ function editView(id, restored = null) {
   if (id && !existing) { show(h('p', { class: 'pad' }, 'Workout not found.'), h('a', { href: '#/workouts' }, '← All workouts')); return; }
   const now = nowIn(SITE.timezone);
   const today = now.date;
-  // a new workout starts from your class schedule: the class you picked, or the latest class without a workout yet
-  const pre = existing ? null : presetClass || suggestClass(state.classes, state.workouts.workouts, now);
+  // a new workout is your own (for anyone, anywhere) unless you tapped "+ Add workout" on one of your classes
+  const pre = existing ? null : presetClass;
   presetClass = null;
   const fresh = existing ? clone(existing) : {
-    id: 0, title: pre ? autoTitle(pre) : '', description: '', category: pre?.type || '', level: '', duration_min: '',
+    id: 0, kind: pre ? 'class' : 'own', title: pre ? autoTitle(pre) : '', description: '', category: pre?.type || '', level: '', duration_min: '',
     date: pre?.date || today, time: pre?.time || '', club: pre?.club || '', playlist: [], published: true, exercises: [], timer: { type: '' } };
   const wk = restored ? clone(restored) : fresh;
   for (const x of [fresh, wk]) {
+    x.kind = x.kind || (x.club || x.time ? 'class' : 'own');
+    x.kit = x.kit || [];
     x.playlist = x.playlist || [];
     x.timer = x.timer || { type: '' };
     x.photos = x.photos || [];
@@ -457,7 +460,7 @@ function editView(id, restored = null) {
   const bind = (obj, key, el) => { el.addEventListener('input', () => { obj[key] = el.value; }); return el; };
   const text = (obj, key, attrs = {}) => bind(obj, key, h('input', { type: 'text', value: obj[key] ?? '', ...attrs }));
   const clubList = () => [h('datalist', { id: 'club-list' }, clubs.map((c) => h('option', { value: c }))),
-    h('datalist', { id: 'type-list' }, types.map((c) => h('option', { value: c })))];
+    h('datalist', { id: 'type-list' }, [...new Set([...types, 'Full body', 'Upper body', 'Lower body', 'Core', 'HIIT', 'Strength', 'Cardio', 'Mobility'])].map((c) => h('option', { value: c })))];
   const exNames = () => { const lib = libraryIndex(state.library); return wk.exercises.map((e) => (e.library_id ? lib.get(e.library_id)?.name : e.name) || 'Exercise'); };
 
   // ---- 0. which class: pre-filled from the class schedule ----
@@ -469,9 +472,31 @@ function editView(id, restored = null) {
     drawClasses();
     drawBody();
   }
+  function setKind(kind) {
+    if (kind === wk.kind) return;
+    wk.kind = kind;
+    if (kind === 'own') {
+      if (wk.title === autoTitle(wk)) wk.title = '';
+      Object.assign(wk, { time: '', club: '' });
+    } else {
+      const c = suggestClass(state.classes, state.workouts.workouts, now, wk.id); // the latest class without a workout yet
+      if (c) { pickClass(c); return; }
+    }
+    drawClasses();
+    drawBody();
+  }
   function drawClasses() {
     const list = classesOn(state.classes, wk.date);
-    fill(classBox, h('div', { class: 'panel' },
+    const kindPick = h('div', { class: 'panel' },
+      h('h2', {}, 'What are you adding?'),
+      h('div', { class: 'chips', role: 'group', 'aria-label': 'What are you adding?' },
+        [['own', '🏋️ My own workout'], ['class', '📅 A workout from one of my classes']].map(([k, label]) =>
+          h('button', { type: 'button', class: `chip${wk.kind === k ? ' on' : ''}`, 'aria-pressed': wk.kind === k ? 'true' : 'false', onclick: () => setKind(k) }, label))),
+      h('p', { class: 'muted note' }, wk.kind === 'own'
+        ? 'Your own workout: for anyone, at home, outdoors or at any gym. It is not tied to a class.'
+        : 'Members see it as “From Breeze’s class” with the club, and a link to your classes.'));
+    if (wk.kind !== 'class') { fill(classBox, kindPick); return; }
+    fill(classBox, kindPick, h('div', { class: 'panel' },
       h('h2', {}, '📅 Which class?'),
       pre && !existing ? h('p', { class: 'muted' }, `Pre-filled from your class schedule: ${niceDay(pre.date)}, ${pre.time} ${pre.type} at ${pre.club}. Wrong class? Pick another.`) : null,
       h('div', { class: 'row' }, field('Class date', h('input', { type: 'date', value: wk.date || '', onchange: (e) => { wk.date = e.target.value; drawClasses(); drawBody(); } }))),
@@ -529,8 +554,31 @@ function editView(id, restored = null) {
       upStatus));
     refresh();
   }
+  // ---- what members need, and what to use instead: automatic from the exercises, or your own list ----
+  const kitBox = h('div');
+  function drawKit() {
+    const auto = autoKit(resolveWorkout(wk, libraryIndex(state.library)).exercises);
+    const own = wk.kit.length > 0;
+    const row = (k, i) => h('div', { class: 'kit-row' },
+      field('What they need', bind(k, 'item', h('input', { type: 'text', value: k.item, maxlength: 60, placeholder: 'e.g. Dumbbells' }))),
+      field('If they don’t have it', bind(k, 'instead', h('input', { type: 'text', value: k.instead, maxlength: 200, placeholder: 'e.g. No dumbbells? Use two filled water bottles.' }))),
+      h('div', {}, h('button', { class: 'btn danger small', type: 'button', onclick: () => { wk.kit.splice(i, 1); if (!wk.kit.length) wk.kit.push({ item: '', instead: '' }); drawKit(); } }, 'Remove')));
+    fill(kitBox, h('div', { class: 'panel' },
+      h('h2', {}, '🧰 What members need'),
+      own ? [
+        h('p', { class: 'muted' }, 'Your own list. Members see each item with what to use if they don’t have it.'),
+        wk.kit.map(row),
+        h('div', { class: 'toolrow' },
+          wk.kit.length < 15 ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { wk.kit.push({ item: '', instead: '' }); drawKit(); } }, '+ Add an item') : null,
+          h('button', { class: 'btn ghost small', type: 'button', onclick: () => { wk.kit = []; drawKit(); } }, '↺ Use the automatic list'))]
+        : [
+          h('p', { class: 'muted' }, 'Worked out from the exercises. Members see this, with what to use if they don’t have it:'),
+          h('ul', { class: 'kit-list' }, auto.map((k) => h('li', {}, h('strong', {}, k.item), k.instead ? h('span', { class: 'sub' }, k.instead) : null))),
+          h('button', { class: 'btn ghost small', type: 'button', onclick: () => { wk.kit = auto.map((k) => ({ ...k })); drawKit(); } }, '✏️ Change this list')]));
+  }
   const drawExercises = () => {
     fill(exBox, wk.exercises.map((ex, i) => exerciseCard(ex, i)));
+    if (app.contains(kitBox) && !wk.kit.length) drawKit();
     if (wk.timer?.type === 'blocks') drawTimer(); // the blocks list the exercises by number
   };
   // exercises moved or removed: the timer blocks keep pointing at the same exercises
@@ -663,7 +711,7 @@ function editView(id, restored = null) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const talkStatus = h('p', { role: 'status', class: 'muted' });
   const talk = h('textarea', { rows: 6, 'aria-label': 'Describe the class',
-    placeholder: 'e.g. “Today at Virgin Active Sandton, 6am class. 4 rounds, 40 seconds on 20 off: kettlebell swings, goblet squats, mountain climbers. Then 3 sets of 10 push-ups, rest 60 seconds.”' });
+    placeholder: 'e.g. “4 rounds, 40 seconds on 20 off: kettlebell swings, goblet squats, mountain climbers. Then 3 sets of 10 push-ups, rest 60 seconds.” For a class, say when and where: “Today at 6am, Virgin Active Sandton…”' });
   let rec = null;
   let listening = false;
   const micBtn = SR ? h('button', { class: 'btn mic', type: 'button' }, '🎤 Start talking') : null;
@@ -713,18 +761,20 @@ function editView(id, restored = null) {
     const tm = effective(wk.timer);
     const timed = tm && ['intervals', 'tabata', 'emom'].includes(tm.type) && tm.work;
     if (timed && tm.type !== 'emom') for (const e of wk.exercises) if (!e.reps && !e.sets) { e.reps = `${tm.work} sec`; e.sets = String(tm.rounds); }
+    // a time or a club means a class you ran; otherwise it stays your own workout
+    if (draft.time || draft.club) wk.kind = 'class';
     // fill the gaps from the class schedule, e.g. "Grid this morning" -> 06:30 at Virgin Active Rosebank
     const said = { time: draft.time, club: draft.club, type: types.includes(draft.category) ? draft.category : '' };
-    const fits = classesOn(state.classes, wk.date).filter((c) => (!said.time || c.time === said.time) && (!said.club || c.club === said.club) && (!said.type || c.type === said.type));
+    const fits = wk.kind === 'class' ? classesOn(state.classes, wk.date).filter((c) => (!said.time || c.time === said.time) && (!said.club || c.club === said.club) && (!said.type || c.type === said.type)) : [];
     if (fits.length === 1) Object.assign(wk, { time: fits[0].time, club: fits[0].club, category: fits[0].type });
-    else if (dateChanged || (!fits.length && (said.time || said.club || said.type))) {
+    else if (wk.kind === 'class' && (dateChanged || (!fits.length && (said.time || said.club || said.type)))) {
       // what was pre-filled no longer fits what you said: ask instead of guessing
       if (!said.time) wk.time = '';
       if (!said.club) wk.club = '';
       if (!said.type && types.includes(wk.category)) wk.category = '';
     }
     if (!spokenTitle) wk.title = (!wk.title || wk.title === auto) && wk.category && wk.time ? autoTitle(wk) : wk.title || draft.title;
-    const questions = asked.filter((q) => !(['date', 'time', 'club'].includes(q.key) && wk[q.key]) && !(q.key === 'title' && wk.title !== draft.title)
+    const questions = asked.filter((q) => !(['date', 'time', 'club'].includes(q.key) && (wk[q.key] || (wk.kind === 'own' && q.key !== 'date'))) && !(q.key === 'title' && wk.title !== draft.title)
       && !(q.key === 'reps' && timed));
     drawClasses();
     drawTimer();
@@ -770,7 +820,11 @@ function editView(id, restored = null) {
         if (q.key === 'date') return row(q, h('input', { type: 'date', value: wk.date, onchange: (e) => { wk.date = e.target.value; drawBody(); } }));
         if (q.key === 'time') return row(q, h('input', { type: 'time', value: wk.time, onchange: (e) => { wk.time = e.target.value; drawBody(); } }));
         if (q.key === 'club') return row(q, h('input', { type: 'text', value: wk.club, list: 'club-list', placeholder: 'e.g. Virgin Active Sandton', onchange: (e) => { wk.club = e.target.value; drawBody(); } }));
-        if (q.key === 'title') return row(q, h('input', { type: 'text', value: wk.title, onchange: (e) => { wk.title = e.target.value; drawBody(); } }));
+        if (q.key === 'title') return row(q, h('input', { type: 'text', value: wk.title, maxlength: 120, oninput: (e) => { // no redraw: a tap on the next button still counts
+          wk.title = e.target.value;
+          const own = bodyBox.querySelector('[data-k="title"]');
+          if (own) own.value = wk.title;
+        } }));
         if (q.key === 'reps' && ex) return row({ text: `Exercise ${q.index + 1} (${exName}): how many reps, or how long?` },
           h('input', { type: 'text', value: ex.reps, placeholder: '10, 40 sec, 8 each side…', onchange: (e) => { ex.reps = e.target.value; drawBody(); } }));
         if (q.key === 'match' && ex) {
@@ -951,8 +1005,8 @@ function editView(id, restored = null) {
         h('div', {}, h('button', { class: 'btn danger small', type: 'button', onclick: () => { wk.playlist.splice(i, 1); draw(); } }, 'Remove')))),
       wk.playlist.length < 10 ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { wk.playlist.push({ url: '', title: '' }); draw(); } }, '+ Add a YouTube link') : null);
     draw();
-    return h('div', { class: 'panel' }, h('h2', {}, '🎵 Class playlist'),
-      h('p', { class: 'muted' }, 'Paste the YouTube link (playlist or video) of the music you played, so members can train to it too.'), box);
+    return h('div', { class: 'panel' }, h('h2', {}, '🎵 Playlist'),
+      h('p', { class: 'muted' }, 'Paste the YouTube link (playlist or video) of the music for this workout, so members can train to it too.'), box);
   }
 
   function drawBody() {
@@ -960,15 +1014,18 @@ function editView(id, restored = null) {
     drawExercises();
     fill(bodyBox,
       h('div', { class: 'panel' },
-        h('h2', {}, 'The class'),
-        h('div', { class: 'row' },
-          field('Workout name', text(wk, 'title', { required: true, maxlength: 120 })),
+        h('h2', {}, wk.kind === 'class' ? 'The class' : 'The workout'),
+        wk.kind === 'class' ? h('div', { class: 'row' },
+          field('Workout name', text(wk, 'title', { 'data-k': 'title', required: true, maxlength: 120 })),
           field('Date of the class', bind(wk, 'date', h('input', { type: 'date', value: wk.date || '', onchange: () => drawClasses() }))),
           field('Start time', bind(wk, 'time', h('input', { type: 'time', value: wk.time || '' }))),
-          field('Club', text(wk, 'club', { list: 'club-list', maxlength: 80, placeholder: 'e.g. Virgin Active Sandton' }))),
+          field('Club', text(wk, 'club', { list: 'club-list', maxlength: 80, placeholder: 'e.g. Virgin Active Sandton' })))
+          : h('div', { class: 'row' },
+            field('Workout name', text(wk, 'title', { 'data-k': 'title', required: true, maxlength: 120, placeholder: 'e.g. 20-minute full body, no equipment' })),
+            field('Date (newest shows first)', bind(wk, 'date', h('input', { type: 'date', value: wk.date || '' })))),
         clubList(),
         h('div', { class: 'row' },
-          field('Class type', text(wk, 'category', { list: 'type-list', placeholder: types.slice(0, 3).join(', ') || 'Grid, Hyrox, HIIT…', maxlength: 40 })),
+          field(wk.kind === 'class' ? 'Class type' : 'Workout type', text(wk, 'category', { list: 'type-list', placeholder: wk.kind === 'class' ? types.slice(0, 3).join(', ') || 'Grid, Hyrox, HIIT…' : 'Full body, HIIT, Strength…', maxlength: 40 })),
           field('Level', text(wk, 'level', { placeholder: 'Beginner', maxlength: 40 })),
           field('Duration (minutes)', text(wk, 'duration_min', { inputmode: 'numeric', placeholder: '45' }))),
         typeInfo(state.classes, wk.category)?.description ? h('p', { class: 'muted note' }, `Members also see your description of ${wk.category}: “${typeInfo(state.classes, wk.category).description}”`) : null,
@@ -981,7 +1038,9 @@ function editView(id, restored = null) {
         libraryAdder(),
         h('div', { class: 'toolrow' },
           h('button', { class: 'btn ghost', type: 'button', onclick: () => { wk.exercises.push({ name: '', muscles: '', equipment: '', sets: '', reps: '', rest_sec: '', cues: '', image: '' }); drawExercises(); } }, '+ Exercise not in the library'))),
+      kitBox,
       playlistEditor());
+    drawKit();
   }
 
   const saveBtn = h('button', { class: 'btn', type: 'button', onclick: async () => {
@@ -992,6 +1051,8 @@ function editView(id, restored = null) {
       const list = d.workouts.workouts;
       const { attempt, ...rest } = wk;
       const item = { ...rest, updated_at: stamp, playlist: wk.playlist.filter((p) => p.url.trim()),
+        ...(wk.kind === 'own' ? { time: '', club: '' } : {}),
+        kit: wk.kit.filter((k) => k.item.trim()).map((k) => ({ item: k.item.trim(), instead: k.instead.trim() })),
         exercises: wk.exercises.map((e) => ({ ...e, rest_sec: e.rest_sec === '' ? null : e.rest_sec })) };
       if (!isNew) { d.workouts.workouts = list.map((x) => (x.id === wk.id ? item : x)); return; }
       wk.attempt = { id: addOnce(list, item, attempt?.id, (x) => x.updated_at === attempt.stamp), stamp }; // kept with the unsaved draft too

@@ -1,7 +1,7 @@
 {
   "name": "Apex Training",
   "short_name": "Apex Training",
-  "description": "Breeze Kobola's classes, any time, free: the class timer, the music, and how to do every move.",
+  "description": "Breeze Kobola's workouts, any time, free, for everyone: the timer, the music, what you need and how to do every move.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -133,6 +133,13 @@ export function cleanPhotos(list) {
   });
 }
 
+// What members need for the workout and what to use instead. Empty: worked out from the exercises (kit.js).
+export function cleanKit(list) {
+  if (list === undefined || list === null || list === '') return [];
+  if (!Array.isArray(list) || list.length > 15) fail('“What you need” can have up to 15 items.');
+  return list.map((k, i) => ({ item: text(k?.item, 60, `What you need, item ${i + 1}`, true), instead: text(k?.instead, 200, `What you need, item ${i + 1}: instead`) }));
+}
+
 export function cleanWorkout(w, label = 'Workout') {
   if (!w || typeof w !== 'object') fail(`${label} is not valid.`);
   const date = text(w.date, 10, 'Date');
@@ -150,6 +157,9 @@ export function cleanWorkout(w, label = 'Workout') {
     date,
     time,
     club: text(w.club, 80, 'Club'),
+    // 'own': the coach's own workout, for anyone, anywhere; 'class': from a class the coach ran (date, time and club)
+    kind: w.kind === 'own' || w.kind === 'class' ? w.kind : w.club || w.time ? 'class' : 'own',
+    kit: cleanKit(w.kit),
     playlist: cleanPlaylist(w.playlist),
     timer: ((t) => { // a block can only name exercises the workout has
       for (const b of t.blocks || []) if (b.exercises) b.exercises = b.exercises.filter((k) => k <= exercises.length);

@@ -10,6 +10,7 @@
       "date": "2026-12-08",
       "time": "06:00",
       "club": "Virgin Active Melrose Arch",
+      "kind": "class",
       "playlist": [],
       "timer": {
         "type": "blocks",
@@ -90,6 +91,7 @@
       "date": "2026-12-09",
       "time": "17:30",
       "club": "Virgin Active Melrose Arch",
+      "kind": "class",
       "playlist": [],
       "timer": {
         "type": "blocks",
@@ -213,6 +215,7 @@
       "date": "2026-12-09",
       "time": "18:30",
       "club": "Virgin Active Melrose Arch",
+      "kind": "class",
       "playlist": [],
       "timer": {
         "type": "blocks",

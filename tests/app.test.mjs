@@ -12,6 +12,7 @@ import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spo
 import { voiceKey, neededPhrases, tidyClip, encodeWav } from '../site/js/voice.js';
 import { FORMATS, quickBlock } from '../site/js/formats.js';
 import { workoutPlan } from '../site/js/plan.js';
+import { autoKit, kitOf, noKit } from '../site/js/kit.js';
 import { checkData } from '../tools/check-data.mjs';
 import { fakeGitHub } from './fake-github.mjs';
 import { SITE } from '../site/js/config.js';
@@ -605,4 +606,29 @@ test('my voice: recordings are tidied (silence cut, volume levelled) and saved a
   assert.deepEqual(cleanVoice({ clips: { 'get ready': 'voice/0123456789abcdef0123456789abcdef.wav' } }).clips, { 'get ready': 'voice/0123456789abcdef0123456789abcdef.wav' });
   assert.throws(() => cleanVoice({ clips: { 'get ready': '../secret.wav' } }), /not a valid sound file/);
   assert.throws(() => cleanVoice({ clips: { '<b>': 'voice/0123456789abcdef0123456789abcdef.wav' } }), /not valid/);
+});
+
+test('what you need: worked out from the exercises, each with what to use instead; the coach can write their own', () => {
+  const kit = autoKit([{ name: 'Goblet squat', equipment: 'Dumbbell' }, { name: 'Kettlebell swing', equipment: 'Kettlebell' }, { name: 'Air squat', equipment: 'Mat and bodyweight' }, { name: 'Box step-up', equipment: '' }]);
+  assert.deepEqual(kit.map((k) => k.item), ['Dumbbells', 'A kettlebell', 'A bench or step', 'A mat', 'Water and a towel']);
+  assert.match(kit[0].instead, /water bottles/);
+  assert.ok(kit.slice(0, 4).every((k) => k.instead), 'every piece of kit has something to use instead');
+  assert.ok(noKit(autoKit([{ name: 'Burpee', equipment: 'Mat and bodyweight' }, { name: 'Push-up', equipment: '' }])), 'body weight only: no equipment');
+  assert.ok(!noKit(kit));
+  const own = [{ item: 'A resistance band', instead: 'Use a towel.' }];
+  assert.deepEqual(kitOf({ kit: own, exercises: [{ name: 'Row', equipment: 'Dumbbell' }] }), own);
+  assert.deepEqual(kitOf({ kit: [], exercises: [] }), [{ item: 'Water and a towel', instead: '' }]);
+  // every library equipment group is covered
+  const library = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'exercises.json'), 'utf8'));
+  for (const eq of [...new Set(library.exercises.map((x) => x.equipment))]) assert.ok(autoKit([{ name: 'x', equipment: eq }]).length > 1, eq);
+});
+
+test('own workouts are not tied to a class; older workouts with a club count as class workouts', () => {
+  const base = { id: 1, title: 'Full body', exercises: [] };
+  assert.equal(cleanWorkouts({ workouts: [base] }).workouts[0].kind, 'own');
+  assert.equal(cleanWorkouts({ workouts: [{ ...base, club: 'Virgin Active Sandton', time: '06:00' }] }).workouts[0].kind, 'class');
+  const w = cleanWorkouts({ workouts: [{ ...base, kind: 'own', kit: [{ item: ' Dumbbells ', instead: 'Water bottles' }] }] }).workouts[0];
+  assert.deepEqual(w.kit, [{ item: 'Dumbbells', instead: 'Water bottles' }]);
+  assert.throws(() => cleanWorkouts({ workouts: [{ ...base, kit: [{ item: '', instead: 'x' }] }] }), /required/);
+  assert.throws(() => cleanWorkouts({ workouts: [{ ...base, kit: Array(16).fill({ item: 'a' }) }] }), /up to 15/);
 });
