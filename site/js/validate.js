@@ -1,6 +1,7 @@
 // The rules every data file must follow. Used by the coach page before saving, and by the automatic
 // check that runs on every change in the repository (tools/check-data.mjs), so a broken file never goes live.
 export const IMAGE_PATH = /^images\/[a-f0-9]{32}\.(png|jpg|webp|gif)$/;
+export const VOICE_PATH = /^voice\/[a-f0-9]{32}\.wav$/;
 export const DEFAULT_AMOUNTS = [20, 50, 100, 200];
 
 export class DataError extends Error {}
@@ -365,3 +366,18 @@ export const usedImages = (workouts, library) => new Set([
   ...workouts.workouts.flatMap((w) => [...w.exercises.map((e) => e.image), w.timer?.image, ...(w.photos || []).map((p) => p.image)]),
   ...library.exercises.map((x) => x.image),
 ].filter(Boolean));
+
+// The coach's voice recordings (voice.js): { version: 1, clips: { "round 2 of 4": "voice/<32 hex>.wav" } }
+export function cleanVoice(v) {
+  if (v === undefined || v === null || v === '') return { version: 1, clips: {} };
+  if (typeof v !== 'object' || Array.isArray(v) || typeof (v.clips ?? {}) !== 'object' || Array.isArray(v.clips)) fail('The voice recordings list is not valid.');
+  const entries = Object.entries(v.clips || {});
+  if (entries.length > 3000) fail('Too many voice recordings (up to 3000).');
+  const clips = {};
+  for (const [k, p] of entries) {
+    if (!/^[a-z0-9 ]{1,80}$/.test(k)) fail(`Voice recording “${String(k).slice(0, 40)}” has a name that is not valid.`);
+    if (typeof p !== 'string' || !VOICE_PATH.test(p)) fail(`Voice recording “${k}” is not a valid sound file.`);
+    clips[k] = p;
+  }
+  return { version: 1, clips };
+}

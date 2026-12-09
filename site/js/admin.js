@@ -1,8 +1,9 @@
 // Apex Training coach page. The only place anything is added, changed or removed.
 // Each save is a commit to the GitHub repository (see github.js); GitHub Pages republishes the site.
 import { SITE } from './config.js';
-import { h, fill, todayIn, nowIn, libraryIndex, searchLibrary, closeMatches, googleUrl } from './common.js';
-import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, addOnce, IMAGE_PATH, DataError } from './validate.js';
+import { h, fill, todayIn, nowIn, libraryIndex, resolveWorkout, searchLibrary, closeMatches, googleUrl } from './common.js';
+import { neededPhrases, voiceKey, tidyClip, encodeWav, VOICE_RATE } from './voice.js';
+import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, cleanVoice, checkLinks, usedImages, addOnce, IMAGE_PATH, VOICE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
 import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds, BLOCK_REST_SEC, ladderLabel } from './timer.js';
 import { FORMATS, formatOf, quickBlock } from './formats.js';
@@ -232,6 +233,7 @@ async function loadAll() {
     library,
     classes: cleanClasses(await read('classes.json', {})),
     settings: cleanSettings(await read('settings.json', {})),
+    voice: cleanVoice(await read('voice.json', null)),
   });
 }
 
@@ -1300,8 +1302,8 @@ function route() {
   if (!state.gh) return;
   tabs.hidden = false;
   const path = (location.hash || '#/workouts').slice(1);
-  const tab = ['library', 'classes', 'music', 'comments', 'social', 'donations', 'members', 'more'].find((t) => path.startsWith(`/${t}`)) || 'workouts';
-  const navTab = ['comments', 'social', 'donations', 'members'].includes(tab) ? 'more' : tab; // these live under More
+  const tab = ['library', 'classes', 'music', 'comments', 'social', 'donations', 'members', 'voice', 'more'].find((t) => path.startsWith(`/${t}`)) || 'workouts';
+  const navTab = ['comments', 'social', 'donations', 'members', 'voice'].includes(tab) ? 'more' : tab; // these live under More
   tabs.querySelectorAll('[data-tab]').forEach((a) => {
     a.classList.toggle('on', a.dataset.tab === navTab);
     if (a.dataset.tab === navTab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -1319,6 +1321,7 @@ function route() {
   else if (tab === 'comments') commentsView();
   else if (tab === 'donations') donationsView();
   else if (tab === 'members') membersView();
+  else if (tab === 'voice') voiceView();
   else workoutsView();
 }
 
@@ -1456,6 +1459,7 @@ function moreView() {
     h('h1', {}, 'More'),
     h('div', { class: 'more-list' },
       item('#/members', '📣', 'Members: problem reports & visitors', newReports() ? `${newReports()} new problem report${newReports() === 1 ? '' : 's'}` : 'What members report, and how many visit', newReports() ? { class: 'more-item flagged' } : {}),
+      item('#/voice', '🎙', 'My voice', 'Record the timer’s voice prompts in your own voice'),
       item('#/social', '💬', 'Comments: Facebook & Instagram', 'Where members tap to comment'),
       item('#/donations', '♥', 'Donations', 'Your payment link for optional donations'),
       item('./', '📱', 'Open the members’ app', 'See Apex Training as your members do'),
@@ -1463,12 +1467,189 @@ function moreView() {
         h('span', { class: 'more-icon', 'aria-hidden': 'true' }, '🚪'), h('span', {}, h('strong', {}, 'Sign out'), h('span', { class: 'sub muted' }, 'Removes your key from this phone')))));
 }
 
+// ---------- my voice: the coach records each phrase the timer says; members hear it instead of the phone ----------
+// The page lists every phrase the timer needs for the saved workouts (voice.js), and walks through them one at a
+// time: "Say: Round 2 of 4" → record → listen → keep. Kept recordings are tidied (silence cut, volume levelled),
+// turned into small WAV files every phone can play, and saved to GitHub together.
+const voiceNew = new Map();   // key -> { text, b64, buf } recorded on this page, not saved yet
+const voiceGone = new Set();  // keys to remove on the next save
+const voiceUnsaved = () => voiceNew.size + voiceGone.size > 0;
+window.addEventListener('beforeunload', (e) => { if (voiceUnsaved()) { e.preventDefault(); e.returnValue = ''; } });
+
+function voiceView() {
+  const status = h('p', { role: 'status', class: 'muted' });
+  const index = libraryIndex(state.library);
+  const phrases = neededPhrases(state.workouts.workouts.filter((w) => w.timer?.type).map((w) => resolveWorkout(w, index)));
+  const saved = () => state.voice.clips;
+  const has = (k) => voiceNew.has(k) || (saved()[k] && !voiceGone.has(k));
+  let ctx = null;
+  let stream = null;
+  let rec = null;
+  let current = null; // the phrase being recorded
+  let take = null;    // { b64, buf } just recorded, not kept yet
+  stopEditor = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; ctx?.close?.().catch(() => {}); ctx = null; };
+
+  const audio = () => { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); return ctx; };
+  // plays a phrase's recording; '__take' is the one just recorded and not kept yet
+  const play = async (k) => {
+    const c = audio();
+    let buf = k === '__take' ? take?.buf : voiceNew.get(k)?.buf;
+    if (!buf && saved()[k]) { const r = await fetch(saved()[k]); if (r.ok) buf = await c.decodeAudioData(await r.arrayBuffer()); }
+    if (!buf) return;
+    const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start();
+  };
+
+  // ---- the guided card ----
+  const card = h('section', { class: 'voice-card', 'aria-live': 'polite' });
+  const missing = () => phrases.filter((p) => !has(p.key));
+  const pick = (p) => { current = p; take = null; drawCard(); };
+  const nextMissing = () => { const m = missing(); current = m.find((p) => p.key !== current?.key) || m[0] || null; take = null; drawCard(); };
+
+  async function startRecording(btn) {
+    try {
+      audio();
+      stream = stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    } catch {
+      say(status, 'The microphone is blocked. Allow it for this site in your browser settings, then try again.', true);
+      return;
+    }
+    const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find((t) => window.MediaRecorder?.isTypeSupported?.(t));
+    try { rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch { say(status, 'This browser cannot record. Use Chrome on Android or Safari on iPhone.', true); return; }
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = async () => {
+      clearTimeout(limit);
+      say(status, 'Tidying the recording…');
+      try {
+        const raw = await audio().decodeAudioData(await new Blob(chunks, { type: rec.mimeType || type }).arrayBuffer());
+        // one channel at 22 kHz: plenty for a voice, and small
+        const off = new OfflineAudioContext(1, Math.ceil(raw.duration * VOICE_RATE), VOICE_RATE);
+        const src = off.createBufferSource(); src.buffer = raw; src.connect(off.destination); src.start();
+        const mono = (await off.startRendering()).getChannelData(0);
+        const clip = tidyClip(mono, VOICE_RATE);
+        if (!clip) { say(status, 'I didn’t catch that. Hold the phone closer and try again.', true); drawCard(); return; }
+        const buf = audio().createBuffer(1, clip.length, VOICE_RATE); buf.copyToChannel(clip, 0);
+        take = { b64: bytesToBase64(encodeWav(clip, VOICE_RATE)), buf };
+        say(status, `Recorded (${(clip.length / VOICE_RATE).toFixed(1)} sec). Listen, then keep it or try again.`);
+        drawCard();
+        play('__take');
+      } catch { say(status, 'Could not use that recording. Try again.', true); drawCard(); }
+    };
+    rec.start();
+    const limit = setTimeout(() => { if (rec?.state === 'recording') rec.stop(); }, 8000);
+    btn.textContent = '⏹ Stop'; btn.classList.add('live');
+    say(status, `Recording… say “${current.text}”, then tap Stop.`);
+  }
+
+  function drawCard() {
+    const total = phrases.length;
+    const done = phrases.filter((p) => has(p.key)).length;
+    progressLine.textContent = `${done} of ${total} phrases recorded${voiceNew.size ? ` · ${voiceNew.size} not saved yet` : ''}`;
+    saveBtn.textContent = `💾 Save my voice${voiceUnsaved() ? ` (${voiceNew.size + voiceGone.size} change${voiceNew.size + voiceGone.size === 1 ? '' : 's'})` : ''}`;
+    saveBtn.disabled = !voiceUnsaved();
+    drawList();
+    if (!current) {
+      fill(card, h('p', { class: 'voice-say' }, done === total ? '✓ Every phrase is recorded.' : 'Pick a phrase below to record it.'),
+        voiceUnsaved() ? h('p', {}, 'Tap “Save my voice” so members hear it.') : null);
+      return;
+    }
+    const recBtn = h('button', { class: 'btn voice-rec', type: 'button', onclick: (e) => {
+      if (rec?.state === 'recording') { rec.stop(); e.target.textContent = 'Working…'; e.target.disabled = true; } else startRecording(e.target);
+    } }, take ? '🎙 Record again' : has(current.key) ? '🎙 Record it again' : '🎙 Record');
+    fill(card,
+      h('p', { class: 'voice-label' }, 'Say:'),
+      h('p', { class: 'voice-say' }, `“${current.text}”`),
+      current.workouts.length ? h('p', { class: 'muted note' }, `Used in: ${current.workouts.slice(0, 3).join(' · ')}${current.workouts.length > 3 ? ` and ${current.workouts.length - 3} more` : ''}`) : null,
+      h('div', { class: 'toolrow' }, recBtn,
+        take ? h('button', { class: 'btn ghost', type: 'button', onclick: () => play('__take') }, '▶ Listen') : null,
+        take ? h('button', { class: 'btn', type: 'button', onclick: () => {
+          voiceNew.set(current.key, { text: current.text, ...take });
+          voiceGone.delete(current.key);
+          say(status, `Kept “${current.text}”.`);
+          nextMissing();
+        } }, '✓ Keep, next') : null,
+        !take ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { const m = phrases; const k = m.findIndex((p) => p.key === current.key); current = m[(k + 1) % m.length]; take = null; drawCard(); } }, 'Skip') : null));
+  }
+  const listBox = h('div', { class: 'voice-list' });
+  function drawList() {
+    fill(listBox, phrases.map((p) => h('div', { class: `voice-row${has(p.key) ? ' done' : ''}${current?.key === p.key ? ' on' : ''}` },
+      h('span', { class: 'voice-tick', 'aria-hidden': 'true' }, has(p.key) ? '✓' : '○'),
+      h('span', { class: 'voice-text' }, p.text, voiceNew.has(p.key) ? h('span', { class: 'tag' }, 'new') : null),
+      has(p.key) ? h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Play “${p.text}”`, onclick: () => play(p.key) }, '▶') : null,
+      h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Record “${p.text}”`, onclick: () => { pick(p); card.scrollIntoView({ block: 'center' }); } }, '🎙'),
+      has(p.key) ? h('button', { class: 'btn danger small', type: 'button', 'aria-label': `Delete “${p.text}”`, onclick: () => {
+        if (voiceNew.has(p.key)) voiceNew.delete(p.key); else voiceGone.add(p.key);
+        drawCard();
+      } }, '🗑') : null)));
+  }
+  const progressLine = h('p', { class: 'voice-progress' });
+  const saveBtn = h('button', { class: 'btn', type: 'button', onclick: () => saveVoice() }, '💾 Save my voice');
+  async function saveVoice() {
+    saveBtn.disabled = true;
+    say(status, 'Saving your voice to GitHub…');
+    for (let tries = 1; ; tries++) {
+      try {
+        const clips = { ...state.voice.clips };
+        const files = [];
+        for (const [k, v] of voiceNew) {
+          const p = `voice/${[...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('')}.wav`;
+          clips[k] = p;
+          files.push({ path: `${SITE.root}/${p}`, base64: v.b64 });
+        }
+        for (const k of voiceGone) delete clips[k];
+        const voice = cleanVoice({ version: 1, clips });
+        const keep = new Set(Object.values(voice.clips));
+        const stored = (await state.gh.listFiles(`${SITE.root}/voice`, state.head)).map((p) => p.slice(SITE.root.length + 1));
+        const deletes = stored.filter((p) => VOICE_PATH.test(p) && !keep.has(p)).map((p) => `${SITE.root}/${p}`);
+        files.push({ path: DATA('voice.json'), text: `${JSON.stringify(voice, null, 2)}\n` });
+        const n = voiceNew.size;
+        const sha = await state.gh.commit({ message: `Coach: my voice (${n} new recording${n === 1 ? '' : 's'}${voiceGone.size ? `, ${voiceGone.size} removed` : ''})`, files, deletes, expectedHead: state.head, progress: (m) => say(status, m) });
+        state.head = sha; state.voice = voice;
+        voiceNew.clear(); voiceGone.clear();
+        say(status, 'Saved. Members hear your voice on the timer in about a minute, once GitHub Pages has updated.');
+        drawCard();
+        return;
+      } catch (e) {
+        if (e instanceof GitHubError && e.status === 409 && tries < 3) {
+          say(status, 'Getting the latest from GitHub, then saving again…');
+          state.head = await state.gh.headSha();
+          const t = await state.gh.readText(DATA('voice.json'), state.head);
+          state.voice = cleanVoice(t ? JSON.parse(t) : null);
+          continue;
+        }
+        say(status, e.message || 'Could not save.', true);
+        saveBtn.disabled = false;
+        return;
+      }
+    }
+  }
+
+  current = missing()[0] || null;
+  show(
+    h('a', { class: 'back', href: '#/more' }, '← More'),
+    h('h1', {}, 'My voice'),
+    h('p', { class: 'muted' }, 'Record what the class timer says, in your own voice. Members hear your recordings instead of the phone’s voice; anything you haven’t recorded yet is still said by the phone.'),
+    h('details', { class: 'tips' }, h('summary', {}, 'Tips for good recordings'),
+      h('ul', {},
+        h('li', {}, 'A quiet room. Hold the phone about a hand’s length from your mouth.'),
+        h('li', {}, 'Say it the way you would in class: clear and with energy.'),
+        h('li', {}, 'Tap Record, say the phrase, tap Stop. The silence before and after is cut for you, and the volume is levelled.'),
+        h('li', {}, 'The list grows when you add a workout with new exercises or rounds; come back to record the new ones.'))),
+    progressLine,
+    card,
+    h('div', { class: 'toolrow voice-save' }, saveBtn),
+    status,
+    h('h2', {}, 'Every phrase'),
+    listBox);
+  drawCard();
+}
+
 // ---------- refresh (the installed app has no browser refresh button) ----------
 const foot = document.getElementById('foot');
 function refreshButton() {
   const btn = h('button', { id: 'refresh', class: 'btn ghost small', type: 'button' }, '↻ Refresh');
   btn.addEventListener('click', () => {
-    if (/^#\/(workouts|library)\/(new|\d+)$/.test(location.hash) || location.hash === '#/classes') {
+    if (/^#\/(workouts|library)\/(new|\d+)$/.test(location.hash) || location.hash === '#/classes' || (location.hash === '#/voice' && voiceUnsaved())) {
       fill(foot, h('span', { class: 'err' }, 'Anything not saved on this page will be lost. '),
         h('button', { class: 'btn danger small', type: 'button', onclick: hardRefresh }, 'Refresh anyway'), ' ',
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => fill(foot, refreshButton()) }, 'Cancel'));

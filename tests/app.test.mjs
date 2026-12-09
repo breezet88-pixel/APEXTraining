@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
+import { cleanVoice, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
 import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../site/js/common.js';
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
-import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, halfwayAt } from '../site/js/timer.js';
+import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, spokenParts, halfwayAt } from '../site/js/timer.js';
+import { voiceKey, neededPhrases, tidyClip, encodeWav } from '../site/js/voice.js';
 import { FORMATS, quickBlock } from '../site/js/formats.js';
 import { workoutPlan } from '../site/js/plan.js';
 import { checkData } from '../tools/check-data.mjs';
@@ -556,4 +557,52 @@ test('the timer says "Halfway" in the middle of each work round of 20 sec or mor
   assert.equal(halfwayAt({ phase: 'work', sec: 10 }), null, 'too short: the 3-2-1 would crowd it');
   assert.equal(halfwayAt({ phase: 'work', sec: 600, countUp: true }), null, 'not on a stopwatch');
   assert.equal(halfwayAt({ phase: 'work', sec: 20 }), 10);
+});
+
+test('my voice: the timer says the same words as separate phrases, so the coach\'s recordings can be joined', () => {
+  const t = cleanTimer({ type: 'blocks', block_rest_sec: 25, blocks: [
+    { kind: 'work', name: '1', ladder: [30, 60], rest_ladder: [10], exercises: [1, 2] },
+    { kind: 'work', name: 'B', sec: 40, rounds: 2, rest_sec: 20, exercises: [3] }] });
+  const segs = buildSegments(t, ['Air squat', 'Burpee', 'Single-arm farmer hold, left hand']);
+  assert.deepEqual(segs.map((_, i) => spokenParts(segs, i)), [
+    ['Get ready', 'First', 'Air squat', 'and', 'Burpee'],
+    ['Block 1', 'Air squat', 'and', 'Burpee', 'Round 1 of 2', '30 seconds'],
+    ['Rest', 'Next', 'Round 2 of 2'],
+    ['Round 2 of 2', '1 minute'],
+    ['Recovery', '25 seconds', 'Next', 'Block B', 'Single-arm farmer hold', 'left hand'],
+    ['Block B', 'Single-arm farmer hold', 'left hand', 'Round 1 of 2'],
+    ['Rest', 'Next', 'Round 2 of 2'],
+    ['Round 2 of 2']]);
+  // every part is in the full sentence the phone says
+  segs.forEach((_, i) => { for (const p of spokenParts(segs, i)) assert.ok(spokenFor(segs, i).toLowerCase().includes(p.toLowerCase()) || ['and', 'Round 2 of 2'].includes(p), `${p} in "${spokenFor(segs, i)}"`); });
+  assert.equal(voiceKey('Done. Great work!'), 'done great work');
+  assert.equal(voiceKey(' Round 2 of 4. '), 'round 2 of 4');
+});
+
+test('my voice: the list to record has the base phrases, then each workout\'s, each once', () => {
+  const list = neededPhrases([
+    { title: 'Old', date: '2026-12-01', timer: { type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 2 }, exercises: [{ name: 'Squat' }] },
+    { title: 'New', date: '2026-12-09', timer: { type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 2 }, exercises: [{ name: 'Row' }, { name: 'Squat' }] }]);
+  const texts = list.map((p) => p.text);
+  assert.deepEqual(texts.slice(0, 11), ['Get ready', 'First', '3', '2', '1', 'Halfway', 'Rest', 'Next', 'Recovery', 'and', 'Done. Great work!']);
+  assert.ok(texts.indexOf('Row') < texts.indexOf('Squat'), 'the newest workout first');
+  assert.equal(new Set(list.map((p) => p.key)).size, list.length, 'each phrase once');
+  assert.deepEqual(list.find((p) => p.text === 'Squat').workouts, ['New', 'Old']);
+});
+
+test('my voice: recordings are tidied (silence cut, volume levelled) and saved as WAV; the list is checked', () => {
+  const rate = 22050;
+  const s = new Float32Array(rate * 2); // 0.5 s silence, 1 s of "voice" (a quiet tone), 0.5 s silence
+  for (let k = rate / 2; k < rate * 1.5; k++) s[k] = 0.2 * Math.sin(k / 8);
+  const clip = tidyClip(s, rate);
+  assert.ok(clip.length > rate * 1.0 && clip.length < rate * 1.3, `about 1 s kept (${clip.length / rate})`);
+  assert.ok(Math.max(...clip) > 0.85, 'louder');
+  assert.equal(tidyClip(new Float32Array(rate), rate), null, 'silence: nothing to keep');
+  const wav = encodeWav(clip, rate);
+  assert.equal(Buffer.from(wav.subarray(0, 4)).toString(), 'RIFF');
+  assert.equal(wav.length, 44 + clip.length * 2);
+  assert.deepEqual(cleanVoice(null), { version: 1, clips: {} });
+  assert.deepEqual(cleanVoice({ clips: { 'get ready': 'voice/0123456789abcdef0123456789abcdef.wav' } }).clips, { 'get ready': 'voice/0123456789abcdef0123456789abcdef.wav' });
+  assert.throws(() => cleanVoice({ clips: { 'get ready': '../secret.wav' } }), /not a valid sound file/);
+  assert.throws(() => cleanVoice({ clips: { '<b>': 'voice/0123456789abcdef0123456789abcdef.wav' } }), /not valid/);
 });

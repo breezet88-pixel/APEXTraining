@@ -5,7 +5,8 @@ import { SITE } from './config.js';
 import { h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, spokenParts, blockName, halfwayAt, timerName } from './timer.js';
+import { voiceKey } from './voice.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
@@ -27,12 +28,13 @@ async function getJson(name) {
 
 async function loadData() {
   try {
-    const [w, st, lib, cls] = await Promise.all([getJson('workouts.json'), getJson('settings.json'),
-      getJson('exercises.json').catch(() => ({ exercises: [] })), getJson('classes.json').catch(() => ({ types: [] }))]);
+    const [w, st, lib, cls, voice] = await Promise.all([getJson('workouts.json'), getJson('settings.json'),
+      getJson('exercises.json').catch(() => ({ exercises: [] })), getJson('classes.json').catch(() => ({ types: [] })),
+      getJson('voice.json').catch(() => ({ clips: {} }))]); // the coach's recorded voice (optional)
     const index = libraryIndex(lib);
     // "about": the coach's short description of the class type (Grid, Hyrox…), kept with the workout so it also works offline
     const withAbout = (x) => ({ ...x, about: typeInfo(cls, x.category)?.description || '' });
-    data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout(x, index))), settings: st, library: lib, index, classes: cls };
+    data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout(x, index))), settings: st, library: lib, index, classes: cls, voice: voice && typeof voice.clips === 'object' && !Array.isArray(voice.clips) ? voice : { clips: {} } };
     return true;
   } catch { return false; }
 }
@@ -566,9 +568,6 @@ function timerPanel(w) {
 }
 
 let stopTimer = null; // cleans up a running timer when you leave the page
-// "Dumbbell in your left hand" → "Single-arm farmer hold, left hand", so the timer tells the two sides apart
-const sideOf = (e) => (`${e.reps || ''} ${e.cues || ''}`.match(/\b(left|right)\s+(hand|side|arm|leg|foot)\b/i)?.[0] || '').toLowerCase();
-const timerName = (e) => [e.name, sideOf(e)].filter(Boolean).join(', ');
 
 function timerView(id) {
   setTab('workouts');
@@ -640,6 +639,45 @@ function timerView(id) {
       voice.speak(u);
     } catch { /* no voice on this phone: the beeps still play */ }
   };
+  // The coach's own recordings (data/voice.json), played one after the other; a phrase not recorded is said by the phone.
+  // Members can choose the phone's voice instead (kept on this phone).
+  const VOICE_PREF = 'apex.voice';
+  const clipPaths = data?.voice?.clips || {};
+  const hasCoachVoice = Object.keys(clipPaths).length > 0;
+  let coachVoice = (() => { try { return localStorage.getItem(VOICE_PREF) !== 'phone'; } catch { return true; } })();
+  const clips = new Map(); // key -> AudioBuffer, fetched and decoded while the page opens, so they are ready at Start
+  const wanted = [...new Set(segs.flatMap((_, k) => spokenParts(segs, k)).concat(['Halfway', '3', '2', '1', 'Done. Great work!']).map(voiceKey))].filter((k) => clipPaths[k]);
+  if (hasCoachVoice && typeof OfflineAudioContext !== 'undefined') {
+    let decoder = null; // decoding needs no sound yet (no tap needed); the buffers play on the timer's own audio later
+    try { decoder = new OfflineAudioContext(1, 1, 22050); } catch { decoder = null; }
+    if (decoder) for (const k of wanted) fetch(clipPaths[k]).then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => b && decoder.decodeAudioData(b)).then((buf) => { if (buf) clips.set(k, buf); }).catch(() => {});
+  }
+  let talkId = 0;
+  let playing = null;
+  const hush = () => { talkId++; try { playing?.stop(); } catch { /* already stopped */ } playing = null; voice?.cancel(); };
+  const talk = (parts, text, cut = true) => {
+    if (!sound) return;
+    if (!coachVoice || !audio || !parts.some((p) => clips.has(voiceKey(p)))) { say(text ?? parts.join('. '), cut); return; }
+    hush();
+    const id = talkId;
+    const next = (k) => {
+      if (id !== talkId || k >= parts.length) return;
+      const buf = clips.get(voiceKey(parts[k]));
+      if (buf) {
+        const src = audio.createBufferSource();
+        src.buffer = buf; src.connect(audio.destination);
+        src.onended = () => setTimeout(() => next(k + 1), 70);
+        playing = src; src.start();
+      } else if (voice) {
+        try {
+          const u = new SpeechSynthesisUtterance(parts[k]);
+          u.lang = 'en-ZA'; u.rate = 1.05; u.onend = u.onerror = () => next(k + 1);
+          voice.speak(u);
+        } catch { next(k + 1); }
+      } else next(k + 1);
+    };
+    next(0);
+  };
   const beep = (freq, ms) => {
     if (!sound || !audio) return;
     const o = audio.createOscillator(); const g = audio.createGain();
@@ -664,7 +702,7 @@ function timerView(id) {
     i = Math.max(0, Math.min(segs.length - 1, k));
     left = segs[i].countUp ? 0 : segs[i].sec;
     paint();
-    if (announce && running) say(spokenFor(segs, i), true);
+    if (announce && running) talk(spokenParts(segs, i), spokenFor(segs, i));
   };
   const finish = () => {
     running = false;
@@ -679,7 +717,7 @@ function timerView(id) {
     nowPanel.replaceChildren(h('p', { class: 'tex-tag' }, 'Done'), h('p', { class: 'tex-name' }, 'Great work! Log it below, or start again.'));
     nextPanel.replaceChildren();
     beep(660, 700);
-    say('Done. Great work!', true);
+    talk(['Done. Great work!'], 'Done. Great work!');
     startBtn.textContent = '↺ Start again';
     logBtn.hidden = false;
     lock?.release?.().catch(() => {}); lock = null;
@@ -698,13 +736,13 @@ function timerView(id) {
       left -= dt;
       const after = Math.ceil(left);
       const half = halfwayAt(s);
-      if (half !== null && was > half && left <= half && left > 3) { if (voice && sound) say('Halfway'); else beep(660, 150); }
-      if (after !== before && after > 0 && after <= 3) { if (voice && sound && s.sec >= 6) say(String(after), true); else beep(880, 120); }
+      if (half !== null && was > half && left <= half && left > 3) { if ((voice || clips.size) && sound) talk(['Halfway'], 'Halfway', false); else beep(660, 150); }
+      if (after !== before && after > 0 && after <= 3) { if ((voice || clips.has(String(after))) && sound && s.sec >= 6) talk([String(after)], String(after)); else beep(880, 120); }
       if (left <= 0) {
         if (i === segs.length - 1) { finish(); return; }
         go(i + 1);
         beep(segs[i].phase === 'work' ? 1320 : 520, 400);
-        say(spokenFor(segs, i), true);
+        talk(spokenParts(segs, i), spokenFor(segs, i));
       }
     }
     paint();
@@ -715,15 +753,20 @@ function timerView(id) {
     if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch { audio = null; } }
     if (box.dataset.phase === 'done') go(0);
     running = !running;
-    if (running) { last = performance.now(); tick = setInterval(loop, 100); wake(); if (left === (segs[i].countUp ? 0 : segs[i].sec)) say(spokenFor(segs, i), true); } // a tap starts the voice (iPhone needs one)
-    else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; voice?.cancel(); }
+    if (running) { last = performance.now(); tick = setInterval(loop, 100); wake(); if (left === (segs[i].countUp ? 0 : segs[i].sec)) talk(spokenParts(segs, i), spokenFor(segs, i)); } // a tap starts the voice (iPhone needs one)
+    else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; hush(); }
     startBtn.textContent = running ? '⏸ Pause' : '▶ Resume';
   } }, '▶ Start');
   const logBtn = h('a', { class: 'btn log-done', href: `#/w/${w.id}/log`, hidden: true }, '✓ Log this workout');
   const soundBtn = h('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'true', onclick: () => {
     sound = !sound; soundBtn.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; soundBtn.setAttribute('aria-pressed', String(sound));
-    if (!sound) voice?.cancel();
+    if (!sound) hush();
   } }, '🔊 Sound on');
+  const voiceLabel = () => (coachVoice ? '🗣 Coach’s voice' : '📱 Phone voice');
+  const voiceBtn = hasCoachVoice ? h('button', { class: 'btn ghost voicebtn', type: 'button', 'aria-label': 'Voice: coach or phone', onclick: () => {
+    coachVoice = !coachVoice; voiceBtn.textContent = voiceLabel(); hush();
+    try { localStorage.setItem(VOICE_PREF, coachVoice ? 'coach' : 'phone'); } catch { /* fine */ }
+  } }, voiceLabel()) : null;
   const stage = h('div', { class: 'timer-stage' });
   const fullBtn = h('button', { class: 'btn ghost fullbtn', type: 'button', 'aria-pressed': 'false', onclick: () => setFull(!stage.classList.contains('full')) }, '⛶ Full screen');
   // Full screen: the whole phone shows the timer (top half) and the exercises (bottom half). Where the phone
@@ -748,9 +791,9 @@ function timerView(id) {
         h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous step', onclick: () => go(i - 1, true) }, '⏮'),
         startBtn,
         h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1, true) }, '⏭'),
-        soundBtn, fullBtn)),
+        soundBtn, voiceBtn, fullBtn)),
     nowPanel, nextPanel);
-  stopTimer = () => { document.removeEventListener('fullscreenchange', onFsChange); if (stage.classList.contains('full')) setFull(false); clearInterval(tick); voice?.cancel(); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
+  stopTimer = () => { document.removeEventListener('fullscreenchange', onFsChange); if (stage.classList.contains('full')) setFull(false); clearInterval(tick); hush(); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
   go(0);
   show(
     h('a', { class: 'back', href: `#/w/${w.id}` }, `← ${w.title}`),
@@ -1027,7 +1070,7 @@ function privacyView() {
     h('p', {}, `When you use “Report a problem”, ${SITE.coach} receives what you type, the page it is about, the date, and your phone type (for example “Android · Chrome”). Reports do not say who sent them, so please don’t put personal details in them. They are deleted after 12 months, or sooner once the problem is fixed.`),
     h('h2', {}, 'My progress'),
     h('p', {}, 'The workouts you log and the weights you use are kept only on your phone. They are never sent to anyone, including Apex Training. You can delete them at any time on the My progress page.'),
-    h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere.'),
+    h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere. So does your choice of the coach’s voice or the phone’s voice on the timer.'),
     h('h2', {}, 'Where it is kept'),
     h('p', {}, 'The visit counts and reports are kept on Cloudflare (an internet company whose servers may be outside South Africa). The app itself is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub follow those companies’ own privacy rules.'),
     h('h2', {}, 'Questions'),

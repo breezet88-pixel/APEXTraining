@@ -429,3 +429,19 @@ body.timer-full{overflow:hidden}
 .how-formats table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
 .how-formats th,.how-formats td{text-align:left;border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
 .block-how{margin:4px 0 8px;color:var(--muted);font-style:italic}
+/* coach: my voice */
+.voice-progress{font-weight:700;margin:8px 0}
+.voice-card{border:2px solid var(--accent);border-radius:14px;padding:14px;margin:10px 0;background:var(--card)}
+.voice-label{margin:0;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.voice-say{font-size:1.6rem;font-weight:800;line-height:1.2;margin:4px 0 10px}
+.voice-rec{min-width:140px}
+.voice-rec.live{background:var(--danger);color:#1e1e1e}
+.voice-save{position:sticky;bottom:84px;z-index:3}
+.voice-list{display:flex;flex-direction:column;gap:4px}
+.voice-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px}
+.voice-row.on{border-color:var(--accent)}
+.voice-row .voice-text{flex:1;min-width:0}
+.voice-row .tag{margin-left:6px}
+.voice-row.done .voice-tick{color:var(--accent-ink);font-weight:800}
+.voice-row .btn.small{min-height:36px;padding:4px 10px}
+.timer-controls .voicebtn{white-space:nowrap}

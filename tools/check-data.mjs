@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanWorkouts, cleanClasses, cleanSettings, cleanLibrary, checkLinks, usedImages, IMAGE_PATH } from '../site/js/validate.js';
+import { cleanWorkouts, cleanClasses, cleanSettings, cleanLibrary, cleanVoice, checkLinks, usedImages, IMAGE_PATH } from '../site/js/validate.js';
 
 const SITE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
 
@@ -18,12 +18,17 @@ export function checkData(siteDir = SITE_DIR) {
   const stored = fs.readdirSync(path.join(siteDir, 'images')).map((f) => `images/${f}`).filter((p) => IMAGE_PATH.test(p));
   const missing = [...used].filter((p) => !stored.includes(p));
   if (missing.length) throw new Error(`Pictures missing from site/images: ${missing.join(', ')}`);
-  return { workouts: workouts.workouts.length, library: library.exercises.length, pictures: stored.length, classes: classes.weekly.length };
+  // the coach's voice recordings (optional)
+  const voiceFile = path.join(siteDir, 'data', 'voice.json');
+  const voice = cleanVoice(fs.existsSync(voiceFile) ? read('voice.json') : null);
+  const lost = Object.values(voice.clips).filter((p) => !fs.existsSync(path.join(siteDir, p)));
+  if (lost.length) throw new Error(`Voice recordings missing from site/voice: ${lost.join(', ')}`);
+  return { workouts: workouts.workouts.length, library: library.exercises.length, pictures: stored.length, classes: classes.weekly.length, voice: Object.keys(voice.clips).length };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const r = checkData();
-    console.log(`Data OK: ${r.workouts} workouts, ${r.classes} weekly classes, ${r.library} library exercises, ${r.pictures} pictures.`);
+    console.log(`Data OK: ${r.workouts} workouts, ${r.classes} weekly classes, ${r.library} library exercises, ${r.pictures} pictures, ${r.voice} voice recordings.`);
   } catch (e) { console.error(`Data check failed: ${e.message}`); process.exit(1); }
 }

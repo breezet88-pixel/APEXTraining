@@ -1,10 +1,10 @@
 // Service worker: makes Apex Training installable and usable offline.
 // Works under any sub-path (e.g. /APEXTraining/ on GitHub Pages). The coach page is never cached.
-const SHELL = 'apex-shell-v64';
+const SHELL = 'apex-shell-v65';
 const RUNTIME = 'apex-runtime-v1';
 const KEEP = [SHELL, RUNTIME, 'apex-saved-v1'];
 const SCOPE = self.registration.scope; // ends with '/'
-const ASSETS = ['', 'index.html', 'css/styles.css', 'js/app.js', 'js/common.js', 'js/config.js', 'js/download.js', 'js/classes.js', 'js/timer.js', 'js/plan.js', 'js/formats.js', 'js/progress.js', 'js/inbox.js',
+const ASSETS = ['', 'index.html', 'css/styles.css', 'js/app.js', 'js/common.js', 'js/config.js', 'js/download.js', 'js/classes.js', 'js/timer.js', 'js/plan.js', 'js/formats.js', 'js/voice.js', 'js/progress.js', 'js/inbox.js',
   'manifest.webmanifest', 'icons/apex-logo.jpg', 'icons/favicon-48.png', 'icons/icon-192.png'].map((p) => new URL(p, SCOPE).href);
 
 self.addEventListener('install', (e) => {
@@ -45,6 +45,6 @@ self.addEventListener('fetch', (e) => {
   if (path.startsWith('admin') || path.startsWith('js/admin') || path.startsWith('js/github')) return; // never cache the coach page
   if (req.mode === 'navigate') e.respondWith(fetch(req).catch(() => caches.match(new URL('index.html', SCOPE).href)));
   else if (path.startsWith('data/')) e.respondWith(networkFirst(req));             // newest workouts when online
-  else if (path.startsWith('images/')) e.respondWith(caches.match(req).then((hit) => hit || networkFirst(req))); // names never change
+  else if (path.startsWith('images/') || path.startsWith('voice/')) e.respondWith(caches.match(req).then((hit) => hit || networkFirst(req))); // names never change
   else e.respondWith(staleWhileRevalidate(req));
 });
