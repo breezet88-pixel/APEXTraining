@@ -356,3 +356,10 @@ details.panel>summary{padding:4px 0}
 .pick-row .check{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}
 @media (max-width:700px){.dl-bar{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .appnav a[hidden]{display:none}
+/* % weights (Lift Club) */
+.pct{border-left:3px solid var(--accent);background:var(--soft);border-radius:8px;padding:8px 10px;margin:8px 0}
+.pct p{margin:4px 0}
+.pct .row{margin:6px 0}
+.pct label{font-weight:600}
+.pct .actions{margin:6px 0 0}
+.linkish{background:none;border:0;padding:0;color:var(--accent-ink);text-decoration:underline;font:inherit;cursor:pointer;min-height:0}

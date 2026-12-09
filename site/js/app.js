@@ -6,7 +6,7 @@ import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, sear
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, blockLines, spokenFor } from './timer.js';
-import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday } from './progress.js';
+import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
 
 const app = document.getElementById('app');
@@ -101,6 +101,7 @@ function exerciseList(w) {
       e.movement ? h('details', { class: 'how' }, h('summary', {}, 'Full description'), h('p', {}, e.movement)) : null,
       e.cues ? h('p', {}, e.movement ? h('b', {}, 'Coach’s notes: ') : null, e.cues) : null,
       lastTimeLine(e),
+      percentLine(e),
       !e.library_id && e.name ? h('p', { class: 'muted note' }, 'Not sure how? ', googleLink(e.name, 'Look it up on Google')) : null);
   }));
 }
@@ -636,6 +637,52 @@ function lastTimeLine(e) {
   return last ? h('p', { class: 'last-time' }, `Your last time: ${setLine(last)} · ${niceShort(last.day)}`) : null;
 }
 
+// Lift Club "@ 70%": the member's own weights, from their best lift (kept on this phone with their progress)
+function percentLine(e) {
+  const pcts = percentsIn(`${e.reps || ''} ${e.cues || ''}`);
+  if (!pcts.length || !e.name) return null;
+  const key = exKey(e);
+  const box = h('div', { class: 'pct' });
+  const kg = (n) => `${String(n).replace(/\.0$/, '')} kg`;
+  const draw = (msg = '') => {
+    const best = bestMax(readLog(), key);
+    if (!best) {
+      fill(box, h('p', {}, h('b', {}, `Weights for ${pcts.map((x) => `${x}%`).join(', ')}: `), 'add your best lift and the app works them out.'),
+        h('button', { class: 'btn ghost small', type: 'button', onclick: form }, 'Add my best lift'), msg ? h('p', { class: 'okline', role: 'status' }, msg) : null);
+      return;
+    }
+    const from = best.reps > 1 ? `estimated from ${kg(best.kg)} × ${best.reps}` : kg(best.kg);
+    fill(box,
+      h('p', {}, h('b', {}, 'Your weights: '), pcts.map((x) => `${x}% = ${kg(roundKg((best.oneRm * x) / 100))}`).join(' · ')),
+      h('p', { class: 'muted' }, `From your best: ${best.reps > 1 ? `about ${kg(roundKg(best.oneRm))}, ${from}` : from}${best.from === 'log' ? ' (from what you logged)' : ''}. Rounded to 2.5 kg. `,
+        h('button', { class: 'linkish', type: 'button', onclick: form }, 'Change')),
+      msg ? h('p', { class: 'okline', role: 'status' }, msg) : null);
+  };
+  function form() {
+    const cur = readLog().maxes?.[key];
+    const w = h('input', { type: 'text', inputmode: 'decimal', maxlength: 6, value: cur ? String(cur.kg) : '', placeholder: 'e.g. 60', 'aria-label': `${e.name}: heaviest weight in kg` });
+    const r = h('input', { type: 'number', min: 1, max: 12, inputmode: 'numeric', value: cur ? String(cur.reps) : '1', 'aria-label': `${e.name}: reps with that weight` });
+    const err = h('p', { class: 'muted', role: 'status' });
+    fill(box,
+      h('p', {}, h('b', {}, `Your best ${e.name}`), ': the heaviest weight you have lifted with good form, and how many reps. Not sure? Use a weight you can do for 3 to 5 good reps.'),
+      h('div', { class: 'row' }, h('label', {}, 'Weight (kg)', w), h('label', {}, 'Reps', r)),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn small', type: 'button', onclick: () => {
+          const n = Number(w.value.replace(',', '.')); const reps = Number(r.value) || 1;
+          if (!(n > 0 && n < 1000)) { err.textContent = 'Type the weight in kilograms, e.g. 60.'; return; }
+          if (!Number.isInteger(reps) || reps < 1 || reps > 12) { err.textContent = 'Reps: a number from 1 to 12.'; return; }
+          writeLog(setMax(readLog(), key, { name: e.name, kg: n, reps }));
+          draw('Saved on this phone.');
+        } }, 'Save'),
+        cur ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => { writeLog(removeMax(readLog(), key)); draw('Removed.'); } }, 'Remove') : null,
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => draw() }, 'Cancel')),
+      err);
+    w.focus();
+  }
+  draw();
+  return box;
+}
+
 // "Did this workout?": log it with the weights used
 function logPanel(w, open = false) {
   const box = h('section', { class: 'log-panel', id: 'log' });
@@ -745,11 +792,17 @@ function progressView() {
         confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); })))),
     ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer. Add the weights you used to see your personal bests.'),
       h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
+    Object.keys(d.maxes || {}).length ? h('section', {}, h('h2', {}, '🏋️ Best lifts for % weights'),
+      h('p', { class: 'muted' }, 'Used to work out “@ 70%” on Lift Club workouts. Change one on a workout that uses it.'),
+      h('ul', { class: 'pbs' }, Object.entries(d.maxes).map(([k, m]) => h('li', {},
+        /^l:\d+$/.test(k) && data?.index.get(Number(k.slice(2))) ? h('a', { href: `#/e/${k.slice(2)}` }, m.name || 'Exercise') : m.name || 'Exercise',
+        h('strong', {}, ` ${m.kg} kg`), m.reps > 1 ? ` × ${m.reps}` : '',
+        ' ', h('button', { class: 'linkish', type: 'button', 'aria-label': `Remove ${m.name}`, onclick: () => { writeLog(removeMax(readLog(), k)); progressView(); } }, 'Remove'))))) : null,
     h('section', { class: 'backup' },
       h('h2', {}, 'Backup'),
       h('p', { class: 'muted' }, 'Your progress is only on this phone, so if you clear your browser or change phones it is gone. Save a backup file now and then, and load it on your new phone.'),
       h('div', { class: 'actions' },
-        d.log.length ? h('button', { class: 'btn ghost', type: 'button', onclick: saveBackup }, 'Save a backup file') : null,
+        d.log.length || Object.keys(d.maxes || {}).length ? h('button', { class: 'btn ghost', type: 'button', onclick: saveBackup }, 'Save a backup file') : null,
         h('label', { class: 'btn ghost', for: 'backup-file' }, 'Load a backup file'), file),
       d.log.length ? confirmDelete('Delete all my progress', 'Delete everything on this phone? This cannot be undone.', () => { writeLog({ log: [] }); progressView(); }) : null,
       status));

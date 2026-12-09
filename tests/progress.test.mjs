@@ -45,9 +45,9 @@ test('progress: log workouts, see totals, the week streak and personal bests', (
 
 test('progress: stays on this phone, and survives broken data', () => {
   const store = memory();
-  assert.deepEqual(readLog(store), { v: 1, log: [] });
+  assert.deepEqual(readLog(store), { v: 1, log: [], maxes: {} });
   store.setItem('apex.progress', '{not json');
-  assert.deepEqual(readLog(store), { v: 1, log: [] });
+  assert.deepEqual(readLog(store), { v: 1, log: [], maxes: {} });
   const d = addEntry({ v: 1, log: [] }, { day: '2026-12-08', workout: { id: 1, title: 'T' }, sets: { 'l:2': { name: 'Push-up', weight: '', reps: '12' } } });
   assert.ok(writeLog(d, store));
   assert.deepEqual(readLog(store), d);
@@ -71,4 +71,31 @@ test('progress: a backup file loads on another phone without counting anything t
   assert.deepEqual(b.log.map((x) => x.title), ['C', 'B', 'A']);
   assert.throws(() => mergeBackup(b, '{"hello":1}'), /not an Apex Training backup/);
   assert.throws(() => mergeBackup(b, 'garbage'), /not an Apex Training backup/);
+});
+
+test('% weights: the member\'s best lift (entered, or estimated from what they logged) turns "@ 70%" into kilograms', async () => {
+  const { oneRepMax, roundKg, percentsIn, setMax, removeMax, bestMax } = await import('../site/js/progress.js');
+  assert.deepEqual(percentsIn('Set 2 - 8 Reps @ 70%. Set 3 & 4 - 7 Reps @ 75%. Set 5 & 6: 75-80%'), [70, 75, 80]);
+  assert.deepEqual(percentsIn('RPE 6-8/10, 100 reps, 5%'), []);
+  assert.equal(oneRepMax(60, 1), 60);
+  assert.equal(Math.round(oneRepMax(60, 5)), 70);
+  assert.equal(roundKg(49), 50); assert.equal(roundKg(48.7), 47.5);
+  let d = { v: 1, log: [], maxes: {} };
+  assert.equal(bestMax(d, 'l:121'), null);
+  // estimated from the log: 60 kg x 5 beats 65 kg x 1; 15 reps is too many to estimate from
+  d = addEntry(d, { day: '2026-12-01', workout: { id: 1, title: 'Bench' }, sets: { 'l:121': { name: 'Barbell bench press', weight: '60kg', reps: '5' } } });
+  d = addEntry(d, { day: '2026-12-02', workout: { id: 1, title: 'Bench' }, sets: { 'l:121': { name: 'Barbell bench press', weight: '65', reps: '1' } } });
+  d = addEntry(d, { day: '2026-12-03', workout: { id: 1, title: 'Bench' }, sets: { 'l:121': { name: 'Barbell bench press', weight: '50', reps: '15' } } });
+  assert.deepEqual({ ...bestMax(d, 'l:121'), oneRm: Math.round(bestMax(d, 'l:121').oneRm) }, { oneRm: 70, kg: 60, reps: 5, from: 'log', day: '2026-12-01' });
+  // entered by the member: that one counts
+  d = setMax(d, 'l:121', { name: 'Barbell bench press', kg: 80, reps: 1, day: '2026-12-09' });
+  assert.deepEqual(bestMax(d, 'l:121'), { oneRm: 80, kg: 80, reps: 1, from: 'set', day: '2026-12-09' });
+  assert.equal(roundKg(bestMax(d, 'l:121').oneRm * 0.7), 55);
+  // kept with the log, in the backup, and broken values are left out
+  const store = new Map(); const ls = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  writeLog({ ...d, maxes: { ...d.maxes, 'l:2': { kg: -5 }, bad: { kg: 50 } } }, ls);
+  assert.deepEqual(Object.keys(readLog(ls).maxes), ['l:121']);
+  const merged = mergeBackup({ v: 1, log: [], maxes: {} }, backupFile(d)).data;
+  assert.equal(merged.maxes['l:121'].kg, 80);
+  assert.equal(bestMax(removeMax(d, 'l:121'), 'l:121').from, 'log');
 });

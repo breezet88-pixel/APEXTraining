@@ -38,11 +38,18 @@ export function cleanLog(data) {
     out.push({ id: clean(x.id, 40) || `${x.day}-${out.length}`, day: x.day, workout_id: Number.isInteger(x.workout_id) ? x.workout_id : null,
       title: clean(x.title, 120) || 'Workout', note: clean(x.note, 500), sets });
   }
-  return { v: 1, log: out.sort((a, b) => b.day.localeCompare(a.day)) };
+  // best lifts the member entered for % weights: { [exKey]: { name, kg, reps, day } } (kg lifted for that many reps)
+  const maxes = {};
+  for (const [k, v] of Object.entries(data?.maxes && typeof data.maxes === 'object' ? data.maxes : {}).slice(0, 300)) {
+    const kg = Number(v?.kg); const reps = Number(v?.reps) || 1;
+    if (!/^(l:\d{1,9}|n:.{1,120})$/.test(k) || !(kg > 0 && kg < 1000) || !Number.isInteger(reps) || reps < 1 || reps > 12) continue;
+    maxes[k] = { name: clean(v.name, 120), kg, reps, day: DAY.test(String(v.day)) ? v.day : '' };
+  }
+  return { v: 1, log: out.sort((a, b) => b.day.localeCompare(a.day)), maxes };
 }
 
 export function readLog(store = globalThis.localStorage) {
-  try { return cleanLog(JSON.parse(store.getItem(PROGRESS_KEY) || '{}')); } catch { return { v: 1, log: [] }; }
+  try { return cleanLog(JSON.parse(store.getItem(PROGRESS_KEY) || '{}')); } catch { return { v: 1, log: [], maxes: {} }; }
 }
 export function writeLog(data, store = globalThis.localStorage) {
   try { store.setItem(PROGRESS_KEY, JSON.stringify(cleanLog(data))); return true; } catch { return false; }
@@ -51,9 +58,39 @@ export function writeLog(data, store = globalThis.localStorage) {
 // Adds a done workout. `sets` is { [exKey]: { name, weight, reps } }.
 export function addEntry(data, { day, workout, sets = {}, note = '' }) {
   const entry = { id: `${day}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, day, workout_id: workout?.id ?? null, title: workout?.title || 'Workout', note, sets };
-  return cleanLog({ log: [entry, ...data.log] });
+  return cleanLog({ ...data, log: [entry, ...data.log] });
 }
-export const removeEntry = (data, id) => cleanLog({ log: data.log.filter((x) => x.id !== id) });
+export const removeEntry = (data, id) => cleanLog({ ...data, log: data.log.filter((x) => x.id !== id) });
+
+// ---------------------------------------------------------------- % weights (Lift Club: "8 reps @ 70%")
+// A one-rep max from a weight and the reps done with it (Epley; a single is the max itself)
+export const oneRepMax = (kg, reps = 1) => (reps <= 1 ? kg : kg * (1 + reps / 30));
+// A weight to load, rounded to the nearest 2.5 kg (the smallest step with 1.25 kg plates each side)
+export const roundKg = (kg) => Math.round(kg / 2.5) * 2.5;
+// The percentages a line asks for: "Set 2 - 8 reps @ 70%", "75-80%" -> [70], [75, 80]
+export function percentsIn(text) {
+  const out = new Set();
+  for (const m of String(text || '').matchAll(/(\d{2,3})(?:\s*(?:-|–|to)\s*(\d{2,3}))?\s*%/g)) for (const n of [m[1], m[2]]) if (n && Number(n) >= 30 && Number(n) <= 100) out.add(Number(n));
+  return [...out].sort((a, b) => a - b);
+}
+export function setMax(data, key, { name = '', kg, reps = 1, day = saToday() }) {
+  return cleanLog({ ...data, maxes: { ...data.maxes, [key]: { name, kg: Number(kg), reps: Number(reps) || 1, day } } });
+}
+export function removeMax(data, key) { const maxes = { ...data.maxes }; delete maxes[key]; return cleanLog({ ...data, maxes }); }
+// The member's best for an exercise: the one they entered, else estimated from what they logged (up to 12 reps)
+export function bestMax(data, key) {
+  const m = data.maxes?.[key];
+  if (m) return { oneRm: oneRepMax(m.kg, m.reps), kg: m.kg, reps: m.reps, from: 'set', day: m.day };
+  let best = null;
+  for (const x of data.log) {
+    const s = x.sets[key]; if (!s) continue;
+    const kg = kgOf(s.weight); const reps = Number(String(s.reps).match(/\d+/)?.[0]) || 0;
+    if (kg === null || !reps || reps > 12) continue;
+    const est = oneRepMax(kg, reps);
+    if (!best || est > best.oneRm) best = { oneRm: est, kg, reps, from: 'log', day: x.day };
+  }
+  return best;
+}
 
 // The Monday of the week a day falls in
 const monday = (day) => { const d = new Date(`${day}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
@@ -109,5 +146,8 @@ export function mergeBackup(data, text) {
   const incoming = cleanLog(parsed).log;
   const have = new Set(data.log.map((x) => x.id));
   const added = incoming.filter((x) => !have.has(x.id));
-  return { data: cleanLog({ log: [...data.log, ...added] }), added: added.length };
+  // best lifts: the newer one for each exercise
+  const theirs = cleanLog(parsed).maxes; const maxes = { ...data.maxes };
+  for (const [k, v] of Object.entries(theirs)) if (!maxes[k] || (v.day || '') > (maxes[k].day || '')) maxes[k] = v;
+  return { data: cleanLog({ log: [...data.log, ...added], maxes }), added: added.length };
 }
