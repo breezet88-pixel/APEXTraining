@@ -287,7 +287,7 @@ function detailView(id, openLog = false) {
       w.club ? h('p', { class: 'class-line' }, '📍 ', w.club) : null,
       h('p', { class: 'muted' }, [w.category, metaLine(w)].filter(Boolean).join(' · ')),
       w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
-      w.description ? h('p', {}, w.description) : null,
+      w.description ? h('p', { class: 'desc' }, w.description) : null,
       workoutActions(w),
       timerPanel(w),
       photoGallery(w),

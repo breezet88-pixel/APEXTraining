@@ -61,6 +61,79 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 2,
+      "title": "Split Squat",
+      "description": "Warm up\nMobility x 5 mins. Focus on moves for the quads, ankles, glutes and lower back, 30-60s each move.\nPart of the warm up: 2 x empty bar sets.\n\nA) Every 2:30 x 4\n• Bulgarian split squat: 8 each side, then 7es, 6es, 5es. RPE 6-8/10.\nOption: use plates or a bench to elevate the rear foot. Regress to a regular split squat.\n\nB) E2MOM x 4\n• DB/KB front squat x 5\n• Sumo deadlift x 10\n\nC) 40:20 x 6\n• Single-arm DB or KB farmer hold, each side",
+      "category": "Lift Club",
+      "level": "",
+      "date": "2026-12-09",
+      "time": "17:30",
+      "club": "Virgin Active Melrose Arch",
+      "playlist": [],
+      "timer": null,
+      "photos": [],
+      "duration_min": null,
+      "published": true,
+      "updated_at": "2026-12-09T02:30:58.971Z",
+      "exercises": [
+        {
+          "library_id": 109,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "8, 7, 6, 5 each side",
+          "rest_sec": null,
+          "cues": "Block A: every 2 min 30 sec, 4 sets. Set 1: 8 each side. Set 2: 7 each side. Set 3: 6 each side. Set 4: 5 each side. Effort 6 to 8 out of 10 (RPE). Rear foot up on plates or a bench. Too hard? Do a regular split squat with the back foot on the floor.",
+          "image": ""
+        },
+        {
+          "library_id": 28,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "5",
+          "rest_sec": null,
+          "cues": "Block B: every 2 minutes, 4 sets. Use dumbbells or kettlebells held at the front of your shoulders.",
+          "image": ""
+        },
+        {
+          "library_id": 118,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Block B: every 2 minutes, 4 sets.",
+          "image": ""
+        },
+        {
+          "library_id": 8,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "6",
+          "reps": "40 sec",
+          "rest_sec": 20,
+          "cues": "Block C: 40 seconds on, 20 seconds rest, 6 rounds. Hold still with a dumbbell or kettlebell in your left hand. Stand tall and don’t lean.",
+          "image": ""
+        },
+        {
+          "library_id": 8,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "6",
+          "reps": "40 sec",
+          "rest_sec": 20,
+          "cues": "Block C: 40 seconds on, 20 seconds rest, 6 rounds. Hold still with a dumbbell or kettlebell in your right hand. Stand tall and don’t lean.",
+          "image": ""
+        }
+      ]
     }
   ]
 }

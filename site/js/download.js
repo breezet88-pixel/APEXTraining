@@ -43,5 +43,5 @@ export async function buildWorkoutPage(w, siteName, pictureAsDataUrl) {
     'img{max-width:100%;height:auto;border-radius:8px;border:1px solid #eee}p{margin:6px 0}figure{margin:10px 0}figcaption{color:#555;font-size:.9rem}.kp{margin:6px 0;padding-left:20px;font-weight:600}</style></head><body>' +
     `<p class="meta">${esc(siteName)} · Workout Library</p><h1>${esc(w.title)}</h1>` +
     `${when ? `<p class="meta"><b>Class:</b> ${esc(when)}</p>` : ''}<p class="meta">${esc(meta)}</p>` +
-    `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}${w.description ? `<p>${esc(w.description)}</p>` : ''}${timerHtml}${music ? `<p><b>Class playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}${rows.join('')}</body></html>`;
+    `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}${w.description ? `<p>${esc(w.description).replace(/\n/g, '<br>')}</p>` : ''}${timerHtml}${music ? `<p><b>Class playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}${rows.join('')}</body></html>`;
 }

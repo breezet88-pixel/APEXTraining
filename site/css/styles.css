@@ -324,3 +324,6 @@ details.panel>summary{padding:4px 0}
 .lib-none p{margin:0}
 .not-found{display:grid;gap:12px;justify-items:start;padding:8px 0}
 .not-found p{margin:0}
+
+/* the coach writes descriptions in lines: keep them */
+.desc { white-space: pre-line; }
