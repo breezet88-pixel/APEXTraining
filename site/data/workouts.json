@@ -207,7 +207,7 @@
     {
       "id": 3,
       "title": "Hyrox Ladder: 30 sec to 2 min",
-      "description": "Six blocks. Each block has 4 rounds that get longer: 30 sec, 1 min, 1 min 30 sec, then 2 min.\nRest after each round: 10 sec, 15 sec, 20 sec, then 25 sec before the next block.\nEvery round: do the reps of the exercise, then 1 burpee. Keep repeating until the time runs out.\n\nBlock 1: 10 squats + 1 burpee\nBlock 2: 20 mountain climbers + 1 burpee\nBlock 3: alternating lunges, 5 each side + 1 burpee\nBlock 4: Tyson push-up and shoulder tap x 10 + 1 burpee\nBlock 5: side lunges, 5 each side + 1 burpee\nBlock 6: assisted knee tucks + 1 burpee",
+      "description": "Six blocks. Each block has 4 rounds that get longer: 30 sec, 1 min, 1 min 30 sec, then 2 min.\nRest after each round: 10 sec, 15 sec, 20 sec, then 25 sec before the next block.\nEvery round: do the reps of the exercise, then 1 burpee. Keep repeating until the time runs out.\n\nBlock 1: 10 squats + 1 burpee\nBlock 2: 20 mountain climbers + 1 burpee\nBlock 3: alternating lunges, 5 each side + 1 burpee\nBlock 4: Tyson push-up and shoulder tap x 10 + 1 burpee\nBlock 5: side lunges, 5 each side + 1 burpee\nBlock 6: 10 assisted knee tucks + 1 burpee",
       "category": "Hyrox",
       "level": "",
       "date": "2026-12-09",
@@ -486,9 +486,9 @@
           "muscles": "",
           "equipment": "None (bodyweight)",
           "sets": "",
-          "reps": "",
+          "reps": "10",
           "rest_sec": null,
-          "cues": "Assisted knee tucks, then 1 burpee. Repeat until the time runs out.",
+          "cues": "10 assisted knee tucks, then 1 burpee. Repeat until the time runs out.",
           "image": ""
         },
         {
