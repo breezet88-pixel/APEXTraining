@@ -482,9 +482,10 @@
           "image": ""
         },
         {
-          "name": "Assisted knee tuck",
+          "library_id": 158,
+          "name": "",
           "muscles": "",
-          "equipment": "None (bodyweight)",
+          "equipment": "",
           "sets": "",
           "reps": "10",
           "rest_sec": null,

@@ -177,14 +177,14 @@ test('donations and comments settings', () => {
 
 test('exercise library: the coach\'s 156 exercises load, with equipment groups and sources', () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  assert.equal(lib.exercises.length, 156);
-  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 156);
+  assert.equal(lib.exercises.length, 157);
+  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 157);
   for (let id = 1; id <= 97; id++) {
     const x = lib.exercises.find((e) => e.id === id);
     assert.ok(x.image && x.movement && x.image_cue, `exercise ${id} has a picture, movement and image cue`);
   }
   const count = (q) => lib.exercises.filter((x) => x.equipment === q).length;
-  assert.deepEqual(['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Rower', 'Sandbag', 'Medicine ball', 'Mat and bodyweight'].map(count), [28, 39, 19, 7, 5, 2, 3, 2, 51]);
+  assert.deepEqual(['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Rower', 'Sandbag', 'Medicine ball', 'Mat and bodyweight'].map(count), [28, 39, 19, 7, 5, 2, 3, 2, 52]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.ok(!lib.exercises.some((e) => /around-the-world/i.test(e.name)), 'around the world is the Halo, not a second exercise');
   assert.equal(lib.exercises.at(-1).name, 'Single-leg glute bridge');
