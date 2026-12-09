@@ -12,20 +12,39 @@
       "club": "Virgin Active Melrose Arch",
       "playlist": [],
       "timer": {
-        "type": "emom",
-        "work_sec": 120,
-        "rest_sec": null,
-        "rounds": null,
-        "round_rest_sec": null,
-        "minutes": 36,
-        "order": "circuit",
+        "type": "blocks",
         "notes": "",
-        "image": ""
+        "image": "",
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "A",
+            "sec": 120,
+            "rounds": 6,
+            "rest_sec": 0,
+            "exercises": [
+              1
+            ],
+            "mode": "together"
+          },
+          {
+            "kind": "work",
+            "name": "B",
+            "sec": 120,
+            "rounds": 6,
+            "rest_sec": 0,
+            "exercises": [
+              2,
+              3
+            ],
+            "mode": "together"
+          }
+        ]
       },
       "photos": [],
       "duration_min": null,
       "published": true,
-      "updated_at": "2026-12-08T19:04:35.329Z",
+      "updated_at": "2026-12-09T05:51:36.976Z",
       "exercises": [
         {
           "library_id": 121,
