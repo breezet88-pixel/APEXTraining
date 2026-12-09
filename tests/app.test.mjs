@@ -447,7 +447,9 @@ test('class timer blocks: numbered work and rest blocks, each with its own timin
   assert.equal(totalSeconds(segs), 300 + 600 + 60 + 480 + 12 * 40 + 11 * 20 + 120);
   const work = segs.filter((s) => s.phase === 'work');
   assert.equal(work.length, 1 + 4 + 4 + 12);
-  assert.deepEqual(work[5], { phase: 'work', sec: 120, label: 'Dumbbell front squat + Barbell sumo deadlift', round: 1, rounds: 4, block: 'Work 3 · B', next: 'Dumbbell front squat + Barbell sumo deadlift' });
+  assert.deepEqual(work[5], { phase: 'work', sec: 120, label: 'Dumbbell front squat + Barbell sumo deadlift', round: 1, rounds: 4, block: 'Work 3 · B', ex: [1, 2], next: 'Dumbbell front squat + Barbell sumo deadlift', nextEx: [1, 2] });
+  assert.deepEqual(work.slice(9, 11).map((s) => s.ex), [[3], [4]], 'taking turns: one exercise each, so the timer can show its demo');
+  assert.deepEqual(segs[0].nextEx, [], 'the warm up has no exercises');
   assert.deepEqual(work.slice(9, 12).map((s) => [s.label, s.round]), [['Farmer hold L', 1], ['Farmer hold R', 1], ['Farmer hold L', 2]]);
   assert.equal(segs.find((s) => s.block === 'Rest 1').label, 'Rest');
   assert.equal(segs.at(-1).label, 'Stretch');

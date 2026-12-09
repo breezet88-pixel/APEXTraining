@@ -565,10 +565,14 @@ function timerPanel(w) {
 }
 
 let stopTimer = null; // cleans up a running timer when you leave the page
+// "Dumbbell in your left hand" → "Single-arm farmer hold, left hand", so the timer tells the two sides apart
+const sideOf = (e) => (`${e.reps || ''} ${e.cues || ''}`.match(/\b(left|right)\s+(hand|side|arm|leg|foot)\b/i)?.[0] || '').toLowerCase();
+const timerName = (e) => [e.name, sideOf(e)].filter(Boolean).join(', ');
+
 function timerView(id) {
   setTab('workouts');
   const w = byId(id);
-  const segs = w ? buildSegments(w.timer, w.exercises.map((e) => e.name)) : [];
+  const segs = w ? buildSegments(w.timer, w.exercises.map(timerName)) : [];
   if (!w || !segs.length) { show(h('p', { class: 'pad' }, 'This workout has no timer.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workouts')); return; }
   setBanner('');
   let i = 0;
@@ -585,6 +589,33 @@ function timerView(id) {
   const nextEl = h('p', { class: 'muted' });
   const step = h('p', { class: 'muted' });
   const box = h('div', { class: 'timer-box' }, phase, clock, label, nextEl, step);
+  // the bottom half: what you are doing now (its demo), and what comes next
+  const nowPanel = h('section', { class: 'tex tex-now', 'aria-live': 'polite' });
+  const nextPanel = h('section', { class: 'tex tex-next' });
+  const workAfter = (k) => { for (let j = k + 1; j < segs.length; j++) if (segs[j].phase === 'work') return j; return -1; };
+  const roundOf = (sg) => [sg.block, sg.round && sg.rounds > 1 ? `Round ${sg.round} of ${sg.rounds}` : ''].filter(Boolean).join(' · ');
+  const fillPanel = (panel, tag, k) => {
+    const sg = segs[k];
+    const list = (sg?.ex || []).map((x) => w.exercises[x]).filter(Boolean);
+    panel.replaceChildren(h('p', { class: 'tex-tag' }, tag));
+    if (!sg) { panel.append(h('p', { class: 'tex-name' }, 'Finish')); return; }
+    const pics = list.filter((e) => e.image);
+    panel.append(h('div', { class: 'tex-row' },
+      pics.length ? h('div', { class: 'tex-pics' }, pics.map((e) => h('img', { src: e.image, alt: `How to do ${e.name}` }))) : null,
+      h('div', { class: 'tex-text' },
+        h('p', { class: 'tex-name' }, list.length ? list.map(timerName).join(' + ') : sg.label),
+        list.map((e) => { const f = exerciseFacts(e).filter(([key]) => key !== 'Sets'); return f.length ? h('p', { class: 'tex-facts' }, list.length > 1 ? `${e.name}: ` : '', f.map(([key, v]) => `${key} ${v}`).join(' · ')) : null; }),
+        roundOf(sg) ? h('p', { class: 'tex-round' }, roundOf(sg)) : null)));
+  };
+  let drawn = -1;
+  const drawPanels = () => {
+    if (drawn === i) return;
+    drawn = i;
+    const s = segs[i];
+    const nowK = s.phase === 'work' ? i : workAfter(i);
+    fillPanel(nowPanel, s.phase === 'work' ? 'Now' : 'Get ready for', nowK);
+    fillPanel(nextPanel, 'Next', nowK < 0 ? -1 : workAfter(nowK));
+  };
   const fmt = (s) => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   // the phone's own voice (free, works offline): the exercise, the round, rest and what is next, and 3-2-1
   const voice = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined' ? speechSynthesis : null;
@@ -612,6 +643,7 @@ function timerView(id) {
     label.textContent = s.label;
     nextEl.textContent = s.next ? `${s.phase === 'work' ? 'Then' : 'Next'}: ${s.next}` : '';
     step.textContent = [s.block, s.round && s.rounds > 1 ? `Round ${s.round} of ${s.rounds}` : ''].filter(Boolean).join(' · ');
+    drawPanels();
   };
   const go = (k, announce = false) => {
     i = Math.max(0, Math.min(segs.length - 1, k));
@@ -628,6 +660,9 @@ function timerView(id) {
     label.textContent = 'Great work!';
     nextEl.textContent = '';
     step.textContent = '';
+    drawn = -1;
+    nowPanel.replaceChildren(h('p', { class: 'tex-tag' }, 'Done'), h('p', { class: 'tex-name' }, 'Great work! Log it below, or start again.'));
+    nextPanel.replaceChildren();
     beep(660, 700);
     say('Done. Great work!', true);
     startBtn.textContent = '↺ Start again';
@@ -671,20 +706,40 @@ function timerView(id) {
     sound = !sound; soundBtn.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; soundBtn.setAttribute('aria-pressed', String(sound));
     if (!sound) voice?.cancel();
   } }, '🔊 Sound on');
+  const stage = h('div', { class: 'timer-stage' });
+  const fullBtn = h('button', { class: 'btn ghost fullbtn', type: 'button', 'aria-pressed': 'false', onclick: () => setFull(!stage.classList.contains('full')) }, '⛶ Full screen');
+  // Full screen: the whole phone shows the timer (top half) and the exercises (bottom half). Where the phone
+  // cannot do real full screen (iPhone), the page still covers everything.
+  const setFull = (on) => {
+    stage.classList.toggle('full', on);
+    document.body.classList.toggle('timer-full', on);
+    fullBtn.textContent = on ? '✕ Exit' : '⛶ Full screen';
+    fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    fullBtn.setAttribute('aria-pressed', String(on));
+    try {
+      if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch?.(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen?.()?.catch?.(() => {});
+    } catch { /* the overlay still covers the screen */ }
+  };
+  const onFsChange = () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); };
+  document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('visibilitychange', onVisible);
-  stopTimer = () => { clearInterval(tick); voice?.cancel(); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
+  stage.append(
+    h('div', { class: 'timer-top' }, box,
+      h('div', { class: 'actions timer-controls' },
+        h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous step', onclick: () => go(i - 1, true) }, '⏮'),
+        startBtn,
+        h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1, true) }, '⏭'),
+        soundBtn, fullBtn)),
+    nowPanel, nextPanel);
+  stopTimer = () => { document.removeEventListener('fullscreenchange', onFsChange); if (stage.classList.contains('full')) setFull(false); clearInterval(tick); voice?.cancel(); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
   go(0);
   show(
     h('a', { class: 'back', href: `#/w/${w.id}` }, `← ${w.title}`),
     h('p', { class: 'muted' }, timerSummary(w.timer)),
-    box,
-    h('div', { class: 'actions timer-controls' },
-      h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous step', onclick: () => go(i - 1, true) }, '⏮'),
-      startBtn,
-      h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1, true) }, '⏭'),
-      soundBtn),
+    stage,
     logBtn,
-    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. With sound on, the timer calls out each exercise and counts down 3, 2, 1 (turn your phone’s volume up).'),
+    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. Tap ⛶ Full screen to fill the whole phone. With sound on, the timer calls out each exercise and counts down 3, 2, 1 (turn your phone’s volume up).'),
     h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE));
 }
 

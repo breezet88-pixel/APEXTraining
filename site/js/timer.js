@@ -107,13 +107,14 @@ export function timerSummary(t) {
 
 const emomCount = (e) => (e.minutes ? Math.floor((e.minutes * 60) / e.work) : e.rounds);
 
-// The sequence the member's timer plays: [{ phase: 'prep'|'work'|'rest', sec, label, round, rounds, countUp?, next }]
+// The sequence the member's timer plays: [{ phase: 'prep'|'work'|'rest', sec, label, round, rounds, countUp?, next,
+//   ex (work: 0-based exercise numbers being done), nextEx (those of the next work step) }]
 export function buildSegments(t, names = []) {
   const e = effective(t);
   if (!e) return [];
   const ex = names.length ? names : ['Work'];
   const segs = [];
-  const work = (sec, label, round, rounds) => segs.push({ phase: 'work', sec, label, round, rounds });
+  const work = (sec, label, round, rounds, idx) => segs.push({ phase: 'work', sec, label, round, rounds, ex: names.length && idx !== undefined ? [idx] : [] });
   const rest = (sec, label = 'Rest') => { if (sec > 0) segs.push({ phase: 'rest', sec, label }); };
   if (e.type === 'intervals' || e.type === 'tabata') {
     if (!e.work) return [];
@@ -121,7 +122,7 @@ export function buildSegments(t, names = []) {
     if (e.order === 'station') { for (let i = 0; i < ex.length; i++) for (let r = 0; r < e.rounds; r++) order.push([i, r]); }
     else { for (let r = 0; r < e.rounds; r++) for (let i = 0; i < ex.length; i++) order.push([i, r]); }
     order.forEach(([i, r], k) => {
-      work(e.work, ex[i], r + 1, e.rounds);
+      work(e.work, ex[i], r + 1, e.rounds, i);
       if (k === order.length - 1) return;
       const endOfBlock = e.order === 'station' ? r === e.rounds - 1 : i === ex.length - 1;
       if (endOfBlock && e.roundRest) rest(e.roundRest, e.order === 'station' ? 'Rest, then the next exercise' : 'Rest between rounds');
@@ -129,32 +130,36 @@ export function buildSegments(t, names = []) {
     });
   } else if (e.type === 'emom') {
     const count = emomCount(e);
-    for (let i = 0; i < count; i++) work(e.work, ex[i % ex.length], i + 1, count);
+    for (let i = 0; i < count; i++) work(e.work, ex[i % ex.length], i + 1, count, i % ex.length);
   } else if (e.type === 'amrap') {
     if (!e.minutes) return [];
-    work(e.minutes * 60, 'As many rounds as possible', 1, 1);
+    segs.push({ phase: 'work', sec: e.minutes * 60, label: 'As many rounds as possible', round: 1, rounds: 1, ex: names.map((_, k) => k) });
   } else if (e.type === 'blocks') {
     const titles = blockTitles(e.blocks);
     e.blocks.forEach((b, bi) => {
       const sec = n(b.sec);
       if (!sec) return;
       if (b.kind === 'rest') { segs.push({ phase: 'rest', sec, label: b.name || 'Rest', block: titles[bi] }); return; }
-      const names2 = blockExercises(b, names);
+      const idx = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length).map((k) => k - 1);
       const rounds = Math.max(1, n(b.rounds));
-      const each = takesTurns(b, names2) ? names2.map((x) => [x]) : [names2];
+      const each = takesTurns(b, idx) ? idx.map((x) => [x]) : [idx];
       const steps = [];
-      for (let r = 0; r < rounds; r++) for (const x of each) steps.push({ label: x.length ? x.join(' + ') : b.name || 'Work', round: r + 1 });
+      for (let r = 0; r < rounds; r++) for (const x of each) steps.push({ label: x.length ? x.map((k) => names[k]).join(' + ') : b.name || 'Work', round: r + 1, ex: x });
       steps.forEach((x, k) => {
-        segs.push({ phase: 'work', sec, label: x.label, round: x.round, rounds, block: titles[bi] });
+        segs.push({ phase: 'work', sec, label: x.label, round: x.round, rounds, block: titles[bi], ex: x.ex });
         if (n(b.rest_sec) && k < steps.length - 1) segs.push({ phase: 'rest', sec: n(b.rest_sec), label: 'Rest', block: titles[bi] });
       });
     });
   } else if (e.type === 'fortime') {
-    segs.push({ phase: 'work', sec: e.minutes * 60, label: 'For time: go!', round: 1, rounds: 1, countUp: true });
+    segs.push({ phase: 'work', sec: e.minutes * 60, label: 'For time: go!', round: 1, rounds: 1, countUp: true, ex: names.map((_, k) => k) });
   }
   if (!segs.length) return [];
   segs.unshift({ phase: 'prep', sec: PREP_SEC, label: 'Get ready' });
-  for (let i = 0; i < segs.length; i++) segs[i].next = segs.slice(i + 1).find((s) => s.phase === 'work')?.label || '';
+  for (let i = 0; i < segs.length; i++) {
+    const nx = segs.slice(i + 1).find((s) => s.phase === 'work');
+    segs[i].next = nx?.label || '';
+    segs[i].nextEx = nx?.ex || [];
+  }
   return segs;
 }
 
