@@ -55,11 +55,11 @@ test('it asks when it is unsure, and offers the likely library exercises', () =>
 });
 
 test('"march 3 x 12" is the glute bridge march, not 3 March; called/beginner/strength', () => {
-  const { draft: d, questions } = draft('called Leg Day Burner. beginner strength session. glute bridge march 3 x 12, single leg romanian deadlift 8 each leg, front squat 5 by 5 rest 90 seconds');
+  const { draft: d, questions } = draft('called Leg Day Burner. beginner strength session. glute bridge march 3 x 12, single leg romanian deadlift 8 each leg, barbell front squat 5 by 5 rest 90 seconds');
   assert.equal(d.title, 'Leg Day Burner');
   assert.equal(d.date, '');
   assert.equal(d.level, 'Beginner');
-  assert.deepEqual(d.exercises.map(nameOf), ['Glute bridge march', 'Single-leg Romanian deadlift', 'Front squat']);
+  assert.deepEqual(d.exercises.map(nameOf), ['Glute bridge march', 'Single-leg Romanian deadlift', 'Barbell front squat']);
   assert.deepEqual(questions.map((q) => q.key).sort(), ['club', 'date', 'time']);
 });
 
@@ -137,10 +137,12 @@ test('notes: one exercise per line, bullets and numbering, "40/20 x 4" timer', (
 });
 
 test('words that only fit one exercise together are matched; ambiguous ones ask', () => {
-  const { draft: d, questions } = draft('front squat, lateral raises, kettlebell cleans, hang cleans, dumbbell rows, rows');
-  assert.deepEqual(d.exercises.slice(0, 5).map(nameOf), ['Front squat', 'Lateral raise', 'Kettlebell clean', 'Hang clean', 'Dumbbell bent-over row']);
+  const { draft: d, questions } = draft('barbell front squat, lateral raises, kettlebell cleans, hang cleans, dumbbell rows, rows');
+  assert.deepEqual(d.exercises.slice(0, 5).map(nameOf), ['Barbell front squat', 'Lateral raise', 'Kettlebell clean', 'Hang clean', 'Dumbbell bent-over row']);
   const rows = questions.find((q) => q.key === 'match' && d.exercises[q.index].name === 'Rows');
   assert.ok(rows && rows.options.some((o) => o.name === 'Barbell bent-over row') && rows.options.some((o) => o.name === 'Kettlebell single-arm row'), 'rows: asks which row');
+  const fs2 = draft('front squat 5 x 5').questions.find((q) => q.key === 'match');
+  assert.ok(fs2 && ['Barbell front squat', 'Dumbbell front squat'].every((n) => fs2.options.some((o) => o.name === n)), 'front squat: asks barbell or dumbbell');
 });
 
 test('the plank, side plank, glute bridge and reverse lunge go to the right exercise', () => {

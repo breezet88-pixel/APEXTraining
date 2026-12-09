@@ -189,6 +189,36 @@
       "sources": []
     },
     {
+      "id": 154,
+      "name": "Farmer hold",
+      "equipment": "Kettlebell",
+      "summary": "Hold a heavy bell in each hand and stand tall without moving.",
+      "key_points": [
+        "Stand tall, shoulders back and level",
+        "Tight grip, arms straight by your sides",
+        "Brace your middle and breathe steadily"
+      ],
+      "movement": "Stand with the feet hip-width apart and a kettlebell in each hand, arms straight beside the body. Stand tall with the shoulders pulled back and level, and brace the trunk. Hold still for the set time with a firm grip, breathing steadily. To put the bells down, bend at the hips and knees and keep the back flat. Dumbbells work the same way.",
+      "image_cue": "Front three-quarter view of the athlete standing still and tall with a kettlebell hanging in each hand.",
+      "image": "images/e1acedc3858a76d4618f5aed83489cff.webp",
+      "sources": []
+    },
+    {
+      "id": 155,
+      "name": "Single-arm farmer hold",
+      "equipment": "Kettlebell",
+      "summary": "Hold one heavy bell at your side and stand tall without leaning.",
+      "key_points": [
+        "Stand tall, shoulders and hips level",
+        "Don’t lean towards or away from the bell",
+        "Free hand relaxed; swap hands each set"
+      ],
+      "movement": "Stand with the feet hip-width apart and one kettlebell in one hand, arm straight beside the body. Keep the shoulders and hips level so the body does not lean towards or away from the weight, and brace the trunk to stay still. Hold for the set time, then change hands. A dumbbell works the same way.",
+      "image_cue": "Front three-quarter view of the athlete standing still and tall with one kettlebell in one hand and the other hand empty.",
+      "image": "images/d1191f291a6511dbbfe83ad3c4e5947a.webp",
+      "sources": []
+    },
+    {
       "id": 9,
       "name": "Front-rack march",
       "equipment": "Kettlebell",
@@ -1044,6 +1074,21 @@
       "sources": []
     },
     {
+      "id": 156,
+      "name": "Dumbbell front squat",
+      "equipment": "Dumbbell",
+      "summary": "With a dumbbell at each shoulder and elbows up, squat down and stand back up.",
+      "key_points": [
+        "Dumbbells resting on the fronts of the shoulders, elbows up",
+        "Squat with the chest up and heels down",
+        "Drive up through the middle of the foot"
+      ],
+      "movement": "Stand with the feet around shoulder-width apart, holding a dumbbell in each hand with one end resting on the front of each shoulder and the elbows pointing forwards. Bend the hips and knees to lower into a squat, keeping the chest lifted, elbows up and heels grounded. Push through the feet to stand tall. Kettlebells can be used instead, held in the front-rack position at the shoulders.",
+      "image_cue": "Front three-quarter view showing a dumbbell held at each shoulder, standing and in the lowered squat.",
+      "image": "images/160a853fa30d27a56a21cb873d67a522.webp",
+      "sources": []
+    },
+    {
       "id": 25,
       "name": "Barbell deadlift",
       "equipment": "Light barbell",
@@ -1100,7 +1145,7 @@
     },
     {
       "id": 28,
-      "name": "Front squat",
+      "name": "Barbell front squat",
       "equipment": "Light barbell",
       "summary": "With the bar on the front of your shoulders and elbows high, squat down and stand back up.",
       "key_points": [
@@ -1110,7 +1155,7 @@
       ],
       "movement": "Support the bar across the fronts of the shoulders, with hands just outside shoulder-width and elbows pointing forwards. Stand with feet around shoulder-width apart. Bend the hips and knees to lower into a squat, keeping the chest lifted and heels grounded. Push through the feet to stand, keeping the bar balanced over the middle of the feet.",
       "image_cue": "Side three-quarter view showing the bar resting on the shoulders, elbows pointing forwards and the athlete in the lowered squat position.",
-      "image": "images/788853342e0df292aa2ff0dfcbd7508d.webp",
+      "image": "images/1ad4b334e76533e514325b1e1b646e21.webp",
       "sources": []
     },
     {
@@ -1235,7 +1280,7 @@
       ],
       "movement": "Stand with the feet wide, toes turned out, and the bar over the middle of the feet. Bend the knees and push them out to grip the bar with the hands inside the knees, chest up and back flat. Brace, then push the floor away to stand tall, keeping the bar close to the body. Lower it the same way with control.",
       "image_cue": "Front three-quarter view showing the wide stance at the bottom with hands inside the knees, then standing tall with the bar at the thighs.",
-      "image": "images/830e7dc9a9aefbe3fc14eeac83cba280.webp",
+      "image": "images/1c42f189c92540e21a7167e35d383772.webp",
       "sources": []
     },
     {

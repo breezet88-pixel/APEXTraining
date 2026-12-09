@@ -76,7 +76,7 @@
       "photos": [],
       "duration_min": null,
       "published": true,
-      "updated_at": "2026-12-09T02:30:58.971Z",
+      "updated_at": "2026-12-09T02:42:43.126Z",
       "exercises": [
         {
           "library_id": 109,
@@ -90,14 +90,14 @@
           "image": ""
         },
         {
-          "library_id": 28,
+          "library_id": 156,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "4",
           "reps": "5",
           "rest_sec": null,
-          "cues": "Block B: every 2 minutes, 4 sets. Use dumbbells or kettlebells held at the front of your shoulders.",
+          "cues": "Block B: every 2 minutes, 4 sets. Dumbbells or kettlebells at the front of your shoulders.",
           "image": ""
         },
         {
@@ -112,25 +112,25 @@
           "image": ""
         },
         {
-          "library_id": 8,
+          "library_id": 155,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "6",
           "reps": "40 sec",
           "rest_sec": 20,
-          "cues": "Block C: 40 seconds on, 20 seconds rest, 6 rounds. Hold still with a dumbbell or kettlebell in your left hand. Stand tall and don’t lean.",
+          "cues": "Block C: 40 seconds on, 20 seconds rest, 6 rounds. Dumbbell or kettlebell in your left hand.",
           "image": ""
         },
         {
-          "library_id": 8,
+          "library_id": 155,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "6",
           "reps": "40 sec",
           "rest_sec": 20,
-          "cues": "Block C: 40 seconds on, 20 seconds rest, 6 rounds. Hold still with a dumbbell or kettlebell in your right hand. Stand tall and don’t lean.",
+          "cues": "Block C: 40 seconds on, 20 seconds rest, 6 rounds. Dumbbell or kettlebell in your right hand.",
           "image": ""
         }
       ]
