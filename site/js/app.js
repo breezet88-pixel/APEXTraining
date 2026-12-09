@@ -40,8 +40,36 @@ const byId = (id) => data?.workouts.find((w) => w.id === id) || savedAll()[id] |
 
 // ---------- small bits ----------
 function setBanner(msg) { banner.textContent = msg || ''; banner.hidden = !msg; }
+// "New" workouts: the phone remembers which workouts it has seen (nothing is sent anywhere). On the first visit
+// everything counts as seen, so a new member is not shown every workout as new.
+const SEEN_KEY = 'apex.seen';
+function seenIds() {
+  try { const v = JSON.parse(localStorage.getItem(SEEN_KEY)); return Array.isArray(v) ? new Set(v.map(Number)) : null; } catch { return null; }
+}
+function markSeen(ids) {
+  const s = seenIds() || new Set();
+  for (const id of ids) { s.delete(id); s.add(id); }
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...s].slice(-500))); } catch { /* private window: no badge */ }
+}
+function newIds() {
+  if (!data?.workouts) return new Set();
+  const seen = seenIds();
+  if (!seen) { markSeen(data.workouts.map((w) => w.id)); return new Set(); }
+  return new Set(data.workouts.filter((w) => !seen.has(w.id)).map((w) => w.id));
+}
+function drawNewBadge() {
+  const tab = document.getElementById('tab-workouts');
+  const n = newIds().size;
+  let b = tab.querySelector('.badge');
+  if (!n) { b?.remove(); tab.removeAttribute('aria-description'); return; }
+  if (!b) { b = h('span', { class: 'badge', 'aria-hidden': 'true' }); tab.append(b); }
+  b.textContent = n > 9 ? '9+' : String(n);
+  tab.setAttribute('aria-description', `${n} new workout${n === 1 ? '' : 's'}`);
+}
+
 function setTab(name) {
   document.getElementById('tab-comments').hidden = !commentsOpen(); // no comment links yet: no Comments tab
+  drawNewBadge();
   for (const t of ['home', 'classes', 'workouts', 'exercises', 'progress', 'comments']) {
     const a = document.getElementById(`tab-${t}`);
     a.classList.toggle('on', t === name);
@@ -248,6 +276,9 @@ function listView() {
   setBanner('');
   const workouts = data.workouts;
   for (const id of [...picked]) if (!workouts.some((w) => w.id === id)) picked.delete(id);
+  const fresh = newIds(); // marked "New" on this visit, then counted as seen
+  markSeen(workouts.map((w) => w.id));
+  drawNewBadge();
   let query = '';
   let club = '';
   let type = '';
@@ -281,6 +312,7 @@ function listView() {
         list.length ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { picked.clear(); draw(); } }, 'Clear') : null));
   };
   const pickCard = (w) => h('div', { class: `pick-card${picked.has(w.id) ? ' picked' : ''}` },
+    fresh.has(w.id) ? h('span', { class: 'new-pill' }, 'New') : null,
     card(w),
     h('div', { class: 'pick-row' },
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: picked.has(w.id), 'aria-label': `Select ${w.title}`,
@@ -296,6 +328,7 @@ function listView() {
   };
   show(
     h('h1', {}, 'Workouts'),
+    fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
     h('p', { class: 'muted' }, `Every workout ${SITE.coach} has uploaded, newest first. Tap one to redo it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search by name, club, date or exercise', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
@@ -320,6 +353,7 @@ function offlineView() {
 function detailView(id, openLog = false) {
   setTab('workouts');
   const w = byId(id);
+  if (w && data?.workouts && seenIds()) { markSeen([w.id]); drawNewBadge(); }
   setBanner(!data && w ? 'You are offline. Showing your saved copy.' : '');
   if (!w) { show(h('p', { class: 'pad' }, 'This workout is not available.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workouts')); return; }
   show(
@@ -892,6 +926,7 @@ function privacyView() {
     h('p', {}, `When you use “Report a problem”, ${SITE.coach} receives what you type, the page it is about, the date, and your phone type (for example “Android · Chrome”). Reports do not say who sent them, so please don’t put personal details in them. They are deleted after 12 months, or sooner once the problem is fixed.`),
     h('h2', {}, 'My progress'),
     h('p', {}, 'The workouts you log and the weights you use are kept only on your phone. They are never sent to anyone, including Apex Training. You can delete them at any time on the My progress page.'),
+    h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere.'),
     h('h2', {}, 'Where it is kept'),
     h('p', {}, 'The visit counts and reports are kept on Cloudflare (an internet company whose servers may be outside South Africa). The app itself is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub follow those companies’ own privacy rules.'),
     h('h2', {}, 'Questions'),

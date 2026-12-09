@@ -363,3 +363,6 @@ details.panel>summary{padding:4px 0}
 .pct label{font-weight:600}
 .pct .actions{margin:6px 0 0}
 .linkish{background:none;border:0;padding:0;color:var(--accent-ink);text-decoration:underline;font:inherit;cursor:pointer;min-height:0}
+/* new workouts */
+.pick-card{position:relative}
+.new-pill{position:absolute;top:8px;left:8px;z-index:2;background:var(--accent);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.03em;padding:2px 8px;border-radius:999px;pointer-events:none}
