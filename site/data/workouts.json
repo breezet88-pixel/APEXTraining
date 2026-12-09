@@ -203,6 +203,306 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 3,
+      "title": "Hyrox Ladder: 30 sec to 2 min",
+      "description": "Six blocks. Each block has 4 rounds that get longer: 30 sec, 1 min, 1 min 30 sec, then 2 min.\nRest after each round: 10 sec, 15 sec, 20 sec, then 25 sec before the next block.\nEvery round: do the reps of the exercise, then 1 burpee. Keep repeating until the time runs out.\n\nBlock 1: 10 squats + 1 burpee\nBlock 2: 20 mountain climbers + 1 burpee\nBlock 3: alternating lunges, 5 each side + 1 burpee\nBlock 4: Tyson push-up and shoulder tap x 10 + 1 burpee\nBlock 5: side lunges, 5 each side + 1 burpee\nBlock 6: assisted knee tucks + 1 burpee",
+      "category": "Hyrox",
+      "level": "",
+      "date": "2026-12-09",
+      "time": "18:30",
+      "club": "Virgin Active Melrose Arch",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "work_sec": null,
+        "rest_sec": null,
+        "rounds": null,
+        "round_rest_sec": null,
+        "minutes": null,
+        "order": "circuit",
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "1",
+            "sec": 30,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              1,
+              2
+            ],
+            "mode": "together",
+            "ladder": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "rest_ladder": [
+              10,
+              15,
+              20
+            ]
+          },
+          {
+            "kind": "work",
+            "name": "2",
+            "sec": 30,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              3,
+              4
+            ],
+            "mode": "together",
+            "ladder": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "rest_ladder": [
+              10,
+              15,
+              20
+            ]
+          },
+          {
+            "kind": "work",
+            "name": "3",
+            "sec": 30,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              5,
+              6
+            ],
+            "mode": "together",
+            "ladder": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "rest_ladder": [
+              10,
+              15,
+              20
+            ]
+          },
+          {
+            "kind": "work",
+            "name": "4",
+            "sec": 30,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              7,
+              8
+            ],
+            "mode": "together",
+            "ladder": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "rest_ladder": [
+              10,
+              15,
+              20
+            ]
+          },
+          {
+            "kind": "work",
+            "name": "5",
+            "sec": 30,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              9,
+              10
+            ],
+            "mode": "together",
+            "ladder": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "rest_ladder": [
+              10,
+              15,
+              20
+            ]
+          },
+          {
+            "kind": "work",
+            "name": "6",
+            "sec": 30,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              11,
+              12
+            ],
+            "mode": "together",
+            "ladder": [
+              30,
+              60,
+              90,
+              120
+            ],
+            "rest_ladder": [
+              10,
+              15,
+              20
+            ]
+          }
+        ],
+        "block_rest_sec": 25,
+        "notes": "",
+        "image": ""
+      },
+      "photos": [],
+      "duration_min": null,
+      "published": true,
+      "updated_at": "2026-12-09T19:45:00.000Z",
+      "exercises": [
+        {
+          "library_id": 51,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "10 squats, then 1 burpee. Repeat until the time runs out.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1",
+          "rest_sec": null,
+          "cues": "1 burpee after each set of the exercise before it.",
+          "image": ""
+        },
+        {
+          "library_id": 42,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "20",
+          "rest_sec": null,
+          "cues": "20 mountain climbers, then 1 burpee. Repeat until the time runs out.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1",
+          "rest_sec": null,
+          "cues": "1 burpee after each set of the exercise before it.",
+          "image": ""
+        },
+        {
+          "library_id": 52,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "5 each side",
+          "rest_sec": null,
+          "cues": "Alternating lunges: 5 each side, then 1 burpee. Repeat until the time runs out.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1",
+          "rest_sec": null,
+          "cues": "1 burpee after each set of the exercise before it.",
+          "image": ""
+        },
+        {
+          "library_id": 79,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Tyson push-up and a shoulder tap, 10 reps, then 1 burpee. Repeat until the time runs out.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1",
+          "rest_sec": null,
+          "cues": "1 burpee after each set of the exercise before it.",
+          "image": ""
+        },
+        {
+          "library_id": 80,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "5 each side",
+          "rest_sec": null,
+          "cues": "Side lunges: 5 one side, 5 the other side, then 1 burpee. Repeat until the time runs out.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1",
+          "rest_sec": null,
+          "cues": "1 burpee after each set of the exercise before it.",
+          "image": ""
+        },
+        {
+          "name": "Assisted knee tuck",
+          "muscles": "",
+          "equipment": "None (bodyweight)",
+          "sets": "",
+          "reps": "",
+          "rest_sec": null,
+          "cues": "Assisted knee tucks, then 1 burpee. Repeat until the time runs out.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1",
+          "rest_sec": null,
+          "cues": "1 burpee after each set of the exercise before it.",
+          "image": ""
+        }
+      ]
     }
   ]
 }

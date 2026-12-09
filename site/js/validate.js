@@ -105,10 +105,17 @@ function cleanBlocks(list) {
     }
     const sec = intOrNull(b.sec, 1, 3600, `${label} time (seconds)`) ?? ladder?.[0] ?? fail(`${label}: how long is it?`);
     if (kind === 'rest') return { kind, name, sec };
+    let restLadder = null;
+    if (b.rest_ladder !== undefined && b.rest_ladder !== null && b.rest_ladder !== '') {
+      const raw = Array.isArray(b.rest_ladder) ? b.rest_ladder : String(b.rest_ladder).split(/[\s,;/-]+/).filter(Boolean);
+      restLadder = raw.map((x) => Number(x));
+      if (!restLadder.length || restLadder.length > 50 || restLadder.some((x) => !Number.isInteger(x) || x < 0 || x > 3600)) fail(`${label}: the rest after each round must be whole numbers of seconds (0 to 3600).`);
+      if (restLadder.length === 1) { b = { ...b, rest_sec: restLadder[0] }; restLadder = null; }
+    }
     const format = typeof b.format === 'string' && /^[a-z0-9_]{1,20}$/.test(b.format) ? b.format : '';
     const exercises = [...new Set((Array.isArray(b.exercises) ? b.exercises : []).map(Number).filter((k) => Number.isInteger(k) && k >= 1 && k <= 100))].sort((x, y) => x - y);
     return { kind, name, sec: ladder ? ladder[0] : sec, rounds: ladder ? ladder.length : intOrNull(b.rounds, 1, 100, `${label} rounds`) ?? 1, rest_sec: intOrNull(b.rest_sec, 0, 3600, `${label} rest`) ?? 0, exercises, mode: b.mode === 'turns' ? 'turns' : 'together',
-      ...(ladder ? { ladder } : {}), ...(format ? { format } : {}) };
+      ...(ladder ? { ladder } : {}), ...(restLadder ? { rest_ladder: restLadder } : {}), ...(format ? { format } : {}) };
   });
   if (!out.some((b) => b.kind === 'work')) fail('Timer: add at least one work block.');
   return out;

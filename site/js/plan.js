@@ -1,7 +1,7 @@
 // A workout laid out to scan, not read: what kind of workout it is, how many blocks, each block's timing,
 // and for every exercise its sets, reps, time and rest as separate labelled facts.
 // Pure data (no page code): the members' app and the downloaded workout both use it.
-import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, ladderLabel, TIMER_TYPES } from './timer.js';
+import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, ladderLabel, restLadderLabel, TIMER_TYPES } from './timer.js';
 import { formatOf } from './formats.js';
 
 const SHORT_TYPE = { blocks: 'Blocks', intervals: 'Intervals', tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', fortime: 'For time' };
@@ -45,7 +45,8 @@ export function workoutPlan(w) {
       if (b.kind === 'rest') { blocks.push({ kind: 'rest', heading: b.name || titles[i], facts: [['Rest', sec ? secLabel(sec) : 'not set']], exercises: [] }); return; }
       const ex = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length && !inBlock.has(k));
       ex.forEach((k) => inBlock.add(k));
-      const rest = Number(b.rest_sec) || 0;
+      const restLadder = Array.isArray(b.rest_ladder) && b.rest_ladder.length > 1;
+      const rest = restLadder ? 1 : Number(b.rest_sec) || 0;
       const rounds = Array.isArray(b.ladder) && b.ladder.length ? b.ladder.length : Math.max(1, Number(b.rounds) || 1);
       const turns = b.mode === 'turns' && blockExercises(b, names).length > 1;
       const facts = [];
@@ -55,7 +56,8 @@ export function workoutPlan(w) {
       if (fmt?.short) facts.push(['Format', fmt.short]);
       if (ladder) facts.push(['Work', ladderLabel(b)]);
       else if (sec) facts.push(rest ? ['Work', secLabel(sec)] : [once ? 'Time' : 'Every', secLabel(sec)]);
-      if (rest) facts.push(['Rest', secLabel(rest)]);
+      if (restLadder) facts.push(['Rest', restLadderLabel(b)]);
+      else if (rest) facts.push(['Rest', secLabel(rest)]);
       if (!once) facts.push(['Rounds', String(rounds)]);
       if (ex.length > 1) facts.push(['Order', turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
       if (sec && !once) facts.push(['Block time', secLabel(blockSeconds(b, names))]);
@@ -91,7 +93,7 @@ export function workoutPlan(w) {
       glance.push(['Blocks', '1']);
     }
   }
-  glance.push(['Exercises', String(names.length)]);
+  glance.push(['Exercises', String(new Set(names.map((x) => x.toLowerCase())).size)]); // the same exercise twice counts once
   if (total) glance.push(['Total time', `about ${secLabel(total)}`]);
   else if (w.duration_min) glance.push(['Total time', `${w.duration_min} min`]);
   const others = names.map((_, i) => i).filter((i) => !inBlock.has(i + 1));

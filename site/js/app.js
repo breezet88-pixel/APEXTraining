@@ -594,7 +594,7 @@ function timerView(id) {
   const nowPanel = h('section', { class: 'tex tex-now', 'aria-live': 'polite' });
   const nextPanel = h('section', { class: 'tex tex-next' });
   const workAfter = (k) => { for (let j = k + 1; j < segs.length; j++) if (segs[j].phase === 'work') return j; return -1; };
-  const roundOf = (sg) => [blockName(sg.block), sg.round && sg.rounds > 1 ? `Round ${sg.round} of ${sg.rounds}` : ''].filter(Boolean).join(' · ');
+  const roundOf = (sg) => [blockName(sg.block), sg.round && sg.rounds > 1 ? `Round ${sg.round} of ${sg.rounds}` : '', sg.varies ? secLabel(sg.sec) : ''].filter(Boolean).join(' · ');
   const sameAs = (a, b) => !!a && !!b && a.block === b.block && a.label === b.label;
   const fillPanel = (panel, tag, k, after = -1) => {
     const sg = segs[k];

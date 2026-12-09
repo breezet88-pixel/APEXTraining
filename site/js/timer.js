@@ -12,6 +12,7 @@
 //   exercises: the workout's exercise numbers done in the block; mode 'together': all of them each round,
 //   'turns': one exercise per interval, taking turns.
 //   ladder (optional): the work time of each round, e.g. [20, 30, 40, 30, 20] (a pyramid); rounds = its length.
+//   rest_ladder (optional): the rest after each round, e.g. [10, 15, 20] (instead of one rest_sec for every round).
 //   format (optional): the quick-add format it came from (formats.js), e.g. 'emom', for members' explanation.
 //   block_rest_sec: recovery between blocks (default 2 min; 0 for none). Not added next to a rest block.
 
@@ -73,6 +74,8 @@ export function recoveryAfter(blocks = [], rest = BLOCK_REST_SEC) {
 // How long a block lasts, in seconds.
 // The work time of each round: the ladder when there is one, else the same time every round.
 export const roundTimes = (b) => (Array.isArray(b.ladder) && b.ladder.length ? b.ladder.map(n) : Array(Math.max(1, n(b.rounds))).fill(n(b.sec)));
+// The rest after round r (0-based): from the rest ladder when there is one (its last time repeats), else rest_sec.
+export const restAfter = (b, r) => (Array.isArray(b.rest_ladder) && b.rest_ladder.length ? n(b.rest_ladder[Math.min(r, b.rest_ladder.length - 1)]) : n(b.rest_sec));
 export function blockSeconds(b, names = []) {
   const sec = n(b.sec);
   if (b.kind === 'rest') return sec;
@@ -80,8 +83,11 @@ export function blockSeconds(b, names = []) {
   const each = takesTurns(b, ex) ? ex.length : 1;
   const times = roundTimes(b);
   const count = times.length * each;
-  return times.reduce((a, t) => a + t * each, 0) + (count - 1) * n(b.rest_sec);
+  let rest = 0;
+  for (let k = 0; k < count - 1; k++) rest += restAfter(b, Math.floor(k / each));
+  return times.reduce((a, t) => a + t * each, 0) + rest;
 }
+export const restLadderLabel = (b) => `${b.rest_ladder.join(' → ')} sec`;
 // "20 → 30 → 40 → 30 → 20 sec"
 export const ladderLabel = (b) => `${roundTimes(b).join(' → ')} sec`;
 // One line per block for members, e.g. "Work 3 · C: 6 rounds of 40 sec on / 20 sec off, taking turns: Farmer hold (L), Farmer hold (R)".
@@ -94,7 +100,8 @@ export function blockLines(t, names = []) {
     if (b.kind === 'rest') return `${titles[i]}: rest ${secLabel(sec)}`;
     const rounds = Math.max(1, n(b.rounds));
     const ex = blockExercises(b, names);
-    const time = `${b.ladder?.length ? ladderLabel(b) : secLabel(sec)}${n(b.rest_sec) ? ` on / ${secLabel(n(b.rest_sec))} off` : ''}`;
+    const off = b.rest_ladder?.length ? restLadderLabel(b) : n(b.rest_sec) ? secLabel(n(b.rest_sec)) : '';
+    const time = `${b.ladder?.length ? ladderLabel(b) : secLabel(sec)}${off ? ` on / ${off} off` : ''}`;
     const what = !ex.length ? '' : takesTurns(b, ex) ? `, taking turns: ${ex.join(', ')}` : ` · ${ex.join(' + ')}`;
     return `${titles[i]}: ${rounds > 1 ? `${rounds} rounds of ${time}` : time}${what}`;
   });
@@ -172,8 +179,9 @@ export function buildSegments(t, names = []) {
       const steps = [];
       for (let r = 0; r < rounds; r++) for (const x of each) steps.push({ label: x.length ? x.map((k) => names[k]).join(' + ') : b.name || 'Work', round: r + 1, ex: x, sec: times[r] || sec });
       steps.forEach((x, k) => {
-        segs.push({ phase: 'work', sec: x.sec, label: x.label, round: x.round, rounds, block: titles[bi], ex: x.ex });
-        if (n(b.rest_sec) && k < steps.length - 1) segs.push({ phase: 'rest', sec: n(b.rest_sec), label: 'Rest', block: titles[bi] });
+        segs.push({ phase: 'work', sec: x.sec, label: x.label, round: x.round, rounds, block: titles[bi], ex: x.ex, ...(new Set(times).size > 1 ? { varies: true } : {}) });
+        const rest = restAfter(b, x.round - 1);
+        if (rest && k < steps.length - 1) segs.push({ phase: 'rest', sec: rest, label: 'Rest', block: titles[bi] });
       });
     });
   } else if (e.type === 'fortime') {
@@ -208,8 +216,9 @@ export function spokenFor(segs, i) {
   const said = s.block && s.block !== prevWork?.block ? blockName(s.block) : '';
   const newBlock = said && said.toLowerCase() !== String(s.label).toLowerCase() ? `${said}. ` : '';
   const round = s.rounds > 1 ? ` Round ${s.round} of ${s.rounds}.` : '';
-  if (same(s, prevWork) && round) return round.trim(); // the same exercise again: just the round
-  return s.countUp ? `${newBlock}${s.label}` : `${newBlock}${s.label}.${round}`;
+  const time = s.varies ? ` ${spokenTime(s.sec)}.` : ''; // a ladder: say how long this round is
+  if (same(s, prevWork) && round) return `${round.trim()}${time}`; // the same exercise again: just the round
+  return s.countUp ? `${newBlock}${s.label}` : `${newBlock}${s.label}.${round}${time}`;
 }
 
 const spokenTime = (sec) => secLabel(sec).replace(/\bmin\b/g, sec >= 120 ? 'minutes' : 'minute').replace(/\bsec\b/g, 'seconds');

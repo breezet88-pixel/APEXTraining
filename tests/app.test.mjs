@@ -530,3 +530,22 @@ test('quick add: every ready-made format makes a block the checks accept; ladder
   assert.deepEqual(plan.blocks[0].facts.slice(0, 2), [['Format', 'Pyramid'], ['Work', '20 → 30 → 40 → 50 → 40 → 30 → 20 sec']]);
   assert.match(plan.blocks[0].how, /climbs each round/);
 });
+
+test('rest ladder: a different rest after each round (the Hyrox ladder: 30 s to 2 min, rest 10/15/20, 25 s between blocks)', () => {
+  const block = (k) => ({ kind: 'work', name: String(k), ladder: [30, 60, 90, 120], rest_ladder: '10, 15, 20', exercises: [2 * k - 1, 2 * k] });
+  const t = cleanTimer({ type: 'blocks', block_rest_sec: 25, blocks: [1, 2, 3, 4, 5, 6].map(block) });
+  assert.deepEqual(t.blocks[0].rest_ladder, [10, 15, 20]);
+  const names = Array.from({ length: 12 }, (_, i) => (i % 2 ? 'Burpee' : `Move ${i / 2 + 1}`));
+  const segs = buildSegments(t, names);
+  assert.equal(totalSeconds(segs), 36 * 60 + 35, 'the same as the coach’s own timer app: 36:35 plus its 3 s prepare');
+  assert.equal(segs.filter((s) => s.phase === 'work').length, 24);
+  assert.equal(segs.filter((s) => s.phase === 'rest').length, 23);
+  assert.deepEqual(segs.slice(1, 10).map((s) => `${s.phase}${s.sec}`), ['work30', 'rest10', 'work60', 'rest15', 'work90', 'rest20', 'work120', 'rest25', 'work30']);
+  assert.equal(spokenFor(segs, 3), 'Round 2 of 4. 1 minute.', 'a ladder says how long the round is');
+  assert.equal(blockLines(t, names)[0], 'Work 1 · 1: 4 rounds of 30 → 60 → 90 → 120 sec on / 10 → 15 → 20 sec off · Move 1 + Burpee');
+  const plan = workoutPlan({ category: 'Hyrox', exercises: names.map((name) => ({ name })), timer: t });
+  assert.deepEqual(plan.blocks[0].facts.slice(0, 3), [['Work', '30 → 60 → 90 → 120 sec'], ['Rest', '10 → 15 → 20 sec'], ['Rounds', '4']]);
+  assert.deepEqual(plan.glance.find(([k]) => k === 'Exercises'), ['Exercises', '7'], 'the burpee in every block counts once');
+  assert.deepEqual(plan.glance.find(([k]) => k === 'Recovery between blocks'), ['Recovery between blocks', '25 sec']);
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'work', sec: 30, rest_ladder: [10, -5] }] }), /rest after each round/);
+});

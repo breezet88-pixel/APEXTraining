@@ -617,13 +617,24 @@ function editView(id, restored = null) {
           return h('div', {}, field(h('span', {}, 'Work time each round, in seconds', total), inp),
             h('button', { class: 'btn ghost small', type: 'button', onclick: () => { delete b.ladder; changed(); } }, 'Use the same time every round'));
         };
+        // the rest after each round as a list: one number for every round, or one per round ("10, 15, 20")
+        const restListIn = () => {
+          const cur = b.rest_ladder?.length ? b.rest_ladder.join(', ') : b.rest_sec ? String(b.rest_sec) : '';
+          const inp = h('input', { type: 'text', inputmode: 'numeric', 'aria-label': `${titles[i]}: rest after each round, seconds`, value: cur, placeholder: 'e.g. 20, or 10, 15, 20',
+            onchange: (e) => {
+              const list = e.target.value.split(/[\s,;/-]+/).filter(Boolean).map(Number).filter((x) => Number.isInteger(x) && x >= 0);
+              if (list.length > 1) { b.rest_ladder = list; b.rest_sec = 0; } else { delete b.rest_ladder; b.rest_sec = list[0] ?? ''; }
+              changed();
+            } });
+          return field('Rest after each round, in seconds (one number, or one per round: 10, 15, 20)', inp);
+        };
         return h('div', { class: 'block work' }, head,
           fmt?.how ? h('p', { class: 'muted note block-how' }, h('b', {}, `${fmt.short}: `), fmt.how) : null,
           nameIn,
           b.ladder?.length ? ladderIn() : h('div', {}, h('div', { class: 'row' }, timeIn(b, 'sec', 'Work time per round', i),
             field('Rounds', h('input', { type: 'number', min: 1, 'aria-label': `${titles[i]}: rounds`, inputmode: 'numeric', placeholder: '1', value: b.rounds ?? '', onchange: (e) => { b.rounds = e.target.value; changed(); } }))),
           h('button', { class: 'linkish', type: 'button', onclick: () => { const r = Math.max(2, Number(b.rounds) || 2); b.ladder = Array(r).fill(Number(b.sec) || 30); changed(); } }, 'Change the work time each round (ladder)')),
-          timeIn(b, 'rest_sec', 'Rest after each round (optional)', i),
+          b.ladder?.length || b.rest_ladder?.length ? restListIn() : timeIn(b, 'rest_sec', 'Rest after each round (optional)', i),
           h('p', { class: 'block-label' }, 'Exercises in this block'), picks,
           b.exercises.length > 1 ? field('How the exercises run', mode) : null);
       }),
