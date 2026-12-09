@@ -41,6 +41,7 @@ const byId = (id) => data?.workouts.find((w) => w.id === id) || savedAll()[id] |
 // ---------- small bits ----------
 function setBanner(msg) { banner.textContent = msg || ''; banner.hidden = !msg; }
 function setTab(name) {
+  document.getElementById('tab-comments').hidden = !commentsOpen(); // no comment links yet: no Comments tab
   for (const t of ['home', 'classes', 'workouts', 'exercises', 'progress', 'comments']) {
     const a = document.getElementById(`tab-${t}`);
     a.classList.toggle('on', t === name);
@@ -194,11 +195,15 @@ function comments(w) {
 }
 
 // Comments go to Breeze Kobola's social media: Facebook and Instagram (links set on the coach page)
+// Until the coach adds a link, its button is not shown (and with neither link, nothing is).
+const socialOn = () => { const s = data?.settings?.social || {}; return !!(s.facebook || s.instagram); };
+const commentsOpen = () => socialOn() || commentsOn();
 function socialButtons() {
   const s = data?.settings?.social || {};
+  if (!socialOn()) return null;
   const btn = (url, cls, icon, label) => url
     ? h('a', { class: `btn social ${cls}`, href: url, target: '_blank', rel: 'noopener noreferrer' }, h('span', { 'aria-hidden': 'true' }, icon), ` ${label}`)
-    : h('span', { class: `btn social ${cls} soon`, 'aria-disabled': 'true' }, h('span', { 'aria-hidden': 'true' }, icon), ` ${label}`, h('small', {}, 'Coming soon'));
+    : null;
   return h('div', { class: 'social-row' },
     btn(s.facebook, 'fb', 'f', 'Comment on Facebook'),
     btn(s.instagram, 'ig', '◎', 'Comment on Instagram'));
@@ -208,7 +213,8 @@ function commentsView() {
   setBanner('');
   show(
     h('h1', {}, 'Comments'),
-    h('p', {}, `Share feedback, questions and your results with ${SITE.coach} on social media.`),
+    commentsOpen() ? h('p', {}, `Share feedback, questions and your results with ${SITE.coach} on social media.`)
+      : h('p', {}, 'Comments are not open yet. Something not working? Use “Report a problem” at the bottom of the page.'),
     socialButtons(),
     commentsOn() ? h('section', { class: 'reviews' }, postNote(), commentThread('member-comments')) : null);
 }
@@ -330,7 +336,7 @@ function detailView(id, openLog = false) {
       playlist(w),
       exerciseList(w),
       logPanel(w, openLog),
-      h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this class'), socialButtons()),
+      socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this class'), socialButtons()) : null,
       data ? comments(w) : null,
       reportLink(`w:${w.id}`, 'Something wrong in this workout? Report it')));
   if (openLog) document.getElementById('log')?.scrollIntoView();
@@ -758,7 +764,7 @@ function aboutName(page) {
 function reportView(page) {
   setTab('');
   setBanner('');
-  if (!inboxOn()) { show(h('h1', {}, 'Report a problem'), h('p', {}, `Please tell ${SITE.coach} on Facebook or Instagram.`), socialButtons()); return; }
+  if (!inboxOn()) { show(h('h1', {}, 'Report a problem'), h('p', {}, socialOn() ? `Please tell ${SITE.coach} on Facebook or Instagram.` : `Please tell ${SITE.coach} at your next class.`), socialButtons()); return; }
   let kind = page.startsWith('e:') ? 'demo' : page.startsWith('w:') ? 'workout' : '';
   let about = page;
   const msg = h('textarea', { rows: 5, maxlength: 2000, 'aria-required': 'true', placeholder: 'What is wrong? For example: “The video for Kettlebell swing shows a squat.”' });

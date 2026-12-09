@@ -355,3 +355,4 @@ details.panel>summary{padding:4px 0}
 .pick-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 0}
 .pick-row .check{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}
 @media (max-width:700px){.dl-bar{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.appnav a[hidden]{display:none}
