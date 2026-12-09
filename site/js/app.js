@@ -479,12 +479,17 @@ function inPerson() {
   const clubs = [...new Set((data.classes.weekly || []).map((x) => x.club).filter(Boolean))];
   if (!c && !clubs.length) return null;
   const where = clubs.length && clubs.every((x) => /^Virgin Active/i.test(x)) ? 'Virgin Active' : clubs.length === 1 ? clubs[0] : 'the gym';
-  return h('a', { class: 'move in-person', href: '#/week' },
-    h('span', { class: 'in-icon', 'aria-hidden': 'true' }, '📅'),
+  const text = (tap) => [h('span', { class: 'in-icon', 'aria-hidden': 'true' }, '📅'),
     h('span', {}, h('span', { class: 'kicker' }, `Train with ${firstName()} in person`),
       h('strong', {}, `${firstName()} also coaches classes at ${where}.`),
-      h('span', { class: 'sub' }, c ? `Next: ${c.type}, ${c.when} ${c.time}. Tap to see the classes.` : 'Tap to see the classes.')));
+      h('span', { class: 'sub' }, [c ? `Next: ${c.type}, ${c.when} ${c.time}.` : '', tap].filter(Boolean).join(' ')))];
+  if (!vaLink()) return h('a', { class: 'move in-person', href: '#/week' }, text('Tap to see the classes.'));
+  return h('div', { class: 'move in-person has-links' }, h('div', { class: 'in-top' }, text('')),
+    h('div', { class: 'actions' }, vaButton(), h('a', { class: 'btn ghost small', href: '#/week' }, 'This week’s timetable')));
 }
+// The coach's own link to their classes on Virgin Active's site (coach app → Schedule)
+const vaLink = () => data?.settings?.va_link || '';
+const vaButton = () => (vaLink() ? h('a', { class: 'btn small va-link', href: vaLink(), target: '_blank', rel: 'noopener noreferrer' }, `${firstName()}’s classes at Virgin Active ↗`) : null);
 
 // ---------- music library: every class's playlist, newest first ----------
 // Links open YouTube (on phones, the YouTube app), so members play them in their own YouTube account.
@@ -551,6 +556,7 @@ function weekView() {
     classNav('week'),
     h('h1', {}, 'Weekly classes'),
     h('p', { class: 'muted' }, count ? `${SITE.coach} also coaches classes in person: ${count} this week. Tap one to see what it is.` : 'No classes on the timetable this week.'),
+    vaLink() ? h('div', { class: 'actions' }, vaButton()) : null,
     h('p', { class: 'muted note' }, 'Can’t make a class, or not a member of the gym? Every workout in this app is for everyone, free: ', h('a', { href: '#/workouts' }, 'see the workouts'), '.'),
     days.map((d) => {
       const list = classesOn(data.classes, d);

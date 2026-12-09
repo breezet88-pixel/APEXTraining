@@ -3,7 +3,7 @@
 import { SITE } from './config.js';
 import { h, fill, todayIn, nowIn, libraryIndex, resolveWorkout, searchLibrary, closeMatches, googleUrl } from './common.js';
 import { neededPhrases, voiceKey, tidyClip, encodeWav, VOICE_RATE } from './voice.js';
-import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, cleanVoice, checkLinks, usedImages, addOnce, IMAGE_PATH, VOICE_PATH, DataError } from './validate.js';
+import { cleanVaLink, cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, cleanVoice, checkLinks, usedImages, addOnce, IMAGE_PATH, VOICE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
 import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds, BLOCK_REST_SEC, ladderLabel } from './timer.js';
 import { FORMATS, formatOf, quickBlock } from './formats.js';
@@ -1222,6 +1222,7 @@ function classesView(saved = '') {
   show(
     h('h1', {}, 'Class schedule'),
     h('p', { class: 'muted' }, 'Your classes: when you add a workout, the date, time, club and class type are filled in from here, so you only explain the workout. Several classes on one day is fine.'),
+    vaLinkPanel(),
     lists(),
     h('div', { class: 'panel' }, h('h2', {}, 'Weekly timetable'), h('p', { class: 'muted' }, 'The classes you teach every week.'), weeklyBox),
     h('div', { class: 'panel' }, h('h2', {}, 'Ad hoc classes'), h('p', { class: 'muted' }, 'One-off classes: a cover, an extra session or a special event. Same details, with the date instead of the day.'), extraBox),
@@ -1230,6 +1231,24 @@ function classesView(saved = '') {
     typesBox,
     h('div', { class: 'save-bar' }, h('div', { class: 'toolrow' }, saveBtn), status),
     h('p', { class: 'muted note' }, 'The schedule is saved in your public repository, like the workouts.'));
+}
+
+// The link to your classes on Virgin Active: members see a "My classes at Virgin Active" button on home and Classes.
+function vaLinkPanel() {
+  const status = h('p', { role: 'status', class: 'muted' });
+  const input = h('input', { type: 'text', inputmode: 'url', autocapitalize: 'off', spellcheck: 'false', value: state.settings.va_link || '', placeholder: 'https://www.virginactive.co.za/…', maxlength: 500 });
+  return h('form', { class: 'panel', onsubmit: async (e) => {
+    e.preventDefault();
+    let url;
+    try { url = cleanVaLink(input.value); } catch (err) { say(status, err.message, true); return; }
+    await trySave(status, 'Virgin Active link', (d) => { d.settings.va_link = url; },
+      url ? 'Saved. Members see “My classes at Virgin Active” in about a minute.' : 'Removed. Members no longer see the button.');
+  } },
+  h('h2', {}, '🔗 Your classes on Virgin Active'),
+  h('p', { class: 'muted' }, 'Paste the link that shows Breeze Kobola’s classes across Virgin Active (from the Virgin Active website or app: open your classes, tap Share, Copy link). Members see a “My classes at Virgin Active” button on the home screen and the Classes page. Leave it empty to hide the button.'),
+  field('Link to my Virgin Active classes', input),
+  h('div', { class: 'toolrow' }, h('button', { class: 'btn', type: 'submit' }, 'Save link')),
+  status);
 }
 
 // ---------- comments ----------

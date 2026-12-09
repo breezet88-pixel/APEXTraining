@@ -356,9 +356,16 @@ export function cleanSocial(s = {}) {
   return out;
 }
 
+// The link to the coach's classes on Virgin Active's site or app (members see "My classes at Virgin Active")
+export function cleanVaLink(v) {
+  const url = httpsUrl(normalizeLink(v), 'Virgin Active link');
+  if (url && !/(^|\.)virginactive\.co\.za$/i.test(new URL(url).hostname)) fail('The Virgin Active link must be a virginactive.co.za address.');
+  return url;
+}
+
 export function cleanSettings(s) {
   if (!s || typeof s !== 'object') fail('settings.json is not valid.');
-  return { version: 1, donate: cleanDonate(s.donate || {}), comments: cleanComments(s.comments || {}), music: cleanMusic(s.music || {}), social: cleanSocial(s.social || {}) };
+  return { version: 1, donate: cleanDonate(s.donate || {}), comments: cleanComments(s.comments || {}), music: cleanMusic(s.music || {}), social: cleanSocial(s.social || {}), va_link: cleanVaLink(s.va_link) };
 }
 
 // Adds a new workout or exercise to a list exactly once. `tried` is the id an earlier save of the same item used:

@@ -458,3 +458,6 @@ body.timer-full{overflow:hidden}
 .in-icon{font-size:2rem;flex:none;width:56px;text-align:center}
 .kit-row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:end;margin:0 0 8px}
 @media (max-width:640px){.kit-row{grid-template-columns:1fr auto}.kit-row>:nth-child(2){grid-column:1/-1;grid-row:2}}
+.move.in-person.has-links{flex-direction:column;align-items:stretch}
+.in-top{display:flex;align-items:center;gap:14px}
+.in-person .actions{margin:10px 0 0}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanVoice, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
+import { cleanVaLink, cleanVoice, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
 import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../site/js/common.js';
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
@@ -631,4 +631,14 @@ test('own workouts are not tied to a class; older workouts with a club count as 
   assert.deepEqual(w.kit, [{ item: 'Dumbbells', instead: 'Water bottles' }]);
   assert.throws(() => cleanWorkouts({ workouts: [{ ...base, kit: [{ item: '', instead: 'x' }] }] }), /required/);
   assert.throws(() => cleanWorkouts({ workouts: [{ ...base, kit: Array(16).fill({ item: 'a' }) }] }), /up to 15/);
+});
+
+test('the link to the coach\'s classes on Virgin Active: only a virginactive.co.za https address', () => {
+  assert.equal(cleanVaLink(''), '');
+  assert.equal(cleanVaLink('https://www.virginactive.co.za/club-timetable?instructor=breeze'), 'https://www.virginactive.co.za/club-timetable?instructor=breeze');
+  assert.equal(cleanVaLink('Look: https://virginactive.co.za/gym-classes/grid'), 'https://virginactive.co.za/gym-classes/grid', 'pasted with words around it');
+  assert.throws(() => cleanVaLink('https://example.com/virginactive.co.za'), /virginactive\.co\.za/);
+  assert.throws(() => cleanVaLink('https://virginactive.co.za.evil.com/'), /virginactive\.co\.za/);
+  assert.equal(cleanVaLink('http://www.virginactive.co.za/'), 'https://www.virginactive.co.za/', 'http is made https');
+  assert.equal(cleanSettings({ va_link: 'https://www.virginactive.co.za/x' }).va_link, 'https://www.virginactive.co.za/x');
 });
