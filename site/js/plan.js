@@ -1,7 +1,7 @@
 // A workout laid out to scan, not read: what kind of workout it is, how many blocks, each block's timing,
 // and for every exercise its sets, reps, time and rest as separate labelled facts.
 // Pure data (no page code): the members' app and the downloaded workout both use it.
-import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, TIMER_TYPES } from './timer.js';
+import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, TIMER_TYPES } from './timer.js';
 
 const SHORT_TYPE = { blocks: 'Blocks', intervals: 'Intervals', tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', fortime: 'For time' };
 
@@ -35,8 +35,12 @@ export function workoutPlan(w) {
   const inBlock = new Set();
   if (t?.type === 'blocks') {
     const titles = blockTitles(t.blocks);
+    const recover = recoveryAfter(t.blocks, t.blockRest);
+    const recovery = () => { if (recover.has(lastRan)) blocks.push({ kind: 'rest', heading: 'Recovery', facts: [['Rest', secLabel(t.blockRest)]], exercises: [], recovery: true }); };
+    let lastRan = -1;
     t.blocks.forEach((b, i) => {
       const sec = Number(b.sec) || 0;
+      if (sec) { recovery(); lastRan = i; }
       if (b.kind === 'rest') { blocks.push({ kind: 'rest', heading: b.name || titles[i], facts: [['Rest', sec ? secLabel(sec) : 'not set']], exercises: [] }); return; }
       const ex = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length && !inBlock.has(k));
       ex.forEach((k) => inBlock.add(k));
@@ -56,6 +60,7 @@ export function workoutPlan(w) {
     });
     const work = blocks.filter((b) => b.kind === 'work').length;
     glance.push(['Blocks', String(work)]);
+    if (recover.size) glance.push(['Recovery between blocks', secLabel(t.blockRest)]);
   } else if (t) {
     // one timer for the whole class: shown as a single block
     const facts = [];

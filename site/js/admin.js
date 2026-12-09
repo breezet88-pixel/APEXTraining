@@ -4,7 +4,7 @@ import { SITE } from './config.js';
 import { h, fill, todayIn, nowIn, libraryIndex, searchLibrary, closeMatches, googleUrl } from './common.js';
 import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, addOnce, IMAGE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
-import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds } from './timer.js';
+import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds, BLOCK_REST_SEC } from './timer.js';
 import { createGitHub, bytesToBase64, GitHubError, keyFix } from './github.js';
 import { draftWorkout } from './draft.js';
 
@@ -592,8 +592,17 @@ function editView(id, restored = null) {
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { t.blocks.push(newBlock('rest')); changed(); } }, '+ Add a rest block')));
     };
     t.blocks = t.blocks || [];
+    if (t.block_rest_sec === undefined || t.block_rest_sec === null || t.block_rest_sec === '') t.block_rest_sec = BLOCK_REST_SEC;
+    // recovery between blocks: 2 min unless the coach changes it (0 for none)
+    const rMin = h('input', { type: 'number', min: 0, inputmode: 'numeric', placeholder: '0', value: Math.floor(t.block_rest_sec / 60), 'aria-label': 'Recovery between blocks, minutes' });
+    const rSec = h('input', { type: 'number', min: 0, max: 59, inputmode: 'numeric', placeholder: '0', value: t.block_rest_sec % 60, 'aria-label': 'Recovery between blocks, seconds' });
+    const rUpd = () => { t.block_rest_sec = Number(rMin.value || 0) * 60 + Number(rSec.value || 0); refresh(); };
+    rMin.addEventListener('input', rUpd); rSec.addEventListener('input', rUpd);
+    const recovery = h('fieldset', { class: 'time-in' }, h('legend', {}, 'Recovery between blocks'),
+      h('div', { class: 'row' }, h('label', {}, rMin, ' min'), h('label', {}, rSec, ' sec')),
+      h('p', { class: 'muted note' }, 'Added automatically between two blocks (not next to a rest block). Set 0 for none.'));
     draw();
-    return h('div', {}, h('p', { class: 'muted note' }, 'Add as many work and rest blocks as you need. They are numbered in order (Work 1, Rest 1, Work 2…); give one a name like “A” or “Warm up” if you like. Members’ timer plays them in this order.'), box);
+    return h('div', {}, h('p', { class: 'muted note' }, 'Add as many work and rest blocks as you need. They are numbered in order (Work 1, Rest 1, Work 2…); give one a name like “A” or “Warm up” if you like. Members’ timer plays them in this order.'), recovery, box);
   }
 
   // ---- 1. talk it through: speech (where the browser supports it) or typing, then draft ----

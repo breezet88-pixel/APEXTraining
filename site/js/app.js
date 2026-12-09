@@ -5,7 +5,7 @@ import { SITE } from './config.js';
 import { h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName } from './timer.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
@@ -593,18 +593,29 @@ function timerView(id) {
   const nowPanel = h('section', { class: 'tex tex-now', 'aria-live': 'polite' });
   const nextPanel = h('section', { class: 'tex tex-next' });
   const workAfter = (k) => { for (let j = k + 1; j < segs.length; j++) if (segs[j].phase === 'work') return j; return -1; };
-  const roundOf = (sg) => [sg.block, sg.round && sg.rounds > 1 ? `Round ${sg.round} of ${sg.rounds}` : ''].filter(Boolean).join(' · ');
-  const fillPanel = (panel, tag, k) => {
+  const roundOf = (sg) => [blockName(sg.block), sg.round && sg.rounds > 1 ? `Round ${sg.round} of ${sg.rounds}` : ''].filter(Boolean).join(' · ');
+  const sameAs = (a, b) => !!a && !!b && a.block === b.block && a.label === b.label;
+  const fillPanel = (panel, tag, k, after = -1) => {
     const sg = segs[k];
     const list = (sg?.ex || []).map((x) => w.exercises[x]).filter(Boolean);
     panel.replaceChildren(h('p', { class: 'tex-tag' }, tag));
     if (!sg) { panel.append(h('p', { class: 'tex-name' }, 'Finish')); return; }
+    // the same exercise again (the next round): no need to show it twice, just the round
+    if (after >= 0 && sameAs(sg, segs[after])) {
+      panel.append(h('p', { class: 'tex-name' }, roundOf(sg)), h('p', { class: 'tex-round' }, 'Same exercise again'));
+      return;
+    }
+    const gap = after >= 0 && segs.slice(after + 1, k).find((x) => x.recovery);
+    if (gap) panel.append(h('p', { class: 'tex-round' }, `After a ${secLabel(gap.sec)} recovery`));
     const pics = list.filter((e) => e.image);
     panel.append(h('div', { class: 'tex-row' },
       pics.length ? h('div', { class: 'tex-pics' }, pics.map((e) => h('img', { src: e.image, alt: `How to do ${e.name}` }))) : null,
       h('div', { class: 'tex-text' },
-        h('p', { class: 'tex-name' }, list.length ? list.map(timerName).join(' + ') : sg.label),
-        list.map((e) => { const f = exerciseFacts(e).filter(([key]) => key !== 'Sets'); return f.length ? h('p', { class: 'tex-facts' }, list.length > 1 ? `${e.name}: ` : '', f.map(([key, v]) => `${key} ${v}`).join(' · ')) : null; }),
+        // one line per exercise: its name, then its reps or time
+        list.length ? list.map((e) => {
+          const f = exerciseFacts(e).filter(([key]) => key !== 'Sets').map(([key, v]) => `${key} ${v}`).join(' · ');
+          return h('div', { class: list.length > 1 ? 'tex-one multi' : 'tex-one' }, h('p', { class: 'tex-name' }, timerName(e)), f ? h('p', { class: 'tex-facts' }, f) : null);
+        }) : h('p', { class: 'tex-name' }, sg.label),
         roundOf(sg) ? h('p', { class: 'tex-round' }, roundOf(sg)) : null)));
   };
   let drawn = -1;
@@ -614,7 +625,7 @@ function timerView(id) {
     const s = segs[i];
     const nowK = s.phase === 'work' ? i : workAfter(i);
     fillPanel(nowPanel, s.phase === 'work' ? 'Now' : 'Get ready for', nowK);
-    fillPanel(nextPanel, 'Next', nowK < 0 ? -1 : workAfter(nowK));
+    fillPanel(nextPanel, 'Next', nowK < 0 ? -1 : workAfter(nowK), nowK);
   };
   const fmt = (s) => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   // the phone's own voice (free, works offline): the exercise, the round, rest and what is next, and 3-2-1
@@ -638,11 +649,14 @@ function timerView(id) {
   const paint = () => {
     const s = segs[i];
     box.dataset.phase = s.phase;
-    phase.textContent = s.phase === 'work' ? (s.countUp ? 'GO' : 'WORK') : s.phase === 'rest' ? 'REST' : 'GET READY';
+    phase.textContent = s.phase === 'work' ? (s.countUp ? 'GO' : 'WORK') : s.recovery ? 'RECOVERY' : s.phase === 'rest' ? 'REST' : 'GET READY';
     clock.textContent = fmt(left);
-    label.textContent = s.label;
-    nextEl.textContent = s.next ? `${s.phase === 'work' ? 'Then' : 'Next'}: ${s.next}` : '';
-    step.textContent = [s.block, s.round && s.rounds > 1 ? `Round ${s.round} of ${s.rounds}` : ''].filter(Boolean).join(' · ');
+    label.textContent = s.recovery ? 'Catch your breath, have some water' : s.label;
+    const nk = workAfter(i);
+    const prevK = s.phase === 'work' ? i : segs.slice(0, i).map((x, j) => (x.phase === 'work' ? j : -1)).filter((j) => j >= 0).at(-1);
+    const nextText = nk < 0 ? '' : sameAs(segs[nk], segs[prevK]) ? `${roundOf(segs[nk])} (same exercise)` : s.next;
+    nextEl.textContent = nextText ? `${s.phase === 'work' ? 'Then' : 'Next'}: ${nextText}` : '';
+    step.textContent = roundOf(s);
     drawPanels();
   };
   const go = (k, announce = false) => {

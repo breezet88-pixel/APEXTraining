@@ -437,14 +437,19 @@ test('class timer blocks: numbered work and rest blocks, each with its own timin
   ] });
   assert.deepEqual(t.blocks[3], { kind: 'work', name: 'B', sec: 120, rounds: 4, rest_sec: 0, exercises: [2, 3], mode: 'together' });
   assert.deepEqual(blockTitles(t.blocks), ['Work 1 · Warm up', 'Work 2 · A', 'Rest 1', 'Work 3 · B', 'Work 4 · C', 'Rest 2 · Stretch']);
-  assert.equal(timerSummary(t), '4 work blocks · 2 rest blocks');
+  assert.equal(t.block_rest_sec, 120, 'a 2 minute recovery between blocks unless the coach changes it');
+  assert.equal(timerSummary(t), '4 work blocks · 2 rest blocks · 2 min recovery between blocks');
   assert.deepEqual(blockLines(t, names), [
     'Work 1 · Warm up: 5 min', 'Work 2 · A: 4 rounds of 2 min 30 sec · Bulgarian split squat', 'Rest 1: rest 1 min',
     'Work 3 · B: 4 rounds of 2 min · Dumbbell front squat + Barbell sumo deadlift',
     'Work 4 · C: 6 rounds of 40 sec on / 20 sec off, taking turns: Farmer hold L, Farmer hold R', 'Rest 2 · Stretch: rest 2 min']);
   const segs = buildSegments(t, names);
-  // warm up 5 min + A 4 x 2:30 + rest 1 min + B 4 x 2 min + C 12 x 40s with 11 x 20s rest + 2 min stretch
-  assert.equal(totalSeconds(segs), 300 + 600 + 60 + 480 + 12 * 40 + 11 * 20 + 120);
+  // warm up 5 min + recovery 2 min + A 4 x 2:30 + rest 1 min + B 4 x 2 min + recovery 2 min + C 12 x 40s with 11 x 20s rest + 2 min stretch
+  assert.equal(totalSeconds(segs), 300 + 120 + 600 + 60 + 480 + 120 + 12 * 40 + 11 * 20 + 120);
+  assert.deepEqual(segs.filter((s) => s.recovery).map((s) => [s.sec, segs[segs.indexOf(s) + 1].block]), [[120, 'Work 2 · A'], [120, 'Work 4 · C']],
+    'recovery between work blocks, never next to a rest block');
+  assert.equal(buildSegments({ ...t, block_rest_sec: 0 }, names).filter((s) => s.recovery).length, 0, 'the coach can turn it off');
+  assert.equal(buildSegments({ ...t, block_rest_sec: 90 }, names).find((s) => s.recovery).sec, 90);
   const work = segs.filter((s) => s.phase === 'work');
   assert.equal(work.length, 1 + 4 + 4 + 12);
   assert.deepEqual(work[5], { phase: 'work', sec: 120, label: 'Dumbbell front squat + Barbell sumo deadlift', round: 1, rounds: 4, block: 'Work 3 · B', ex: [1, 2], next: 'Dumbbell front squat + Barbell sumo deadlift', nextEx: [1, 2] });
@@ -489,11 +494,14 @@ test('the class timer calls out each step: exercise, block, round, rest and what
   assert.deepEqual(segs.map((_, i) => spokenFor(segs, i)), [
     'Get ready. First: Bulgarian split squat.',
     'Block A. Bulgarian split squat. Round 1 of 2.',
-    'Bulgarian split squat. Round 2 of 2.',
+    'Round 2 of 2.',
     'Rest. Next: Farmer hold L.',
     'Block C. Farmer hold L.',
     'Rest. Next: Farmer hold R.',
     'Farmer hold R.']);
   const plain = buildSegments({ type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 2 }, ['Squat']);
   assert.equal(spokenFor(plain, 1), 'Squat. Round 1 of 2.');
+  assert.deepEqual(plain.slice(2).map((_, i) => spokenFor(plain, i + 2)), ['Rest. Next: round 2.', 'Round 2 of 2.'], 'the same exercise again: just the round');
+  const two = buildSegments({ type: 'blocks', blocks: [{ kind: 'work', name: 'A', sec: 60, exercises: [1] }, { kind: 'work', name: 'B', sec: 60, exercises: [2] }] }, ['Squat', 'Row']);
+  assert.equal(spokenFor(two, 2), 'Recovery, 2 minutes. Next: Block B, Row.');
 });

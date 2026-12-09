@@ -78,7 +78,7 @@ export function cleanTimer(t) {
     round_rest_sec: intOrNull(t.round_rest_sec, 0, 3600, 'Timer rest between rounds (seconds)'),
     minutes: intOrNull(t.minutes, 0, 300, 'Timer minutes'),
     order: t.order === 'station' ? 'station' : 'circuit',
-    ...(type === 'blocks' ? { blocks: cleanBlocks(t.blocks) } : {}),
+    ...(type === 'blocks' ? { blocks: cleanBlocks(t.blocks), block_rest_sec: intOrNull(t.block_rest_sec, 0, 3600, 'Timer recovery between blocks (seconds)') ?? 120 } : {}),
     notes,
     image,
   };

@@ -419,3 +419,7 @@ body.timer-full{overflow:hidden}
 .full .tex-pics img{height:100%;max-height:100%}
 .full .fullbtn{position:absolute;top:max(14px,calc(env(safe-area-inset-top) + 6px));right:14px;min-height:36px;padding:4px 10px;background:rgba(0,0,0,.35);color:#fff;border-color:#fff;font-size:.9rem}
 .full .timer-controls{flex-wrap:nowrap}
+.tex-one + .tex-one{margin-top:6px}
+.tex-one.multi .tex-name{font-size:1.05rem}
+.tex-next .tex-one.multi .tex-name{font-size:.95rem}
+.tex-one.multi .tex-facts{margin-top:0;font-size:.95rem}

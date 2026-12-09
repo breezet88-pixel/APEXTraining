@@ -11,6 +11,7 @@
 //   sec: work time per round (a work block) or the rest time (a rest block); rest_sec: rest after each round;
 //   exercises: the workout's exercise numbers done in the block; mode 'together': all of them each round,
 //   'turns': one exercise per interval, taking turns.
+//   block_rest_sec: recovery between blocks (default 2 min; 0 for none). Not added next to a rest block.
 
 export const TIMER_TYPES = {
   '': 'No timer',
@@ -23,6 +24,7 @@ export const TIMER_TYPES = {
 };
 
 export const PREP_SEC = 10;
+export const BLOCK_REST_SEC = 120; // recovery between blocks unless the coach changes it
 const n = (v) => (Number.isFinite(Number(v)) && v !== '' && v !== null ? Number(v) : 0);
 
 export function secLabel(s) {
@@ -44,6 +46,7 @@ export function effective(t) {
     minutes: n(t.minutes),
     order: t.order === 'station' ? 'station' : 'circuit',
     blocks: Array.isArray(t.blocks) ? t.blocks : [],
+    blockRest: t.block_rest_sec === '' || t.block_rest_sec === null || t.block_rest_sec === undefined ? BLOCK_REST_SEC : n(t.block_rest_sec),
   };
 }
 
@@ -56,6 +59,13 @@ export function blockTitles(blocks = []) {
 // The names of the exercises in a work block (numbers that no longer exist are skipped).
 export const blockExercises = (b, names = []) => (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length).map((k) => names[k - 1]);
 const takesTurns = (b, ex) => b.mode === 'turns' && ex.length > 1;
+// "Work 2 · A" is "Block A"; a named block ("Warm up") goes by its name; an unnamed one "Work 2"
+export const blockName = (title) => { const [num, name] = String(title || '').split(' · '); return !num ? '' : !name ? num : /^[a-z0-9]{1,2}$/i.test(name) ? `Block ${name.toUpperCase()}` : name; };
+// Where the timer puts a recovery: between two blocks that both run (time set), unless one of them is a rest block
+export function recoveryAfter(blocks = [], rest = BLOCK_REST_SEC) {
+  const on = blocks.map((b, i) => i).filter((i) => n(blocks[i].sec));
+  return rest > 0 ? new Set(on.filter((i, k) => k < on.length - 1 && blocks[i].kind !== 'rest' && blocks[on[k + 1]].kind !== 'rest')) : new Set();
+}
 // How long a block lasts, in seconds.
 export function blockSeconds(b, names = []) {
   const sec = n(b.sec);
@@ -99,7 +109,8 @@ export function timerSummary(t) {
     case 'fortime': return `For time${e.minutes ? ` · ${e.minutes} min time cap` : ''}`;
     case 'blocks': {
       const w = e.blocks.filter((b) => b.kind !== 'rest').length; const r = e.blocks.length - w;
-      return w ? [`${w} work block${w === 1 ? '' : 's'}`, r ? `${r} rest block${r === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ') : '';
+      return w ? [`${w} work block${w === 1 ? '' : 's'}`, r ? `${r} rest block${r === 1 ? '' : 's'}` : '',
+        w > 1 && e.blockRest ? `${secLabel(e.blockRest)} recovery between blocks` : ''].filter(Boolean).join(' · ') : '';
     }
     default: return '';
   }
@@ -136,9 +147,13 @@ export function buildSegments(t, names = []) {
     segs.push({ phase: 'work', sec: e.minutes * 60, label: 'As many rounds as possible', round: 1, rounds: 1, ex: names.map((_, k) => k) });
   } else if (e.type === 'blocks') {
     const titles = blockTitles(e.blocks);
+    const recover = recoveryAfter(e.blocks, e.blockRest);
+    let before = -1; // the last block that ran
     e.blocks.forEach((b, bi) => {
       const sec = n(b.sec);
       if (!sec) return;
+      if (recover.has(before)) segs.push({ phase: 'rest', sec: e.blockRest, label: 'Recovery', recovery: true });
+      before = bi;
       if (b.kind === 'rest') { segs.push({ phase: 'rest', sec, label: b.name || 'Rest', block: titles[bi] }); return; }
       const idx = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length).map((k) => k - 1);
       const rounds = Math.max(1, n(b.rounds));
@@ -171,13 +186,19 @@ export const totalSeconds = (segs) => segs.reduce((a, s) => a + (s.phase === 'pr
 export function spokenFor(segs, i) {
   const s = segs[i];
   if (!s) return '';
-  // "Work 2 · A" is said "Block A"; a named block ("Warm up") by its name; an unnamed one "Work 2"
-  const blockName = (title) => { const [num, name] = String(title || '').split(' · '); return !num ? '' : !name ? num : /^[a-z0-9]{1,2}$/i.test(name) ? `Block ${name}` : name; };
-  if (s.phase === 'prep') return `Get ready.${s.next ? ` First: ${s.next}.` : ''}`;
-  if (s.phase === 'rest') return `${s.label && s.label !== 'Rest' ? s.label : 'Rest'}.${s.next ? ` Next: ${s.next}.` : ''}`;
+  const same = (a, b) => !!a && !!b && a.block === b.block && a.label === b.label;
   const prevWork = segs.slice(0, i).reverse().find((x) => x.phase === 'work');
+  const nextWork = segs.slice(i + 1).find((x) => x.phase === 'work');
+  // "Next: round 2" when it is the same exercise again
+  const nextSaid = !s.next ? '' : same(nextWork, prevWork) && s.phase !== 'work' && nextWork.rounds > 1 ? ` Next: round ${nextWork.round}.` : ` Next: ${s.next}.`;
+  if (s.phase === 'prep') return `Get ready.${s.next ? ` First: ${s.next}.` : ''}`;
+  if (s.recovery) return `Recovery, ${spokenTime(s.sec)}.${s.next ? ` Next: ${blockName(nextWork?.block) ? `${blockName(nextWork.block)}, ` : ''}${s.next}.` : ''}`;
+  if (s.phase === 'rest') return `${s.label && s.label !== 'Rest' ? s.label : 'Rest'}.${nextSaid}`;
   const said = s.block && s.block !== prevWork?.block ? blockName(s.block) : '';
   const newBlock = said && said.toLowerCase() !== String(s.label).toLowerCase() ? `${said}. ` : '';
   const round = s.rounds > 1 ? ` Round ${s.round} of ${s.rounds}.` : '';
+  if (same(s, prevWork) && round) return round.trim(); // the same exercise again: just the round
   return s.countUp ? `${newBlock}${s.label}` : `${newBlock}${s.label}.${round}`;
 }
+
+const spokenTime = (sec) => secLabel(sec).replace(/\bmin\b/g, sec >= 120 ? 'minutes' : 'minute').replace(/\bsec\b/g, 'seconds');
