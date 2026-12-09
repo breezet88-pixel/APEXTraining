@@ -5,7 +5,7 @@ import { SITE } from './config.js';
 import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, blockLines } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, blockLines, spokenFor } from './timer.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
 
@@ -524,6 +524,17 @@ function timerView(id) {
   const step = h('p', { class: 'muted' });
   const box = h('div', { class: 'timer-box' }, phase, clock, label, nextEl, step);
   const fmt = (s) => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  // the phone's own voice (free, works offline): the exercise, the round, rest and what is next, and 3-2-1
+  const voice = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined' ? speechSynthesis : null;
+  const say = (text, cut = false) => {
+    if (!sound || !voice || !text) return;
+    try {
+      if (cut) voice.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-ZA'; u.rate = 1.05;
+      voice.speak(u);
+    } catch { /* no voice on this phone: the beeps still play */ }
+  };
   const beep = (freq, ms) => {
     if (!sound || !audio) return;
     const o = audio.createOscillator(); const g = audio.createGain();
@@ -540,10 +551,11 @@ function timerView(id) {
     nextEl.textContent = s.next ? `${s.phase === 'work' ? 'Then' : 'Next'}: ${s.next}` : '';
     step.textContent = [s.block, s.round && s.rounds > 1 ? `Round ${s.round} of ${s.rounds}` : ''].filter(Boolean).join(' · ');
   };
-  const go = (k) => {
+  const go = (k, announce = false) => {
     i = Math.max(0, Math.min(segs.length - 1, k));
     left = segs[i].countUp ? 0 : segs[i].sec;
     paint();
+    if (announce && running) say(spokenFor(segs, i), true);
   };
   const finish = () => {
     running = false;
@@ -555,6 +567,7 @@ function timerView(id) {
     nextEl.textContent = '';
     step.textContent = '';
     beep(660, 700);
+    say('Done. Great work!', true);
     startBtn.textContent = '↺ Start again';
     logBtn.hidden = false;
     lock?.release?.().catch(() => {}); lock = null;
@@ -571,11 +584,12 @@ function timerView(id) {
       const before = Math.ceil(left);
       left -= dt;
       const after = Math.ceil(left);
-      if (after !== before && after > 0 && after <= 3) beep(880, 120);
+      if (after !== before && after > 0 && after <= 3) { if (voice && sound && s.sec >= 6) say(String(after), true); else beep(880, 120); }
       if (left <= 0) {
         if (i === segs.length - 1) { finish(); return; }
         go(i + 1);
         beep(segs[i].phase === 'work' ? 1320 : 520, 400);
+        say(spokenFor(segs, i), true);
       }
     }
     paint();
@@ -586,28 +600,29 @@ function timerView(id) {
     if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch { audio = null; } }
     if (box.dataset.phase === 'done') go(0);
     running = !running;
-    if (running) { last = performance.now(); tick = setInterval(loop, 100); wake(); }
-    else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; }
+    if (running) { last = performance.now(); tick = setInterval(loop, 100); wake(); if (left === (segs[i].countUp ? 0 : segs[i].sec)) say(spokenFor(segs, i), true); } // a tap starts the voice (iPhone needs one)
+    else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; voice?.cancel(); }
     startBtn.textContent = running ? '⏸ Pause' : '▶ Resume';
   } }, '▶ Start');
   const logBtn = h('a', { class: 'btn log-done', href: `#/w/${w.id}/log`, hidden: true }, '✓ Log this workout');
   const soundBtn = h('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'true', onclick: () => {
     sound = !sound; soundBtn.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; soundBtn.setAttribute('aria-pressed', String(sound));
+    if (!sound) voice?.cancel();
   } }, '🔊 Sound on');
   document.addEventListener('visibilitychange', onVisible);
-  stopTimer = () => { clearInterval(tick); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
+  stopTimer = () => { clearInterval(tick); voice?.cancel(); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
   go(0);
   show(
     h('a', { class: 'back', href: `#/w/${w.id}` }, `← ${w.title}`),
     h('p', { class: 'muted' }, timerSummary(w.timer)),
     box,
     h('div', { class: 'actions timer-controls' },
-      h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous step', onclick: () => go(i - 1) }, '⏮'),
+      h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous step', onclick: () => go(i - 1, true) }, '⏮'),
       startBtn,
-      h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1) }, '⏭'),
+      h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1, true) }, '⏭'),
       soundBtn),
     logBtn,
-    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it.'));
+    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. With sound on, the timer calls out each exercise and counts down 3, 2, 1 (turn your phone’s volume up).'));
 }
 
 // ---------- my progress: kept only on this phone (no sign-in, no profile) ----------

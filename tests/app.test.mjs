@@ -8,7 +8,7 @@ import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../si
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
-import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles } from '../site/js/timer.js';
+import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor } from '../site/js/timer.js';
 import { checkData } from '../tools/check-data.mjs';
 import { fakeGitHub } from './fake-github.mjs';
 import { SITE } from '../site/js/config.js';
@@ -474,4 +474,22 @@ test('download several workouts in one file: a list at the top, each workout onc
   assert.equal((html.match(/<img /g) || []).length, 3);
   assert.deepEqual(fetched.sort(), ['images/a.png', 'images/b.png'], 'each picture fetched once');
   assert.equal(manyFileName(2, '2026-12-09'), 'apex-training-2-workouts-2026-12-09.html');
+});
+
+test('the class timer calls out each step: exercise, block, round, rest and what is next', () => {
+  const t = { type: 'blocks', blocks: [
+    { kind: 'work', name: 'A', sec: 150, rounds: 2, exercises: [1] },
+    { kind: 'rest', sec: 60 },
+    { kind: 'work', name: 'C', sec: 40, rest_sec: 20, rounds: 1, exercises: [2, 3], mode: 'turns' }] };
+  const segs = buildSegments(t, ['Bulgarian split squat', 'Farmer hold L', 'Farmer hold R']);
+  assert.deepEqual(segs.map((_, i) => spokenFor(segs, i)), [
+    'Get ready. First: Bulgarian split squat.',
+    'Block A. Bulgarian split squat. Round 1 of 2.',
+    'Bulgarian split squat. Round 2 of 2.',
+    'Rest. Next: Farmer hold L.',
+    'Block C. Farmer hold L.',
+    'Rest. Next: Farmer hold R.',
+    'Farmer hold R.']);
+  const plain = buildSegments({ type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 2 }, ['Squat']);
+  assert.equal(spokenFor(plain, 1), 'Squat. Round 1 of 2.');
 });

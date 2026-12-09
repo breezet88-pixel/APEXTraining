@@ -160,3 +160,19 @@ export function buildSegments(t, names = []) {
 
 // Total length in seconds (a "for time" class with no cap counts as 0).
 export const totalSeconds = (segs) => segs.reduce((a, s) => a + (s.phase === 'prep' ? 0 : s.sec), 0);
+
+// What the timer says aloud at the start of a step (the phone's own voice): the exercise, the block when it
+// changes, the round, and what comes next during a rest.
+export function spokenFor(segs, i) {
+  const s = segs[i];
+  if (!s) return '';
+  // "Work 2 · A" is said "Block A"; a named block ("Warm up") by its name; an unnamed one "Work 2"
+  const blockName = (title) => { const [num, name] = String(title || '').split(' · '); return !num ? '' : !name ? num : /^[a-z0-9]{1,2}$/i.test(name) ? `Block ${name}` : name; };
+  if (s.phase === 'prep') return `Get ready.${s.next ? ` First: ${s.next}.` : ''}`;
+  if (s.phase === 'rest') return `${s.label && s.label !== 'Rest' ? s.label : 'Rest'}.${s.next ? ` Next: ${s.next}.` : ''}`;
+  const prevWork = segs.slice(0, i).reverse().find((x) => x.phase === 'work');
+  const said = s.block && s.block !== prevWork?.block ? blockName(s.block) : '';
+  const newBlock = said && said.toLowerCase() !== String(s.label).toLowerCase() ? `${said}. ` : '';
+  const round = s.rounds > 1 ? ` Round ${s.round} of ${s.rounds}.` : '';
+  return s.countUp ? `${newBlock}${s.label}` : `${newBlock}${s.label}.${round}`;
+}
