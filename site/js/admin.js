@@ -691,7 +691,8 @@ function editView(id, restored = null) {
     field('📄 Or upload notes (a text file from your notes app)', notesFile),
     h('details', { class: 'about' }, h('summary', {}, 'Tips'),
       h('p', { class: 'muted note' }, 'Notes work best one exercise per line, e.g. “Timer: 40/20 x 4”, then “10 kettlebell swings”, “12 goblet squats”. ',
-        'From a phone notes app you can also Share → Copy and paste here. Handwritten notes or a screenshot: use your phone’s “copy text from photo” (Google Lens, or Live Text on iPhone) and paste.')),
+        'From a phone notes app you can also Share → Copy and paste here. Handwritten notes or a screenshot: use your phone’s “copy text from photo” (Google Lens, or Live Text on iPhone) and paste.'),
+      h('p', { class: 'muted note' }, 'Programme sheets in blocks work too: “Warm up: Mobility x 5 mins”, “A) Every 2.30 x 4”, “B) E2mom x 4”, “C) 40:20 x 6”, each followed by its exercises. Each block gets its own timing in the class timer, with its exercises ticked.')),
     talkStatus);
 
   // ---- 2. questions about anything the draft could not work out ----

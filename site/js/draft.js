@@ -35,7 +35,9 @@ const SYNONYMS = [[/\bkb\b/g, 'kettlebell'], [/\bdb\b/g, 'dumbbell'], [/\bbb\b/g
   [/\b(?:kettlebell\s+)?around[\s-]the[\s-]worlds?\b/g, 'halo'], [/\bhalos\b/g, 'halo'], // "around the world" is the coach's word for a halo
   // other names for exercises in the library (the same ones the library search knows)
   [/\b(?:shoulder|military)\s+press(?:es)?\b|\bohp\b/g, 'overhead press'], [/\bpress[\s-]?ups?\b/g, 'pushup'], [/\bstar[\s-]?jumps?\b/g, 'jumping jack'],
-  [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/g, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/g, 'farmer carry']];
+  [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/g, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/g, 'farmer carry'],
+  // programme-sheet shorthand: "7es" is 7 each side, "S/A" single arm, "DB/KB" either bell
+  [/\b(\d+)\s*es\b/g, '$1 each side'], [/\bs\s*\/\s*a\b/g, 'single arm'], [/\b(?:dumbbell|kettlebell)\s*(?:\/|or)\s*(?:dumbbell|kettlebell)\b/g, 'dumbbell']];
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const isoDay = (d) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
@@ -205,6 +207,65 @@ function amounts(clause) {
   return { out, rest: t };
 }
 
+// ---------------------------------------------------------------- programme sheets in blocks
+// "A) Every 2.30 x 4", "B) E2mom x 4", "C) 40:20 x 6", "Warm up: mobility x 5 mins": each becomes a timer block.
+// Returns { sec, rounds, rest_sec, turns } or null when the text gives no timing.
+export function blockTiming(s) {
+  let m; let sec = 0; let rest = 0; let turns = false; let rounds = 0; let left = s;
+  const take = (re) => { const x = left.match(re); if (x) left = left.replace(x[0], ' '); return x; };
+  if ((m = take(/\bevery\s+(\d{1,2})(?:[.:](\d{1,2}))?\s*(seconds?|secs?|s|minutes?|mins?|m)?\b/))) {
+    const unitSec = /^s/.test(m[3] || '');
+    sec = unitSec ? Number(m[1]) : Number(m[1]) * 60 + (m[2] ? (m[2].length === 1 ? Number(m[2]) * 6 : Number(m[2])) : 0);
+  } else if ((m = take(/\be\s?(\d{0,2})\s?mom\b|\bevery minute on the minute\b/))) sec = (Number(m[1]) || 1) * 60;
+  else if ((m = take(/\b(\d{1,3})\s*(?:seconds?|secs?|s)?\s*on\s*,?\s*(\d{1,3})\s*(?:seconds?|secs?|s)?\s*(?:off|rest)\b|\b(\d{1,3})\s*[:/]\s*(\d{1,3})\b/))) {
+    sec = Number(m[1] || m[3]); rest = Number(m[2] || m[4]); turns = true;
+    if (sec < 5 || sec > 300 || rest > 300) return null;
+  } else if (/\btabata\b/.test(left)) { sec = 20; rest = 10; rounds = 8; turns = true; take(/\btabata\b/); }
+  else if ((m = take(/\b(\d{1,3})\s*(?:minutes?|mins?)\s+amrap\b|\bamrap\s+(?:of\s+|for\s+)?(\d{1,3})\s*(?:minutes?|mins?)?\b/))) { sec = Number(m[1] || m[2]) * 60; rounds = 1; }
+  else if ((m = take(/\b(\d{1,3})\s*(minutes?|mins?|seconds?|secs?)\b/))) { sec = Number(m[1]) * (/^m/.test(m[2]) ? 60 : 1); rounds = 1; }
+  if (!sec) return null;
+  if (!rounds && (m = left.match(/(?:\bx|×)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:sets|rounds)\b/))) rounds = Number(m[1] || m[2]);
+  return { sec, rounds: rounds || 1, rest_sec: rest, turns };
+}
+
+// Finds the blocks in the (normalised) text and swaps each heading line for a marker: §b0§, §b1§...
+// Lines that only explain ("*Regress to…", "Option: …", "RPE 6-8/10") become notes (§n0§…) for the exercise above them.
+function findBlocks(t, raw) {
+  const lines = t.split('\n');
+  const rawLines = raw.split('\n');
+  const orig = (i) => (rawLines.length === lines.length ? rawLines[i] : lines[i]).replace(/^[\s*•-]+/, '').trim();
+  const blocks = []; const notes = [];
+  let heading = ''; // the sheet's own heading before the first block ("Wednesday Split Squat"): a title
+  let pending = null; // a heading on its own line ("Block A", "Warm up:"), timing on the next
+  const asNote = (i, warm) => { notes.push({ text: orig(i), warm }); lines[i] = `§n${notes.length - 1}§`; };
+  const HEAD = /^\s*(?:(?:block|part)\s+([a-z]|\d{1,2})\b\s*[).:-]?|([a-h])\s*[).:]|(warm[\s-]?up)\b\s*:?)\s*(.*)$/;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const hd = line.match(HEAD);
+    if (hd) {
+      const name = hd[3] ? 'Warm up' : (hd[1] || hd[2]).toUpperCase();
+      const timing = blockTiming(hd[4]);
+      if (timing) { blocks.push({ name, ...timing }); lines[i] = `§b${blocks.length - 1}§`; pending = null; continue; }
+      if (!hd[4].trim()) { pending = { name, i }; continue; }
+    }
+    if (pending && line.trim()) {
+      const timing = blockTiming(line);
+      if (timing && (pending.name !== 'Warm up' || timing.rounds === 1 || /\bmin/.test(line))) {
+        blocks.push({ name: pending.name, ...timing });
+        lines[pending.i] = ''; lines[i] = `§b${blocks.length - 1}§`;
+        if (pending.name === 'Warm up') notes.push({ text: orig(i), warm: true });
+        pending = null; continue;
+      }
+      pending = null;
+    }
+    if (!line.trim()) continue;
+    if (!blocks.length && !pending) { if (!heading) heading = i; continue; } // before the first block: left to the class details
+    if (blocks.at(-1)?.name === 'Warm up' && !pending) { asNote(i, true); continue; } // what the warm-up is: the description
+    if (/^\s*(?:\*|(?:option|regress(?:ion)?|progress(?:ion)?|note|tip|rpe)\b|sets?\s+\d)/.test(line)) asNote(i, false); // "Set 2 - 8 reps @ 70%" too
+  }
+  return blocks.length ? { t: lines.join('\n'), blocks, notes, heading: heading === '' ? '' : orig(heading) } : null;
+}
+
 // ---------------------------------------------------------------- the main entry point
 // ---------------------------------------------------------------- the class timer
 function findTimer(t, interval, rounds, between) {
@@ -230,6 +291,9 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
   if (!raw) return { draft, questions: [{ key: 'empty', text: 'Say or type how the class went, then tap “Draft my workout”.' }] };
   let t = normalise(raw);
   const cut = (found) => { if (found?.text) t = t.replace(found.text, ' , '); };
+  // a programme sheet in blocks ("A) Every 2.30 x 4"): each block gets its own timing
+  const sheet = findBlocks(t, raw);
+  if (sheet) t = sheet.t;
 
   const title = t.match(/\b(?:called|named|titled|title is|name is)\s+["“]?([a-z0-9][^,.;"”\n]{1,60})/);
   if (title) { const i = raw.toLowerCase().indexOf(title[1].trim()); draft.title = i >= 0 ? raw.slice(i, i + title[1].trim().length) : titleCase(title[1].trim()); cut({ text: title[0] }); }
@@ -264,9 +328,9 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
   // whole-class patterns: rounds and intervals apply to every exercise that does not say otherwise
   const defaults = {};
   // "40 on 20 off", or in notes "40/20" (optionally "x 4" rounds)
-  let interval = t.match(/\b(\d+)\s*(?:seconds?|secs?)?\s*on\s*,?\s*(?:and\s+)?(\d+)\s*(?:seconds?|secs?)?\s*(?:off|rest)\b/);
+  let interval = sheet ? null : t.match(/\b(\d+)\s*(?:seconds?|secs?)?\s*on\s*,?\s*(?:and\s+)?(\d+)\s*(?:seconds?|secs?)?\s*(?:off|rest)\b/);
   let slashRounds = '';
-  if (!interval) {
+  if (!interval && !sheet) {
     const sl = t.match(/\b(\d{1,3})\s*\/\s*(\d{1,3})\b(?:\s*(?:seconds?|secs?|s)\b)?(?:\s*(?:x|×)\s*(\d{1,2})\b(?:\s*rounds?)?)?/);
     if (sl && Number(sl[1]) >= 5 && Number(sl[1]) <= 300 && Number(sl[2]) <= 300) { interval = sl; slashRounds = sl[3] || ''; }
   }
@@ -275,7 +339,7 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
     if (perEx) defaults.reps = /^m/.test(perEx[2]) ? `${perEx[1]} min` : `${perEx[1]} sec`;
     if (restEx) defaults.rest_sec = secs(restEx[1], restEx[2]);
   }
-  const rounds = slashRounds ? [`${slashRounds} rounds`, slashRounds] : t.match(/\b(\d+)\s*rounds?\b(?!\s+of\s+\d)/);
+  const rounds = sheet ? null : slashRounds ? [`${slashRounds} rounds`, slashRounds] : t.match(/\b(\d+)\s*rounds?\b(?!\s+of\s+\d)/);
   if (rounds) { defaults.sets = rounds[1]; draft.description = `${rounds[1]} rounds${interval ? `, ${interval[1]} seconds on and ${interval[2]} off` : ''}.`; cut({ text: rounds[0] }); }
   else if (interval) draft.description = `${interval[1]} seconds on, ${interval[2]} seconds off.`;
   if (format.length && !interval) {
@@ -287,7 +351,7 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
   const timed = interval ? { work: Number(interval[1]), rest: Number(interval[2]) }
     : perEx ? { work: secs(perEx[1], perEx[2]), rest: restEx ? secs(restEx[1], restEx[2]) : '' } : null;
   // "E2MOM x 6 sets", "E3MOM for 15 minutes": every N minutes on the minute
-  const eNmom = t.match(/\be\s?(\d{1,2})\s?mom\b(?:\s*(?:x|×|for)\s*(\d{1,3})\s*(sets?|rounds?|minutes?|mins?)?\b)?/);
+  const eNmom = sheet ? null : t.match(/\be\s?(\d{1,2})\s?mom\b(?:\s*(?:x|×|for)\s*(\d{1,3})\s*(sets?|rounds?|minutes?|mins?)?\b)?/);
   if (eNmom) {
     const every = Number(eNmom[1]);
     const n = Number(eNmom[2] || rounds?.[1] || 0);
@@ -297,16 +361,36 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
     if (!draft.description) draft.description = `Every ${every} minute${every === 1 ? '' : 's'} on the minute${n ? (isMin ? ` for ${n} minutes` : `, ${n} sets`) : ''}.`;
     if (!draft.category) draft.category = 'HIIT';
     cut({ text: eNmom[0] });
-  } else draft.timer = findTimer(t, timed, rounds?.[1],
+  } else if (sheet) draft.timer = { type: 'blocks', blocks: [] }; // filled in once the exercises are known
+  else draft.timer = findTimer(t, timed, rounds?.[1],
     between ? Number(between[1]) * (/^m/.test(between[2]) ? 60 : 1) : 0);
   t = t.replace(/\btimer\b\s*:?/g, ' ');
 
   const match = buildMatcher(library);
   const notes = []; // things said about how the class ran ("after 6 exercises we did cardio"): kept in the description
   const sentences = t.split(/[.;\n]/);
+  let inBlock = -1; // the sheet block the exercises belong to
   for (const sentence of sentences) {
     let section = '';
     const local = {};
+    const mark = sentence.match(/§([bn])(\d+)§/);
+    if (mark && mark[1] === 'b') { inBlock = Number(mark[2]); continue; }
+    if (sheet && inBlock < 0) continue; // the sheet's heading: the class details are read from it above
+    if (mark) { // an explaining line: a note for the exercise above it, else for the description
+      const n = sheet.notes[Number(mark[2])];
+      if (n.warm) continue; // the warm-up goes into the description as one piece
+      const prev = draft.exercises[draft.exercises.length - 1];
+      if (prev && inBlock >= 0 && prev._block === inBlock) {
+        prev.cues = [prev.cues, n.text.replace(/[.\s]*$/, '.')].filter(Boolean).join(' ');
+        // set-by-set reps ("Set 2 - 8 reps", "Set 5 & 6 - 6 reps"): the exercise's reps become the range
+        if (/^sets?\s+\d/i.test(n.text) && !prev._set.has('reps')) {
+          const r = [...n.text.matchAll(/(\d+)\s*reps?\b/gi)].map((x) => Number(x[1]));
+          if (r.length) { prev._reps = [...(prev._reps || []), ...r]; const lo = Math.min(...prev._reps); const hi = Math.max(...prev._reps); prev.reps = lo === hi ? String(lo) : `${lo}-${hi}`; }
+        }
+      }
+      else notes.push(n.text.replace(/[.\s]+$/, ''));
+      continue;
+    }
     const clauses = sentence.split(/:|,|\bthen\b|\bnext\b|\bfollowed by\b|\band after that\b|\bafter that\b|\band\b/);
     for (let clause of clauses) {
       clause = clause.trim();
@@ -323,18 +407,28 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
         if (prev) for (const [k, v] of Object.entries(out)) if (!prev._set.has(k)) { prev[k] = v; prev._set.add(k); }
         continue;
       }
-      const { best, options } = match(words);
+      let { best, options } = match(words);
+      if (!best) { // "single arm dumbbell farmer hold": the bell doesn't decide it, try without it
+        const plain = words.filter((w) => !['dumbbell', 'kettlebell', 'barbell'].includes(w));
+        if (plain.length && plain.length < words.length) best = match(plain).best || null;
+      }
       const item = {
         sets: out.sets ?? local.sets ?? defaults.sets ?? '', reps: out.reps ?? defaults.reps ?? '',
-        rest_sec: out.rest_sec ?? defaults.rest_sec ?? '', cues: section, _set: new Set(Object.keys(out)),
+        rest_sec: out.rest_sec ?? defaults.rest_sec ?? '', cues: section, _set: new Set(Object.keys(out)), _block: inBlock,
       };
+      if (sheet && inBlock >= 0) { // the block sets the rounds, and an interval block the work time
+        const b = sheet.blocks[inBlock];
+        if (!item.sets && b.rounds > 1) item.sets = String(b.rounds);
+        if (!item.reps && b.rest_sec) item.reps = `${b.sec} sec`;
+        if (!item.cues) item.cues = b.name === 'Warm up' ? 'Warm-up' : `Block ${b.name}`;
+      }
       if (best) {
         draft.exercises.push({ library_id: best.id, ...item });
       } else if (FORMAT.test(rest)) {
         // not an exercise but how the class ran: keep it as a note if it says more than that ("we worked" alone does not)
         if (words.some((w) => !FORMAT.test(w))) notes.push(clause.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, ''));
       } else {
-        const name = titleCase(rest.replace(/[^a-z0-9' -]+/g, ' ').replace(/\b(we did|we do|do|did|some|then|and|the|of|with|for|warm up|cool down|finisher|rounds?)\b/g, ' ').replace(/\s+/g, ' ').trim());
+        const name = titleCase(rest.replace(/[^a-z0-9' -]+/g, ' ').replace(/\b(we did|we do|do|did|some|then|and|the|of|with|for|warm up|cool down|finisher|rounds?|x)\b/g, ' ').replace(/\s+/g, ' ').trim());
         if (!name || name.length < 3) continue;
         draft.exercises.push({ name, muscles: '', equipment: '', image: '', ...item });
         const index = draft.exercises.length - 1;
@@ -344,7 +438,22 @@ export function draftWorkout(text, { library, clubs = [], types = [], today }) {
       }
     }
   }
-  for (const e of draft.exercises) delete e._set;
+  if (sheet) {
+    draft.timer.blocks = sheet.blocks.map((b, bi) => {
+      const ex = draft.exercises.flatMap((e, i) => (e._block === bi ? [i + 1] : []));
+      return { kind: 'work', name: b.name, sec: b.sec, rounds: b.rounds, rest_sec: b.rest_sec, exercises: ex, mode: b.turns && ex.length > 1 ? 'turns' : 'together' };
+    });
+    const warm = sheet.notes.filter((n) => n.warm).map((n) => n.text.replace(/[.\s]+$/, ''));
+    if (warm.length) notes.unshift(`Warm up: ${warm.join('. ')}`);
+    // the sheet's heading, without the day and class type, names the workout ("Wednesday Split Squat" -> "Split Squat")
+    if (!draft.title && sheet.heading) {
+      let name = sheet.heading;
+      for (const w of [...DAYS, ...MONTHS, ...[...types].filter(Boolean).map((x) => x.toLowerCase()), 'today', 'yesterday', 'class', 'workout']) name = name.replace(new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'ig'), ' ');
+      name = name.replace(/\b\d{1,2}(?:[:h.]\d{2})?\s*(?:am|pm)?\b/gi, ' ').replace(/[^A-Za-z0-9' &-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (name && name.length <= 60) draft.title = name;
+    }
+  }
+  for (const e of draft.exercises) { delete e._set; delete e._block; delete e._reps; }
   if (notes.length) draft.description = [draft.description, ...notes.map((n) => `${n[0].toUpperCase()}${n.slice(1)}.`)].filter(Boolean).join(' ');
 
   // questions for anything missing

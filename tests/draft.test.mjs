@@ -202,3 +202,46 @@ test('cleans: kettlebell, barbell, single-hand dumbbell, hang; a plain "cleans" 
 test('"around the world" is the halo', () => {
   assert.deepEqual(draft('kettlebell around the world 10 each way, halos 8').draft.exercises.map(nameOf), ['Halo', 'Halo']);
 });
+
+test('a programme sheet in blocks: each block gets its own timing and its exercises', () => {
+  const sheet = `Wednesday Split Squat lift club
+Warm up:
+Mobility x 5 mins
+Focus on moves for the quads, ankles, glutes and lower back, 30-60s each move
+Part of the warm up: 2 x empty bar sets
+*Option: use plates to elevate rear foot or bench.
+A) Every 2.30 x 4
+Bulgarian split squat 8 each side, 7es, 6es, 5es
+RPE: 6-8/10
+*Regress to regular Split squat
+B) E2mom x 4
+DB/KB FRONT Squat x 5
+Sumo Deadlift x 10
+C) 40:20 x 6
+1. S/A DB or KB Farmer Hold
+2. S/A DB or KB Farmer Hold`;
+  const { draft: d, questions } = draftWorkout(sheet, { library, clubs: [], types: ['Lift Club'], today: '2026-12-09' });
+  assert.equal(d.title, 'Split Squat');
+  assert.equal(d.category, 'Lift Club');
+  assert.deepEqual(d.exercises.map(nameOf), ['Bulgarian split squat', 'Dumbbell front squat', 'Barbell sumo deadlift', 'Single-arm farmer hold', 'Single-arm farmer hold']);
+  assert.deepEqual(d.exercises.map((e) => [e.sets, e.reps]), [['4', '8 each side'], ['4', '5'], ['4', '10'], ['6', '40 sec'], ['6', '40 sec']]);
+  assert.match(d.exercises[0].cues, /RPE: 6-8\/10\. Regress to regular Split squat\./);
+  assert.deepEqual(d.timer, { type: 'blocks', blocks: [
+    { kind: 'work', name: 'Warm up', sec: 300, rounds: 1, rest_sec: 0, exercises: [], mode: 'together' },
+    { kind: 'work', name: 'A', sec: 150, rounds: 4, rest_sec: 0, exercises: [1], mode: 'together' },
+    { kind: 'work', name: 'B', sec: 120, rounds: 4, rest_sec: 0, exercises: [2, 3], mode: 'together' },
+    { kind: 'work', name: 'C', sec: 40, rounds: 6, rest_sec: 20, exercises: [4, 5], mode: 'turns' }] });
+  assert.match(d.description, /^Warm up: Mobility x 5 mins\. Focus on moves .* 2 x empty bar sets\. Option: use plates to elevate rear foot or bench\.$/);
+  assert.deepEqual(questions.map((q) => q.key).sort(), ['club', 'time']);
+  cleanWorkout({ id: 1, ...d }); // the drafted timer passes the save check
+
+  // "Block A" on its own line with the timing underneath; set-by-set reps become the range and the notes
+  const bench = draftWorkout('Block A\nE2mom x 6 Sets\n• Chest Press\nSet 1 - Empty Bar Set\nSet 2 - 8 Reps @ 70%\nSet 3 & 4 - 7 Reps @ 75%\nSet 5 & 6 - 6 Reps @ 80%\n\nBlock B\nE2mom x 6 Sets\n• Upright Row x 12 Reps\n• Shoulder Press x 12 Reps', { library, clubs: [], types: [], today: '2026-12-08' }).draft;
+  assert.deepEqual(bench.timer.blocks.map((b) => [b.name, b.sec, b.rounds, b.exercises]), [['A', 120, 6, [1]], ['B', 120, 6, [2, 3]]]);
+  assert.equal(bench.exercises[0].reps, '6-8');
+  assert.match(bench.exercises[0].cues, /Set 2 - 8 Reps @ 70%\. Set 3 & 4 - 7 Reps @ 75%/);
+  assert.equal(bench.exercises[2].name, 'Overhead Press', 'no stray "x" in the name');
+
+  // ordinary notes are not read as blocks
+  assert.notEqual(draftWorkout('A quick one today: 10 burpees, 20 squats', { library, today: '2026-12-08' }).draft.timer?.type, 'blocks');
+});
