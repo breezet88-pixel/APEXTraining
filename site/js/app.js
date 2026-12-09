@@ -2,7 +2,7 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
-import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches } from './common.js';
+import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, blockLines, spokenFor } from './timer.js';
@@ -369,6 +369,7 @@ function detailView(id, openLog = false) {
       timerPanel(w),
       photoGallery(w),
       playlist(w),
+      h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
       exerciseList(w),
       logPanel(w, openLog),
       socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this class'), socialButtons()) : null,
@@ -657,7 +658,8 @@ function timerView(id) {
       h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1, true) }, '⏭'),
       soundBtn),
     logBtn,
-    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. With sound on, the timer calls out each exercise and counts down 3, 2, 1 (turn your phone’s volume up).'));
+    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. With sound on, the timer calls out each exercise and counts down 3, 2, 1 (turn your phone’s volume up).'),
+    h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE));
 }
 
 // ---------- my progress: kept only on this phone (no sign-in, no profile) ----------

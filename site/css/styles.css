@@ -366,3 +366,4 @@ details.panel>summary{padding:4px 0}
 /* new workouts */
 .pick-card{position:relative}
 .new-pill{position:absolute;top:8px;left:8px;z-index:2;background:var(--accent);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.03em;padding:2px 8px;border-radius:999px;pointer-events:none}
+.health-note{font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 10px;margin:10px 0}

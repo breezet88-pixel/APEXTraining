@@ -1,6 +1,7 @@
 // Builds a downloadable workout: one self-contained web page with the pictures embedded, so it opens
 // offline on any device and can be printed to PDF. Any workout in the library can be downloaded.
 import { timerSummary, blockLines } from './timer.js';
+import { HEALTH_NOTE } from './common.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rest = (sec) => (sec === null || sec === undefined ? '' : sec >= 60 && sec % 60 === 0 ? `${sec / 60} min rest` : `${sec}s rest`);
@@ -39,7 +40,7 @@ async function workoutSection(w, pictureAsDataUrl) {
   }
   return `<h1>${esc(w.title)}</h1>` +
     `${when ? `<p class="meta"><b>Class:</b> ${esc(when)}</p>` : ''}<p class="meta">${esc(meta)}</p>` +
-    `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}${w.description ? `<p>${esc(w.description).replace(/\n/g, '<br>')}</p>` : ''}${timerHtml}${music ? `<p><b>Class playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}${rows.join('')}`;
+    `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}${w.description ? `<p>${esc(w.description).replace(/\n/g, '<br>')}</p>` : ''}${timerHtml}${music ? `<p><b>Class playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}<p class="meta">${esc(HEALTH_NOTE)}</p>${rows.join('')}`;
 }
 
 const STYLE = '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#111}h1{margin:0 0 4px}.meta{color:#555;margin:0 0 12px}' +

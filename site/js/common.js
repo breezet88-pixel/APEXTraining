@@ -111,3 +111,6 @@ export function closeMatches(exercises, query, group = '', max = 6) {
 
 // Search Google for an exercise that is not in the library
 export const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(`${q} exercise how to`)}`;
+
+// Shown on workouts, the class timer and downloads
+export const HEALTH_NOTE = 'Train within your limits and stop if something hurts. If you have an injury or a health condition, are pregnant, or are new to exercise, check with your doctor first.';
