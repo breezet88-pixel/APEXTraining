@@ -2,10 +2,11 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
-import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
+import { h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, blockLines, spokenFor } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor } from './timer.js';
+import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
 
@@ -116,22 +117,47 @@ function playlist(w) {
 // Short cues for doing an exercise correctly
 const keyPointList = (list) => (list?.length ? h('ul', { class: 'key-points' }, list.map((k) => h('li', {}, k))) : null);
 
-function exerciseList(w) {
-  return h('ol', { class: 'exercises' }, w.exercises.map((e) => {
-    const facts = factsLine(e);
-    return h('li', { class: 'ex' },
-      h('h2', {}, e.library_id && data ? h('a', { href: `#/e/${e.library_id}` }, e.name) : e.name),
-      facts ? h('p', { class: 'facts' }, facts) : null,
-      e.image ? h('img', { src: e.image, alt: `How to do ${e.name}`, loading: 'lazy' }) : null,
-      e.muscles ? h('p', {}, h('b', {}, 'Muscles: '), e.muscles) : null,
-      e.equipment ? h('p', {}, h('b', {}, 'Equipment: '), e.equipment) : null,
-      keyPointList(e.key_points),
-      e.movement ? h('details', { class: 'how' }, h('summary', {}, 'Full description'), h('p', {}, e.movement)) : null,
-      e.cues ? h('p', {}, e.movement ? h('b', {}, 'Coach’s notes: ') : null, e.cues) : null,
-      lastTimeLine(e),
-      percentLine(e),
-      !e.library_id && e.name ? h('p', { class: 'muted note' }, 'Not sure how? ', googleLink(e.name, 'Look it up on Google')) : null);
-  }));
+// Labelled facts in a grid ("Sets 4", "Reps 12", "Rest 60 sec"): easy to find what you are looking for
+const kv = (pairs, cls = '') => (pairs.length ? h('dl', { class: `kv ${cls}`.trim() }, pairs.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))) : null);
+
+function exerciseCard(e) {
+  return h('li', { class: 'ex' },
+    h('h3', {}, e.library_id && data ? h('a', { href: `#/e/${e.library_id}` }, e.name) : e.name),
+    kv(exerciseFacts(e), 'ex-facts'),
+    e.image ? h('img', { src: e.image, alt: `How to do ${e.name}`, loading: 'lazy' }) : null,
+    e.muscles ? h('p', {}, h('b', {}, 'Muscles: '), e.muscles) : null,
+    e.equipment ? h('p', {}, h('b', {}, 'Equipment: '), e.equipment) : null,
+    keyPointList(e.key_points),
+    e.movement ? h('details', { class: 'how' }, h('summary', {}, 'Full description'), h('p', {}, e.movement)) : null,
+    e.cues ? h('div', { class: 'cues' }, h('b', {}, 'Coach’s notes'), h('ul', {}, noteLines(e.cues).map((l) => h('li', {}, l)))) : null,
+    lastTimeLine(e),
+    percentLine(e),
+    !e.library_id && e.name ? h('p', { class: 'muted note' }, 'Not sure how? ', googleLink(e.name, 'Look it up on Google')) : null);
+}
+
+// The workout block by block: each block's timing, then its exercises
+function planView(w, plan) {
+  const cards = (idx) => h('ul', { class: 'exercises' }, idx.map((i) => exerciseCard(w.exercises[i])));
+  return h('div', { class: 'plan' },
+    plan.blocks.map((b) => (b.kind === 'rest'
+      ? h('section', { class: 'block-sec rest' }, h('h2', {}, '⏸ ', b.heading), kv(b.facts, 'block-facts'))
+      : h('section', { class: 'block-sec' },
+        h('h2', {}, b.heading),
+        kv(b.facts, 'block-facts'),
+        b.exercises.length ? cards(b.exercises)
+          : b.notes?.length ? h('ul', { class: 'note-lines block-notes' }, b.notes.map((l) => h('li', {}, l)))
+            : h('p', { class: 'muted' }, 'See the coach’s notes for this block.')))),
+    plan.others.length ? h('section', { class: 'block-sec' }, plan.blocks.length ? h('h2', {}, 'Other exercises') : h('h2', {}, 'Exercises'), cards(plan.others)) : null);
+}
+
+// The coach's own write-up, one line each (folded away when the blocks already show it)
+function notesView(w, plan) {
+  const lines = noteLines(w.description);
+  if (!lines.length) return null;
+  const list = h('ul', { class: 'note-lines' }, lines.map((l) => h('li', {}, l)));
+  return plan.blocks.length
+    ? h('details', { class: 'coach-notes' }, h('summary', {}, '📝 Coach’s notes (as written)'), list)
+    : h('section', { class: 'coach-notes' }, h('h2', {}, '📝 Coach’s notes'), list);
 }
 
 // ---------- any workout: download, or save for offline use (free, no account) ----------
@@ -356,21 +382,22 @@ function detailView(id, openLog = false) {
   if (w && data?.workouts && seenIds()) { markSeen([w.id]); drawNewBadge(); }
   setBanner(!data && w ? 'You are offline. Showing your saved copy.' : '');
   if (!w) { show(h('p', { class: 'pad' }, 'This workout is not available.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workouts')); return; }
+  const plan = workoutPlan(w);
   show(
     h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
     h('article', { class: 'detail' },
       h('h1', {}, w.title),
       w.date || w.time ? h('p', { class: 'class-line' }, '📅 ', [niceDate(w.date), w.time].filter(Boolean).join(' · ')) : null,
       w.club ? h('p', { class: 'class-line' }, '📍 ', w.club) : null,
-      h('p', { class: 'muted' }, [w.category, metaLine(w)].filter(Boolean).join(' · ')),
-      w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
-      w.description ? h('p', { class: 'desc' }, w.description) : null,
-      workoutActions(w),
+      h('section', { class: 'glance' }, h('h2', {}, 'At a glance'), kv(plan.glance, 'glance-facts')),
       timerPanel(w),
+      workoutActions(w),
+      w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
+      notesView(w, plan),
+      h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
+      planView(w, plan),
       photoGallery(w),
       playlist(w),
-      h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
-      exerciseList(w),
       logPanel(w, openLog),
       socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this class'), socialButtons()) : null,
       data ? comments(w) : null,
@@ -532,7 +559,6 @@ function timerPanel(w) {
   return h('section', { class: 'timer-panel' },
     h('h2', {}, '⏱ Class timer'),
     summary ? h('p', { class: 'facts' }, summary, total ? h('span', { class: 'muted' }, ` · about ${secLabel(total)}`) : null) : null,
-    w.timer?.type === 'blocks' ? h('ol', { class: 'block-list' }, blockLines(w.timer, w.exercises.map((e) => e.name)).map((l) => h('li', {}, l))) : null,
     w.timer?.notes ? h('p', {}, w.timer.notes) : null,
     w.timer?.image ? h('img', { src: w.timer.image, alt: `${SITE.coach}’s timer settings`, loading: 'lazy' }) : null,
     segs.length ? h('a', { class: 'btn', href: `#/t/${w.id}` }, '▶ Start the timer') : null);

@@ -327,7 +327,9 @@ test('download: one self-contained page, text escaped, only real pictures embedd
   assert.match(html, /Legs &lt;b&gt;day&lt;\/b&gt;/);
   assert.equal((html.match(/<img /g) || []).length, 2, 'non-image data is never embedded (1 class picture + 1 exercise picture)');
   assert.match(html, /<figcaption>Whiteboard<\/figcaption>/);
-  assert.match(html, /3 × 10 · 1 min rest/);
+  assert.match(html, /<dt>Sets<\/dt><dd>3<\/dd>.*<dt>Reps<\/dt><dd>10<\/dd>.*<dt>Rest<\/dt><dd>1 min<\/dd>/, 'sets, reps and rest are labelled separately');
+  assert.match(html, /<dt>Workout type<\/dt><dd>Grid<\/dd>/);
+  assert.match(html, /<dt>Work<\/dt><dd>40 sec<\/dd>.*<dt>Rounds<\/dt><dd>4<\/dd>/);
   assert.match(html, /About Grid:<\/b> Short, hard intervals\./);
   assert.match(html, /Timer:<\/b> 4 rounds · 40 sec on \/ 20 sec off · Use the gym clock/);
   assert.doesNotMatch(html, /Workout of the day/);

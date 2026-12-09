@@ -1,0 +1,115 @@
+// A workout laid out to scan, not read: what kind of workout it is, how many blocks, each block's timing,
+// and for every exercise its sets, reps, time and rest as separate labelled facts.
+// Pure data (no page code): the members' app and the downloaded workout both use it.
+import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, TIMER_TYPES } from './timer.js';
+
+const SHORT_TYPE = { blocks: 'Blocks', intervals: 'Intervals', tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', fortime: 'For time' };
+
+// "40 sec" is a time, "500 m" a distance, "15 cal" calories; anything else ("12", "8 each side") is reps
+export function exerciseFacts(e) {
+  const out = [];
+  if (e.sets) out.push(['Sets', String(e.sets)]);
+  const r = String(e.reps || '').trim();
+  if (r) {
+    if (/^\d+(\.\d+)?\s*(sec|secs|seconds?|s|min|mins|minutes?)$/i.test(r)) out.push(['Time', r]);
+    else if (/^\d+(\.\d+)?\s*(m|km|metres?|meters?)$/i.test(r)) out.push(['Distance', r]);
+    else if (/^\d+\s*(cal|cals|calories)$/i.test(r)) out.push(['Calories', r]);
+    else out.push(['Reps', r]);
+  }
+  if (e.rest_sec !== null && e.rest_sec !== undefined && e.rest_sec !== '') out.push(['Rest', Number(e.rest_sec) ? secLabel(Number(e.rest_sec)) : 'None']);
+  return out;
+}
+
+// A block's heading: "Block A" for a letter or number, its own name otherwise ("Warm up"), else "Work 2"
+const headingOf = (b, title) => (!b.name ? title : /^[a-z0-9]{1,2}$/i.test(b.name) ? `Block ${b.name.toUpperCase()}` : b.name);
+
+export function workoutPlan(w) {
+  const t = effective(w.timer);
+  const names = (w.exercises || []).map((e) => e.name || 'Exercise');
+  const segs = buildSegments(w.timer, names);
+  const total = totalSeconds(segs);
+  const glance = [];
+  if (w.category) glance.push(['Workout type', w.category]);
+  if (t) glance.push(['Timer', SHORT_TYPE[t.type] || TIMER_TYPES[t.type] || t.type]);
+  const blocks = [];
+  const inBlock = new Set();
+  if (t?.type === 'blocks') {
+    const titles = blockTitles(t.blocks);
+    t.blocks.forEach((b, i) => {
+      const sec = Number(b.sec) || 0;
+      if (b.kind === 'rest') { blocks.push({ kind: 'rest', heading: b.name || titles[i], facts: [['Rest', sec ? secLabel(sec) : 'not set']], exercises: [] }); return; }
+      const ex = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length && !inBlock.has(k));
+      ex.forEach((k) => inBlock.add(k));
+      const rest = Number(b.rest_sec) || 0;
+      const rounds = Math.max(1, Number(b.rounds) || 1);
+      const turns = b.mode === 'turns' && blockExercises(b, names).length > 1;
+      const facts = [];
+      const once = rounds === 1 && !rest && !turns;
+      if (sec) facts.push(rest ? ['Work', secLabel(sec)] : [once ? 'Time' : 'Every', secLabel(sec)]);
+      if (rest) facts.push(['Rest', secLabel(rest)]);
+      if (!once) facts.push(['Rounds', String(rounds)]);
+      if (ex.length > 1) facts.push(['Order', turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
+      if (sec && !once) facts.push(['Block time', secLabel(blockSeconds(b, names))]);
+      const heading = headingOf(b, titles[i]);
+      blocks.push({ kind: 'work', heading, facts, exercises: ex.map((k) => k - 1),
+        notes: ex.length ? [] : notesByBlock(w.description)[keyOf(b.name || '')] || [] });
+    });
+    const work = blocks.filter((b) => b.kind === 'work').length;
+    glance.push(['Blocks', String(work)]);
+  } else if (t) {
+    // one timer for the whole class: shown as a single block
+    const facts = [];
+    if (t.type === 'intervals' || t.type === 'tabata') {
+      if (t.work) facts.push(['Work', secLabel(t.work)]);
+      facts.push(['Rest', t.rest ? secLabel(t.rest) : 'None']);
+      facts.push(['Rounds', String(t.rounds)]);
+      if (t.roundRest) facts.push([t.order === 'station' ? 'Rest between exercises' : 'Rest between rounds', secLabel(t.roundRest)]);
+      facts.push(['Order', t.order === 'station' ? 'All rounds of one exercise, then the next' : 'Every exercise, then the next round']);
+    } else if (t.type === 'emom') {
+      facts.push(['Every', secLabel(t.work)]);
+      if (t.minutes) facts.push(['Minutes', String(t.minutes)]); else if (t.rounds) facts.push(['Rounds', String(t.rounds)]);
+    } else if (t.type === 'amrap') {
+      if (t.minutes) facts.push(['Time', `${t.minutes} min`]);
+      facts.push(['Goal', 'As many rounds as possible']);
+    } else if (t.type === 'fortime') {
+      facts.push(['Goal', 'Finish as fast as you can']);
+      if (t.minutes) facts.push(['Time cap', `${t.minutes} min`]);
+    }
+    if (facts.length) {
+      blocks.push({ kind: 'work', heading: 'The whole class', facts, exercises: names.map((_, i) => i) });
+      names.forEach((_, i) => inBlock.add(i + 1));
+      glance.push(['Blocks', '1']);
+    }
+  }
+  glance.push(['Exercises', String(names.length)]);
+  if (total) glance.push(['Total time', `about ${secLabel(total)}`]);
+  else if (w.duration_min) glance.push(['Total time', `${w.duration_min} min`]);
+  const others = names.map((_, i) => i).filter((i) => !inBlock.has(i + 1));
+  return { glance, blocks, others };
+}
+
+// The coach's description split by its block headings ("Warm up", "A) Every 2.30 x 4", "Block B"): a block with no
+// exercises listed (a warm-up) shows its own lines instead
+const keyOf = (name) => (/^warm[\s-]?up$/i.test(name.trim()) ? 'warm up' : name.trim().toLowerCase());
+function notesByBlock(text) {
+  const out = {}; let cur = '';
+  for (const raw of String(text || '').split('\n')) {
+    const line = raw.replace(/^[\s•*-]+/, '').trim();
+    if (!line) continue;
+    const m = line.match(/^(?:(?:block|part)\s+([a-z]|\d{1,2})\b|([a-h])\s*[).:]|(warm[\s-]?up)\b)\s*:?\s*(.*)$/i);
+    if (m) {
+      cur = m[3] ? 'warm up' : (m[1] || m[2]).toLowerCase();
+      out[cur] = out[cur] || [];
+      if (m[3] && m[4]) out[cur].push(...noteLines(m[4])); // "Warm up: Mobility x 5 mins"
+      continue;
+    }
+    if (cur) out[cur].push(...noteLines(line));
+  }
+  return out;
+}
+
+// The coach's description as separate lines: one per line written, and long lines split into sentences
+export function noteLines(text) {
+  return String(text || '').split('\n').map((l) => l.replace(/^[\s•*-]+/, '').trim()).filter(Boolean)
+    .flatMap((l) => (l.length > 90 ? l.split(/(?<=\.)\s+(?=[A-Z0-9])/) : [l])).map((l) => l.trim()).filter(Boolean);
+}
