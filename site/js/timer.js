@@ -2,11 +2,19 @@
 // buildSegments() turns the settings plus the exercise names into the sequence the timer plays.
 //
 //   timer = { type, work_sec, rest_sec, rounds, round_rest_sec, minutes, order, notes, image }
-//   type:  '' (no timer) | intervals | tabata | emom | amrap | fortime
+//   type:  '' (no timer) | blocks | intervals | tabata | emom | amrap | fortime
 //   order: 'circuit' (every exercise, then the next round) | 'station' (all rounds of one exercise, then the next)
+//
+// Blocks: the coach builds the class from work and rest blocks, as many as needed, each with its own timing:
+//   blocks = [{ kind: 'work', name, sec, rounds, rest_sec, exercises: [1, 2], mode: 'together' | 'turns' },
+//             { kind: 'rest', name, sec }, ...]
+//   sec: work time per round (a work block) or the rest time (a rest block); rest_sec: rest after each round;
+//   exercises: the workout's exercise numbers done in the block; mode 'together': all of them each round,
+//   'turns': one exercise per interval, taking turns.
 
 export const TIMER_TYPES = {
   '': 'No timer',
+  blocks: 'Blocks (your own work and rest blocks, each with its own timing)',
   intervals: 'Intervals (work / rest)',
   tabata: 'Tabata (20 sec on / 10 off, 8 rounds)',
   emom: 'EMOM (every minute on the minute)',
@@ -35,7 +43,41 @@ export function effective(t) {
     roundRest: n(t.round_rest_sec),
     minutes: n(t.minutes),
     order: t.order === 'station' ? 'station' : 'circuit',
+    blocks: Array.isArray(t.blocks) ? t.blocks : [],
   };
+}
+
+// ---------------------------------------------------------------- blocks
+// Blocks are numbered by kind, in order: Work 1, Rest 1, Work 2... plus the coach's own name ("Work 2 · B").
+export function blockTitles(blocks = []) {
+  let w = 0; let r = 0;
+  return blocks.map((b) => { const num = b.kind === 'rest' ? `Rest ${++r}` : `Work ${++w}`; return b.name ? `${num} · ${b.name}` : num; });
+}
+// The names of the exercises in a work block (numbers that no longer exist are skipped).
+export const blockExercises = (b, names = []) => (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length).map((k) => names[k - 1]);
+const takesTurns = (b, ex) => b.mode === 'turns' && ex.length > 1;
+// How long a block lasts, in seconds.
+export function blockSeconds(b, names = []) {
+  const sec = n(b.sec);
+  if (b.kind === 'rest') return sec;
+  const ex = blockExercises(b, names);
+  const count = Math.max(1, n(b.rounds)) * (takesTurns(b, ex) ? ex.length : 1);
+  return count * sec + (count - 1) * n(b.rest_sec);
+}
+// One line per block for members, e.g. "Work 3 · C: 6 rounds of 40 sec on / 20 sec off, taking turns: Farmer hold (L), Farmer hold (R)".
+export function blockLines(t, names = []) {
+  const blocks = (t?.type === 'blocks' && t.blocks) || [];
+  const titles = blockTitles(blocks);
+  return blocks.map((b, i) => {
+    const sec = n(b.sec);
+    if (!sec) return `${titles[i]}: time not set`;
+    if (b.kind === 'rest') return `${titles[i]}: rest ${secLabel(sec)}`;
+    const rounds = Math.max(1, n(b.rounds));
+    const ex = blockExercises(b, names);
+    const time = `${secLabel(sec)}${n(b.rest_sec) ? ` on / ${secLabel(n(b.rest_sec))} off` : ''}`;
+    const what = !ex.length ? '' : takesTurns(b, ex) ? `, taking turns: ${ex.join(', ')}` : ` · ${ex.join(' + ')}`;
+    return `${titles[i]}: ${rounds > 1 ? `${rounds} rounds of ${time}` : time}${what}`;
+  });
 }
 
 // One line for members, e.g. "4 rounds · 40 sec on / 20 sec off · 1 min rest between rounds".
@@ -55,6 +97,10 @@ export function timerSummary(t) {
     }
     case 'amrap': return e.minutes ? `AMRAP · ${e.minutes} min` : '';
     case 'fortime': return `For time${e.minutes ? ` · ${e.minutes} min time cap` : ''}`;
+    case 'blocks': {
+      const w = e.blocks.filter((b) => b.kind !== 'rest').length; const r = e.blocks.length - w;
+      return w ? [`${w} work block${w === 1 ? '' : 's'}`, r ? `${r} rest block${r === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ') : '';
+    }
     default: return '';
   }
 }
@@ -87,6 +133,22 @@ export function buildSegments(t, names = []) {
   } else if (e.type === 'amrap') {
     if (!e.minutes) return [];
     work(e.minutes * 60, 'As many rounds as possible', 1, 1);
+  } else if (e.type === 'blocks') {
+    const titles = blockTitles(e.blocks);
+    e.blocks.forEach((b, bi) => {
+      const sec = n(b.sec);
+      if (!sec) return;
+      if (b.kind === 'rest') { segs.push({ phase: 'rest', sec, label: b.name || 'Rest', block: titles[bi] }); return; }
+      const names2 = blockExercises(b, names);
+      const rounds = Math.max(1, n(b.rounds));
+      const each = takesTurns(b, names2) ? names2.map((x) => [x]) : [names2];
+      const steps = [];
+      for (let r = 0; r < rounds; r++) for (const x of each) steps.push({ label: x.length ? x.join(' + ') : b.name || 'Work', round: r + 1 });
+      steps.forEach((x, k) => {
+        segs.push({ phase: 'work', sec, label: x.label, round: x.round, rounds, block: titles[bi] });
+        if (n(b.rest_sec) && k < steps.length - 1) segs.push({ phase: 'rest', sec: n(b.rest_sec), label: 'Rest', block: titles[bi] });
+      });
+    });
   } else if (e.type === 'fortime') {
     segs.push({ phase: 'work', sec: e.minutes * 60, label: 'For time: go!', round: 1, rounds: 1, countUp: true });
   }

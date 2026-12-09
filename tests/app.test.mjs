@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
 import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../site/js/common.js';
 import { createGitHub, bytesToBase64 } from '../site/js/github.js';
-import { buildWorkoutPage, fileName } from '../site/js/download.js';
+import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
-import { buildSegments, timerSummary, totalSeconds } from '../site/js/timer.js';
+import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles } from '../site/js/timer.js';
 import { checkData } from '../tools/check-data.mjs';
 import { fakeGitHub } from './fake-github.mjs';
 import { SITE } from '../site/js/config.js';
@@ -421,4 +421,57 @@ test('library search: other names coaches use, words run together, and close mat
   assert.ok(closeMatches(lib, 'box jumps').every((x) => /jump/i.test(x.name)));
   assert.deepEqual(closeMatches(lib, 'skipping'), []);
   assert.ok(closeMatches(lib, 'x').length === 0, 'too short to guess');
+});
+
+test('class timer blocks: numbered work and rest blocks, each with its own timing', () => {
+  const names = ['Bulgarian split squat', 'Dumbbell front squat', 'Barbell sumo deadlift', 'Farmer hold L', 'Farmer hold R'];
+  const t = cleanTimer({ type: 'blocks', blocks: [
+    { kind: 'work', name: 'Warm up', sec: '300' },
+    { kind: 'work', name: 'A', sec: 150, rounds: 4, exercises: [1] },
+    { kind: 'rest', sec: 60 },
+    { kind: 'work', name: 'B', sec: 120, rounds: '4', exercises: [3, 2, 2] },
+    { kind: 'work', name: 'C', sec: 40, rest_sec: 20, rounds: 6, exercises: [4, 5], mode: 'turns' },
+    { kind: 'rest', name: 'Stretch', sec: 120 },
+  ] });
+  assert.deepEqual(t.blocks[3], { kind: 'work', name: 'B', sec: 120, rounds: 4, rest_sec: 0, exercises: [2, 3], mode: 'together' });
+  assert.deepEqual(blockTitles(t.blocks), ['Work 1 · Warm up', 'Work 2 · A', 'Rest 1', 'Work 3 · B', 'Work 4 · C', 'Rest 2 · Stretch']);
+  assert.equal(timerSummary(t), '4 work blocks · 2 rest blocks');
+  assert.deepEqual(blockLines(t, names), [
+    'Work 1 · Warm up: 5 min', 'Work 2 · A: 4 rounds of 2 min 30 sec · Bulgarian split squat', 'Rest 1: rest 1 min',
+    'Work 3 · B: 4 rounds of 2 min · Dumbbell front squat + Barbell sumo deadlift',
+    'Work 4 · C: 6 rounds of 40 sec on / 20 sec off, taking turns: Farmer hold L, Farmer hold R', 'Rest 2 · Stretch: rest 2 min']);
+  const segs = buildSegments(t, names);
+  // warm up 5 min + A 4 x 2:30 + rest 1 min + B 4 x 2 min + C 12 x 40s with 11 x 20s rest + 2 min stretch
+  assert.equal(totalSeconds(segs), 300 + 600 + 60 + 480 + 12 * 40 + 11 * 20 + 120);
+  const work = segs.filter((s) => s.phase === 'work');
+  assert.equal(work.length, 1 + 4 + 4 + 12);
+  assert.deepEqual(work[5], { phase: 'work', sec: 120, label: 'Dumbbell front squat + Barbell sumo deadlift', round: 1, rounds: 4, block: 'Work 3 · B', next: 'Dumbbell front squat + Barbell sumo deadlift' });
+  assert.deepEqual(work.slice(9, 12).map((s) => [s.label, s.round]), [['Farmer hold L', 1], ['Farmer hold R', 1], ['Farmer hold L', 2]]);
+  assert.equal(segs.find((s) => s.block === 'Rest 1').label, 'Rest');
+  assert.equal(segs.at(-1).label, 'Stretch');
+  // refused: no blocks, no work block, a block with no time, too many rounds
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [] }), /at least one work block/);
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'rest', sec: 60 }] }), /at least one work block/);
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'work', sec: '' }] }), /Timer block 1: how long/);
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'work', sec: 30, rounds: 500 }] }), /Timer block 1 rounds/);
+  assert.throws(() => cleanTimer({ type: 'blocks', blocks: [{ kind: 'jog', sec: 30 }] }), /work or rest/);
+  // a block can only name exercises the workout has
+  const w = cleanWorkouts({ workouts: [{ id: 1, title: 'X', exercises: [{ name: 'Squat' }], timer: { type: 'blocks', blocks: [{ kind: 'work', sec: 30, exercises: [1, 2] }] } }] }).workouts[0];
+  assert.deepEqual(w.timer.blocks[0].exercises, [1]);
+});
+
+test('download several workouts in one file: a list at the top, each workout once, shared pictures fetched once', async () => {
+  const fetched = [];
+  const pic = async (p) => { fetched.push(p); return `data:image/png;base64,${PNG.toString('base64')}`; };
+  const list = [
+    { id: 7, title: 'Split <Squat>', date: '2026-12-09', exercises: [{ name: 'Bulgarian split squat', image: 'images/a.png' }] },
+    { id: 3, title: 'Bench Press', date: '2026-12-08', exercises: [{ name: 'Barbell bench press', image: 'images/a.png' }, { name: 'Upright row', image: 'images/b.png' }] },
+  ];
+  const html = await buildWorkoutsPage(list, 'Apex Training', pic);
+  assert.match(html, /<title>2 workouts · Apex Training<\/title>/);
+  assert.match(html, /<ol class="toc"><li><a href="#w-7">Split &lt;Squat&gt;<\/a> · 2026-12-09<\/li><li><a href="#w-3">Bench Press<\/a> · 2026-12-08<\/li><\/ol>/);
+  assert.equal((html.match(/<article class="workout"/g) || []).length, 2);
+  assert.equal((html.match(/<img /g) || []).length, 3);
+  assert.deepEqual(fetched.sort(), ['images/a.png', 'images/b.png'], 'each picture fetched once');
+  assert.equal(manyFileName(2, '2026-12-09'), 'apex-training-2-workouts-2026-12-09.html');
 });

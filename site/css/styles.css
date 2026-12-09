@@ -327,3 +327,31 @@ details.panel>summary{padding:4px 0}
 
 /* the coach writes descriptions in lines: keep them */
 .desc { white-space: pre-line; }
+
+/* timer blocks (coach) */
+.block{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 10px;background:var(--bg)}
+.block.rest{border-left-color:var(--muted)}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.block-head h3{margin:0;font-size:1rem}
+.block-head .actions{margin:0}
+.time-in{border:0;padding:0;margin:0 0 10px;min-width:0}
+.time-in legend{font-weight:600;font-size:.9rem;padding:0;margin-bottom:4px}
+.time-in .row{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.time-in label{display:flex;align-items:center;gap:6px;font-weight:400}
+.time-in input{width:100%;min-width:0}
+.block-label{font-weight:600;font-size:.9rem;margin:4px 0}
+.block-ex .check{display:flex;align-items:center;gap:8px;font-weight:400;margin:0 0 6px}
+.block-ex input{width:auto}
+/* timer blocks (members) */
+.block-list{margin:6px 0 10px;padding-left:20px}
+.block-list li{margin:2px 0}
+/* workouts page: download one or several */
+.dl-bar{position:sticky;bottom:12px;z-index:3;box-shadow:0 -4px 16px rgba(0,0,0,.35);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.dl-bar .dl-count{margin:0 0 6px;font-weight:600}
+.dl-bar .actions{margin:0}
+.pick-card{display:flex;flex-direction:column;border-radius:14px}
+.pick-card .card{flex:1}
+.pick-card.picked .card{outline:3px solid var(--accent);outline-offset:-1px}
+.pick-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 0}
+.pick-row .check{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}
+@media (max-width:700px){.dl-bar{bottom:calc(84px + env(safe-area-inset-bottom))}}

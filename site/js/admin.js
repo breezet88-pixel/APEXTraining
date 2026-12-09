@@ -4,7 +4,7 @@ import { SITE } from './config.js';
 import { h, fill, todayIn, nowIn, libraryIndex, searchLibrary, closeMatches, googleUrl } from './common.js';
 import { cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, checkLinks, usedImages, addOnce, IMAGE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
-import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective } from './timer.js';
+import { TIMER_TYPES, timerSummary, buildSegments, totalSeconds, secLabel, effective, blockTitles, blockSeconds } from './timer.js';
 import { createGitHub, bytesToBase64, GitHubError, keyFix } from './github.js';
 import { draftWorkout } from './draft.js';
 
@@ -499,6 +499,7 @@ function editView(id, restored = null) {
       t.type = e.target.value;
       Object.assign(t, { work_sec: '', rest_sec: '', rounds: '', round_rest_sec: '', minutes: '' },
         t.type === 'tabata' ? { work_sec: 20, rest_sec: 10, rounds: 8 } : {});
+      if (t.type === 'blocks' && !t.blocks?.length) t.blocks = [newBlock('work')];
       drawTimer();
     } },
       Object.entries(TIMER_TYPES).map(([k, v]) => h('option', { value: k }, v)));
@@ -518,13 +519,82 @@ function editView(id, restored = null) {
       t.type === 'emom' ? h('div', { class: 'row' }, num('minutes', 'Minutes', '12'), num('work_sec', 'Interval (seconds)', '60')) : null,
       t.type === 'amrap' ? h('div', { class: 'row' }, num('minutes', 'Minutes', '20')) : null,
       t.type === 'fortime' ? h('div', { class: 'row' }, num('minutes', 'Time cap (minutes, optional)', '25')) : null,
+      t.type === 'blocks' ? blocksEditor(t, refresh) : null,
       sum,
       field('Timer notes (optional)', bind(t, 'notes', h('input', { type: 'text', maxlength: 300, value: t.notes || '', placeholder: 'e.g. Interval Timer app, preset “Friday Grid”' }))),
       pictureEditor(t, 'Screenshot of your timer (optional)', upStatus, drawTimer),
       upStatus));
     refresh();
   }
-  const drawExercises = () => fill(exBox, wk.exercises.map((ex, i) => exerciseCard(ex, i)));
+  const drawExercises = () => {
+    fill(exBox, wk.exercises.map((ex, i) => exerciseCard(ex, i)));
+    if (wk.timer?.type === 'blocks') drawTimer(); // the blocks list the exercises by number
+  };
+  // exercises moved or removed: the timer blocks keep pointing at the same exercises
+  const renumberBlocks = (f) => { for (const b of wk.timer?.blocks || []) if (b.exercises) b.exercises = b.exercises.map(f).filter(Boolean); };
+
+  // ---- timer blocks: as many work and rest blocks as the class needs, each with its own timing ----
+  function newBlock(kind) {
+    return kind === 'rest' ? { kind, name: '', sec: '' } : { kind, name: '', sec: '', rounds: '', rest_sec: '', exercises: [], mode: 'together' };
+  }
+  function blocksEditor(t, refresh) {
+    const box = h('div', { class: 'blocks' });
+    const draw = () => {
+      const titles = blockTitles(t.blocks);
+      const names = exNames();
+      const changed = () => { refresh(); draw(); };
+      // a time as minutes and seconds, kept in seconds
+      const timeIn = (b, key, label, i) => {
+        const cur = b[key] === '' || b[key] === null || b[key] === undefined ? null : Number(b[key]);
+        const mins = h('input', { type: 'number', min: 0, inputmode: 'numeric', placeholder: '0', value: cur === null ? '' : Math.floor(cur / 60), 'aria-label': `${titles[i]}: ${label}, minutes` });
+        const secs = h('input', { type: 'number', min: 0, max: 59, inputmode: 'numeric', placeholder: '0', value: cur === null ? '' : cur % 60, 'aria-label': `${titles[i]}: ${label}, seconds` });
+        const total = h('span', { class: 'muted' });
+        const upd = () => {
+          b[key] = mins.value === '' && secs.value === '' ? '' : Number(mins.value || 0) * 60 + Number(secs.value || 0);
+          total.textContent = b[key] ? ` (${secLabel(b[key])}${b.kind === 'work' && key === 'sec' ? `; whole block ${secLabel(blockSeconds(b, names))}` : ''})` : '';
+          refresh();
+        };
+        mins.addEventListener('input', upd); secs.addEventListener('input', upd);
+        const out = h('fieldset', { class: 'time-in' }, h('legend', {}, label, total), h('div', { class: 'row' }, h('label', {}, mins, ' min'), h('label', {}, secs, ' sec')));
+        if (b[key]) total.textContent = ` (${secLabel(b[key])}${b.kind === 'work' && key === 'sec' ? `; whole block ${secLabel(blockSeconds(b, names))}` : ''})`;
+        return out;
+      };
+      fill(box, t.blocks.map((b, i) => {
+        const move = (d) => () => { const j = i + d; if (j < 0 || j >= t.blocks.length) return; [t.blocks[i], t.blocks[j]] = [t.blocks[j], t.blocks[i]]; changed(); };
+        const nameIn = field('Name (optional)', h('input', { type: 'text', maxlength: 40, 'aria-label': `${titles[i]}: name (optional)`, value: b.name || '', placeholder: b.kind === 'rest' ? 'e.g. Water break' : 'e.g. A, Warm up',
+          onchange: (e) => { b.name = e.target.value; changed(); } }));
+        const head = h('div', { class: 'block-head' },
+          h('h3', {}, b.kind === 'rest' ? '⏸ ' : '▶ ', titles[i]),
+          h('div', { class: 'actions' },
+            h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Move ${titles[i]} up`, onclick: move(-1) }, '↑'),
+            h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Move ${titles[i]} down`, onclick: move(1) }, '↓'),
+            h('button', { class: 'btn danger small', type: 'button', 'aria-label': `Remove ${titles[i]}`, onclick: () => { t.blocks.splice(i, 1); changed(); } }, 'Remove')));
+        if (b.kind === 'rest') return h('div', { class: `block rest` }, head, nameIn, timeIn(b, 'sec', 'Rest time', i));
+        b.exercises = b.exercises || [];
+        const picks = names.length ? h('div', { class: 'block-ex' }, names.map((nm, k) => h('label', { class: 'check' },
+          h('input', { type: 'checkbox', checked: b.exercises.includes(k + 1), onchange: (e) => {
+            b.exercises = e.target.checked ? [...b.exercises, k + 1].sort((x, y) => x - y) : b.exercises.filter((x) => x !== k + 1);
+            changed();
+          } }), ` ${k + 1}. ${nm}`)))
+          : h('p', { class: 'muted note' }, 'Add the exercises below, then tick the ones done in this block.');
+        const mode = h('select', { 'aria-label': `${titles[i]}: how the exercises run`, onchange: (e) => { b.mode = e.target.value; changed(); } },
+          h('option', { value: 'together' }, 'All of them in each round'), h('option', { value: 'turns' }, 'One exercise per round, taking turns'));
+        mode.value = b.mode === 'turns' ? 'turns' : 'together';
+        return h('div', { class: 'block work' }, head, nameIn,
+          h('div', { class: 'row' }, timeIn(b, 'sec', 'Work time per round', i),
+            field('Rounds', h('input', { type: 'number', min: 1, 'aria-label': `${titles[i]}: rounds`, inputmode: 'numeric', placeholder: '1', value: b.rounds ?? '', onchange: (e) => { b.rounds = e.target.value; changed(); } }))),
+          timeIn(b, 'rest_sec', 'Rest after each round (optional)', i),
+          h('p', { class: 'block-label' }, 'Exercises in this block'), picks,
+          b.exercises.length > 1 ? field('How the exercises run', mode) : null);
+      }),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { t.blocks.push(newBlock('work')); changed(); } }, '+ Add a work block'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { t.blocks.push(newBlock('rest')); changed(); } }, '+ Add a rest block')));
+    };
+    t.blocks = t.blocks || [];
+    draw();
+    return h('div', {}, h('p', { class: 'muted note' }, 'Add as many work and rest blocks as you need. They are numbered in order (Work 1, Rest 1, Work 2…); give one a name like “A” or “Warm up” if you like. Members’ timer plays them in this order.'), box);
+  }
 
   // ---- 1. talk it through: speech (where the browser supports it) or typing, then draft ----
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -661,6 +731,7 @@ function editView(id, restored = null) {
       const j = i + d;
       if (j < 0 || j >= wk.exercises.length) return;
       [wk.exercises[i], wk.exercises[j]] = [wk.exercises[j], wk.exercises[i]];
+      renumberBlocks((k) => (k === i + 1 ? j + 1 : k === j + 1 ? i + 1 : k));
       drawExercises();
     };
     const lib = ex.library_id ? libraryIndex(state.library).get(ex.library_id) : null;
@@ -688,7 +759,7 @@ function editView(id, restored = null) {
       h('div', { class: 'toolrow' },
         h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Move up', onclick: move(-1) }, '↑'),
         h('button', { class: 'btn ghost small', type: 'button', 'aria-label': 'Move down', onclick: move(1) }, '↓'),
-        h('button', { class: 'btn danger small', type: 'button', onclick: () => { wk.exercises.splice(i, 1); drawExercises(); } }, 'Remove')));
+        h('button', { class: 'btn danger small', type: 'button', onclick: () => { wk.exercises.splice(i, 1); renumberBlocks((k) => (k === i + 1 ? 0 : k > i + 1 ? k - 1 : k)); drawExercises(); } }, 'Remove')));
     const setsRow = h('div', { class: 'row' },
       field('Sets / rounds', text(ex, 'sets', { placeholder: '3', maxlength: 20 })),
       field('Reps or time', text(ex, 'reps', { placeholder: '10-12 or 40 sec', maxlength: 40 })),

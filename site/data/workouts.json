@@ -72,11 +72,61 @@
       "time": "17:30",
       "club": "Virgin Active Melrose Arch",
       "playlist": [],
-      "timer": null,
+      "timer": {
+        "type": "blocks",
+        "notes": "",
+        "image": "",
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "Warm up",
+            "sec": 300,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [],
+            "mode": "together"
+          },
+          {
+            "kind": "work",
+            "name": "A",
+            "sec": 150,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              1
+            ],
+            "mode": "together"
+          },
+          {
+            "kind": "work",
+            "name": "B",
+            "sec": 120,
+            "rounds": 4,
+            "rest_sec": 0,
+            "exercises": [
+              2,
+              3
+            ],
+            "mode": "together"
+          },
+          {
+            "kind": "work",
+            "name": "C",
+            "sec": 40,
+            "rounds": 6,
+            "rest_sec": 20,
+            "exercises": [
+              4,
+              5
+            ],
+            "mode": "turns"
+          }
+        ]
+      },
       "photos": [],
       "duration_min": null,
       "published": true,
-      "updated_at": "2026-12-09T02:42:43.126Z",
+      "updated_at": "2026-12-09T03:12:21.578Z",
       "exercises": [
         {
           "library_id": 109,

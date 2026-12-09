@@ -59,7 +59,7 @@ export function cleanPlaylist(list) {
 }
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-const TIMER_TYPES = ['', 'intervals', 'tabata', 'emom', 'amrap', 'fortime'];
+const TIMER_TYPES = ['', 'blocks', 'intervals', 'tabata', 'emom', 'amrap', 'fortime'];
 // The class timer (see timer.js). Empty type = no timer.
 export function cleanTimer(t) {
   if (t === undefined || t === null || t === '') return { type: '' };
@@ -78,12 +78,31 @@ export function cleanTimer(t) {
     round_rest_sec: intOrNull(t.round_rest_sec, 0, 3600, 'Timer rest between rounds (seconds)'),
     minutes: intOrNull(t.minutes, 0, 300, 'Timer minutes'),
     order: t.order === 'station' ? 'station' : 'circuit',
+    ...(type === 'blocks' ? { blocks: cleanBlocks(t.blocks) } : {}),
     notes,
     image,
   };
   if ((type === 'intervals') && !out.work_sec) fail('Timer: how many seconds of work per interval?');
   if (type === 'amrap' && !out.minutes) fail('Timer: how many minutes is the AMRAP?');
   if (type === 'emom' && !out.minutes && !out.rounds) fail('Timer: how many minutes is the EMOM?');
+  return out;
+}
+
+// Timer blocks (see timer.js): as many work and rest blocks as the class needs, each with its own timing.
+function cleanBlocks(list) {
+  if (!Array.isArray(list) || !list.length) fail('Timer: add at least one work block.');
+  if (list.length > 40) fail('Timer: a class can have up to 40 blocks.');
+  const out = list.map((b, i) => {
+    const label = `Timer block ${i + 1}`;
+    if (!b || typeof b !== 'object') fail(`${label} is not valid.`);
+    const kind = b.kind === 'rest' || b.kind === 'work' ? b.kind : fail(`${label}: choose work or rest.`);
+    const name = text(b.name, 40, `${label} name`);
+    const sec = intOrNull(b.sec, 1, 3600, `${label} time (seconds)`) ?? fail(`${label}: how long is it?`);
+    if (kind === 'rest') return { kind, name, sec };
+    const exercises = [...new Set((Array.isArray(b.exercises) ? b.exercises : []).map(Number).filter((k) => Number.isInteger(k) && k >= 1 && k <= 100))].sort((x, y) => x - y);
+    return { kind, name, sec, rounds: intOrNull(b.rounds, 1, 100, `${label} rounds`) ?? 1, rest_sec: intOrNull(b.rest_sec, 0, 3600, `${label} rest`) ?? 0, exercises, mode: b.mode === 'turns' ? 'turns' : 'together' };
+  });
+  if (!out.some((b) => b.kind === 'work')) fail('Timer: add at least one work block.');
   return out;
 }
 
@@ -116,7 +135,10 @@ export function cleanWorkout(w, label = 'Workout') {
     time,
     club: text(w.club, 80, 'Club'),
     playlist: cleanPlaylist(w.playlist),
-    timer: cleanTimer(w.timer),
+    timer: ((t) => { // a block can only name exercises the workout has
+      for (const b of t.blocks || []) if (b.exercises) b.exercises = b.exercises.filter((k) => k <= exercises.length);
+      return t;
+    })(cleanTimer(w.timer)),
     photos: cleanPhotos(w.photos),
     duration_min: intOrNull(w.duration_min, 1, 600, 'Minutes'),
     published: !!w.published,

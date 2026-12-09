@@ -3,9 +3,9 @@
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
 import { h, fill, metaLine, factsLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches } from './common.js';
-import { buildWorkoutPage, fileName } from './download.js';
+import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, blockLines } from './timer.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday } from './progress.js';
 import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
 
@@ -41,7 +41,7 @@ const byId = (id) => data?.workouts.find((w) => w.id === id) || savedAll()[id] |
 // ---------- small bits ----------
 function setBanner(msg) { banner.textContent = msg || ''; banner.hidden = !msg; }
 function setTab(name) {
-  for (const t of ['home', 'classes', 'exercises', 'progress', 'comments']) {
+  for (const t of ['home', 'classes', 'workouts', 'exercises', 'progress', 'comments']) {
     const a = document.getElementById(`tab-${t}`);
     a.classList.toggle('on', t === name);
     if (t === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -58,7 +58,7 @@ const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(`
 const googleLink = (q, label) => h('a', { href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, label || `Search Google for “${q}”`);
 // The three parts of Classes: the weekly timetable, the workouts uploaded after each class, and their playlists.
 function classNav(active) {
-  return h('nav', { class: 'seg', 'aria-label': 'Classes' }, [['week', 'See all classes'], ['workouts', 'See all workouts'], ['music', '🎵 Playlists']]
+  return h('nav', { class: 'seg', 'aria-label': 'Classes' }, [['week', 'See all classes'], ['music', '🎵 Playlists']]
     .map(([k, label]) => h('a', { href: `#/${k}`, class: k === active ? 'on' : '', 'aria-current': k === active ? 'page' : null }, label)));
 }
 const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || b.id - a.id;
@@ -127,13 +127,16 @@ function toDataUrl(blob) {
   return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); });
 }
 
-async function download(w) {
-  const page = await buildWorkoutPage(w, SITE.name, async (path) => {
-    const res = await fetch(path);
-    return res.ok ? toDataUrl(await res.blob()) : null;
-  });
+const fetchPicture = async (path) => {
+  const res = await fetch(path);
+  return res.ok ? toDataUrl(await res.blob()) : null;
+};
+// one workout, or several in one file (phones block a burst of separate downloads)
+async function download(list) {
+  list = Array.isArray(list) ? list : [list];
+  const page = list.length === 1 ? await buildWorkoutPage(list[0], SITE.name, fetchPicture) : await buildWorkoutsPage(list, SITE.name, fetchPicture);
   const url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
-  const a = h('a', { href: url, download: fileName(w) });
+  const a = h('a', { href: url, download: list.length === 1 ? fileName(list[0]) : manyFileName(list.length, nowIn(SITE.timezone).date) });
   document.body.append(a);
   a.click();
   a.remove();
@@ -219,7 +222,7 @@ function supportCard() {
 
 // ---------- views ----------
 // Workouts grouped by class date (newest day first); classes on the same day in time order.
-function groupedByDay(workouts) {
+function groupedByDay(workouts, show1 = card) {
   const days = new Map();
   for (const w of [...workouts].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (a.time || '').localeCompare(b.time || '') || a.id - b.id)) {
     const key = w.date || '';
@@ -228,46 +231,79 @@ function groupedByDay(workouts) {
   }
   return [...days].map(([day, list]) => h('section', { class: 'day-group' },
     h('h2', { class: 'day-head' }, day ? niceDate(day) : 'No date', list.length > 1 ? h('span', { class: 'muted' }, ` · ${list.length} classes`) : null),
-    h('div', { class: 'grid' }, list.map(card))));
+    h('div', { class: 'grid' }, list.map(show1))));
 }
 
-// The Workout Library: every class the coach has run, newest first. Loved a class? Redo it any time.
+// The Workout Library: every workout the coach has uploaded, newest first. Redo one, or download one or as many as you like.
+const picked = new Set(); // workouts ticked for download (kept while you move around the app)
 function listView() {
-  setTab('classes');
+  setTab('workouts');
   setBanner('');
   const workouts = data.workouts;
+  for (const id of [...picked]) if (!workouts.some((w) => w.id === id)) picked.delete(id);
   let query = '';
   let club = '';
   let type = '';
+  let shown = [];
   const box = h('div');
+  const bar = h('div', { class: 'dl-bar', role: 'region', 'aria-label': 'Download workouts' });
+  const status = h('p', { class: 'muted', role: 'status' });
   const clubs = [...new Set(workouts.map((w) => w.club).filter(Boolean))].sort();
   const types = [...new Set(workouts.map((w) => w.category).filter(Boolean))].sort();
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Club' });
   const typeChips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Class type' });
   const chip = (value, on, label, pick) => h('button', { class: `chip${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => { pick(value); draw(); } }, label);
+  const get = async (list, btn) => {
+    if (btn) btn.disabled = true;
+    status.textContent = list.length === 1 ? `Preparing “${list[0].title}”…` : `Preparing ${list.length} workouts in one file…`;
+    try {
+      await download(list);
+      status.textContent = list.length === 1 ? `Downloaded “${list[0].title}”. Open the file on any device, or print it to PDF.`
+        : `Downloaded ${list.length} workouts in one file. Open it on any device, or print it to PDF.`;
+    } catch { status.textContent = 'Could not download. Check your connection and try again.'; }
+    if (btn) btn.disabled = false;
+  };
+  const drawBar = () => {
+    const list = workouts.filter((w) => picked.has(w.id)).sort(byDate);
+    const allShown = shown.length && shown.every((w) => picked.has(w.id));
+    fill(bar,
+      h('p', { class: 'dl-count' }, list.length ? `${list.length} workout${list.length === 1 ? '' : 's'} selected` : 'Tick “Select” on the workouts you want, then download them together.'),
+      h('div', { class: 'actions' },
+        list.length ? h('button', { class: 'btn', type: 'button', onclick: (e) => get(list, e.currentTarget) }, `⬇ Download ${list.length === 1 ? '1 workout' : `${list.length} workouts`}`) : null,
+        shown.length && !allShown ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { shown.forEach((w) => picked.add(w.id)); draw(); } }, `Select all ${shown.length}`) : null,
+        list.length ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { picked.clear(); draw(); } }, 'Clear') : null));
+  };
+  const pickCard = (w) => h('div', { class: `pick-card${picked.has(w.id) ? ' picked' : ''}` },
+    card(w),
+    h('div', { class: 'pick-row' },
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: picked.has(w.id), 'aria-label': `Select ${w.title}`,
+        onchange: (e) => { if (e.target.checked) picked.add(w.id); else picked.delete(w.id); e.target.closest('.pick-card').classList.toggle('picked', e.target.checked); drawBar(); } }), ' Select'),
+      h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Download ${w.title}`, onclick: (e) => get([w], e.currentTarget) }, '⬇ Download')));
   const draw = () => {
     const q = query.toLowerCase();
-    const shown = workouts.filter((w) => (!club || w.club === club) && (!type || w.category === type) && (!q || [w.title, w.category, w.level, w.description, w.club, niceDate(w.date), ...w.exercises.map((e) => e.name)].join(' ').toLowerCase().includes(q)));
-    fill(box, shown.length ? groupedByDay(shown) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds each class after it has been run.`));
+    shown = workouts.filter((w) => (!club || w.club === club) && (!type || w.category === type) && (!q || [w.title, w.category, w.level, w.description, w.club, niceDate(w.date), ...w.exercises.map((e) => e.name)].join(' ').toLowerCase().includes(q)));
+    fill(box, shown.length ? groupedByDay(shown, pickCard) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds each class after it has been run.`));
     fill(chips, ['', ...clubs].map((c) => chip(c, c === club, c || 'All clubs', (v) => { club = v; })));
     fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c || 'All classes', (v) => { type = v; })));
+    drawBar();
   };
   show(
-    classNav('workouts'),
-    h('h1', {}, 'All workouts'),
-    h('p', { class: 'muted' }, `Every workout ${SITE.coach} has uploaded, by the day of the class, newest first. Tap one to redo it.`),
+    h('h1', {}, 'Workouts'),
+    h('p', { class: 'muted' }, `Every workout ${SITE.coach} has uploaded, newest first. Tap one to redo it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search by name, club, date or exercise', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
       clubs.length > 1 ? chips : null,
       types.length > 1 ? typeChips : null),
     box,
+    workouts.length ? bar : null,
+    status,
     supportCard());
   draw();
 }
 
 // Offline: the workouts saved on this device
 function offlineView() {
-  setTab('classes');
+  setTab('workouts');
   const saved = Object.values(savedAll());
   setBanner('You are offline. Showing the workouts saved on this device.');
   show(h('h1', {}, 'Saved workouts'),
@@ -275,12 +311,12 @@ function offlineView() {
 }
 
 function detailView(id, openLog = false) {
-  setTab('classes');
+  setTab('workouts');
   const w = byId(id);
   setBanner(!data && w ? 'You are offline. Showing your saved copy.' : '');
-  if (!w) { show(h('p', { class: 'pad' }, 'This workout is not available.'), h('a', { class: 'pad', href: '#/workouts' }, '← All workouts')); return; }
+  if (!w) { show(h('p', { class: 'pad' }, 'This workout is not available.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workouts')); return; }
   show(
-    h('a', { class: 'back', href: '#/workouts' }, '← All workouts'),
+    h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
     h('article', { class: 'detail' },
       h('h1', {}, w.title),
       w.date || w.time ? h('p', { class: 'class-line' }, '📅 ', [niceDate(w.date), w.time].filter(Boolean).join(' · ')) : null,
@@ -454,6 +490,7 @@ function timerPanel(w) {
   return h('section', { class: 'timer-panel' },
     h('h2', {}, '⏱ Class timer'),
     summary ? h('p', { class: 'facts' }, summary, total ? h('span', { class: 'muted' }, ` · about ${secLabel(total)}`) : null) : null,
+    w.timer?.type === 'blocks' ? h('ol', { class: 'block-list' }, blockLines(w.timer, w.exercises.map((e) => e.name)).map((l) => h('li', {}, l))) : null,
     w.timer?.notes ? h('p', {}, w.timer.notes) : null,
     w.timer?.image ? h('img', { src: w.timer.image, alt: `${SITE.coach}’s timer settings`, loading: 'lazy' }) : null,
     segs.length ? h('a', { class: 'btn', href: `#/t/${w.id}` }, '▶ Start the timer') : null);
@@ -461,10 +498,10 @@ function timerPanel(w) {
 
 let stopTimer = null; // cleans up a running timer when you leave the page
 function timerView(id) {
-  setTab('classes');
+  setTab('workouts');
   const w = byId(id);
   const segs = w ? buildSegments(w.timer, w.exercises.map((e) => e.name)) : [];
-  if (!w || !segs.length) { show(h('p', { class: 'pad' }, 'This workout has no timer.'), h('a', { class: 'pad', href: '#/workouts' }, '← All workouts')); return; }
+  if (!w || !segs.length) { show(h('p', { class: 'pad' }, 'This workout has no timer.'), h('a', { class: 'pad', href: '#/workouts' }, '← Workouts')); return; }
   setBanner('');
   let i = 0;
   let left = segs[0].sec;       // seconds left in this step (or seconds so far, for a stopwatch)
@@ -495,7 +532,7 @@ function timerView(id) {
     clock.textContent = fmt(left);
     label.textContent = s.label;
     nextEl.textContent = s.next ? `${s.phase === 'work' ? 'Then' : 'Next'}: ${s.next}` : '';
-    step.textContent = s.round && s.rounds > 1 ? `Round ${s.round} of ${s.rounds}` : '';
+    step.textContent = [s.block, s.round && s.rounds > 1 ? `Round ${s.round} of ${s.rounds}` : ''].filter(Boolean).join(' · ');
   };
   const go = (k) => {
     i = Math.max(0, Math.min(segs.length - 1, k));
