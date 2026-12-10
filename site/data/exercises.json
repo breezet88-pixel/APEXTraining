@@ -2521,6 +2521,36 @@
       "image_cue": "Side view on an air bike with a large front fan: one arm pushed forward, the other pulled back, the opposite knee up.",
       "image": "",
       "sources": []
+    },
+    {
+      "id": 160,
+      "name": "Assault bike arms only",
+      "equipment": "Assault bike",
+      "summary": "Feet still on the foot pegs; only your arms push and pull the handles to drive the fan.",
+      "key_points": [
+        "Feet on the foot pegs, legs still",
+        "Push one handle away as you pull the other back",
+        "Brace your core and stay tall"
+      ],
+      "movement": "Sit tall on the assault bike and put your feet on the foot pegs at the front of the frame so the pedals are free and your legs stay still. Hold the handles. Push one handle away as you pull the other towards your chest, then switch, in a steady rhythm. Brace your core so your body does not rock, and keep your shoulders down. Go faster to make the fan push back harder.",
+      "image_cue": "Side view on an air bike: the legs stay still while the arms push and pull the handles, shown with two-way arrows.",
+      "image": "images/d4cda4c2990c1442070a2f95ca04fe50.webp",
+      "sources": []
+    },
+    {
+      "id": 161,
+      "name": "Assault bike legs only",
+      "equipment": "Assault bike",
+      "summary": "Hands rest on the middle of the frame, not the moving handles; only your legs pedal to drive the fan.",
+      "key_points": [
+        "Hands on the frame, not the moving handles",
+        "Push down through the whole foot",
+        "Sit tall, knees in line with the feet"
+      ],
+      "movement": "Sit tall on the assault bike with your hands resting on the fixed part of the frame in the middle, not on the moving handles. Pedal with your legs only, pushing down through the whole foot and keeping your knees in line with your feet. Keep your upper body still and relaxed. Pedal faster to make the fan push back harder.",
+      "image_cue": "Side view on an air bike: the hands rest still while the legs pedal, shown with a curved arrow around the pedal.",
+      "image": "images/f97730755395ef9e715afc22e33a07d6.webp",
+      "sources": []
     }
   ]
 }
