@@ -1,6 +1,6 @@
 // Service worker: makes Apex Training installable and usable offline.
 // Works under any sub-path (e.g. /APEXTraining/ on GitHub Pages). The coach page is never cached.
-const SHELL = 'apex-shell-v71';
+const SHELL = 'apex-shell-v73';
 const RUNTIME = 'apex-runtime-v1';
 const KEEP = [SHELL, RUNTIME, 'apex-saved-v1'];
 const SCOPE = self.registration.scope; // ends with '/'
@@ -8,13 +8,28 @@ const ASSETS = ['', 'index.html', 'css/styles.css', 'js/app.js', 'js/common.js',
   'manifest.webmanifest', 'icons/apex-logo.jpg', 'icons/favicon-48.png', 'icons/icon-192.png'].map((p) => new URL(p, SCOPE).href);
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // fresh from the network, not the phone's own cache, so a new version is really new
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
     .then((keys) => Promise.all(keys.filter((k) => !KEEP.includes(k)).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
+});
+
+// ↻ Refresh (a hard refresh): replace every offline file with a fresh copy from the network, then tell the page.
+// Files are replaced, never deleted first, so the app still opens offline if the signal drops half-way.
+self.addEventListener('message', (e) => {
+  if (e.data?.type !== 'refresh') return;
+  e.waitUntil((async () => {
+    const c = await caches.open(SHELL);
+    const urls = [...new Set([...ASSETS, ...(await c.keys()).map((r) => r.url)])];
+    await Promise.all(urls.map(async (u) => {
+      try { const res = await fetch(u, { cache: 'reload' }); if (res.ok) await c.put(u, res); } catch { /* keep the old copy */ }
+    }));
+    e.source?.postMessage({ type: 'refreshed' });
+  })());
 });
 
 async function networkFirst(req) {
@@ -31,7 +46,7 @@ async function networkFirst(req) {
 
 async function staleWhileRevalidate(req) {
   const hit = await caches.match(req);
-  const fresh = fetch(req).then(async (res) => {
+  const fresh = fetch(req, { cache: 'no-cache' }).then(async (res) => { // checked with the server, so the next open is up to date
     if (res.ok) (await caches.open(SHELL)).put(req, res.clone());
     return res;
   }).catch(() => hit);

@@ -3,7 +3,7 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
-import { h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
+import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, spokenParts, blockName, halfwayAt, timerName } from './timer.js';
@@ -470,7 +470,8 @@ function homeView() {
       ['2', 'Press start', latest ? `#/w/${latest.id}` : '#/workouts'],
       ['3', 'Learn the moves', '#/exercises'],
     ].map(([num, label, href]) => h('a', { class: 'home-step', href }, h('span', { class: 'num', 'aria-hidden': 'true' }, num), h('span', {}, label)))),
-    inPerson());
+    inPerson(),
+    supportCard());
 }
 
 // A small note at the bottom of home: the coach also runs classes in person. The app is for everyone, so this stays low-key.
@@ -1284,10 +1285,16 @@ installBtn.addEventListener('click', async () => {
   if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; installBtn.hidden = true; }
   else setBanner('To install on iPhone or iPad: tap the Share button, then “Add to Home Screen”.');
 });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // a new version was published: load it straight away, unless the member is in the middle of the timer or a report
+  const hadOne = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadOne) return; // the first visit, not an update
+    if (/^#\/(t|report)\b|\/log$/.test(location.hash) || document.activeElement?.matches?.('input, textarea, select')) setBanner('A new version of Apex Training is ready. Tap ↻ Refresh at the bottom when you are done.');
+    else location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 
-// refresh: the installed app has no browser refresh button
-document.getElementById('refresh').addEventListener('click', async () => {
-  try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update(); } catch { /* ignore */ }
-  location.reload();
-});
+// ↻ Refresh: a hard refresh (the installed app has no browser refresh button)
+document.getElementById('refresh').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Refreshing…'; hardRefresh(); });

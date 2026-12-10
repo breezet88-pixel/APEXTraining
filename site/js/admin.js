@@ -1,7 +1,7 @@
 // Apex Training coach page. The only place anything is added, changed or removed.
 // Each save is a commit to the GitHub repository (see github.js); GitHub Pages republishes the site.
 import { SITE } from './config.js';
-import { h, fill, todayIn, nowIn, libraryIndex, resolveWorkout, searchLibrary, closeMatches, googleUrl } from './common.js';
+import { hardRefresh, h, fill, todayIn, nowIn, libraryIndex, resolveWorkout, searchLibrary, closeMatches, googleUrl } from './common.js';
 import { neededPhrases, voiceKey, tidyClip, encodeWav, VOICE_RATE } from './voice.js';
 import { cleanVaLink, cleanWorkouts, cleanClasses, cleanSettings, cleanDonate, cleanMusic, cleanSocial, cleanLibrary, cleanVoice, checkLinks, usedImages, addOnce, IMAGE_PATH, VOICE_PATH, DataError } from './validate.js';
 import { DAY_NAMES, WEEK_ORDER, classesOn, sameClass, suggestClass, typeInfo, clubsOf, addDays } from './classes.js';
@@ -1740,10 +1740,6 @@ function refreshButton() {
     } else hardRefresh();
   });
   return btn;
-}
-async function hardRefresh() {
-  try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update(); } catch { /* ignore */ }
-  location.reload();
 }
 fill(foot, refreshButton());
 addEventListener('hashchange', route);

@@ -114,3 +114,32 @@ export const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComp
 
 // Shown on workouts, the class timer and downloads
 export const HEALTH_NOTE = 'Train within your limits and stop if something hurts. If you have an injury or a health condition, are pregnant, or are new to exercise, check with your doctor first.';
+
+// ↻ Refresh in both apps: a hard refresh. The service worker replaces every offline file with a fresh copy, the
+// files the offline copy does not hold (the coach app) are fetched past the phone's own cache, and the page reloads.
+// Workouts saved for offline use and pictures are kept. Offline it only reloads, so the offline copy stays.
+export async function hardRefresh() {
+  if (navigator.onLine !== false) {
+    try {
+      const sw = navigator.serviceWorker;
+      const files = [...new Set([location.href.split('#')[0], ...performance.getEntriesByType('resource').map((r) => r.name)])]
+        .filter((u) => u.startsWith(location.origin) && /\.(js|css|html|webmanifest)$|\/$/.test(new URL(u).pathname));
+      await Promise.race([
+        (async () => {
+          const reg = await sw?.getRegistration();
+          await reg?.update().catch(() => {});
+          if (sw?.controller) {
+            await new Promise((done) => {
+              const onMsg = (e) => { if (e.data?.type === 'refreshed') { sw.removeEventListener('message', onMsg); done(); } };
+              sw.addEventListener('message', onMsg);
+              sw.controller.postMessage({ type: 'refresh' });
+            });
+          }
+          await Promise.all(files.map((u) => fetch(u, { cache: 'reload' }).catch(() => {})));
+        })(),
+        new Promise((ok) => setTimeout(ok, 8000)), // never stuck on a weak signal
+      ]);
+    } catch { /* reload anyway */ }
+  }
+  location.reload();
+}
