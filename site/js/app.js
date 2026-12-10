@@ -102,7 +102,7 @@ const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.time |
 function kitLine(w) {
   const list = kitOf(w);
   if (noKit(list)) return '🧰 No equipment needed';
-  const items = list.filter((k) => k.item !== 'A mat' && k.item !== 'Water and a towel').map((k) => k.item.replace(/^an? /, ''));
+  const items = list.filter((k) => k.item !== 'A mat' && k.item !== 'Water and a towel').map((k, i) => { const t = k.item.replace(/^an? /i, ''); return i ? t.charAt(0).toLowerCase() + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1); });
   return `🧰 ${items.join(', ')}`;
 }
 // What you need, and what to use if you don't have it
