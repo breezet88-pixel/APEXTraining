@@ -297,7 +297,7 @@ function commentsView() {
 }
 
 function supportCard() {
-  if (!data?.settings.donate?.url) return null;
+  if (!donateOn()) return null;
   return h('div', { class: 'support-card' },
     h('p', {}, 'Apex Training is free. If it helps you, you can chip in. It is completely optional.'),
     h('a', { href: '#/support' }, `♥ Support ${SITE.coach}`));
@@ -1197,10 +1197,27 @@ function exerciseView(id) {
       reportLink(`e:${x.id}`, 'Demo or description wrong? Report it')));
 }
 
+const telLink = (p) => `tel:+27${p.replace(/\D/g, '').slice(1)}`; // "062 531 1081" -> tel:+27625311081
+// Donations are on with a payment link or phone numbers to contact the coach
+const donateOn = () => !!(data?.settings.donate?.url || data?.settings.donate?.phones?.length);
 function supportView() {
   setTab('');
   setBanner('');
   const d = data.settings.donate || {};
+  const phones = d.phones || [];
+  const call = phones.length ? h('section', { class: 'donate-call' },
+    h('p', {}, `If you would like to support Coach ${firstName()} with a donation, contact him directly at `,
+      phones.flatMap((p, i) => [i ? (i === phones.length - 1 ? ' or ' : ', ') : '', h('a', { href: telLink(p) }, p)]), ' for details.'),
+    h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn', href: telLink(p) }, `📞 Call ${p}`)))) : null;
+  if (!d.url && phones.length) {
+    show(
+      h('h1', {}, `Support ${SITE.coach}`),
+      h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ' A donation is completely optional and does not unlock anything.'),
+      d.message ? h('p', {}, d.message) : null,
+      call,
+      h('a', { class: 'back', href: '#/' }, '← Back'));
+    return;
+  }
   if (!d.url) {
     show(h('h1', {}, 'Apex Training is free'), h('p', {}, 'Everything here is free to use. Thank you for training with us.'), h('a', { class: 'btn ghost', href: '#/workouts' }, 'See all workouts'));
     return;
@@ -1215,6 +1232,7 @@ function supportView() {
     presets.length ? h('div', { class: 'amounts', role: 'group', 'aria-label': 'Choose an amount' }, presets) : null,
     h('a', { class: presets.length ? 'btn ghost' : 'btn', href: d.url, ...out }, presets.length ? 'Choose another amount' : 'Donate'),
     h('p', { class: 'muted note' }, `You pay on the secure ${host} page, not here. Apex Training never sees your card or bank details. Donations are voluntary gifts.`),
+    call,
     h('a', { class: 'back', href: '#/' }, '← Back'));
 }
 
@@ -1238,7 +1256,7 @@ async function route() {
   else if (path === '/support') supportView();
   else if (path === '/comments') commentsView();
   else listView();
-  document.getElementById('support-link').hidden = !data?.settings.donate?.url;
+  document.getElementById('support-link').hidden = !donateOn();
   const ml = document.getElementById('music-link'); // the music library, on every page
   ml.hidden = !musicItems().length && !data?.settings.music?.url;
   ml.classList.toggle('on', path === '/music');

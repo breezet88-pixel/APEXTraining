@@ -642,3 +642,12 @@ test('the link to the coach\'s classes on Virgin Active: only a virginactive.co.
   assert.equal(cleanVaLink('http://www.virginactive.co.za/'), 'https://www.virginactive.co.za/', 'http is made https');
   assert.equal(cleanSettings({ va_link: 'https://www.virginactive.co.za/x' }).va_link, 'https://www.virginactive.co.za/x');
 });
+
+test('donations by phone: South African numbers are tidied, and turn the Support page on', () => {
+  assert.deepEqual(cleanDonate({ phones: ['0625311081', ' 084 875 5467 ', '+27 62 531 1081'] }).phones, ['062 531 1081', '084 875 5467']);
+  assert.deepEqual(cleanDonate({}).phones, []);
+  assert.throws(() => cleanDonate({ phones: ['12345'] }), /South African phone number/);
+  assert.throws(() => cleanDonate({ phones: ['0625311081', '0848755467', '0111111111', '0222222222'] }), /up to 3/);
+  const s = cleanSettings(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/settings.json'), 'utf8')));
+  assert.deepEqual(s.donate.phones, ['062 531 1081', '084 875 5467'], 'the coach\'s numbers are published');
+});

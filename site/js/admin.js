@@ -1355,25 +1355,29 @@ function donationsView() {
   const amountUrl = h('input', { type: 'url', value: d.amount_url, placeholder: 'https://…?amount={amount}  (optional)', maxlength: 500 });
   const amounts = h('input', { type: 'text', value: d.amounts.join(', '), placeholder: '20, 50, 100, 200', inputmode: 'numeric' });
   const message = h('textarea', { maxlength: 400, value: d.message, placeholder: 'Apex Training is free. If it helps you, chip in so I can keep adding workouts.' });
+  const phones = h('input', { type: 'text', inputmode: 'tel', value: (d.phones || []).join(', '), placeholder: '062 531 1081, 084 875 5467', maxlength: 80 });
   show(
     h('h1', {}, 'Donations'),
     h('p', {}, 'Apex Training is free for everyone. Donations are optional and never unlock anything. Create a payment link with your payment provider (money goes straight to your bank account) and paste it here. Members pay on the provider’s own page.'),
     h('form', { class: 'panel', onsubmit: async (e) => {
       e.preventDefault();
       const list = amounts.value.split(/[\s,]+/).filter(Boolean).map(Number);
-      try { cleanDonate({ url: url.value, amount_url: amountUrl.value, message: message.value, amounts: list }); }
+      const nums = phones.value.split(/[,;\/]|\bor\b/).map((p) => p.trim()).filter(Boolean);
+      let clean;
+      try { clean = cleanDonate({ url: url.value, amount_url: amountUrl.value, message: message.value, amounts: list, phones: nums }); }
       catch (err) { say(status, err.message, true); return; }
-      await trySave(status, 'donation settings', (x) => { x.settings.donate = { url: url.value, amount_url: amountUrl.value, message: message.value, amounts: list }; },
-        url.value ? 'Saved. The “Support the coach” link shows once GitHub Pages has updated.' : 'Saved. With no link, donations are switched off.');
+      await trySave(status, 'donation settings', (x) => { x.settings.donate = { url: url.value, amount_url: amountUrl.value, message: message.value, amounts: list, phones: clean.phones }; },
+        url.value || clean.phones.length ? 'Saved. The “Support the coach” link shows once GitHub Pages has updated.' : 'Saved. With no link or phone number, donations are switched off.');
     } },
     field('Donation link (the donor chooses the amount on that page)', url),
     field('Link with an amount (optional): write {amount} where the rand amount goes', amountUrl),
     field('Suggested amounts in rand (only used with the link above)', amounts),
     field('Message to members (optional)', message),
+    field('Phone numbers members can call for donation details (optional, separate with commas)', phones),
     h('div', { class: 'toolrow' }, h('button', { class: 'btn', type: 'submit' }, 'Save'),
       d.url ? h('a', { class: 'btn ghost', href: d.url, target: '_blank', rel: 'noopener noreferrer' }, 'Test my link') : null),
     status),
-    h('p', { class: 'muted' }, 'Leave the donation link empty to switch donations off.'));
+    h('p', { class: 'muted' }, 'With a phone number and no link, members see: “If you would like to support Coach Breeze with a donation, contact him directly at … for details.” Leave both empty to switch donations off.'));
 }
 
 // ---------- routing ----------

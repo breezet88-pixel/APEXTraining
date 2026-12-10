@@ -460,3 +460,5 @@ body.timer-full{overflow:hidden}
 .move.in-person.has-links{flex-direction:column;align-items:stretch}
 .in-top{display:flex;align-items:center;gap:14px}
 .in-person .actions{margin:10px 0 0}
+.donate-call{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:12px 14px;margin:12px 0}
+.donate-call p{margin:0 0 10px}

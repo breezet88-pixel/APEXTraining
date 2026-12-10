@@ -313,6 +313,17 @@ function httpsUrl(v, label, placeholder) {
   return raw;
 }
 
+// South African phone numbers for donation details, kept as "062 531 1081"
+export function cleanPhones(list) {
+  if (list === undefined || list === null || list === '') return [];
+  if (!Array.isArray(list) || list.length > 3) fail('Give up to 3 phone numbers.');
+  return [...new Set(list.map((p) => String(p ?? '').trim()).filter(Boolean).map((p) => {
+    const d = p.replace(/[\s()-]/g, '').replace(/^\+27|^0027/, '0');
+    if (!/^0\d{9}$/.test(d)) fail(`“${p}” is not a South African phone number (10 digits, like 062 531 1081).`);
+    return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+  }))];
+}
+
 export function cleanDonate(d = {}) {
   const url = httpsUrl(d.url, 'Donation link');
   const amount_url = httpsUrl(d.amount_url, 'Amount link', true);
@@ -326,7 +337,7 @@ export function cleanDonate(d = {}) {
       return v;
     }))].sort((a, b) => a - b);
   }
-  return { url, amount_url, message: text(d.message, 400, 'Message'), amounts };
+  return { url, amount_url, message: text(d.message, 400, 'Message'), amounts, phones: cleanPhones(d.phones) };
 }
 
 export function cleanComments(c = {}) {
