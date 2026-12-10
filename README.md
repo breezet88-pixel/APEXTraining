@@ -13,7 +13,7 @@ It runs entirely on **GitHub**, free, with no server to look after:
 | Exercise pictures and demos | files in `site/images/` in this repository |
 | My progress (each member's logged workouts and best lifts), which workouts they have seen | only on the member's own phone |
 
-Nothing is sent anywhere: no visit counting, no problem reports, no accounts. Free to use for everyone; donations are voluntary and unlock nothing. GitHub Pages has no visitor limit, only a soft 100 GB/month bandwidth guideline (roughly 100,000 workout views a month with pictures).
+Nothing is sent anywhere: no visit counting, no problem reports, no accounts. Free to use for everyone; contributions are voluntary and unlock nothing. GitHub Pages has no visitor limit, only a soft 100 GB/month bandwidth guideline (roughly 100,000 workout views a month with pictures).
 
 ## Publishing
 
@@ -27,7 +27,7 @@ Repository *Settings* → *Pages* → *Build and deployment* → Source: **GitHu
 - **Class timer**: full screen with the current and next exercise and their demos; calls out each exercise, block, round, rest, *Halfway* and 3-2-1 in the phone's own voice (off with the sound button). Blocks, intervals, Tabata, EMOM, AMRAP, For time, ladders and rest ladders, with a recovery between blocks.
 - **Progress**: only the current week (Monday to Sunday, the days trained ticked, and that week's workouts), then the streaks that apply (weeks in a row, days in a row, best ever), then the best lifts used for % weights. Kept only on the phone, with a backup file.
 - **Classes**: the week's timetable with each class type's description and its Virgin Active page, plus a note that every workout in the app is for everyone.
-- **Support Coach Breeze**: on home and its own page: *Apex Training is free to use. If you would like to make a donation or support the app, message Breeze for details on how to donate.*, with a WhatsApp button for each number in `settings.json` (`donate.phones`); a payment link (`donate.url`) also works.
+- **Support Coach Breeze**: on home and its own page: *Apex Training is free to use. If you would like to make a contribution or support the app, message Breeze for details on how to contribute.*, with a WhatsApp button for each number in `settings.json` (`donate.phones`); a payment link (`donate.url`) also works.
 - **↻ Refresh** (bottom of every page): a hard refresh that fetches fresh copies of every file, keeping workouts saved for offline use. When a new version is published, the app loads it by itself on the next open (not in the middle of the timer or while typing).
 - **Privacy** (footer): a plain-English page (POPIA). Nothing is collected; progress and the list of seen workouts stay on the phone.
 - **Health note**: workouts, the timer and downloads say to train within your limits and to check with a doctor first if injured, unwell, pregnant or new to exercise.

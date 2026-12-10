@@ -296,7 +296,7 @@ function commentsView() {
 function supportCard() {
   if (!donateOn()) return null;
   return h('div', { class: 'support-card' },
-    h('p', {}, `Apex Training is free to use. If you would like to make a donation or support the app, message ${firstName()} for details on how to donate.`),
+    h('p', {}, `Apex Training is free to use. If you would like to make a contribution or support the app, message ${firstName()} for details on how to contribute.`),
     h('a', { href: '#/support' }, `♥ Support Coach ${firstName()}`));
 }
 
@@ -1085,7 +1085,7 @@ function exerciseView(id) {
 }
 
 // "062 531 1081" -> a WhatsApp chat with that number, with a first message ready to send
-const waLink = (p) => `https://wa.me/27${p.replace(/\D/g, '').slice(1)}?text=${encodeURIComponent(`Hi Coach ${firstName()}, I would like to support you with a donation. Please send me the details.`)}`;
+const waLink = (p) => `https://wa.me/27${p.replace(/\D/g, '').slice(1)}?text=${encodeURIComponent(`Hi Coach ${firstName()}, I would like to make a contribution to Apex Training. Please send me the details.`)}`;
 // Donations are on with a payment link or phone numbers to contact the coach
 const donateOn = () => !!(data?.settings.donate?.url || data?.settings.donate?.phones?.length);
 function supportView() {
@@ -1100,7 +1100,7 @@ function supportView() {
   if (!d.url && phones.length) {
     show(
       h('h1', {}, `Support Coach ${firstName()}`),
-      h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ` If you would like to make a donation or support the app, message ${firstName()} for details on how to donate.`),
+      h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ` If you would like to make a contribution or support the app, message ${firstName()} for details on how to contribute.`),
       d.message ? h('p', {}, d.message) : null,
       call,
       h('a', { class: 'back', href: '#/' }, '← Back'));
@@ -1116,10 +1116,10 @@ function supportView() {
   show(
     h('h1', {}, `Support Coach ${firstName()}`),
     h('p', {}, h('strong', {}, 'Apex Training is free to use.')),
-    h('p', {}, d.message || 'If you would like to make a donation or support the app, you can donate here.'),
+    h('p', {}, d.message || 'If you would like to make a contribution or support the app, you can do it here.'),
     presets.length ? h('div', { class: 'amounts', role: 'group', 'aria-label': 'Choose an amount' }, presets) : null,
-    h('a', { class: presets.length ? 'btn ghost' : 'btn', href: d.url, ...out }, presets.length ? 'Choose another amount' : 'Donate'),
-    h('p', { class: 'muted note' }, `You pay on the secure ${host} page, not here. Apex Training never sees your card or bank details. Donations are voluntary gifts.`),
+    h('a', { class: presets.length ? 'btn ghost' : 'btn', href: d.url, ...out }, presets.length ? 'Choose another amount' : 'Contribute'),
+    h('p', { class: 'muted note' }, `You pay on the secure ${host} page, not here. Apex Training never sees your card or bank details. Contributions are voluntary gifts.`),
     call,
     h('a', { class: 'back', href: '#/' }, '← Back'));
 }
