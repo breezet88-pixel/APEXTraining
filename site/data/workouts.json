@@ -507,6 +507,153 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 4,
+      "title": "Engine and Iron: 8 stations",
+      "description": "8 stations, 3 rounds. 40 sec work, 20 sec to move to the next station. 1 min rest after each round.\n\nCardio and strength take turns, so you can push hard on each one.\n\n1. Skillmill run\n2. Kettlebell swing\n3. Mountain climber\n4. Dumbbell thruster\n5. Assault bike\n6. Dumbbell bent-over row\n7. Dead bug\n8. SkiErg double-pole pull\n\nAbout 25 minutes. Warm up first with 5 minutes of easy cardio and mobility.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-10",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "intervals",
+        "work_sec": 40,
+        "rest_sec": 20,
+        "rounds": 3,
+        "round_rest_sec": 60,
+        "minutes": null,
+        "order": "circuit",
+        "notes": "",
+        "image": ""
+      },
+      "photos": [],
+      "duration_min": 25,
+      "published": true,
+      "updated_at": "2026-12-10T10:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 31,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Build to a strong run in the first 10 seconds, then hold it. Tall posture.",
+          "image": ""
+        },
+        {
+          "library_id": 1,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hinge, not squat. Snap the hips so the bell floats to chest height.",
+          "image": ""
+        },
+        {
+          "library_id": 42,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hands under shoulders, hips level. Quick feet.",
+          "image": ""
+        },
+        {
+          "library_id": 13,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Squat deep, then drive up and press in one move. Pick a weight you can keep moving.",
+          "image": ""
+        },
+        {
+          "library_id": 159,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Arms and legs together. Go hard and hold the pace to the end.",
+          "image": ""
+        },
+        {
+          "library_id": 72,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Flat back, pull to your lower ribs, lower slowly. Breathe here after the bike.",
+          "image": ""
+        },
+        {
+          "library_id": 48,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Lower back pressed down. Slow and controlled: opposite arm and leg away, then switch.",
+          "image": ""
+        },
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Arms high, then hinge and drive the handles past your hips. Last station: empty the tank.",
+          "image": ""
+        }
+      ],
+      "kit": [
+        {
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre) or a backpack with books in it."
+        },
+        {
+          "item": "A kettlebell",
+          "instead": "No kettlebell? Hold one dumbbell by its end, or a backpack with books in it by the top strap."
+        },
+        {
+          "item": "A Skillmill",
+          "instead": "No Skillmill? Use a treadmill, run outside, or do high knees on the spot for the same time."
+        },
+        {
+          "item": "An assault bike",
+          "instead": "No assault bike? Use any exercise bike, or do fast jumping jacks for the same time."
+        },
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do burpees, or use a rowing machine, for the same time."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ]
     }
   ]
 }

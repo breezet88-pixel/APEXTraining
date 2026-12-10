@@ -99,7 +99,7 @@ const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.time |
 function kitLine(w) {
   const list = kitOf(w);
   if (noKit(list)) return '🧰 No equipment needed';
-  const items = list.filter((k) => k.item !== 'A mat' && k.item !== 'Water and a towel').map((k, i) => { const t = k.item.replace(/^an? /i, ''); return i ? t.charAt(0).toLowerCase() + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1); });
+  const items = list.filter((k) => k.item !== 'A mat' && k.item !== 'Water and a towel').map((k, i) => { const t = k.item.replace(/^an? /i, ''); return i && !/^(Skillmill|SkiErg)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1); }); // names stay capitalised
   return `🧰 ${items.join(', ')}`;
 }
 // What you need, and what to use if you don't have it
@@ -591,7 +591,7 @@ function timerPanel(w) {
   if (!summary && !w.timer?.notes && !w.timer?.image) return null;
   const total = totalSeconds(segs);
   return h('section', { class: 'timer-panel' },
-    h('h2', {}, '⏱ Class timer'),
+    h('h2', {}, w.kind === 'own' ? '⏱ Timer' : '⏱ Class timer'),
     summary ? h('p', { class: 'facts' }, summary, total ? h('span', { class: 'muted' }, ` · about ${secLabel(total)}`) : null) : null,
     w.timer?.notes ? h('p', {}, w.timer.notes) : null,
     w.timer?.image ? h('img', { src: w.timer.image, alt: `${SITE.coach}’s timer settings`, loading: 'lazy' }) : null,

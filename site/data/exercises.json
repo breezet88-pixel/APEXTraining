@@ -42,6 +42,11 @@
       "sources": []
     },
     {
+      "name": "Assault bike",
+      "note": "",
+      "sources": []
+    },
+    {
       "name": "Rower",
       "note": "Strap the feet in across the widest part of the foot. Damper 3 to 5 suits most people.",
       "sources": []
@@ -2500,6 +2505,21 @@
       "movement": "Lie on your back with one knee bent and the foot flat, and the other leg straight and lifted. Push through the heel of the bent leg to lift the hips until the body forms a straight line from the shoulders to the knee, keeping the hips level. Lower slowly. Finish the set, then change legs.",
       "image_cue": "Side view showing one leg straight and lifted while the hips are raised on the other leg.",
       "image": "images/d0f378ae059193772a5e0b1ac8a28565.webp",
+      "sources": []
+    },
+    {
+      "id": 159,
+      "name": "Assault bike",
+      "equipment": "Assault bike",
+      "summary": "Push and pull the handles while you pedal, so your arms and legs drive the fan together.",
+      "key_points": [
+        "Sit tall, seat at hip height",
+        "Push and pull the arms in time with the legs",
+        "Hard efforts: drive the pace, then hold it"
+      ],
+      "movement": "Set the seat so your leg is almost straight at the bottom of each pedal stroke. Sit tall with your hands on the handles. Pedal and, at the same time, push one handle away as you pull the other towards you, in rhythm with your legs. The harder you work, the more the fan pushes back. For a short effort, build to a fast pace in the first few seconds, then hold it until the time runs out.",
+      "image_cue": "Side view on an air bike with a large front fan: one arm pushed forward, the other pulled back, the opposite knee up.",
+      "image": "",
       "sources": []
     }
   ]

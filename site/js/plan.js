@@ -88,7 +88,7 @@ export function workoutPlan(w) {
       if (t.minutes) facts.push(['Time cap', `${t.minutes} min`]);
     }
     if (facts.length) {
-      blocks.push({ kind: 'work', heading: 'The whole class', facts, exercises: names.map((_, i) => i) });
+      blocks.push({ kind: 'work', heading: 'The whole workout', facts, exercises: names.map((_, i) => i) });
       names.forEach((_, i) => inBlock.add(i + 1));
       glance.push(['Blocks', '1']);
     }
