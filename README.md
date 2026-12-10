@@ -57,3 +57,5 @@ site/            the published website (index.html)
 tests/           automated tests     tools/       local preview server, data check
 docs/            image prompts, donations
 ```
+
+Updates reach every phone by themselves: bump `apex-shell-vNN` in `site/sw.js` on each change, and the app reloads into the new version (an app left open checks when it comes back and every 30 minutes). To make every phone do one full ↻ Refresh as well, change `HARD_REFRESH_ALL` in `site/js/app.js` to today's date.

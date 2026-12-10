@@ -115,8 +115,8 @@ export const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComp
 // Shown on workouts, the class timer and downloads
 export const HEALTH_NOTE = 'Train within your limits and stop if something hurts. If you have an injury or a health condition, are pregnant, or are new to exercise, check with your doctor first.';
 
-// ↻ Refresh in both apps: a hard refresh. The service worker replaces every offline file with a fresh copy, the
-// files the offline copy does not hold (the coach app) are fetched past the phone's own cache, and the page reloads.
+// ↻ Refresh: a hard refresh. The service worker replaces every offline file with a fresh copy, the page's other
+// files are fetched past the phone's own cache, and the page reloads.
 // Workouts saved for offline use and pictures are kept. Offline it only reloads, so the offline copy stays.
 export async function hardRefresh() {
   if (navigator.onLine !== false) {

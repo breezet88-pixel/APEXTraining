@@ -1173,7 +1173,22 @@ if ('serviceWorker' in navigator) {
     else location.reload();
   });
   navigator.serviceWorker.register('sw.js').catch(() => {});
+  // an app left open in the background checks for a new version when it comes back, and every 30 minutes
+  const check = () => navigator.serviceWorker.getRegistration().then((r) => r?.update()).catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  setInterval(check, 30 * 60 * 1000);
 }
+
+// A hard refresh on every phone, once: when this value changes, each phone does one ↻ Refresh by itself the next
+// time Apex Training opens (not during the timer or while logging). Change it to make everyone refresh again.
+const HARD_REFRESH_ALL = '2026-12-10';
+try {
+  if (navigator.onLine !== false && localStorage.getItem('apex.hardRefresh') !== HARD_REFRESH_ALL && !/^#\/t\b|\/log$/.test(location.hash)) {
+    localStorage.setItem('apex.hardRefresh', HARD_REFRESH_ALL); // saved first, so it can never loop
+    // a first visit is already fresh; only phones that hold an older copy refresh
+    if (localStorage.getItem('apex.hardRefresh') === HARD_REFRESH_ALL && navigator.serviceWorker?.controller) hardRefresh();
+  }
+} catch { /* storage blocked: no automatic refresh */ }
 
 // ↻ Refresh: a hard refresh (the installed app has no browser refresh button)
 document.getElementById('refresh').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Refreshing…'; hardRefresh(); });
