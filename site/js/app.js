@@ -296,7 +296,7 @@ function commentsView() {
 function supportCard() {
   if (!donateOn()) return null;
   return h('div', { class: 'support-card' },
-    h('p', {}, 'Apex Training is free. If it helps you, you can chip in. It is completely optional.'),
+    h('p', {}, `Apex Training is free to use. If you would like to make a donation or support the app, message ${firstName()} for details on how to donate.`),
     h('a', { href: '#/support' }, `♥ Support Coach ${firstName()}`));
 }
 
@@ -1094,13 +1094,13 @@ function supportView() {
   const d = data.settings.donate || {};
   const phones = d.phones || [];
   const call = phones.length ? h('section', { class: 'donate-call' },
-    h('p', {}, `If you would like to support Coach ${firstName()} with a donation, contact him directly at `,
-      phones.flatMap((p, i) => [i ? (i === phones.length - 1 ? ' or ' : ', ') : '', h('strong', {}, p)]), ' for details.'),
+    h('p', {}, `Message ${firstName()} on `,
+      phones.flatMap((p, i) => [i ? (i === phones.length - 1 ? ' or ' : ', ') : '', h('strong', {}, p)]), ':'),
     h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn whatsapp', href: waLink(p), target: '_blank', rel: 'noopener noreferrer' }, `WhatsApp ${p}`)))) : null;
   if (!d.url && phones.length) {
     show(
       h('h1', {}, `Support Coach ${firstName()}`),
-      h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ' A donation is completely optional and does not unlock anything.'),
+      h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ` If you would like to make a donation or support the app, message ${firstName()} for details on how to donate.`),
       d.message ? h('p', {}, d.message) : null,
       call,
       h('a', { class: 'back', href: '#/' }, '← Back'));
@@ -1116,7 +1116,7 @@ function supportView() {
   show(
     h('h1', {}, `Support Coach ${firstName()}`),
     h('p', {}, h('strong', {}, 'Apex Training is free to use.')),
-    h('p', {}, d.message || 'If these workouts help you, you can say thanks with a donation of any size. It is completely optional and does not unlock anything.'),
+    h('p', {}, d.message || 'If you would like to make a donation or support the app, you can donate here.'),
     presets.length ? h('div', { class: 'amounts', role: 'group', 'aria-label': 'Choose an amount' }, presets) : null,
     h('a', { class: presets.length ? 'btn ghost' : 'btn', href: d.url, ...out }, presets.length ? 'Choose another amount' : 'Donate'),
     h('p', { class: 'muted note' }, `You pay on the secure ${host} page, not here. Apex Training never sees your card or bank details. Donations are voluntary gifts.`),
