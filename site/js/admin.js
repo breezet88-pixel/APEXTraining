@@ -1367,7 +1367,7 @@ function donationsView() {
       try { clean = cleanDonate({ url: url.value, amount_url: amountUrl.value, message: message.value, amounts: list, phones: nums }); }
       catch (err) { say(status, err.message, true); return; }
       await trySave(status, 'donation settings', (x) => { x.settings.donate = { url: url.value, amount_url: amountUrl.value, message: message.value, amounts: list, phones: clean.phones }; },
-        url.value || clean.phones.length ? 'Saved. The “Support the coach” link shows once GitHub Pages has updated.' : 'Saved. With no link or phone number, donations are switched off.');
+        url.value || clean.phones.length ? 'Saved. The “Support Coach Breeze” link shows once GitHub Pages has updated.' : 'Saved. With no link or phone number, donations are switched off.');
     } },
     field('Donation link (the donor chooses the amount on that page)', url),
     field('Link with an amount (optional): write {amount} where the rand amount goes', amountUrl),

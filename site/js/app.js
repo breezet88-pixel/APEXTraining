@@ -300,7 +300,7 @@ function supportCard() {
   if (!donateOn()) return null;
   return h('div', { class: 'support-card' },
     h('p', {}, 'Apex Training is free. If it helps you, you can chip in. It is completely optional.'),
-    h('a', { href: '#/support' }, `♥ Support ${SITE.coach}`));
+    h('a', { href: '#/support' }, `♥ Support Coach ${firstName()}`));
 }
 
 // ---------- views ----------
@@ -1212,7 +1212,7 @@ function supportView() {
     h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn whatsapp', href: waLink(p), target: '_blank', rel: 'noopener noreferrer' }, `WhatsApp ${p}`)))) : null;
   if (!d.url && phones.length) {
     show(
-      h('h1', {}, `Support ${SITE.coach}`),
+      h('h1', {}, `Support Coach ${firstName()}`),
       h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ' A donation is completely optional and does not unlock anything.'),
       d.message ? h('p', {}, d.message) : null,
       call,
@@ -1227,7 +1227,7 @@ function supportView() {
   const host = new URL(d.url).hostname;
   const presets = d.amount_url ? d.amounts.map((n) => h('a', { class: 'btn', href: d.amount_url.split('{amount}').join(String(n)), ...out }, `R${n}`)) : [];
   show(
-    h('h1', {}, `Support ${SITE.coach}`),
+    h('h1', {}, `Support Coach ${firstName()}`),
     h('p', {}, h('strong', {}, 'Apex Training is free to use.')),
     h('p', {}, d.message || 'If these workouts help you, you can say thanks with a donation of any size. It is completely optional and does not unlock anything.'),
     presets.length ? h('div', { class: 'amounts', role: 'group', 'aria-label': 'Choose an amount' }, presets) : null,

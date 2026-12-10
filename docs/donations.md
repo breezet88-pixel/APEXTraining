@@ -2,7 +2,7 @@
 
 Apex Training is **free**. Nothing is locked behind a payment. Donations are an optional extra:
 
-- The app never handles money. It shows a "Support the coach" link; donors pay on **your payment provider's own secure page**, so card details never touch Apex Training and the money goes to your bank account through the provider.
+- The app never handles money. It shows a "Support Coach Breeze" link; donors pay on **your payment provider's own secure page**, so card details never touch Apex Training and the money goes to your bank account through the provider.
 - You set it up on the coach page: **Donations** tab. Leave the link empty and donations are switched off.
 - GitHub Pages, where the site is hosted, explicitly allows donation buttons and crowdfunding links.
 
