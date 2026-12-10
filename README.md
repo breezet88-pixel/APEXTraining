@@ -26,7 +26,7 @@ Free to use for everyone; donations are voluntary and unlock nothing. GitHub's P
 1. **Publish the site**: repository *Settings* → *Pages* → *Build and deployment* → Source: **GitHub Actions**. Then *Actions* → *Check and publish* → *Run workflow* (or push any change). The site appears at **https://breezet88-pixel.github.io/APEXTraining/**.
 2. **Coach key**: open `…/APEXTraining/admin.html` and follow the steps on screen to create a *fine-grained personal access token* for this repository only (Contents: Read and write; Discussions: Read). Paste it to sign in.
 3. **Comments** (optional): coach page → *Comments* tab: switch on Discussions, add a "Workout comments" category, install the giscus app, tap *Find my settings*, save.
-4. **Donations** (optional): coach page → *Donations* tab. Either a payment link (see [docs/donations.md](docs/donations.md) for South African payment links) or phone numbers members can call for donation details, or both. With phone numbers, the Support page says "If you would like to support Coach Breeze with a donation, contact him directly at … for details" with a Call button for each number.
+4. **Donations** (optional): coach page → *Donations* tab. Either a payment link (see [docs/donations.md](docs/donations.md) for South African payment links) or phone numbers members can call for donation details, or both. With phone numbers, the Support page says "If you would like to support Coach Breeze with a donation, contact him directly at … for details" with a WhatsApp button for each number (it opens a chat with a first message ready to send).
 
 ## Everyday use
 

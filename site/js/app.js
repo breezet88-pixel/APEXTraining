@@ -1197,7 +1197,8 @@ function exerciseView(id) {
       reportLink(`e:${x.id}`, 'Demo or description wrong? Report it')));
 }
 
-const telLink = (p) => `tel:+27${p.replace(/\D/g, '').slice(1)}`; // "062 531 1081" -> tel:+27625311081
+// "062 531 1081" -> a WhatsApp chat with that number, with a first message ready to send
+const waLink = (p) => `https://wa.me/27${p.replace(/\D/g, '').slice(1)}?text=${encodeURIComponent(`Hi Coach ${firstName()}, I would like to support you with a donation. Please send me the details.`)}`;
 // Donations are on with a payment link or phone numbers to contact the coach
 const donateOn = () => !!(data?.settings.donate?.url || data?.settings.donate?.phones?.length);
 function supportView() {
@@ -1207,8 +1208,8 @@ function supportView() {
   const phones = d.phones || [];
   const call = phones.length ? h('section', { class: 'donate-call' },
     h('p', {}, `If you would like to support Coach ${firstName()} with a donation, contact him directly at `,
-      phones.flatMap((p, i) => [i ? (i === phones.length - 1 ? ' or ' : ', ') : '', h('a', { href: telLink(p) }, p)]), ' for details.'),
-    h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn', href: telLink(p) }, `📞 Call ${p}`)))) : null;
+      phones.flatMap((p, i) => [i ? (i === phones.length - 1 ? ' or ' : ', ') : '', h('strong', {}, p)]), ' for details.'),
+    h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn whatsapp', href: waLink(p), target: '_blank', rel: 'noopener noreferrer' }, `WhatsApp ${p}`)))) : null;
   if (!d.url && phones.length) {
     show(
       h('h1', {}, `Support ${SITE.coach}`),
