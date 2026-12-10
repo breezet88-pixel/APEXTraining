@@ -9,7 +9,7 @@ import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
-import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
+import { readLog, writeLog, addEntry, removeEntry, stats, history, exKey, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 
 const app = document.getElementById('app');
 const banner = document.getElementById('banner');
@@ -889,11 +889,9 @@ function logPanel(w, open = false) {
           if (!/^\d{4}-\d\d-\d\d$/.test(day.value) || day.value > saToday()) { status.textContent = 'Pick a date up to today.'; return; }
           const sets = {};
           for (const r of rows) if (r.weight.value.trim() || r.reps.value.trim()) sets[exKey(r.e)] = { name: r.e.name, weight: r.weight.value, reps: r.reps.value };
-          const before = new Map(bests(log).map((b) => [b.key, b.kg]));
           if (!writeLog(addEntry(log, { day: day.value, workout: w, sets, note: note.value }))) { status.textContent = 'Your browser would not let us save on this phone.'; return; }
           navigator.storage?.persist?.().catch(() => {}); // ask the phone not to clear it when space runs low
-          const pbs = Object.entries(sets).filter(([k, x]) => kgOf(x.weight) !== null && before.has(k) && kgOf(x.weight) > before.get(k)).map(([, x]) => `${x.name} ${kgOf(x.weight)} kg`);
-          draw(`Logged for ${niceDate(day.value)}. Well done!${pbs.length ? ` 🏆 New personal best: ${pbs.join(', ')}.` : ''}`);
+          draw(`Logged for ${niceDate(day.value)}. Well done!`);
         } }, 'Save'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => draw() }, 'Cancel')),
       status);
@@ -902,13 +900,11 @@ function logPanel(w, open = false) {
   return box;
 }
 
-// On an exercise page: your best and your last few times
+// On an exercise page: your last few times
 function myExercise(x) {
   const list = history(readLog(), `l:${x.id}`);
   if (!list.length) return null;
-  const best = bests(readLog()).find((b) => b.key === `l:${x.id}`);
   return h('section', { class: 'mine' }, h('h2', {}, 'Your record'),
-    best ? h('p', {}, h('b', {}, '🏆 Your best: '), `${best.kg} kg`, best.reps ? ` × ${best.reps}` : '', ` · ${niceDate(best.day)}`) : null,
     h('ul', {}, list.slice(0, 5).map((r) => h('li', {}, `${niceShort(r.day)}: ${setLine(r) || 'done'}`, r.title ? h('span', { class: 'muted' }, ` · ${r.title}`) : null))));
 }
 
@@ -965,13 +961,7 @@ function progressView() {
           Object.values(x.sets).length ? h('p', { class: 'muted' }, Object.values(x.sets).map((v) => `${v.name}: ${setLine(v)}`).join(' · ')) : null,
           x.note ? h('p', {}, x.note) : null,
           confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); }))))) : null,
-      (() => {
-        const pb = bests(d);
-        return pb.length ? h('section', {}, h('h2', {}, '🏆 Personal bests'), h('ul', { class: 'pbs' }, pb.map((b) => h('li', {},
-          /^l:\d+$/.test(b.key) && data?.index.get(Number(b.key.slice(2))) ? h('a', { href: `#/e/${b.key.slice(2)}` }, b.name) : b.name,
-          h('strong', {}, ` ${b.kg} kg`), b.reps ? ` × ${b.reps}` : '', h('span', { class: 'muted' }, ` · ${niceShort(b.day)}`))))) : null;
-      })(),
-    ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer. Add the weights you used to see your personal bests.'),
+    ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer.'),
       h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
     Object.keys(d.maxes || {}).length ? h('section', {}, h('h2', {}, '🏋️ Best lifts for % weights'),
       h('p', { class: 'muted' }, 'Used to work out “@ 70%” on Lift Club workouts. Change one on a workout that uses it.'),

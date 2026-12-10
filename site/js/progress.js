@@ -127,20 +127,6 @@ export function stats(data, today = saToday()) {
   };
 }
 
-// The heaviest weight logged for each exercise, newest name, with the day it was done
-export function bests(data) {
-  const out = new Map();
-  for (const x of [...data.log].reverse()) {
-    for (const [k, s] of Object.entries(x.sets)) {
-      const kg = kgOf(s.weight);
-      const cur = out.get(k);
-      if (kg !== null && (!cur || kg > cur.kg)) out.set(k, { key: k, name: s.name || cur?.name || '', kg, reps: s.reps, day: x.day });
-      else if (cur && s.name) cur.name = s.name;
-    }
-  }
-  return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
-}
-
 // What was used for an exercise the last time (newest first)
 export function history(data, key) {
   return data.log.filter((x) => x.sets[key]).map((x) => ({ day: x.day, title: x.title, workout_id: x.workout_id, ...x.sets[key] }));

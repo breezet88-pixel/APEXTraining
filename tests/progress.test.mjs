@@ -1,7 +1,7 @@
 // My progress: kept only on the member's phone
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kgOf, exKey, cleanLog, addEntry, removeEntry, stats, bests, history, backupFile, mergeBackup, readLog, writeLog, saToday } from '../site/js/progress.js';
+import { kgOf, exKey, cleanLog, addEntry, removeEntry, stats, history, backupFile, mergeBackup, readLog, writeLog, saToday } from '../site/js/progress.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
 
@@ -18,7 +18,7 @@ test('progress: weights are read the way members type them', () => {
   assert.equal(exKey({ name: ' Burpee Broad Jump ' }), 'n:burpee broad jump');
 });
 
-test('progress: log workouts, see totals, the week streak and personal bests', () => {
+test('progress: log workouts, see totals, the week streak and the exercise history', () => {
   let d = { v: 1, log: [] };
   const w = { id: 3, title: 'Monday Grid' };
   const swing = (weight, reps = '15') => ({ 'l:1': { name: 'Kettlebell swing', weight, reps } });
@@ -35,8 +35,6 @@ test('progress: log workouts, see totals, the week streak and personal bests', (
   const s2 = stats(addEntry({ v: 1, log: [] }, { day: '2026-11-30', workout: w }), '2026-12-07');
   assert.equal(s2.streak, 1);
   assert.equal(stats(addEntry({ v: 1, log: [] }, { day: '2026-11-23', workout: w }), '2026-12-07').streak, 0);
-  const b = bests(d);
-  assert.deepEqual(b.map((x) => [x.name, x.kg, x.day]), [['Kettlebell swing', 20, '2026-11-10']]);
   const hist = history(d, 'l:1');
   assert.deepEqual(hist.map((x) => [x.day, x.weight]), [['2026-11-17', '18'], ['2026-11-12', '16kg'], ['2026-11-10', '20kg'], ['2026-11-02', '16kg']]);
   const gone = removeEntry(d, d.log[0].id);
