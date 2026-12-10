@@ -511,7 +511,7 @@
     {
       "id": 4,
       "title": "Engine and Iron: 8 stations",
-      "description": "8 stations, 3 rounds. 40 sec work, 20 sec to move to the next station. 1 min rest after each round.\n\nCardio and strength take turns, so you can push hard on each one.\n\n1. Skillmill run\n2. Kettlebell swing\n3. Mountain climber\n4. Dumbbell thruster\n5. Assault bike\n6. Dumbbell bent-over row\n7. Dead bug\n8. SkiErg double-pole pull\n\nAbout 25 minutes. Warm up first with 5 minutes of easy cardio and mobility.",
+      "description": "8 stations, 3 rounds. 90 sec work, 10 sec rest to move to the next station. After all 8 stations, rest 1 min, then repeat. 3 rounds in total.\n\nCardio and strength take turns, so you can push hard on each one.\n\n1. Skillmill run\n2. Kettlebell swing\n3. Mountain climber\n4. Dumbbell thruster\n5. Assault bike\n6. Dumbbell bent-over row\n7. Dead bug\n8. SkiErg double-pole pull\n\nAbout 42 minutes. Warm up first with 5 minutes of easy cardio and mobility.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-10",
@@ -521,8 +521,8 @@
       "playlist": [],
       "timer": {
         "type": "intervals",
-        "work_sec": 40,
-        "rest_sec": 20,
+        "work_sec": 90,
+        "rest_sec": 10,
         "rounds": 3,
         "round_rest_sec": 60,
         "minutes": null,
@@ -531,7 +531,7 @@
         "image": ""
       },
       "photos": [],
-      "duration_min": 25,
+      "duration_min": 42,
       "published": true,
       "updated_at": "2026-12-10T10:00:00.000Z",
       "exercises": [
@@ -541,9 +541,9 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
-          "cues": "Build to a strong run in the first 10 seconds, then hold it. Tall posture.",
+          "cues": "Build to a strong run in the first 15 seconds, then hold a pace you can keep for the full 90.",
           "image": ""
         },
         {
@@ -552,7 +552,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
           "cues": "Hinge, not squat. Snap the hips so the bell floats to chest height.",
           "image": ""
@@ -563,7 +563,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
           "cues": "Hands under shoulders, hips level. Quick feet.",
           "image": ""
@@ -574,7 +574,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
           "cues": "Squat deep, then drive up and press in one move. Pick a weight you can keep moving.",
           "image": ""
@@ -585,9 +585,9 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
-          "cues": "Arms and legs together. Go hard and hold the pace to the end.",
+          "cues": "Arms and legs together. Find a hard pace you can hold for 90 seconds.",
           "image": ""
         },
         {
@@ -596,7 +596,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
           "cues": "Flat back, pull to your lower ribs, lower slowly. Breathe here after the bike.",
           "image": ""
@@ -607,7 +607,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
           "cues": "Lower back pressed down. Slow and controlled: opposite arm and leg away, then switch.",
           "image": ""
@@ -618,9 +618,9 @@
           "muscles": "",
           "equipment": "",
           "sets": "3",
-          "reps": "40 sec",
+          "reps": "90 sec",
           "rest_sec": null,
-          "cues": "Arms high, then hinge and drive the handles past your hips. Last station: empty the tank.",
+          "cues": "Arms high, then hinge and drive the handles past your hips. Last station of the round: empty the tank.",
           "image": ""
         }
       ],
