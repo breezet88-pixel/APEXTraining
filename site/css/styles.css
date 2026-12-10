@@ -159,10 +159,7 @@ details.how summary{cursor:pointer;color:var(--accent-ink);font-weight:600;margi
 .sub{display:block;font-size:.9rem;opacity:.85}
 .move img{width:96px;height:72px;object-fit:contain;background:#fff;border-radius:12px;flex:none}
 .move .sub{color:var(--muted);opacity:1}
-.home-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
-.home-step{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;font-weight:700;font-size:.95rem}
-.home-step .num{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--ink-fg);display:grid;place-items:center;font-size:1.2rem;font-weight:800}
-@media (prefers-reduced-motion:no-preference){.home-step,.music-card,.move,.strip-card{transition:transform .15s}.home-step:active,.music-card:active,.move:active,.strip-card:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:no-preference){.music-card,.move,.strip-card{transition:transform .15s}.music-card:active,.move:active,.strip-card:active{transform:scale(.97)}}
 
 /* ---------- compact lists: small picture on the left, name and one line beside it ---------- */
 .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}

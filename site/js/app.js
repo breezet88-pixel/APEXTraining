@@ -430,7 +430,7 @@ function detailView(id, openLog = false) {
 }
 
 // ---------- home: what Apex Training is, at a glance ----------
-// Kept short on purpose: one big next step, the music, one move to try, and three steps.
+// Kept short on purpose: one big next step, the music, and one move to try.
 const STRIP = [1, 88, 74, 13, 40, 36, 12, 59, 84]; // pictures shown on the home screen
 const today = () => new Date().toISOString().slice(0, 10);
 function musicCard(m) {
@@ -461,11 +461,6 @@ function homeView() {
     move ? h('a', { class: 'move', href: `#/e/${move.id}` },
       h('img', { src: move.image, alt: '' }),
       h('span', {}, h('span', { class: 'kicker' }, 'Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
-    h('div', { class: 'home-steps' }, [
-      ['1', 'Pick a workout', '#/workouts'],
-      ['2', 'Press start', latest ? `#/w/${latest.id}` : '#/workouts'],
-      ['3', 'Learn the moves', '#/exercises'],
-    ].map(([num, label, href]) => h('a', { class: 'home-step', href }, h('span', { class: 'num', 'aria-hidden': 'true' }, num), h('span', {}, label)))),
     inPerson(),
     supportCard());
 }
