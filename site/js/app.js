@@ -6,7 +6,7 @@ import { SITE } from './config.js';
 import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, history, exKey, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
@@ -730,8 +730,8 @@ function timerView(id) {
       left -= dt;
       const after = Math.ceil(left);
       const half = halfwayAt(s);
-      if (half !== null && was > half && left <= half && left > 3) { if (voice && sound) talk('Halfway', false); else beep(660, 150); }
-      if (after !== before && after > 0 && after <= 3) { if (voice && sound && s.sec >= 6) talk(String(after)); else beep(880, 120); }
+      if (half !== null && was > half && left <= half && left > COUNTDOWN_SEC) { if (voice && sound) talk('Halfway', false); else beep(660, 150); }
+      if (after !== before && after > 0 && after <= COUNTDOWN_SEC) { if (voice && sound && s.sec >= COUNTDOWN_SEC + 3) talk(String(after)); else beep(880, 120); }
       if (left <= 0) {
         if (i === segs.length - 1) { finish(); return; }
         go(i + 1);
@@ -789,7 +789,7 @@ function timerView(id) {
     h('p', { class: 'muted' }, timerSummary(w.timer)),
     stage,
     logBtn,
-    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. Tap ⛶ Full screen to fill the whole phone. With sound on, the timer calls out each exercise, says “Halfway” in the middle of each work round, and counts down 3, 2, 1 (turn your phone’s volume up).'),
+    h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. Tap ⛶ Full screen to fill the whole phone. With sound on, the timer calls out each exercise, says “Halfway” in the middle of each work round, and counts down 4, 3, 2, 1 at the end of every interval (turn your phone’s volume up).'),
     h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE));
 }
 

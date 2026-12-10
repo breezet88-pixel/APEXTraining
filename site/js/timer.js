@@ -29,6 +29,7 @@ export const TIMER_TYPES = {
 };
 
 export const PREP_SEC = 10;
+export const COUNTDOWN_SEC = 4; // the last seconds of every interval are counted down out loud: 4, 3, 2, 1
 export const BLOCK_REST_SEC = 120; // recovery between blocks unless the coach changes it
 const n = (v) => (Number.isFinite(Number(v)) && v !== '' && v !== null ? Number(v) : 0);
 
