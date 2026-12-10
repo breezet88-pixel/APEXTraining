@@ -965,7 +965,14 @@ function progressView() {
   const s = stats(d);
   const status = h('p', { role: 'status', class: 'muted' });
   const tile = (n, text, sub) => h('div', { class: 'tile' }, h('strong', {}, String(n)), h('span', {}, text), sub ? h('span', { class: 'sub muted' }, sub) : null);
-  const max = Math.max(1, ...s.last12.map((x) => x.count));
+  const short = (day, opts) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', ...opts }).format(new Date(`${day}T00:00:00Z`)).replace(/^0/, ''); // "7 Dec"
+  // streaks that apply: two or more in a row, and the best ever when it is longer than now
+  const streaks = [
+    s.streak >= 2 ? tile(`🔥 ${s.streak}`, 'weeks in a row', 'at least one workout each week') : null,
+    s.dayStreak >= 2 ? tile(`⚡ ${s.dayStreak}`, 'days in a row') : null,
+    s.best >= 2 && s.best > s.streak ? tile(`🏅 ${s.best}`, 'weeks in a row', 'your best ever') : null,
+    s.bestDays >= 2 && s.bestDays > s.dayStreak ? tile(`🏅 ${s.bestDays}`, 'days in a row', 'your best ever') : null,
+  ].filter(Boolean);
   const known = (id) => data?.workouts.some((w) => w.id === id) || isSaved(id);
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr-only', id: 'backup-file', onchange: async (e) => {
     const f = e.target.files[0];
@@ -988,26 +995,28 @@ function progressView() {
     h('h1', {}, 'My progress'),
     h('p', { class: 'muted' }, '🔒 Kept only on this phone. No sign-in, and nobody else can see it.'),
     d.log.length ? [
-      h('div', { class: 'tiles' },
-        tile(s.week, 'this week'), tile(s.month, 'this month'),
-        tile(s.streak, s.streak === 1 ? 'week in a row' : 'weeks in a row', s.best > s.streak ? `best: ${s.best}` : null),
-        tile(s.total, 'in total')),
-      h('h2', {}, 'Last 12 weeks'),
-      h('div', { class: 'weeks', role: 'img', 'aria-label': `Workouts per week, oldest first: ${s.last12.map((x) => x.count).join(', ')}` },
-        s.last12.map((x) => h('div', { class: `wk${x.count ? '' : ' zero'}` }, h('span', { class: 'wk-n' }, x.count ? String(x.count) : ''), h('span', { class: 'bar', style: `height:${Math.max(4, Math.round((x.count / max) * 100))}%` })))),
-      h('p', { class: 'weeks-axis muted' }, h('span', {}, '12 weeks ago'), h('span', {}, 'This week')),
+      h('section', { class: 'this-week' },
+        h('h2', {}, 'This week ', h('span', { class: 'muted' }, `· ${short(s.weekStart, { day: 'numeric', month: 'short' })} to ${short(s.days[6].day, { day: 'numeric', month: 'short' })}`)),
+        h('p', { class: 'week-count' }, s.week ? `${s.week} workout${s.week === 1 ? '' : 's'} so far` : 'No workouts yet this week'),
+        h('ol', { class: 'week-days', 'aria-label': 'This week, Monday to Sunday' }, s.days.map((x) => h('li', {
+          class: `${x.count ? 'done' : ''}${x.today ? ' today' : ''}${x.future ? ' future' : ''}`.trim(),
+          'aria-label': `${short(x.day, { weekday: 'long' })}${x.today ? ' (today)' : ''}: ${x.count ? `${x.count} workout${x.count === 1 ? '' : 's'}` : 'no workout'}`,
+        }, h('span', { class: 'wd' }, short(x.day, { weekday: 'short' }).slice(0, 3)), h('span', { class: 'mark', 'aria-hidden': 'true' }, x.count ? (x.count > 1 ? `✓${x.count}` : '✓') : '·'))))),
+      h('section', { class: 'streaks' },
+        h('h2', {}, '🔥 Streaks'),
+        streaks.length ? h('div', { class: 'tiles' }, streaks)
+          : h('p', { class: 'muted' }, s.streak === 1 ? 'Do a workout next week too, and you have a streak going.' : 'Train on two days in a row, or in two weeks in a row, to start a streak.')),
+      s.thisWeek.length ? h('section', {}, h('h2', {}, 'This week’s workouts'), h('div', { class: 'history' }, s.thisWeek.map((x) => h('div', { class: 'hist' },
+          h('div', { class: 'hist-head' }, h('strong', {}, niceDate(x.day)), ' ', x.workout_id && known(x.workout_id) ? h('a', { href: `#/w/${x.workout_id}` }, x.title) : h('span', {}, x.title)),
+          Object.values(x.sets).length ? h('p', { class: 'muted' }, Object.values(x.sets).map((v) => `${v.name}: ${setLine(v)}`).join(' · ')) : null,
+          x.note ? h('p', {}, x.note) : null,
+          confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); }))))) : null,
       (() => {
         const pb = bests(d);
         return pb.length ? h('section', {}, h('h2', {}, '🏆 Personal bests'), h('ul', { class: 'pbs' }, pb.map((b) => h('li', {},
           /^l:\d+$/.test(b.key) && data?.index.get(Number(b.key.slice(2))) ? h('a', { href: `#/e/${b.key.slice(2)}` }, b.name) : b.name,
           h('strong', {}, ` ${b.kg} kg`), b.reps ? ` × ${b.reps}` : '', h('span', { class: 'muted' }, ` · ${niceShort(b.day)}`))))) : null;
       })(),
-      h('h2', {}, 'History'),
-      h('div', { class: 'history' }, d.log.map((x) => h('div', { class: 'hist' },
-        h('div', { class: 'hist-head' }, h('strong', {}, niceDate(x.day)), ' ', x.workout_id && known(x.workout_id) ? h('a', { href: `#/w/${x.workout_id}` }, x.title) : h('span', {}, x.title)),
-        Object.values(x.sets).length ? h('p', { class: 'muted' }, Object.values(x.sets).map((v) => `${v.name}: ${setLine(v)}`).join(' · ')) : null,
-        x.note ? h('p', {}, x.note) : null,
-        confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); })))),
     ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer. Add the weights you used to see your personal bests.'),
       h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
     Object.keys(d.maxes || {}).length ? h('section', {}, h('h2', {}, '🏋️ Best lifts for % weights'),

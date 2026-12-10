@@ -108,11 +108,22 @@ export function stats(data, today = saToday()) {
   let best = 0; let run = 0; let prev = null;
   for (const w of [...weeks.keys()].sort()) { run = prev && addDays(prev, 7) === w ? run + 1 : 1; best = Math.max(best, run); prev = w; }
   const last12 = [...Array(12)].map((_, i) => { const w = addDays(thisWeek, -7 * (11 - i)); return { week: w, count: weeks.get(w) || 0 }; });
+  // this week, Monday to Sunday: how many workouts on each day
+  const perDay = new Map();
+  for (const x of log) perDay.set(x.day, (perDay.get(x.day) || 0) + 1);
+  const days = [...Array(7)].map((_, i) => { const day = addDays(thisWeek, i); return { day, count: perDay.get(day) || 0, today: day === today, future: day > today }; });
+  // days in a row (up to today; today only counts once it has a workout), and the best ever
+  let dayStreak = 0;
+  for (let d = perDay.has(today) ? today : addDays(today, -1); perDay.has(d); d = addDays(d, -1)) dayStreak++;
+  let bestDays = 0; run = 0; prev = null;
+  for (const d of [...perDay.keys()].sort()) { run = prev && addDays(prev, 1) === d ? run + 1 : 1; bestDays = Math.max(bestDays, run); prev = d; }
   return {
     total: log.length,
     week: weeks.get(thisWeek) || 0,
     month: log.filter((x) => x.day.slice(0, 7) === today.slice(0, 7)).length,
     streak, best, last12,
+    weekStart: thisWeek, days, dayStreak, bestDays,
+    thisWeek: log.filter((x) => monday(x.day) === thisWeek),
   };
 }
 

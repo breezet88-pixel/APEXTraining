@@ -99,3 +99,19 @@ test('% weights: the member\'s best lift (entered, or estimated from what they l
   assert.equal(merged.maxes['l:121'].kg, 80);
   assert.equal(bestMax(removeMax(d, 'l:121'), 'l:121').from, 'log');
 });
+
+test('this week, Monday to Sunday, and the day streak', () => {
+  const w = { id: 1, title: 'A', exercises: [] };
+  let d = { v: 1, log: [] };
+  for (const day of ['2026-12-01', '2026-12-07', '2026-12-08', '2026-12-08', '2026-12-09']) d = addEntry(d, { day, workout: w });
+  const s = stats(d, '2026-12-10'); // a Thursday
+  assert.equal(s.weekStart, '2026-12-07');
+  assert.deepEqual(s.days.map((x) => x.count), [1, 2, 1, 0, 0, 0, 0]);
+  assert.deepEqual(s.days.map((x) => !!x.today), [false, false, false, true, false, false, false]);
+  assert.equal(s.days[4].future, true);
+  assert.equal(s.thisWeek.length, 4, 'only this week\'s workouts');
+  assert.equal(s.dayStreak, 3, 'Mon, Tue, Wed: today does not break it before training');
+  assert.equal(s.streak, 2, 'last week and this week');
+  assert.equal(s.bestDays, 3);
+  assert.equal(stats(d, '2026-12-11').dayStreak, 0, 'a missed day ends it');
+});
