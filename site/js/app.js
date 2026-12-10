@@ -693,6 +693,7 @@ function timerView(id) {
     drawPanels();
   };
   const go = (k, announce = false) => {
+    if (box.dataset.phase === 'done') { nextPanel.hidden = false; logSlot.replaceChildren(); } // starting again
     i = Math.max(0, Math.min(segs.length - 1, k));
     left = segs[i].countUp ? 0 : segs[i].sec;
     paint();
@@ -710,10 +711,14 @@ function timerView(id) {
     drawn = -1;
     nowPanel.replaceChildren(h('p', { class: 'tex-tag' }, 'Done'), h('p', { class: 'tex-name' }, 'Great work! Log it below, or start again.'));
     nextPanel.replaceChildren();
+    nextPanel.hidden = true;
     beep(660, 700);
     talk('Done. Great work!');
     startBtn.textContent = '↺ Start again';
-    logBtn.hidden = false;
+    // the log form, right under the timer (full screen closes so it can be seen)
+    if (stage.classList.contains('full')) setFull(false);
+    logSlot.replaceChildren(logPanel(w, true));
+    setTimeout(() => logSlot.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
     lock?.release?.().catch(() => {}); lock = null;
   };
   const loop = () => {
@@ -751,7 +756,7 @@ function timerView(id) {
     else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; hush(); }
     startBtn.textContent = running ? '⏸ Pause' : '▶ Resume';
   } }, '▶ Start');
-  const logBtn = h('a', { class: 'btn log-done', href: `#/w/${w.id}/log`, hidden: true }, '✓ Log this workout');
+  const logSlot = h('div', { class: 'log-slot' }); // the log form appears here when the timer is done
   const soundBtn = h('button', { class: 'btn ghost', type: 'button', 'aria-pressed': 'true', onclick: () => {
     sound = !sound; soundBtn.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; soundBtn.setAttribute('aria-pressed', String(sound));
     if (!sound) hush();
@@ -788,14 +793,14 @@ function timerView(id) {
     h('a', { class: 'back', href: `#/w/${w.id}` }, `← ${w.title}`),
     h('p', { class: 'muted' }, timerSummary(w.timer)),
     stage,
-    logBtn,
+    logSlot,
     h('p', { class: 'muted note' }, 'Keep this page open while you train. The screen stays on where your phone allows it. Tap ⛶ Full screen to fill the whole phone. With sound on, the timer calls out each exercise, says “Halfway” in the middle of each work round, and counts down 4, 3, 2, 1 at the end of every interval (turn your phone’s volume up).'),
     h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE));
 }
 
 // ---------- my progress: kept only on this phone (no sign-in, no profile) ----------
 const niceShort = (iso) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(new Date(`${iso}T00:00:00Z`));
-const setLine = (s) => [s.weight && (/^\d+([.,]\d+)?$/.test(s.weight.trim()) ? `${s.weight.trim()} kg` : s.weight), s.reps && `× ${s.reps}`].filter(Boolean).join(' ');
+const setLine = (s) => { const kg = s.weight && (/^\d+([.,]\d+)?$/.test(s.weight.trim()) ? `${s.weight.trim()} kg` : s.weight); return [kg, s.reps && (kg ? `× ${s.reps}` : s.reps)].filter(Boolean).join(' '); };
 const label = (text, input) => h('label', { class: 'field' }, h('span', {}, text), input);
 
 function lastTimeLine(e) {
@@ -858,6 +863,11 @@ function logPanel(w, open = false) {
     fill(box, h('h2', {}, '✅ Did this workout?'),
       h('p', { class: 'muted' }, done.length ? `You have done it ${done.length === 1 ? 'once' : `${done.length} times`}, last on ${niceDate(done[0].day)}.` : 'Log it to see your progress. It stays on this phone.'),
       msg ? h('p', { class: 'okline', role: 'status' }, msg) : null,
+      done.length ? h('div', { class: 'past' }, h('h3', {}, 'Your results'), h('div', { class: 'history' }, done.slice(0, 10).map((x) => h('div', { class: 'hist' },
+        h('div', { class: 'hist-head' }, h('strong', {}, niceDate(x.day))),
+        Object.values(x.sets).length ? h('ul', { class: 'hist-sets' }, Object.values(x.sets).map((v) => h('li', {}, `${v.name}: `, h('strong', {}, setLine(v))))) : h('p', { class: 'muted' }, 'Done (no weights or reps logged).'),
+        x.note ? h('p', { class: 'hist-note' }, `“${x.note}”`) : null))),
+        done.length > 10 ? h('p', { class: 'muted' }, `Showing your last 10 of ${done.length}.`) : null) : null,
       h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: form }, done.length ? '✓ Log it again' : '✓ I did this workout'),
         h('a', { class: 'btn ghost', href: '#/progress' }, 'My progress')));
   };
@@ -867,7 +877,8 @@ function logPanel(w, open = false) {
     const rows = w.exercises.filter((e) => e.name).slice(0, 40).map((e) => {
       const [last] = history(log, exKey(e));
       const weight = h('input', { type: 'text', inputmode: 'decimal', maxlength: 30, placeholder: last?.weight ? `last ${last.weight}` : 'kg', 'aria-label': `${e.name}: weight` });
-      const reps = h('input', { type: 'text', maxlength: 30, placeholder: last?.reps ? `last ${last.reps}` : 'reps', 'aria-label': `${e.name}: reps` });
+      const timed = /\b(sec|min)\b/.test(e.reps || '');
+      const reps = h('input', { type: 'text', maxlength: 30, placeholder: last?.reps ? `last ${last.reps}` : timed ? 'result' : 'reps', 'aria-label': `${e.name}: ${timed ? 'reps, calories or metres' : 'reps'}` });
       return { e, weight, reps };
     });
     const note = h('textarea', { rows: 2, maxlength: 500, placeholder: 'How did it go? (optional)' });
@@ -875,8 +886,8 @@ function logPanel(w, open = false) {
     fill(box, h('h2', {}, '✅ Log this workout'),
       label('Date', day),
       rows.length ? h('div', { class: 'log-rows' },
-        h('p', { class: 'muted note' }, 'Weights and reps are optional: fill in what you want to track.'),
-        h('div', { class: 'log-row log-head', 'aria-hidden': 'true' }, h('span', {}, 'Exercise'), h('span', {}, 'Weight'), h('span', {}, 'Reps')),
+        h('p', { class: 'muted note' }, 'Fill in what you want to track, for example the weight and reps, or the calories or metres on a machine. Next time you see it here and on the workout page.'),
+        h('div', { class: 'log-row log-head', 'aria-hidden': 'true' }, h('span', {}, 'Exercise'), h('span', {}, 'Weight'), h('span', {}, 'Result')),
         rows.map((r) => h('div', { class: 'log-row' }, h('span', {}, r.e.name), r.weight, r.reps))) : null,
       label('Note', note),
       h('div', { class: 'actions' },

@@ -383,3 +383,7 @@ body.timer-full{overflow:hidden}
 .this-week .history{margin-top:10px}
 .streaks .tiles strong{white-space:nowrap}
 .donate-call strong{white-space:nowrap}
+.log-slot .log-panel{margin-top:14px}
+.past h3{margin:14px 0 8px;font-size:1rem}
+.hist-sets{margin:4px 0;padding-left:18px}.hist-sets li{margin:2px 0}
+.hist-note{font-style:italic;color:var(--muted)}
