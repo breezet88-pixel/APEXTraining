@@ -1,6 +1,6 @@
 # Making exercise pictures
 
-The coach page has a **✨ Create image prompt** button on every exercise in the **Exercise library** (and on one-off exercises inside a workout). It builds a prompt from the exercise name, muscles, equipment and form cues, plus one shared "image style" paragraph (editable under *Image style used in every prompt*). Copy it into your image tool, download the result, then upload it on the same exercise card.
+Prompts are built from the exercise name, muscles, equipment and form cues (the `image_cue` in `exercises.json`), plus one shared "image style" paragraph. Copy one into your image tool, then send the result to Claude to add to the exercise.
 
 ## Which image tool
 
@@ -19,7 +19,7 @@ Midjourney makes the prettiest pictures, but it is weakest at keeping one charac
 ## A workflow that keeps the set consistent
 
 1. Generate **one** "hero" image: the athlete standing neutrally, in your chosen style. Keep it.
-2. For each exercise, upload the hero image to the tool as a reference and paste the prompt from the coach page, adding: *"Use the attached image as the character and style reference."*
+2. For each exercise, upload the hero image to the tool as a reference and paste the prompt, adding: *"Use the attached image as the character and style reference."*
 3. Generate 3 to 4 options and pick the one with correct form.
 4. **Check every image like a coach would:** neutral spine, knees tracking over toes, correct grip, two arms, two legs, five fingers, and arrows pointing the right way. A wrong-looking picture teaches wrong form, so reject it and regenerate.
 5. Upload as PNG, JPG or WebP (under 5 MB). 1200 px wide is plenty.
@@ -30,7 +30,7 @@ The prompt is built from **your own exercise library**: each exercise's *image c
 
 > Show the same adult athlete in two separate panels: starting position and main movement or finishing position. Use additional panels for exercises with several stages. Keep the entire body and equipment visible, with small arrows indicating movement.
 
-Then a quality line (correct anatomy, no text or watermark) and the **picture style** paragraph, which you can change on the coach page (*Picture style used in every prompt*). Default style:
+Then a quality line (correct anatomy, no text or watermark) and the **picture style** paragraph. Default style:
 
 ```
 Clean flat vector illustration in a consistent style: the same adult athlete in every picture, plain

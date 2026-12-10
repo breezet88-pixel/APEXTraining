@@ -3,18 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanVaLink, cleanVoice, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, addOnce, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
+import { cleanVaLink, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
 import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../site/js/common.js';
-import { createGitHub, bytesToBase64 } from '../site/js/github.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
-import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, spokenParts, halfwayAt } from '../site/js/timer.js';
-import { voiceKey, neededPhrases, tidyClip, encodeWav } from '../site/js/voice.js';
+import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, halfwayAt } from '../site/js/timer.js';
 import { FORMATS, quickBlock } from '../site/js/formats.js';
 import { workoutPlan } from '../site/js/plan.js';
 import { autoKit, kitOf, noKit } from '../site/js/kit.js';
 import { checkData } from '../tools/check-data.mjs';
-import { fakeGitHub } from './fake-github.mjs';
 import { SITE } from '../site/js/config.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,22 +38,6 @@ test('workouts: bad data is refused with a clear message', () => {
     [{ nope: [] }, /"workouts" list/],
   ];
   for (const [data, msg] of bad) assert.throws(() => cleanWorkouts(data), (e) => e instanceof DataError && msg.test(e.message), JSON.stringify(data));
-});
-
-test('saving a new workout twice on weak signal adds it once', () => {
-  const list = [{ id: 1, title: 'Old' }, { id: 4, title: 'Other' }];
-  // first try: GitHub saved it, but the phone never heard back
-  const first = addOnce(list, { title: 'New', updated_at: 'T1' }, undefined, () => false);
-  assert.equal(first, 5);
-  // second press: the earlier copy is found and updated, not added again
-  const second = addOnce(list, { title: 'New', updated_at: 'T2' }, first, (x) => x.updated_at === 'T1');
-  assert.equal(second, 5);
-  assert.deepEqual(list.map((x) => x.id), [1, 4, 5]);
-  assert.equal(list[2].updated_at, 'T2');
-  // the earlier try never reached GitHub, and another phone has since used that id: add it with a fresh id
-  const other = [{ id: 1 }, { id: 5, title: 'From the laptop', updated_at: 'L' }];
-  assert.equal(addOnce(other, { title: 'New', updated_at: 'T3' }, 5, (x) => x.updated_at === 'T2'), 6);
-  assert.deepEqual(other.map((x) => x.id), [1, 5, 6]);
 });
 
 test('class schedule: the coach\'s timetable loads, bad entries are refused', () => {
@@ -156,14 +137,11 @@ test('comments go to Facebook and Instagram; classes can say which studio', () =
   assert.deepEqual(real.types.map((t) => t.name), ['Grid', 'Lift Club', 'Hyrox'], 'only the classes Breeze Kobola teaches');
 });
 
-test('both apps can be installed: Apex Training and Apex Training Admin', () => {
+test('the app can be installed; there is no coach app any more', () => {
   const member = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/manifest.webmanifest'), 'utf8'));
-  const admin = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/admin.webmanifest'), 'utf8'));
-  assert.equal(admin.name, 'Apex Training Admin');
-  assert.equal(admin.start_url, 'admin.html');
-  assert.notEqual(admin.id, member.id ?? member.start_url, 'installed as a separate app');
-  for (const m of [member, admin]) for (const i of m.icons) assert.ok(fs.existsSync(path.join(ROOT, 'site', i.src)), i.src);
-  assert.match(fs.readFileSync(path.join(ROOT, 'site/admin.html'), 'utf8'), /<link rel="manifest" href="admin.webmanifest">/);
+  assert.equal(member.name, 'Apex Training');
+  for (const i of member.icons) assert.ok(fs.existsSync(path.join(ROOT, 'site', i.src)), i.src);
+  for (const f of ['admin.html', 'admin.webmanifest', 'js/admin.js', 'js/github.js']) assert.ok(!fs.existsSync(path.join(ROOT, 'site', f)), `${f} is gone`);
 });
 
 test('donations and comments settings', () => {
@@ -227,104 +205,6 @@ test('workouts link to library exercises; broken links are refused', () => {
   assert.throws(() => cleanWorkouts({ workouts: [workout({ exercises: [{ sets: '3' }] })] }), /name is required/, 'a one-off exercise still needs a name');
 });
 
-// ---------------------------------------------------------------- saving to GitHub
-const seed = () => ({
-  'site/data/workouts.json': JSON.stringify({ version: 1, workouts: [workout()] }),
-  'site/images/.gitkeep': '',
-  [`site/images/${'a'.repeat(32)}.png`]: 'x',
-});
-
-test('GitHub: one commit adds, changes and deletes files together', async () => {
-  const gh0 = await fakeGitHub({ files: seed() });
-  try {
-    const gh = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url });
-    assert.deepEqual(await gh.check(), { canSave: true, isPublic: true, nodeId: 'R_fake', hasDiscussions: true });
-    const head = await gh.headSha();
-    assert.match(await gh.readText('site/data/workouts.json', head), /Legs/);
-    assert.equal(await gh.readText('site/data/nope.json', head), null);
-    const pics = await gh.listFiles('site/images', head);
-    assert.equal(pics.length, 2);
-    const newPic = `site/images/${'b'.repeat(32)}.png`;
-    await gh.commit({
-      message: 'Coach: test', expectedHead: head,
-      files: [{ path: 'site/data/workouts.json', text: '{"changed":"é ✓"}' }, { path: newPic, base64: bytesToBase64(new Uint8Array(PNG)) }],
-      deletes: [pics.find((p) => p.endsWith('.png'))],
-    });
-    assert.equal(gh0.file('site/data/workouts.json').toString(), '{"changed":"é ✓"}', 'text saved as UTF-8');
-    assert.ok(gh0.file(newPic).equals(PNG), 'picture saved byte for byte');
-    assert.ok(!gh0.paths().includes(pics.find((p) => p.endsWith('.png'))), 'old picture deleted');
-    assert.deepEqual(gh0.log().slice(0, 2), ['Coach: test', 'initial']);
-  } finally { await gh0.close(); }
-});
-
-test('GitHub: never overwrites changes made on another device', async () => {
-  const gh0 = await fakeGitHub({ files: seed() });
-  try {
-    const gh = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url });
-    const head = await gh.headSha();
-    gh0.pushFromElsewhere('site/data/workouts.json', '{"from":"phone"}');
-    await assert.rejects(gh.commit({ message: 'x', files: [{ path: 'site/data/workouts.json', text: '{}' }], expectedHead: head }), (e) => e.status === 409);
-    assert.equal(gh0.file('site/data/workouts.json').toString(), '{"from":"phone"}');
-  } finally { await gh0.close(); }
-});
-
-test('GitHub: a dropped connection or a GitHub hiccup is tried again; progress is reported', async () => {
-  const gh0 = await fakeGitHub({ files: seed() });
-  try {
-    let n = 0;
-    const flaky = (url, init) => {
-      n++;
-      if (n === 3) return Promise.reject(new TypeError('Failed to fetch')); // signal drop
-      if (n === 5) return Promise.resolve(new Response('{"message":"Server Error"}', { status: 502 }));
-      return fetch(url, init);
-    };
-    const gh = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url, fetchImpl: flaky, retryDelay: 1 });
-    const head = await gh.headSha();
-    const said = [];
-    const pic = `site/images/${'c'.repeat(32)}.png`;
-    await gh.commit({ message: 'Coach: flaky', expectedHead: head, progress: (m) => said.push(m),
-      files: [{ path: pic, base64: bytesToBase64(new Uint8Array(PNG)) }, { path: `site/images/${'d'.repeat(32)}.png`, base64: bytesToBase64(new Uint8Array(PNG)) }] });
-    assert.ok(gh0.file(pic).equals(PNG));
-    assert.deepEqual(said, ['Uploading picture 1 of 2…', 'Uploading picture 2 of 2…', 'Saving to GitHub…']);
-    const down = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url, fetchImpl: () => Promise.reject(new TypeError('offline')), retryDelay: 1 });
-    await assert.rejects(down.headSha(), (e) => e.status === 0 && /internet/.test(e.message));
-    const ro = createGitHub({ token: 'nope', repo: gh0.repo, apiUrl: gh0.url, fetchImpl: (u, i) => { n++; return fetch(u, i); }, retryDelay: 1 });
-    const before = n;
-    await assert.rejects(ro.headSha(), (e) => e.status === 401);
-    assert.equal(n - before, 1, 'a refused key is not tried again');
-  } finally { await gh0.close(); }
-});
-
-test('GitHub: wrong, expired or read-only keys cannot save', async () => {
-  const gh0 = await fakeGitHub({ files: seed() });
-  try {
-    const bad = createGitHub({ token: 'nope', repo: gh0.repo, apiUrl: gh0.url });
-    await assert.rejects(bad.check(), (e) => e.status === 401 && /expired/.test(e.message));
-    const ro = createGitHub({ token: gh0.readOnlyToken, repo: gh0.repo, apiUrl: gh0.url });
-    assert.equal((await ro.check()).canSave, false);
-    await assert.rejects(ro.commit({ message: 'x', files: [{ path: 'a', text: 'b' }] }), (e) => e.status === 403 && /Read and write/.test(e.message) && /Resource not accessible/.test(e.message));
-    // GitHub's "too many requests at once" also comes as 403: that is retried, not blamed on the key
-    let tries = 0;
-    const busy = createGitHub({ token: 'x', repo: gh0.repo, retryDelay: 1, fetchImpl: async () => (++tries < 3
-      ? new Response(JSON.stringify({ message: 'You have exceeded a secondary rate limit.' }), { status: 403, headers: { 'retry-after': '60' } })
-      : new Response(JSON.stringify({ object: { sha: 'abc' } }), { status: 200 })) });
-    assert.equal(await busy.headSha(), 'abc');
-    assert.equal(tries, 3);
-    assert.throws(() => createGitHub({ token: 'x', repo: 'not a repo' }), /not valid/);
-  } finally { await gh0.close(); }
-});
-
-test('GitHub: finds the comment settings for giscus', async () => {
-  const gh0 = await fakeGitHub({ files: seed() });
-  try {
-    const gh = createGitHub({ token: gh0.token, repo: gh0.repo, apiUrl: gh0.url });
-    const r = await gh.discussionCategories();
-    assert.equal(r.repoId, 'R_fake');
-    assert.ok(r.categories.some((c) => c.name === 'Workout comments'));
-  } finally { await gh0.close(); }
-});
-
-// ---------------------------------------------------------------- download
 test('download: one self-contained page, text escaped, only real pictures embedded', async () => {
   const w = { photos: [{ image: 'images/a.png', caption: 'Whiteboard' }, { image: 'images/b.png', caption: 'Bad' }], title: 'Legs <b>day</b>', category: 'Grid', about: 'Short, hard intervals.', date: '2026-11-20', time: '06:30', timer: { type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 4, notes: 'Use the gym clock' }, exercises: [{ name: 'Squat', sets: '3', reps: '10', rest_sec: 60, image: 'images/a.png' }, { name: 'Hack', image: 'images/b.png' }] };
   const html = await buildWorkoutPage(w, 'Apex Training', async (p) => (p === 'images/a.png' ? `data:image/png;base64,${PNG.toString('base64')}` : 'javascript:alert(1)'));
@@ -356,17 +236,14 @@ test('site works under a sub-path (GitHub Pages): no absolute links', () => {
 });
 
 test('pages carry a security policy', () => {
-  for (const page of ['index.html', 'admin.html']) {
+  for (const page of ['index.html']) {
     const s = fs.readFileSync(path.join(ROOT, 'site', page), 'utf8');
     assert.match(s, /http-equiv="Content-Security-Policy"/, page);
     assert.match(s, /object-src 'none'/, page);
   }
-  // the pages may only talk to GitHub (coach page) and the Apex Training inbox
-  const connect = (page) => fs.readFileSync(path.join(ROOT, 'site', page), 'utf8').match(/connect-src ([^;]+);/)[1];
-  const inbox = SITE.inbox ? ` ${SITE.inbox}` : '';
-  assert.equal(connect('admin.html'), `'self' https://api.github.com${inbox}`);
-  assert.equal(connect('index.html'), `'self'${inbox}`);
-  if (SITE.inbox) assert.match(SITE.inbox, /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/);
+  // the app talks only to its own site: nothing is sent anywhere else
+  const connect = fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8').match(/connect-src ([^;]+);/)[1];
+  assert.equal(connect, "'self'");
 });
 
 test('published data passes the same check the deploy runs', () => {
@@ -558,54 +435,6 @@ test('the timer says "Halfway" in the middle of each work round of 20 sec or mor
   assert.equal(halfwayAt({ phase: 'work', sec: 10 }), null, 'too short: the 3-2-1 would crowd it');
   assert.equal(halfwayAt({ phase: 'work', sec: 600, countUp: true }), null, 'not on a stopwatch');
   assert.equal(halfwayAt({ phase: 'work', sec: 20 }), 10);
-});
-
-test('my voice: the timer says the same words as separate phrases, so the coach\'s recordings can be joined', () => {
-  const t = cleanTimer({ type: 'blocks', block_rest_sec: 25, blocks: [
-    { kind: 'work', name: '1', ladder: [30, 60], rest_ladder: [10], exercises: [1, 2] },
-    { kind: 'work', name: 'B', sec: 40, rounds: 2, rest_sec: 20, exercises: [3] }] });
-  const segs = buildSegments(t, ['Air squat', 'Burpee', 'Single-arm farmer hold, left hand']);
-  assert.deepEqual(segs.map((_, i) => spokenParts(segs, i)), [
-    ['Get ready', 'First', 'Air squat', 'and', 'Burpee'],
-    ['Block 1', 'Air squat', 'and', 'Burpee', 'Round 1 of 2', '30 seconds'],
-    ['Rest', 'Next', 'Round 2 of 2'],
-    ['Round 2 of 2', '1 minute'],
-    ['Recovery', '25 seconds', 'Next', 'Block B', 'Single-arm farmer hold', 'left hand'],
-    ['Block B', 'Single-arm farmer hold', 'left hand', 'Round 1 of 2'],
-    ['Rest', 'Next', 'Round 2 of 2'],
-    ['Round 2 of 2']]);
-  // every part is in the full sentence the phone says
-  segs.forEach((_, i) => { for (const p of spokenParts(segs, i)) assert.ok(spokenFor(segs, i).toLowerCase().includes(p.toLowerCase()) || ['and', 'Round 2 of 2'].includes(p), `${p} in "${spokenFor(segs, i)}"`); });
-  assert.equal(voiceKey('Done. Great work!'), 'done great work');
-  assert.equal(voiceKey(' Round 2 of 4. '), 'round 2 of 4');
-});
-
-test('my voice: the list to record has the base phrases, then each workout\'s, each once', () => {
-  const list = neededPhrases([
-    { title: 'Old', date: '2026-12-01', timer: { type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 2 }, exercises: [{ name: 'Squat' }] },
-    { title: 'New', date: '2026-12-09', timer: { type: 'intervals', work_sec: 40, rest_sec: 20, rounds: 2 }, exercises: [{ name: 'Row' }, { name: 'Squat' }] }]);
-  const texts = list.map((p) => p.text);
-  assert.deepEqual(texts.slice(0, 11), ['Get ready', 'First', '3', '2', '1', 'Halfway', 'Rest', 'Next', 'Recovery', 'and', 'Done. Great work!']);
-  assert.ok(texts.indexOf('Row') < texts.indexOf('Squat'), 'the newest workout first');
-  assert.equal(new Set(list.map((p) => p.key)).size, list.length, 'each phrase once');
-  assert.deepEqual(list.find((p) => p.text === 'Squat').workouts, ['New', 'Old']);
-});
-
-test('my voice: recordings are tidied (silence cut, volume levelled) and saved as WAV; the list is checked', () => {
-  const rate = 22050;
-  const s = new Float32Array(rate * 2); // 0.5 s silence, 1 s of "voice" (a quiet tone), 0.5 s silence
-  for (let k = rate / 2; k < rate * 1.5; k++) s[k] = 0.2 * Math.sin(k / 8);
-  const clip = tidyClip(s, rate);
-  assert.ok(clip.length > rate * 1.0 && clip.length < rate * 1.3, `about 1 s kept (${clip.length / rate})`);
-  assert.ok(Math.max(...clip) > 0.85, 'louder');
-  assert.equal(tidyClip(new Float32Array(rate), rate), null, 'silence: nothing to keep');
-  const wav = encodeWav(clip, rate);
-  assert.equal(Buffer.from(wav.subarray(0, 4)).toString(), 'RIFF');
-  assert.equal(wav.length, 44 + clip.length * 2);
-  assert.deepEqual(cleanVoice(null), { version: 1, clips: {} });
-  assert.deepEqual(cleanVoice({ clips: { 'get ready': 'voice/0123456789abcdef0123456789abcdef.wav' } }).clips, { 'get ready': 'voice/0123456789abcdef0123456789abcdef.wav' });
-  assert.throws(() => cleanVoice({ clips: { 'get ready': '../secret.wav' } }), /not a valid sound file/);
-  assert.throws(() => cleanVoice({ clips: { '<b>': 'voice/0123456789abcdef0123456789abcdef.wav' } }), /not valid/);
 });
 
 test('what you need: worked out from the exercises, each with what to use instead; the coach can write their own', () => {

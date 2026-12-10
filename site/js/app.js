@@ -6,12 +6,10 @@ import { SITE } from './config.js';
 import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, spokenParts, blockName, halfwayAt, timerName } from './timer.js';
-import { voiceKey } from './voice.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, bests, history, exKey, kgOf, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
-import { inboxOn, countVisit, countingOff, setCounting, sendReport, sendWaiting, waitingReports, pageOf } from './inbox.js';
 
 const app = document.getElementById('app');
 const banner = document.getElementById('banner');
@@ -30,13 +28,12 @@ async function getJson(name) {
 
 async function loadData() {
   try {
-    const [w, st, lib, cls, voice] = await Promise.all([getJson('workouts.json'), getJson('settings.json'),
-      getJson('exercises.json').catch(() => ({ exercises: [] })), getJson('classes.json').catch(() => ({ types: [] })),
-      getJson('voice.json').catch(() => ({ clips: {} }))]); // the coach's recorded voice (optional)
+    const [w, st, lib, cls] = await Promise.all([getJson('workouts.json'), getJson('settings.json'),
+      getJson('exercises.json').catch(() => ({ exercises: [] })), getJson('classes.json').catch(() => ({ types: [] }))]);
     const index = libraryIndex(lib);
     // "about": the coach's short description of the class type (Grid, Hyrox…), kept with the workout so it also works offline
     const withAbout = (x) => ({ ...x, about: typeInfo(cls, x.category)?.description || '' });
-    data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout({ ...x, kind: x.kind || (x.club || x.time ? 'class' : 'own') }, index))), settings: st, library: lib, index, classes: cls, voice: voice && typeof voice.clips === 'object' && !Array.isArray(voice.clips) ? voice : { clips: {} } };
+    data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout({ ...x, kind: x.kind || (x.club || x.time ? 'class' : 'own') }, index))), settings: st, library: lib, index, classes: cls };
     return true;
   } catch { return false; }
 }
@@ -428,8 +425,7 @@ function detailView(id, openLog = false) {
       playlist(w),
       logPanel(w, openLog),
       socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this workout'), socialButtons()) : null,
-      data ? comments(w) : null,
-      reportLink(`w:${w.id}`, 'Something wrong in this workout? Report it')));
+      data ? comments(w) : null));
   if (openLog) document.getElementById('log')?.scrollIntoView();
 }
 
@@ -679,45 +675,8 @@ function timerView(id) {
       voice.speak(u);
     } catch { /* no voice on this phone: the beeps still play */ }
   };
-  // The coach's own recordings (data/voice.json), played one after the other; a phrase not recorded is said by the phone.
-  // Members can choose the phone's voice instead (kept on this phone).
-  const VOICE_PREF = 'apex.voice';
-  const clipPaths = data?.voice?.clips || {};
-  const hasCoachVoice = Object.keys(clipPaths).length > 0;
-  let coachVoice = (() => { try { return localStorage.getItem(VOICE_PREF) !== 'phone'; } catch { return true; } })();
-  const clips = new Map(); // key -> AudioBuffer, fetched and decoded while the page opens, so they are ready at Start
-  const wanted = [...new Set(segs.flatMap((_, k) => spokenParts(segs, k)).concat(['Halfway', '3', '2', '1', 'Done. Great work!']).map(voiceKey))].filter((k) => clipPaths[k]);
-  if (hasCoachVoice && typeof OfflineAudioContext !== 'undefined') {
-    let decoder = null; // decoding needs no sound yet (no tap needed); the buffers play on the timer's own audio later
-    try { decoder = new OfflineAudioContext(1, 1, 22050); } catch { decoder = null; }
-    if (decoder) for (const k of wanted) fetch(clipPaths[k]).then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => b && decoder.decodeAudioData(b)).then((buf) => { if (buf) clips.set(k, buf); }).catch(() => {});
-  }
-  let talkId = 0;
-  let playing = null;
-  const hush = () => { talkId++; try { playing?.stop(); } catch { /* already stopped */ } playing = null; voice?.cancel(); };
-  const talk = (parts, text, cut = true) => {
-    if (!sound) return;
-    if (!coachVoice || !audio || !parts.some((p) => clips.has(voiceKey(p)))) { say(text ?? parts.join('. '), cut); return; }
-    hush();
-    const id = talkId;
-    const next = (k) => {
-      if (id !== talkId || k >= parts.length) return;
-      const buf = clips.get(voiceKey(parts[k]));
-      if (buf) {
-        const src = audio.createBufferSource();
-        src.buffer = buf; src.connect(audio.destination);
-        src.onended = () => setTimeout(() => next(k + 1), 70);
-        playing = src; src.start();
-      } else if (voice) {
-        try {
-          const u = new SpeechSynthesisUtterance(parts[k]);
-          u.lang = 'en-ZA'; u.rate = 1.05; u.onend = u.onerror = () => next(k + 1);
-          voice.speak(u);
-        } catch { next(k + 1); }
-      } else next(k + 1);
-    };
-    next(0);
-  };
+  const hush = () => voice?.cancel();
+  const talk = (text, cut = true) => { if (sound) say(text, cut); };
   const beep = (freq, ms) => {
     if (!sound || !audio) return;
     const o = audio.createOscillator(); const g = audio.createGain();
@@ -742,7 +701,7 @@ function timerView(id) {
     i = Math.max(0, Math.min(segs.length - 1, k));
     left = segs[i].countUp ? 0 : segs[i].sec;
     paint();
-    if (announce && running) talk(spokenParts(segs, i), spokenFor(segs, i));
+    if (announce && running) talk(spokenFor(segs, i));
   };
   const finish = () => {
     running = false;
@@ -757,7 +716,7 @@ function timerView(id) {
     nowPanel.replaceChildren(h('p', { class: 'tex-tag' }, 'Done'), h('p', { class: 'tex-name' }, 'Great work! Log it below, or start again.'));
     nextPanel.replaceChildren();
     beep(660, 700);
-    talk(['Done. Great work!'], 'Done. Great work!');
+    talk('Done. Great work!');
     startBtn.textContent = '↺ Start again';
     logBtn.hidden = false;
     lock?.release?.().catch(() => {}); lock = null;
@@ -776,13 +735,13 @@ function timerView(id) {
       left -= dt;
       const after = Math.ceil(left);
       const half = halfwayAt(s);
-      if (half !== null && was > half && left <= half && left > 3) { if ((voice || clips.size) && sound) talk(['Halfway'], 'Halfway', false); else beep(660, 150); }
-      if (after !== before && after > 0 && after <= 3) { if ((voice || clips.has(String(after))) && sound && s.sec >= 6) talk([String(after)], String(after)); else beep(880, 120); }
+      if (half !== null && was > half && left <= half && left > 3) { if (voice && sound) talk('Halfway', false); else beep(660, 150); }
+      if (after !== before && after > 0 && after <= 3) { if (voice && sound && s.sec >= 6) talk(String(after)); else beep(880, 120); }
       if (left <= 0) {
         if (i === segs.length - 1) { finish(); return; }
         go(i + 1);
         beep(segs[i].phase === 'work' ? 1320 : 520, 400);
-        talk(spokenParts(segs, i), spokenFor(segs, i));
+        talk(spokenFor(segs, i));
       }
     }
     paint();
@@ -793,7 +752,7 @@ function timerView(id) {
     if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch { audio = null; } }
     if (box.dataset.phase === 'done') go(0);
     running = !running;
-    if (running) { last = performance.now(); tick = setInterval(loop, 100); wake(); if (left === (segs[i].countUp ? 0 : segs[i].sec)) talk(spokenParts(segs, i), spokenFor(segs, i)); } // a tap starts the voice (iPhone needs one)
+    if (running) { last = performance.now(); tick = setInterval(loop, 100); wake(); if (left === (segs[i].countUp ? 0 : segs[i].sec)) talk(spokenFor(segs, i)); } // a tap starts the voice (iPhone needs one)
     else { clearInterval(tick); lock?.release?.().catch(() => {}); lock = null; hush(); }
     startBtn.textContent = running ? '⏸ Pause' : '▶ Resume';
   } }, '▶ Start');
@@ -802,11 +761,6 @@ function timerView(id) {
     sound = !sound; soundBtn.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; soundBtn.setAttribute('aria-pressed', String(sound));
     if (!sound) hush();
   } }, '🔊 Sound on');
-  const voiceLabel = () => (coachVoice ? '🗣 Coach’s voice' : '📱 Phone voice');
-  const voiceBtn = hasCoachVoice ? h('button', { class: 'btn ghost voicebtn', type: 'button', 'aria-label': 'Voice: coach or phone', onclick: () => {
-    coachVoice = !coachVoice; voiceBtn.textContent = voiceLabel(); hush();
-    try { localStorage.setItem(VOICE_PREF, coachVoice ? 'coach' : 'phone'); } catch { /* fine */ }
-  } }, voiceLabel()) : null;
   const stage = h('div', { class: 'timer-stage' });
   const fullBtn = h('button', { class: 'btn ghost fullbtn', type: 'button', 'aria-pressed': 'false', onclick: () => setFull(!stage.classList.contains('full')) }, '⛶ Full screen');
   // Full screen: the whole phone shows the timer (top half) and the exercises (bottom half). Where the phone
@@ -831,7 +785,7 @@ function timerView(id) {
         h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous step', onclick: () => go(i - 1, true) }, '⏮'),
         startBtn,
         h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next step', onclick: () => go(i + 1, true) }, '⏭'),
-        soundBtn, voiceBtn, fullBtn)),
+        soundBtn, fullBtn)),
     nowPanel, nextPanel);
   stopTimer = () => { document.removeEventListener('fullscreenchange', onFsChange); if (stage.classList.contains('full')) setFull(false); clearInterval(tick); hush(); lock?.release?.().catch(() => {}); document.removeEventListener('visibilitychange', onVisible); audio?.close?.().catch(() => {}); };
   go(0);
@@ -1046,84 +1000,23 @@ function confirmDelete(text, question, onYes) {
   return box;
 }
 
-// ---------- report a problem: goes to the coach page ----------
-const KINDS = [['demo', 'A demo or picture is wrong'], ['workout', 'A workout has a mistake'], ['app', 'The app is not working'], ['other', 'Something else']];
-function reportLink(page, text) { return inboxOn() ? h('p', { class: 'report-line' }, h('a', { href: `#/report/${page}` }, `⚑ ${text}`)) : null; }
-function aboutName(page) {
-  const [k, id] = page.split(':');
-  const n = Number(id);
-  if (k === 'w' || k === 't') return byId(n)?.title || 'a workout';
-  if (k === 'e') return data?.index.get(n)?.name || 'an exercise';
-  return '';
-}
-function reportView(page) {
-  setTab('');
-  setBanner('');
-  if (!inboxOn()) { show(h('h1', {}, 'Report a problem'), h('p', {}, socialOn() ? `Please tell ${SITE.coach} on Facebook or Instagram.` : `Please tell ${SITE.coach} at your next class.`), socialButtons()); return; }
-  let kind = page.startsWith('e:') ? 'demo' : page.startsWith('w:') ? 'workout' : '';
-  let about = page;
-  const msg = h('textarea', { rows: 5, maxlength: 2000, 'aria-required': 'true', placeholder: 'What is wrong? For example: “The video for Kettlebell swing shows a squat.”' });
-  const trap = h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', class: 'trap', 'aria-hidden': 'true' }); // only robots fill this in
-  const status = h('p', { role: 'status', class: 'muted' });
-  const kinds = h('div', { class: 'chips', role: 'group', 'aria-label': 'What kind of problem?' });
-  const aboutBox = h('div');
-  const drawKinds = () => fill(kinds, KINDS.map(([k, text]) => h('button', { type: 'button', class: `chip${k === kind ? ' on' : ''}`, 'aria-pressed': String(k === kind), onclick: () => { kind = k; drawKinds(); } }, text)));
-  const drawAbout = () => fill(aboutBox, about ? h('p', { class: 'about-line' }, 'About: ', h('strong', {}, aboutName(about)), ' ',
-    h('button', { class: 'btn ghost small', type: 'button', onclick: () => { about = ''; drawAbout(); } }, 'Not about this')) : null);
-  const send = h('button', { class: 'btn', type: 'submit' }, 'Send');
-  drawKinds();
-  drawAbout();
-  show(
-    h('h1', {}, 'Report a problem'),
-    h('p', {}, `Something not working, a wrong demo, or a mistake in a workout? Tell ${SITE.coach} here.`),
-    h('form', { class: 'panel report', onsubmit: async (e) => {
-      e.preventDefault();
-      if (msg.value.trim().length < 3) { status.textContent = 'Please say what is wrong.'; status.className = 'err'; return; }
-      send.disabled = true;
-      status.className = 'muted'; status.textContent = 'Sending…';
-      try {
-        const r = await sendReport({ kind: kind || 'other', message: msg.value, page: about, website: trap.value });
-        status.className = 'okline';
-        status.textContent = r === 'sent' ? `Thank you! ${SITE.coach} will see it.` : 'You are offline. Your report is kept on this phone and sent when you are back online.';
-        msg.value = '';
-      } catch (err) { status.className = 'err'; status.textContent = err.message; }
-      send.disabled = false;
-    } },
-      h('p', { class: 'field-label' }, 'What kind of problem?'), kinds,
-      aboutBox,
-      label('What happened?', msg),
-      trap,
-      h('p', { class: 'muted note' }, '🔒 Reports do not say who sent them. Please don’t put your name, phone number or health details in. Your phone type (for example “Android · Chrome”) is added to help fix app problems. ', h('a', { href: '#/privacy' }, 'Privacy')),
-      h('div', { class: 'actions' }, send),
-      status),
-    waitingReports() ? h('p', { class: 'muted' }, `${waitingReports()} report(s) waiting to be sent when you are online.`) : null);
-}
-
 // ---------- privacy (POPIA) ----------
 function privacyView() {
   setTab('');
   setBanner('');
-  const off = countingOff();
-  const gpc = navigator.globalPrivacyControl === true;
-  const box = h('input', { type: 'checkbox', id: 'count-me', checked: !off, disabled: gpc, onchange: (e) => { setCounting(e.target.checked); privacyView(); } });
   show(
     h('h1', {}, 'Privacy'),
     h('p', {}, `Apex Training is run by ${SITE.coach}. It is free and needs no sign-in. This page explains, in plain words, what the app keeps and why (as the Protection of Personal Information Act, POPIA, asks).`),
-    h('h2', {}, 'Counting visits'),
-    h('p', {}, 'To know which workouts and exercises are useful, the app counts how many times each page is opened per day, and how many phones visited that day. It sends only the page (for example “workout 12”) and whether this is the phone’s first visit today.'),
-    h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.'),
-      h('li', {}, 'Your internet address (IP address) is not stored, and nothing can link a count back to you or your phone.')),
-    inboxOn() ? h('p', { class: 'panel' }, box, ' ', h('label', { for: 'count-me' }, 'Count my visits on this phone'),
-      gpc ? h('span', { class: 'muted note' }, ' Your browser asks websites not to track you (Global Privacy Control), so this phone is never counted.') : null) : h('p', { class: 'muted' }, 'Visit counting is not switched on yet.'),
-    h('h2', {}, 'Problem reports'),
-    h('p', {}, `When you use “Report a problem”, ${SITE.coach} receives what you type, the page it is about, the date, and your phone type (for example “Android · Chrome”). Reports do not say who sent them, so please don’t put personal details in them. They are deleted after 12 months, or sooner once the problem is fixed.`),
+    h('h2', {}, 'Nothing is collected'),
+    h('p', {}, 'The app does not count visits and sends nothing about you anywhere.'),
+    h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.')),
     h('h2', {}, 'My progress'),
     h('p', {}, 'The workouts you log and the weights you use are kept only on your phone. They are never sent to anyone, including Apex Training. You can delete them at any time on the My progress page.'),
-    h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere. So does your choice of the coach’s voice or the phone’s voice on the timer.'),
+    h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere.'),
     h('h2', {}, 'Where it is kept'),
-    h('p', {}, 'The visit counts and reports are kept on Cloudflare (an internet company whose servers may be outside South Africa). The app itself is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub follow those companies’ own privacy rules.'),
+    h('p', {}, 'The app is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub, and WhatsApp messages you send, follow those companies’ own privacy rules.'),
     h('h2', {}, 'Questions'),
-    h('p', {}, `Ask ${SITE.coach} on Facebook or Instagram, for example to have a report you sent deleted.`),
+    h('p', {}, `Ask ${SITE.coach} on Facebook or Instagram.`),
     socialButtons());
 }
 
@@ -1203,8 +1096,7 @@ function exerciseView(id) {
       note?.note ? h('p', { class: 'support-card' }, h('b', {}, `${x.equipment}: `), note.note) : null,
       sourceLinks(x.sources),
       myExercise(x),
-      usedIn.length ? h('div', {}, h('h2', {}, 'In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null,
-      reportLink(`e:${x.id}`, 'Demo or description wrong? Report it')));
+      usedIn.length ? h('div', {}, h('h2', {}, 'In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null));
 }
 
 // "062 531 1081" -> a WhatsApp chat with that number, with a first message ready to send
@@ -1255,7 +1147,6 @@ async function route() {
   if ((m = path.match(/^\/w\/(\d+)(\/log)?$/))) detailView(Number(m[1]), !!m[2]);
   else if (path === '/progress') progressView();         // these three work offline too
   else if (path === '/privacy') privacyView();
-  else if ((m = path.match(/^\/report(?:\/([a-z]+:\d+))?$/))) reportView(m[1] || '');
   else if ((m = path.match(/^\/t\/(\d+)$/))) timerView(Number(m[1]));
   else if (!data) offlineView();                       // offline and nothing cached: show what is saved
   else if (path === '/' || path === '') homeView();
@@ -1271,16 +1162,10 @@ async function route() {
   const ml = document.getElementById('music-link'); // the music library, on every page
   ml.hidden = !musicItems().length && !data?.settings.music?.url;
   ml.classList.toggle('on', path === '/music');
-  const rl = document.getElementById('report-link'); // "Report a problem" on every page, about the page you are on
-  rl.hidden = !inboxOn();
-  rl.href = pageOf(path) && /:/.test(pageOf(path)) ? `#/report/${pageOf(path)}` : '#/report';
   if (!(path.endsWith('/log'))) window.scrollTo(0, 0);
-  countVisit(path);
 }
 addEventListener('hashchange', route);
 route();
-sendWaiting();
-addEventListener('online', () => sendWaiting());
 
 // ---------- install + offline ----------
 const installBtn = document.getElementById('install');
@@ -1295,11 +1180,11 @@ installBtn.addEventListener('click', async () => {
   else setBanner('To install on iPhone or iPad: tap the Share button, then “Add to Home Screen”.');
 });
 if ('serviceWorker' in navigator) {
-  // a new version was published: load it straight away, unless the member is in the middle of the timer or a report
+  // a new version was published: load it straight away, unless the member is in the middle of the timer or typing
   const hadOne = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadOne) return; // the first visit, not an update
-    if (/^#\/(t|report)\b|\/log$/.test(location.hash) || document.activeElement?.matches?.('input, textarea, select')) setBanner('A new version of Apex Training is ready. Tap ↻ Refresh at the bottom when you are done.');
+    if (/^#\/t\b|\/log$/.test(location.hash) || document.activeElement?.matches?.('input, textarea, select')) setBanner('A new version of Apex Training is ready. Tap ↻ Refresh at the bottom when you are done.');
     else location.reload();
   });
   navigator.serviceWorker.register('sw.js').catch(() => {});

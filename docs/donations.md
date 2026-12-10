@@ -3,7 +3,7 @@
 Apex Training is **free**. Nothing is locked behind a payment. Donations are an optional extra:
 
 - The app never handles money. It shows a "Support Coach Breeze" link; donors pay on **your payment provider's own secure page**, so card details never touch Apex Training and the money goes to your bank account through the provider.
-- You set it up on the coach page: **Donations** tab. Leave the link empty and donations are switched off.
+- Claude sets it up in `site/data/settings.json` (`donate`). Right now members WhatsApp Coach Breeze for details (`donate.phones`); a payment link (`donate.url`) can be added too. With neither, donations are switched off.
 - GitHub Pages, where the site is hosted, explicitly allows donation buttons and crowdfunding links.
 
 ## Which platform
@@ -27,11 +27,11 @@ My pick is a **Yoco payment link**, with **PayFast** as the runner-up. Check the
 
 1. Create a Yoco account and complete their identity checks (South African ID, bank account in your name).
 2. In Yoco, create a **payment link**. Ask whether it can take an amount chosen by the payer; if not, create one link per amount (R20, R50, R100…).
-3. In Apex Training → coach page → **Donations**:
-   - **Donation link**: the link where the donor picks any amount.
-   - **Link with an amount** (optional): only if your provider lets you pass the amount in the web address. Write `{amount}` where the rand amount goes, e.g. `https://pay.example.com/you?amount={amount}`. The suggested-amount buttons (R20, R50…) then jump straight to a pre-filled payment.
-   - **Message**: a sentence in your own words.
-4. Tap **Test my link**, then make a small donation yourself and check it reaches your bank account.
+3. Send Claude the details for `site/data/settings.json` → `donate`:
+   - **Donation link** (`url`): the link where the donor picks any amount.
+   - **Link with an amount** (`amount_url`, optional): only if your provider lets you pass the amount in the web address, with `{amount}` where the rand amount goes, e.g. `https://pay.example.com/you?amount={amount}`. The suggested-amount buttons (R20, R50…) then jump straight to a pre-filled payment.
+   - **Message** (`message`): a sentence in your own words.
+4. Once it is live, make a small donation yourself and check it reaches your bank account.
 
 ## Money, tax and trust
 

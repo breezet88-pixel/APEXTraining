@@ -24,5 +24,5 @@ export function createServer({ dir = SITE_DIR, prefix = '/APEXTraining' } = {}) 
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 8080);
-  createServer().listen(port, () => console.log(`Apex Training: http://localhost:${port}/   coach page: http://localhost:${port}/admin.html`));
+  createServer().listen(port, () => console.log(`Apex Training: http://localhost:${port}/`));
 }

@@ -230,28 +230,4 @@ export function spokenFor(segs, i) {
   return s.countUp ? `${newBlock}${s.label}` : `${newBlock}${s.label}.${round}${time}`;
 }
 
-// The same words as spokenFor, as separate phrases, so the coach's own recordings can be played one after the other
-// ("Block A", "Bulgarian split squat", "Round 1 of 4"). A phrase with no recording is said by the phone.
-export function spokenParts(segs, i) {
-  const s = segs[i];
-  if (!s) return [];
-  const same = (a, b) => !!a && !!b && a.block === b.block && a.label === b.label;
-  const prevWork = segs.slice(0, i).reverse().find((x) => x.phase === 'work');
-  const nextWork = segs.slice(i + 1).find((x) => x.phase === 'work');
-  const names = (label) => String(label || '').split(' + ').flatMap((x, k) => [...(k ? ['and'] : []), ...x.split(', ')]).filter(Boolean);
-  const roundOf = (x) => (x && x.rounds > 1 ? `Round ${x.round} of ${x.rounds}` : '');
-  if (s.phase === 'prep') return ['Get ready', ...(s.next ? ['First', ...names(s.next)] : [])];
-  if (s.recovery) return ['Recovery', spokenTime(s.sec), ...(s.next ? ['Next', ...(blockName(nextWork?.block) ? [blockName(nextWork.block)] : []), ...names(s.next)] : [])];
-  if (s.phase === 'rest') {
-    const next = !s.next ? [] : same(nextWork, prevWork) && nextWork.rounds > 1 ? ['Next', roundOf(nextWork)] : ['Next', ...names(s.next)];
-    return [s.label && s.label !== 'Rest' ? s.label : 'Rest', ...next];
-  }
-  const said = s.block && s.block !== prevWork?.block ? blockName(s.block) : '';
-  const block = said && said.toLowerCase() !== String(s.label).toLowerCase() ? [said] : [];
-  const time = s.varies ? [spokenTime(s.sec)] : [];
-  if (same(s, prevWork) && roundOf(s)) return [roundOf(s), ...time];
-  if (s.countUp) return [...block, ...names(s.label)];
-  return [...block, ...names(s.label), ...(roundOf(s) ? [roundOf(s)] : []), ...time];
-}
-
 export const spokenTime = (sec) => secLabel(sec).replace(/\bmin\b/g, sec >= 120 ? 'minutes' : 'minute').replace(/\bsec\b/g, 'seconds');
