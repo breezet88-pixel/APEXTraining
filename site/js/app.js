@@ -288,7 +288,7 @@ function commentsView() {
   show(
     h('h1', {}, 'Comments'),
     commentsOpen() ? h('p', {}, `Share feedback, questions and your results with ${SITE.coach} on social media.`)
-      : h('p', {}, 'Comments are not open yet. Something not working? Use “Report a problem” at the bottom of the page.'),
+      : h('p', {}, 'Comments are not open yet.'),
     socialButtons(),
     commentsOn() ? h('section', { class: 'reviews' }, postNote(), commentThread('member-comments')) : null);
 }
