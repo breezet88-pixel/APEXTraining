@@ -3201,6 +3201,96 @@
       "image_cue": "Front view: turning a skipping rope with both feet jumping once as it passes under.",
       "image": "images/442a3f233109b25f864710779b3abf2b.webp",
       "sources": []
+    },
+    {
+      "id": 203,
+      "name": "Crab walk",
+      "equipment": "Mat and bodyweight",
+      "summary": "Sit with your hands behind you, lift your hips and walk forwards and backwards on your hands and feet.",
+      "key_points": [
+        "Hands behind you, fingers pointing to your feet",
+        "Lift the hips just off the floor",
+        "Move opposite hand and foot together"
+      ],
+      "movement": "Sit on the floor with your knees bent and feet flat. Put your hands on the floor behind your hips, fingers pointing towards your feet. Press into your hands and feet and lift your hips just off the floor. Walk forwards by moving one hand and the opposite foot together, then the other pair. Walk backwards the same way. Keep your hips up and your chest open the whole time.",
+      "image_cue": "Side view: sitting with hands behind, hips lifted off the mat, walking forwards and back with arrows on the mat.",
+      "image": "images/2e88cb004861a3dde48fb68bb3b1073d.webp",
+      "sources": []
+    },
+    {
+      "id": 204,
+      "name": "Commando plank",
+      "equipment": "Mat and bodyweight",
+      "summary": "Go from a forearm plank up to a high plank one hand at a time, then back down one elbow at a time.",
+      "key_points": [
+        "Feet a little wide for balance",
+        "Up one hand at a time, down one elbow at a time",
+        "Hips still: do not rock side to side"
+      ],
+      "movement": "Start in a forearm plank with your elbows under your shoulders and your feet a little wider than your hips. Place one hand where that elbow was and press up, then the other hand, so you are in a high plank. Lower back down one elbow at a time to the forearm plank. Keep your stomach tight and your hips level, and change the arm that leads each time.",
+      "image_cue": "Side view: forearm plank, pressing up on one hand, then a high plank, and back down.",
+      "image": "images/7fc82552957c5d20de53c8c3d7c8470f.webp",
+      "sources": []
+    },
+    {
+      "id": 205,
+      "name": "Plank knee to elbow",
+      "equipment": "Mat and bodyweight",
+      "summary": "In a high plank, bring one knee forwards towards the elbow on the same side, then switch.",
+      "key_points": [
+        "Hands under the shoulders, body straight",
+        "Knee comes forwards towards the same-side elbow",
+        "Hips low and still, then switch sides"
+      ],
+      "movement": "Start in a high plank with your hands under your shoulders and your body in a straight line from head to heels. Bend one knee and bring it forwards towards the elbow on the same side, keeping your hips low. Put the foot back and repeat with the other leg. Go slowly for control, or faster to get your heart rate up.",
+      "image_cue": "Side view: high plank on the hands, one knee drawn forwards towards the elbow, then back.",
+      "image": "images/4960943c465b9680b78f4f5bcf88b8dd.webp",
+      "sources": []
+    },
+    {
+      "id": 206,
+      "name": "Toe touches",
+      "equipment": "Mat and bodyweight",
+      "summary": "Lie on your back with your legs straight up, then crunch up and reach your hands towards your toes.",
+      "key_points": [
+        "Legs straight up, lower back on the mat",
+        "Reach up to the toes with both hands",
+        "Lower your shoulders slowly"
+      ],
+      "movement": "Lie on your back with your legs straight up towards the ceiling and your arms by your sides. Reach both arms up and lift your head and shoulders off the mat, reaching your hands towards your toes. Lower your shoulders slowly back down and go again. Keep your legs still and your lower back on the mat. Bend your knees a little if your hamstrings are tight.",
+      "image_cue": "Side view: lying with legs straight up, crunching up with the hands reaching towards the toes.",
+      "image": "images/4a3db17c01591094f7677b5378c7644a.webp",
+      "sources": []
+    },
+    {
+      "id": 207,
+      "name": "Heel taps",
+      "equipment": "Mat and bodyweight",
+      "summary": "Lie with your knees bent and shoulders lifted, then reach side to side to tap each heel.",
+      "key_points": [
+        "Knees bent, feet flat, shoulders off the mat",
+        "Reach sideways to touch one heel, then the other",
+        "Keep the shoulders up the whole time"
+      ],
+      "movement": "Lie on your back with your knees bent and your feet flat, a little wider than your hips. Lift your head and shoulders off the mat with your arms by your sides. Crunch sideways to tap your right heel with your right hand, then your left heel with your left hand. Keep your shoulders lifted and your lower back on the mat as you go side to side.",
+      "image_cue": "Side view: lying with knees bent and shoulders lifted, reaching sideways to tap each heel.",
+      "image": "images/03573f3089f434c48a48fd6aa45046de.webp",
+      "sources": []
+    },
+    {
+      "id": 208,
+      "name": "Burpee jump onto a step",
+      "equipment": "Box or step",
+      "summary": "Do a burpee, then jump up onto the step with both feet, land softly and step back down.",
+      "key_points": [
+        "Chest down, then jump the feet in",
+        "Jump onto the step with both feet, land softly",
+        "Stand tall, then step down, do not jump down"
+      ],
+      "movement": "Stand facing a sturdy step or low box. Put your hands on the floor, jump your feet back to a plank and lower your chest to the floor. Push up, jump your feet in and stand. Swing your arms and jump onto the step with both feet, landing softly with your whole feet on it. Stand tall, step back down one foot at a time and go again. Use a low step. Never jump onto a chair.",
+      "image_cue": "Side view: burpee on the floor in front of a step, then jumping onto the step and stepping back down.",
+      "image": "",
+      "sources": []
     }
   ]
 }

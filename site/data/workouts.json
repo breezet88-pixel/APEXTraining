@@ -879,6 +879,192 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "Pyramid Up: 1 min up to 2.5 min",
+      "description": "6 exercises, 4 rounds. Each round the work gets longer:\nRound 1: 1 min per exercise\nRound 2: 90 sec per exercise\nRound 3: 2 min per exercise\nRound 4: 2.5 min per exercise\n5 sec between exercises. 1 min rest between rounds.\n\n1. Skillmill run\n2. Devil's press\n3. Burpee jump onto a step\n4. SkiErg\n5. Crab walk with a dumbbell on the hips\n6. Assault bike\n\nAbout 47 minutes. Go hard early, then settle into a pace you can hold for the long rounds.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-11",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "notes": "",
+        "image": "",
+        "block_rest_sec": 60,
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "Round 1: 1 min",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 5,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Round 2: 90 sec",
+            "sec": 90,
+            "rounds": 1,
+            "rest_sec": 5,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Round 3: 2 min",
+            "sec": 120,
+            "rounds": 1,
+            "rest_sec": 5,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Round 4: 2.5 min",
+            "sec": 150,
+            "rounds": 1,
+            "rest_sec": 5,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "mode": "turns"
+          }
+        ]
+      },
+      "kit": [
+        {
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or a backpack with books in it."
+        },
+        {
+          "item": "A Skillmill",
+          "instead": "No Skillmill? Run on the spot or do fast high knees for the same time."
+        },
+        {
+          "item": "A step or low box",
+          "instead": "No step? Use the bottom stair, or do a burpee with a squat jump on the floor. Never jump onto a chair."
+        },
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do burpees, or use a rowing machine, for the same time."
+        },
+        {
+          "item": "An assault bike",
+          "instead": "No assault bike? Use any exercise bike, or do fast jumping jacks for the same time."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 47,
+      "published": true,
+      "updated_at": "2026-12-11T12:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 31,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "1 min, 90 sec, 2 min, 2.5 min",
+          "rest_sec": null,
+          "cues": "Run. Fast in the 1 min round, then find a pace you can hold for 2.5 min.",
+          "image": ""
+        },
+        {
+          "library_id": 116,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "1 min, 90 sec, 2 min, 2.5 min",
+          "rest_sec": null,
+          "cues": "Chest to the floor between the dumbbells, then swing them overhead in one move. Pick a weight you can keep moving.",
+          "image": ""
+        },
+        {
+          "library_id": 208,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "1 min, 90 sec, 2 min, 2.5 min",
+          "rest_sec": null,
+          "cues": "Burpee, then jump onto the step with both feet. Step down, do not jump down.",
+          "image": ""
+        },
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "1 min, 90 sec, 2 min, 2.5 min",
+          "rest_sec": null,
+          "cues": "Pull with your whole body: hinge at the hips, arms finish by your thighs.",
+          "image": ""
+        },
+        {
+          "library_id": 203,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "1 min, 90 sec, 2 min, 2.5 min",
+          "rest_sec": null,
+          "cues": "Rest a dumbbell across your hips and keep it balanced there as you walk forwards and back. Keep your hips up so it does not slide off.",
+          "image": ""
+        },
+        {
+          "library_id": 159,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "1 min, 90 sec, 2 min, 2.5 min",
+          "rest_sec": null,
+          "cues": "Arms and legs together. Steady in the long rounds, push hard for the last 20 seconds.",
+          "image": ""
+        }
+      ]
     }
   ]
 }

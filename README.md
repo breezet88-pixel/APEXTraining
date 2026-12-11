@@ -9,7 +9,7 @@ It runs entirely on **GitHub**, free, with no server to look after:
 | Part | Where it lives |
 |---|---|
 | Website | **GitHub Pages**, published from the `site/` folder |
-| Workout Library (`workouts.json`), class schedule (`classes.json`), exercise library (`exercises.json`, 201 exercises in 17 equipment groups), settings (`settings.json`: music, donations, social links, Virgin Active link) | files in `site/data/` in this repository |
+| Workout Library (`workouts.json`), class schedule (`classes.json`), exercise library (`exercises.json`, 207 exercises in 17 equipment groups), settings (`settings.json`: music, donations, social links, Virgin Active link) | files in `site/data/` in this repository |
 | Exercise pictures and demos | files in `site/images/` in this repository |
 | My progress (each member's logged workouts and best lifts), which workouts they have seen | only on the member's own phone |
 
