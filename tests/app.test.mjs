@@ -170,7 +170,7 @@ test('exercise library: the coach\'s 163 exercises load, with equipment groups a
   assert.equal(lib.exercises.at(-1).name, 'Side squat on a step');
   for (const id of [1, 2, 12, 17, 26, 28, 31, 42, 43, 48, 49, 51, 72, 80, 89, 90, 91, 92, 40, 45, 50, 55, 93, 94, 95, 96, 97, 5, 7, 9, 10, 11, 32, 33, 34, 35, 36, 37, 38, 39, 41, 62, 64, 66, 68, 69, 44, 65, 76, 85, 110, 151, 78, 79, 81, 83, 84, 56, 57, 67, 74, 75, 46, 47, 52, 53, 54, 20, 21, 22, 23, 24, 25, 27, 29, 30, 58, 59, 60, 61, 63, 70, 71, 73, 86, 87, 88, 3, 4, 6, 8, 13, 14, 15, 16, 18, 19, 77, 82, 145, 146, 147, 148, 149, 150, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 109, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144]) assert.match(lib.exercises.find((e) => e.id === id).image, /\.webp$/, `exercise ${id} has its moving demo`);
   for (const x of lib.exercises.filter((e) => e.image)) assert.ok(fs.existsSync(path.join(ROOT, 'site', x.image)), `${x.name}: picture file exists`);
-  const waiting = ['Assault bike', 'Assault bike sprint', 'Reverse burpee to dumbbell thruster', 'Side squat on a step']; // added without a picture yet: its page shows the written steps
+  const waiting = ['Assault bike']; // added without a picture yet: its page shows the written steps
   assert.deepEqual(lib.exercises.filter((e) => !e.image).map((e) => e.name), waiting, 'every other exercise has a picture');
   assert.deepEqual(lib.exercises.filter((e) => !/\.webp$/.test(e.image)).map((e) => e.name), waiting, 'every other exercise has a moving demo');
   assert.ok(lib.exercises.every((x) => x.movement && x.image_cue), 'every exercise has a movement and an image cue');

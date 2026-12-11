@@ -2564,37 +2564,37 @@
       ],
       "movement": "Sit tall with your hands on the handles and feet on the pedals. On go, push and pull the handles and pedal hard at the same time, building to top speed within the first few seconds. Keep your core braced and hold the fastest pace you can until the time runs out. On a longer interval, start a little below all-out so you can hold it.",
       "image_cue": "Side view on an air bike at full effort: one arm pushed forward, the other pulled back, the opposite knee driving up.",
-      "image": "",
+      "image": "images/813efd3c5c2db553594c42069eb77854.webp",
       "sources": []
     },
     {
       "id": 163,
       "name": "Reverse burpee to dumbbell thruster",
       "equipment": "Dumbbell",
-      "summary": "Hold a dumbbell at your chest, sit back and roll, roll up into a squat, then drive up and press it overhead.",
+      "summary": "Sit back onto a step and roll back with dumbbells at your shoulders, rock up into a squat, then drive up and press them overhead.",
       "key_points": [
-        "Hold the dumbbell close to your chest as you roll",
-        "Roll up onto your feet into a deep squat",
+        "Dumbbells stay at your shoulders as you roll",
+        "Rock forwards onto your feet into a deep squat",
         "Drive up and press overhead in one move"
       ],
-      "movement": "Stand holding one dumbbell vertically at your chest with both hands. Squat down, sit back onto the floor and roll onto your upper back, keeping the dumbbell tight to your chest and your chin tucked. Rock forwards with momentum, plant your feet and come up into a deep squat. From the bottom, drive up through your heels and press the dumbbell straight overhead. Lower it back to your chest and go again. Need it easier? Use your hands to help you up from the floor, or leave out the roll.",
-      "image_cue": "Side view in three steps: sitting back and rolling with the dumbbell at the chest, rolling up into a deep squat, then standing with the dumbbell pressed overhead.",
-      "image": "",
+      "movement": "Stand in front of a step or low bench holding a dumbbell at each shoulder. Squat down, sit back onto the step and roll back with your feet lifting off the floor, keeping the dumbbells tight at your shoulders and your chin tucked. Rock forwards with momentum, plant your feet and come up into a deep squat. From the bottom, drive up through your heels and press both dumbbells straight overhead. Bring them back to your shoulders and go again. Need it easier? Use one dumbbell held at your chest, or sit down without the roll.",
+      "image_cue": "Side view: rolled back on a step with dumbbells at the shoulders, rocking up into a deep squat, then standing with the dumbbells pressed overhead.",
+      "image": "images/aec00e7b6ca6c689f5d67533684407cb.webp",
       "sources": []
     },
     {
       "id": 164,
       "name": "Side squat on a step",
       "equipment": "Mat and bodyweight",
-      "summary": "Side-on to a step, squat with one foot up, then step over and squat on the other side.",
+      "summary": "One foot up on a step, one on the floor: squat down and stand back up, then switch sides.",
       "key_points": [
         "One foot on the step, one on the floor",
         "Hips back, chest up, knees over the toes",
-        "Step over the top and squat on the other side"
+        "Stand tall at the top, then go again"
       ],
-      "movement": "Stand side-on to a step or low box with your nearest foot on top of it and the other on the floor. Push your hips back and squat down, keeping your chest up and your knees in line with your toes. Drive up to stand on the step with both feet, then step down the other side so the other foot is on the step, and squat again. Keep moving from side to side over the step. Need it easier? Squat with one foot up without stepping over, and switch sides halfway.",
-      "image_cue": "Front view: one foot on a low step and the other on the floor in a squat, then standing on the step to cross over.",
-      "image": "",
+      "movement": "Stand side-on to a step or low box with your nearest foot on top of it and the other foot on the floor. Clasp your hands at your chest. Push your hips back and squat down, keeping your chest up and your knees in line with your toes. Drive up through both feet to stand tall. Keep going on the same side, then turn around and do the other side (switch halfway through the time).",
+      "image_cue": "Front-side view: one foot on a step and the other on the floor, squatting down and standing back up, hands at the chest.",
+      "image": "images/337f163cea5282fdd3c8182cc844ce90.webp",
       "sources": []
     }
   ]

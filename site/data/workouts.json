@@ -753,8 +753,8 @@
       },
       "kit": [
         {
-          "item": "A dumbbell",
-          "instead": "No dumbbell? Hold a filled water bottle (1.5 or 2 litre) or a backpack with books in it."
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or one backpack with books in it held at your chest."
         },
         {
           "item": "A kettlebell or weight plate (for the halo)",
@@ -809,7 +809,7 @@
           "sets": "4",
           "reps": "2 min, 90 sec, 60 sec, 30 sec",
           "rest_sec": null,
-          "cues": "Keep the dumbbell tight to your chest as you roll. Drive up and press in one move.",
+          "cues": "Dumbbells tight at your shoulders as you roll back on the step. Rock up into a squat, then drive up and press in one move.",
           "image": ""
         },
         {
@@ -842,7 +842,7 @@
           "sets": "4",
           "reps": "2 min, 90 sec, 60 sec, 30 sec",
           "rest_sec": null,
-          "cues": "Hips back, chest up. Step over the top and squat on the other side.",
+          "cues": "Hips back, chest up. Switch sides halfway through the time.",
           "image": ""
         },
         {
