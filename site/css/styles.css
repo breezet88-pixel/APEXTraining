@@ -387,3 +387,13 @@ body.timer-full{overflow:hidden}
 .past h3{margin:14px 0 8px;font-size:1rem}
 .hist-sets{margin:4px 0;padding-left:18px}.hist-sets li{margin:2px 0}
 .hist-note{font-style:italic;color:var(--muted)}
+
+/* ---------- previews are portrait (9:16), the same shape as the exercise demos, so the whole picture fills the box ---------- */
+.card img,.card .ph{aspect-ratio:9/16;object-fit:contain;background:#fff}
+.grid .card{grid-template-columns:72px 1fr;align-items:start}
+.grid .card img,.grid .card .ph{width:72px;height:auto;min-height:0;aspect-ratio:9/16}
+.grid .card .card-body{align-self:center}
+.strip-card{flex:0 0 31%;max-width:150px}
+.strip-card img{aspect-ratio:9/16}
+.move img{width:63px;height:112px}
+.ex img{width:auto;max-width:100%;height:min(340px,60vh);max-height:none;aspect-ratio:9/16;display:block;margin:8px auto}
