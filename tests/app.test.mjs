@@ -305,6 +305,7 @@ test('library search: other names coaches use, words run together, and close mat
   // not in the library: nothing found, but similar ones are offered
   for (const q of ['hollow hold', 'frog jumps', 'yoga']) assert.deepEqual(names(q), [], q);
   assert.deepEqual(names('box jumps'), ['Box jump']);
+  assert.deepEqual(names('side squat on a step'), ['Side step squat'], 'its old name still finds it');
   assert.deepEqual(names('skipping'), ['Alternate-foot skip', 'Single unders'], 'found by their equipment, the skipping rope');
   assert.deepEqual(names('pull ups'), ['Hanging knee raise', 'Inverted row'], 'no pull-up yet: the moves on the pull-up bar');
   assert.equal(closeMatches(lib, 'hollow hold')[0].name, 'Hollow rock');

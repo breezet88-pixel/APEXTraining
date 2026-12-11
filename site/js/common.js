@@ -67,6 +67,7 @@ const ALSO_CALLED = [
   [/\bpress[\s-]?ups?\b/, 'push up'], [/\brdls?\b/, 'romanian deadlift'],
   [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/, 'farmer carry'],
   [/\baround[\s-]the[\s-]worlds?\b/, 'halo'], [/\bbent\s+rows?\b/, 'bent over row'],
+  [/\bside\s+squats?\s+on\s+(?:a|the)\s+step\b/, 'side step squat'],
 ];
 function search(list, query) {
   const q = words(query).map((w) => SHORT[w] || stem(w));
