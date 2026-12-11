@@ -12,7 +12,8 @@ export function exerciseFacts(e) {
   if (e.sets) out.push(['Sets', String(e.sets)]);
   const r = String(e.reps || '').trim();
   if (r) {
-    if (/^\d+(\.\d+)?\s*(sec|secs|seconds?|s|min|mins|minutes?)$/i.test(r)) out.push(['Time', r]);
+    const T = '\\d+(\\.\\d+)?\\s*(sec|secs|seconds?|s|min|mins|minutes?)';
+    if (new RegExp(`^${T}(\\s*(,|and|then)\\s*${T})*$`, 'i').test(r)) out.push(['Time', r]); // "40 sec", or one per round: "2 min, 90 sec, 60 sec"
     else if (/^\d+(\.\d+)?\s*(m|km|metres?|meters?)$/i.test(r)) out.push(['Distance', r]);
     else if (/^\d+\s*(cal|cals|calories)$/i.test(r)) out.push(['Calories', r]);
     else out.push(['Reps', r]);
@@ -58,8 +59,9 @@ export function workoutPlan(w) {
       else if (sec) facts.push(rest ? ['Work', secLabel(sec)] : [once ? 'Time' : 'Every', secLabel(sec)]);
       if (restLadder) facts.push(['Rest', restLadderLabel(b)]);
       else if (rest) facts.push(['Rest', secLabel(rest)]);
-      if (!once) facts.push(['Rounds', String(rounds)]);
-      if (ex.length > 1) facts.push(['Order', turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
+      const eachOnce = turns && rounds === 1 && !ladder; // every exercise once, one after the other
+      if (!once && !eachOnce) facts.push(['Rounds', String(rounds)]);
+      if (ex.length > 1 || eachOnce) facts.push(['Order', eachOnce ? 'Each exercise once, in order' : turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
       if (sec && !once) facts.push(['Block time', secLabel(blockSeconds(b, names))]);
       const heading = headingOf(b, titles[i]);
       blocks.push({ kind: 'work', heading, facts, how: fmt?.how || '', exercises: ex.map((k) => k - 1),

@@ -2551,6 +2551,51 @@
       "image_cue": "Side view on an air bike: the hands rest still while the legs pedal, shown with a curved arrow around the pedal.",
       "image": "images/f97730755395ef9e715afc22e33a07d6.webp",
       "sources": []
+    },
+    {
+      "id": 162,
+      "name": "Assault bike sprint",
+      "equipment": "Assault bike",
+      "summary": "An all-out effort on the assault bike: arms and legs together, as fast as you can.",
+      "key_points": [
+        "Arms and legs drive together",
+        "Hit top speed in the first few seconds",
+        "Hold the pace to the end; it is meant to be hard"
+      ],
+      "movement": "Sit tall with your hands on the handles and feet on the pedals. On go, push and pull the handles and pedal hard at the same time, building to top speed within the first few seconds. Keep your core braced and hold the fastest pace you can until the time runs out. On a longer interval, start a little below all-out so you can hold it.",
+      "image_cue": "Side view on an air bike at full effort: one arm pushed forward, the other pulled back, the opposite knee driving up.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 163,
+      "name": "Reverse burpee to dumbbell thruster",
+      "equipment": "Dumbbell",
+      "summary": "Hold a dumbbell at your chest, sit back and roll, roll up into a squat, then drive up and press it overhead.",
+      "key_points": [
+        "Hold the dumbbell close to your chest as you roll",
+        "Roll up onto your feet into a deep squat",
+        "Drive up and press overhead in one move"
+      ],
+      "movement": "Stand holding one dumbbell vertically at your chest with both hands. Squat down, sit back onto the floor and roll onto your upper back, keeping the dumbbell tight to your chest and your chin tucked. Rock forwards with momentum, plant your feet and come up into a deep squat. From the bottom, drive up through your heels and press the dumbbell straight overhead. Lower it back to your chest and go again. Need it easier? Use your hands to help you up from the floor, or leave out the roll.",
+      "image_cue": "Side view in three steps: sitting back and rolling with the dumbbell at the chest, rolling up into a deep squat, then standing with the dumbbell pressed overhead.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 164,
+      "name": "Side squat on a step",
+      "equipment": "Mat and bodyweight",
+      "summary": "Side-on to a step, squat with one foot up, then step over and squat on the other side.",
+      "key_points": [
+        "One foot on the step, one on the floor",
+        "Hips back, chest up, knees over the toes",
+        "Step over the top and squat on the other side"
+      ],
+      "movement": "Stand side-on to a step or low box with your nearest foot on top of it and the other on the floor. Push your hips back and squat down, keeping your chest up and your knees in line with your toes. Drive up to stand on the step with both feet, then step down the other side so the other foot is on the step, and squat again. Keep moving from side to side over the step. Need it easier? Squat with one foot up without stepping over, and switch sides halfway.",
+      "image_cue": "Front view: one foot on a low step and the other on the floor in a squat, then standing on the step to cross over.",
+      "image": "",
+      "sources": []
     }
   ]
 }
