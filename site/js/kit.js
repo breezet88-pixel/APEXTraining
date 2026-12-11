@@ -15,7 +15,12 @@ export const KIT_RULES = [
   [/\bbike\b|cycle|assault/, 'An exercise bike', 'No bike? Do fast high knees or jumping jacks for the same time.'],
   [/resistance band|\bbands?\b/, 'A resistance band', 'No band? Use light dumbbells or filled water bottles.'],
   [/\bbench\b|\bbox\b|\bstep\b/, 'A bench or step', 'No bench? Use a sturdy chair against a wall, a stair or a low wall.'],
-  [/skipping|jump rope/, 'A skipping rope', 'No rope? Jump on the spot as if you had one.'],
+  [/box jump/, 'A sturdy box (for box jumps)', 'No box? Do squat jumps on the floor instead. Never jump onto a chair.'],
+  [/weight plate|\bplate\b/, 'A weight plate', 'No plate? Use a dumbbell held by its ends, or a filled water bottle.'],
+  [/\bsled\b/, 'A sled', 'No sled? Push a heavy object across a smooth floor, or do fast high knees with your hands on a wall. For pulls, do band rows.'],
+  [/battle rope/, 'Battle ropes', 'No battle ropes? Slam a medicine ball or a filled backpack, or do fast jumping jacks.'],
+  [/pull-up bar|\brack\b|hanging|inverted row/, 'A pull-up bar or a bar in a rack', 'No bar? For rows, lie under a sturdy table and pull your chest to its edge. For knee raises, do lying knee tucks.'],
+  [/skipping|jump rope|single unders|double unders/, 'A skipping rope', 'No rope? Jump on the spot as if you had one.'],
   [/\bmat\b|bodyweight|body weight/, 'A mat', 'No mat? A towel, carpet or grass works fine.'],
 ];
 export const KIT_WATER = { item: 'Water and a towel', instead: '' };

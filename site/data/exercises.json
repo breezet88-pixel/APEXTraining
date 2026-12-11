@@ -62,6 +62,41 @@
       "sources": []
     },
     {
+      "name": "Weight plate",
+      "note": "",
+      "sources": []
+    },
+    {
+      "name": "Sled",
+      "note": "",
+      "sources": []
+    },
+    {
+      "name": "Battle rope",
+      "note": "",
+      "sources": []
+    },
+    {
+      "name": "Resistance band",
+      "note": "",
+      "sources": []
+    },
+    {
+      "name": "Skipping rope",
+      "note": "",
+      "sources": []
+    },
+    {
+      "name": "Box or step",
+      "note": "",
+      "sources": []
+    },
+    {
+      "name": "Pull-up bar or rack",
+      "note": "",
+      "sources": []
+    },
+    {
       "name": "Mat and bodyweight",
       "note": "Use the mat for kneeling and lying exercises. Perform jumps and travelling movements on a stable, non-slip floor with enough clear space.",
       "sources": []
@@ -2585,7 +2620,7 @@
     {
       "id": 164,
       "name": "Side squat on a step",
-      "equipment": "Mat and bodyweight",
+      "equipment": "Box or step",
       "summary": "One foot up on a step, one on the floor: squat down and stand back up, then switch sides.",
       "key_points": [
         "One foot on the step, one on the floor",
@@ -2595,6 +2630,576 @@
       "movement": "Stand side-on to a step or low box with your nearest foot on top of it and the other foot on the floor. Clasp your hands at your chest. Push your hips back and squat down, keeping your chest up and your knees in line with your toes. Drive up through both feet to stand tall. Keep going on the same side, then turn around and do the other side (switch halfway through the time).",
       "image_cue": "Front-side view: one foot on a step and the other on the floor, squatting down and standing back up, hands at the chest.",
       "image": "images/337f163cea5282fdd3c8182cc844ce90.webp",
+      "sources": []
+    },
+    {
+      "id": 165,
+      "name": "Sprawl",
+      "equipment": "Mat and bodyweight",
+      "summary": "Drop your hands to the floor, kick your feet back and sink the hips, then jump your feet in and stand up fast.",
+      "key_points": [
+        "Hands down, then kick both feet back",
+        "Hips sink low, chest up off the floor",
+        "Jump the feet in and stand up quickly"
+      ],
+      "movement": "Stand tall with your feet hip-width apart. Bend your knees and hinge forwards to put your hands on the floor in front of your feet. Kick both feet back and let your hips sink towards the floor, keeping your chest lifted. Straight away, jump your feet back in under you and stand up. Keep it quick and light, like dropping under a tackle and bouncing back up.",
+      "image_cue": "Side view: standing, hands to the floor, feet kicked back with the hips low, feet jumped in, standing again.",
+      "image": "images/0bec3f687c332f6a65359cd478e89042.webp",
+      "sources": []
+    },
+    {
+      "id": 166,
+      "name": "Lateral hop",
+      "equipment": "Mat and bodyweight",
+      "summary": "Hop side to side with both feet together, landing softly each time.",
+      "key_points": [
+        "Feet together, small bend in the knees",
+        "Land softly on the balls of your feet",
+        "Quick and light, arms help you balance"
+      ],
+      "movement": "Stand with your feet together and knees slightly bent, hands up in front of you. Hop sideways a short distance with both feet, then hop straight back. Land softly on the balls of your feet with your knees bent, and keep the hops quick and light. Make the hops bigger or faster to make it harder.",
+      "image_cue": "Front view: hopping from side to side with feet together, with arrows showing the sideways movement.",
+      "image": "images/270c02d16647e4214f3dd52819c240b4.webp",
+      "sources": []
+    },
+    {
+      "id": 167,
+      "name": "Broad jump",
+      "equipment": "Mat and bodyweight",
+      "summary": "Swing your arms back, jump forwards as far as you can with both feet, and land softly in a squat.",
+      "key_points": [
+        "Swing the arms back, then drive them forwards",
+        "Push off both feet, jump out and up",
+        "Land softly in a squat, knees over the toes"
+      ],
+      "movement": "Stand with your feet hip-width apart. Bend your knees and hips and swing your arms back. Swing your arms forwards hard and jump forwards as far as you can, pushing off both feet. Land softly on both feet in a squat, knees in line with your toes, and hold the landing for a moment. Walk back or turn around and go again.",
+      "image_cue": "Side view: arms swinging back, jumping forwards through the air, and landing in a squat with the arms forward.",
+      "image": "images/73e7347c87084c9a4ce584679f0de12f.webp",
+      "sources": []
+    },
+    {
+      "id": 168,
+      "name": "Star jump",
+      "equipment": "Mat and bodyweight",
+      "summary": "From a low squat, jump up and spread your arms and legs wide like a star, then land softly back in the squat.",
+      "key_points": [
+        "Start in a quarter squat, hands low",
+        "Explode up, arms and legs out wide",
+        "Bring them in and land softly"
+      ],
+      "movement": "Stand with your feet hip-width apart and drop into a quarter squat with your hands in front of your knees. Jump up as high as you can, spreading your arms and legs out wide into a star shape at the top. Bring your arms and legs back in before you land, landing softly with bent knees, ready for the next jump.",
+      "image_cue": "Front view: crouched in a quarter squat, then in the air in a wide star shape, then landing again.",
+      "image": "images/a1ef5b821c95dfa75c7081523d0de4e2.webp",
+      "sources": []
+    },
+    {
+      "id": 169,
+      "name": "Medicine ball squat to press",
+      "equipment": "Medicine ball",
+      "summary": "Hold the ball at your chest, squat down, then stand and press it overhead.",
+      "key_points": [
+        "Ball close to your chest, elbows under it",
+        "Squat down with the chest up",
+        "Stand and press straight overhead"
+      ],
+      "movement": "Stand with your feet shoulder-width apart, holding a medicine ball at your chest with both hands. Push your hips back and squat down, keeping your chest up and the ball close. Drive up through your heels and, as you stand, press the ball straight overhead until your arms are straight. Bring it back to your chest and go again.",
+      "image_cue": "Side view: ball at the chest, squatting down, standing and pressing the ball overhead.",
+      "image": "images/91670cf78d8c9a4d5290dc0dedf10304.webp",
+      "sources": []
+    },
+    {
+      "id": 170,
+      "name": "Rotational throw",
+      "equipment": "Medicine ball",
+      "summary": "Side-on to a wall, rotate away with the ball, then turn and throw it hard into the wall and catch it.",
+      "key_points": [
+        "Stand side-on to a solid wall",
+        "Load the ball at your back hip",
+        "Turn the hips and throw, then catch"
+      ],
+      "movement": "Stand side-on to a solid wall, about a metre away, holding a medicine ball at waist height. Bend your knees and rotate away from the wall, bringing the ball to your back hip. Drive your back foot and hips round towards the wall and throw the ball hard into it. Catch it as it bounces back and go again. Do all your reps, then switch sides.",
+      "image_cue": "Front-side view: ball loaded at the back hip, turning and throwing it into a wall, then catching it.",
+      "image": "images/47dafa70127355af362d6fe5b4d81740.webp",
+      "sources": []
+    },
+    {
+      "id": 171,
+      "name": "Overhead squat",
+      "equipment": "Light barbell",
+      "summary": "Hold the bar overhead with a wide grip and arms locked, then squat down and stand up.",
+      "key_points": [
+        "Wide grip, arms locked straight overhead",
+        "Bar stays over the middle of your feet",
+        "Chest up, squat as deep as you can control"
+      ],
+      "movement": "Hold a light barbell overhead with a wide grip and your arms locked straight. Stand with your feet shoulder-width apart. Keeping the bar over the middle of your feet and your arms straight, push your hips back and squat down as low as you can with good control. Drive back up to standing. Start with an empty bar or a broomstick; this one needs good shoulder and hip mobility.",
+      "image_cue": "Side view: bar locked overhead with a wide grip, squatting down and standing back up.",
+      "image": "images/00bff75072334d5fe87e8b5bc05a3261.webp",
+      "sources": []
+    },
+    {
+      "id": 172,
+      "name": "Barbell shrug",
+      "equipment": "Light barbell",
+      "summary": "Hold the bar at arm's length and lift your shoulders straight up towards your ears, then lower slowly.",
+      "key_points": [
+        "Arms long, the shoulders do the work",
+        "Lift straight up, no rolling",
+        "Pause at the top, lower slowly"
+      ],
+      "movement": "Stand tall holding a barbell at arm's length in front of your thighs, hands just wider than your hips. Keeping your arms straight, lift your shoulders straight up towards your ears as high as you can. Pause, then lower them slowly. Do not roll your shoulders or bend your elbows.",
+      "image_cue": "Front view: holding the bar at the thighs, shoulders lifting up towards the ears, with arrows pointing up.",
+      "image": "images/069a2f502bdaab838e6e296b95fd8944.webp",
+      "sources": []
+    },
+    {
+      "id": 173,
+      "name": "Barbell upright row",
+      "equipment": "Light barbell",
+      "summary": "Pull the bar up close to your body to chest height, elbows high, then lower it slowly.",
+      "key_points": [
+        "Hands about shoulder-width apart",
+        "Lead with the elbows, bar close to the body",
+        "Stop at chest height, lower slowly"
+      ],
+      "movement": "Stand tall holding a barbell in front of your thighs with your hands about shoulder-width apart. Pull the bar straight up, close to your body, leading with your elbows, until it reaches chest height and your elbows are level with your shoulders. Lower it slowly back down. If your shoulders pinch, use a wider grip or stop a little lower.",
+      "image_cue": "Front view: bar pulled up close to the body to chest height with the elbows high.",
+      "image": "images/9187d68e4324453d6290e8d71ae4ebf9.webp",
+      "sources": []
+    },
+    {
+      "id": 174,
+      "name": "Barbell walking lunge",
+      "equipment": "Light barbell",
+      "summary": "With the bar on your upper back, lunge forwards step after step.",
+      "key_points": [
+        "Bar on the upper back, chest up",
+        "Back knee lowers towards the floor",
+        "Push through the front foot and step through"
+      ],
+      "movement": "Rest a light barbell across your upper back and hold it with both hands. Step forwards with one leg and lower your back knee towards the floor until both knees are bent. Push through your front foot and bring the back leg forwards into the next lunge. Keep your chest up and walk forwards step after step. Needs space in front of you.",
+      "image_cue": "Side view: bar on the upper back, lunging forwards and stepping through into the next lunge.",
+      "image": "images/0d8be26b0523406857aeabf17c327197.webp",
+      "sources": []
+    },
+    {
+      "id": 175,
+      "name": "Incline bench press",
+      "equipment": "Light barbell",
+      "summary": "On a bench set to an incline, lower the bar to your upper chest, then press it back up.",
+      "key_points": [
+        "Bench at about 30 to 45 degrees",
+        "Lower to the top of your chest",
+        "Press up and slightly back, arms straight"
+      ],
+      "movement": "Set a bench to a 30 to 45 degree incline and sit back with your feet flat on the floor. Hold the bar above your shoulders with your hands just wider than shoulder-width. Lower it slowly to the top of your chest, elbows slightly in, then press it back up until your arms are straight. Use a spotter or safety bars for heavier sets.",
+      "image_cue": "Side view on an incline bench: bar pressed above the shoulders, lowered to the upper chest and pressed back up.",
+      "image": "images/a7352df1fb8f00f66648529841928453.webp",
+      "sources": []
+    },
+    {
+      "id": 176,
+      "name": "Kettlebell goblet reverse lunge",
+      "equipment": "Kettlebell",
+      "summary": "Hold the kettlebell at your chest, step back into a lunge, then push back up to standing.",
+      "key_points": [
+        "Bell held by the horns, close to the chest",
+        "Step back and lower the back knee",
+        "Push through the front heel to stand"
+      ],
+      "movement": "Stand tall holding a kettlebell by the horns at your chest. Step one foot back and lower your back knee towards the floor until both knees are bent. Push through your front heel to bring the back foot in and stand tall. Alternate legs, or do all the reps on one side, then switch.",
+      "image_cue": "Side view: bell at the chest, stepping back into a lunge and returning to standing.",
+      "image": "images/bc21dc4e9c19b0c80368fb39916b32d9.webp",
+      "sources": []
+    },
+    {
+      "id": 177,
+      "name": "Kettlebell bottoms-up press",
+      "equipment": "Kettlebell",
+      "summary": "Hold the kettlebell upside down by the handle and press it overhead without letting it tip.",
+      "key_points": [
+        "Grip hard, bell upside down",
+        "Wrist straight, elbow under the bell",
+        "Press slowly and keep it balanced"
+      ],
+      "movement": "Hold a light kettlebell upside down by the handle, with the bell above your hand at shoulder height and your elbow under it. Squeeze the handle hard and brace your core. Press the bell slowly straight overhead without letting it tip, then lower it back to your shoulder with control. Do all the reps on one side, then switch.",
+      "image_cue": "Front view: bell held upside down at the shoulder, pressed overhead and lowered again.",
+      "image": "images/880b018f136e462c36c39c484735fe35.webp",
+      "sources": []
+    },
+    {
+      "id": 178,
+      "name": "Kettlebell sumo deadlift high pull",
+      "equipment": "Kettlebell",
+      "summary": "From a wide stance, drive the bell up from the floor and pull it to your chest with the elbows high.",
+      "key_points": [
+        "Wide stance, toes out, bell between the feet",
+        "Drive up through the legs first",
+        "Pull to the chest, elbows high, then lower"
+      ],
+      "movement": "Stand with your feet wide and toes turned out, with a kettlebell on the floor between your feet. Squat down and hold the handle with both hands, back flat. Drive up through your legs and, as you stand, pull the bell up close to your body to chest height with your elbows high and out. Lower it back down with control.",
+      "image_cue": "Front view: wide stance with the bell between the feet, driving up and pulling the bell to the chest with the elbows high.",
+      "image": "images/f1e76a413ab569cff028273da9d1a7cd.webp",
+      "sources": []
+    },
+    {
+      "id": 179,
+      "name": "Dumbbell goblet squat",
+      "equipment": "Dumbbell",
+      "summary": "Hold one dumbbell upright at your chest and squat down, then stand back up.",
+      "key_points": [
+        "Dumbbell held upright against your chest",
+        "Chest up, elbows inside the knees",
+        "Heels down, drive up to stand"
+      ],
+      "movement": "Hold one dumbbell upright at your chest with both hands under the top end. Stand with your feet shoulder-width apart and toes slightly out. Push your hips back and squat down, keeping your chest up and your heels down, until your elbows brush the inside of your knees. Drive up through your heels to stand.",
+      "image_cue": "Side view: dumbbell held upright at the chest, squatting down and standing back up.",
+      "image": "images/45f10dcdff1602c118e535429a39a098.webp",
+      "sources": []
+    },
+    {
+      "id": 180,
+      "name": "Dumbbell plank pull-through",
+      "equipment": "Dumbbell",
+      "summary": "In a high plank, reach under your body and drag the dumbbell to the other side, then switch hands.",
+      "key_points": [
+        "High plank, feet wide for balance",
+        "Hips stay level, no twisting",
+        "Drag the dumbbell across, switch hands"
+      ],
+      "movement": "Start in a high plank with your hands under your shoulders, feet a little wider than hips, and a dumbbell on the floor just outside one hand. Reach under your body with the opposite hand, grab the dumbbell and drag it across to the other side. Put that hand back down, then reach under with the other hand and drag it back. Keep your hips level the whole time.",
+      "image_cue": "Side-front view: in a high plank, one hand reaching under the body and dragging a dumbbell across the mat.",
+      "image": "images/fc2dd47f1da4c7eee23e2b333808beca.webp",
+      "sources": []
+    },
+    {
+      "id": 181,
+      "name": "Dumbbell overhead walking lunge",
+      "equipment": "Dumbbell",
+      "summary": "Hold the dumbbells locked overhead and lunge forwards step after step.",
+      "key_points": [
+        "Arms locked straight overhead",
+        "Ribs down, core braced, stand tall",
+        "Back knee lowers towards the floor"
+      ],
+      "movement": "Press two dumbbells overhead and lock your arms straight. Brace your core and keep your ribs down. Step forwards into a lunge, lowering your back knee towards the floor, then push through your front foot and step through into the next lunge. Keep the dumbbells over your shoulders all the way. Use light weights at first.",
+      "image_cue": "Side view: dumbbells locked overhead, lunging forwards step after step.",
+      "image": "images/fc86099dd3a4f42d98c23b6bd8af4d42.webp",
+      "sources": []
+    },
+    {
+      "id": 182,
+      "name": "Dumbbell hip thrust",
+      "equipment": "Dumbbell",
+      "summary": "Upper back on a bench, dumbbell on your hips: drive your hips up until your body is flat, then lower.",
+      "key_points": [
+        "Upper back on the bench edge",
+        "Feet flat, knees over the ankles at the top",
+        "Squeeze the glutes, chin tucked"
+      ],
+      "movement": "Sit on the floor with your upper back against the edge of a bench and a dumbbell across your hips, held with both hands. Plant your feet flat, about hip-width apart. Drive through your heels to lift your hips until your body is flat from shoulders to knees, squeezing your glutes at the top. Lower your hips back down slowly.",
+      "image_cue": "Side view: upper back on a bench, dumbbell on the hips, hips driving up until the body is flat.",
+      "image": "images/f85dbed5b5a7f7b1c0abcf70249e2e4c.webp",
+      "sources": []
+    },
+    {
+      "id": 183,
+      "name": "Dumbbell single-arm row",
+      "equipment": "Dumbbell",
+      "summary": "With one knee and hand on a bench, row the dumbbell up to your hip, then lower it.",
+      "key_points": [
+        "Knee and hand on the bench, back flat",
+        "Pull the dumbbell to your hip",
+        "Lower slowly, arm long at the bottom"
+      ],
+      "movement": "Put one knee and the same-side hand on a flat bench, with your other foot on the floor. Keep your back flat. Hold a dumbbell in your free hand with your arm long. Pull the dumbbell up towards your hip, keeping your elbow close to your body, then lower it slowly. Do all the reps on one side, then switch.",
+      "image_cue": "Side view: one knee and hand on a bench, rowing a dumbbell up to the hip.",
+      "image": "images/eaf6eb3178602bb685a9fbccae0f0b8a.webp",
+      "sources": []
+    },
+    {
+      "id": 184,
+      "name": "Dumbbell deadlift",
+      "equipment": "Dumbbell",
+      "summary": "Hold the dumbbells at your sides, push your hips back and lower them down your legs, then stand tall.",
+      "key_points": [
+        "Hips back, back flat",
+        "Dumbbells stay close to your legs",
+        "Drive the hips forward to stand tall"
+      ],
+      "movement": "Stand tall with a dumbbell in each hand in front of your thighs, feet hip-width apart. Push your hips back and bend your knees a little, sliding the dumbbells down the front of your legs with your back flat. Go as low as you can while keeping your back flat. Drive your hips forward to stand tall, squeezing your glutes at the top.",
+      "image_cue": "Side view: dumbbells at the thighs, hips pushed back to lower them down the legs, then standing tall.",
+      "image": "images/87a03808c4b3ac97d7f1411bdd6217a5.webp",
+      "sources": []
+    },
+    {
+      "id": 185,
+      "name": "Incline dumbbell press",
+      "equipment": "Dumbbell",
+      "summary": "On a bench set to an incline, press the dumbbells up from your shoulders until your arms are straight.",
+      "key_points": [
+        "Bench at about 30 to 45 degrees",
+        "Dumbbells start at the shoulders",
+        "Press up and bring them together at the top"
+      ],
+      "movement": "Set a bench to a 30 to 45 degree incline and sit back with your feet flat on the floor. Hold a dumbbell at each shoulder. Press them up until your arms are straight and the dumbbells come together above your chest. Lower them slowly back to your shoulders.",
+      "image_cue": "Side view on an incline bench: dumbbells at the shoulders, pressed up until the arms are straight.",
+      "image": "images/8bccae13333ddd4ac2f3507c681944d4.webp",
+      "sources": []
+    },
+    {
+      "id": 186,
+      "name": "Plate ground-to-overhead",
+      "equipment": "Weight plate",
+      "summary": "Lift a weight plate from the floor to your chest, then press it overhead.",
+      "key_points": [
+        "Squat down, back flat, grip the plate at the sides",
+        "Drive up and bring it to your chest",
+        "Press overhead, arms straight"
+      ],
+      "movement": "Stand with your feet shoulder-width apart and a weight plate on the floor in front of you. Squat down with your back flat and grip the plate at its sides. Drive up through your legs and bring the plate to your chest, then press it straight overhead until your arms are straight. Bring it back to your chest and lower it to the floor with your back flat.",
+      "image_cue": "Front view: squatting to grip a plate on the floor, lifting it to the chest and pressing it overhead.",
+      "image": "images/10ff9cf49729753042178e566a25456d.webp",
+      "sources": []
+    },
+    {
+      "id": 187,
+      "name": "Plate front raise",
+      "equipment": "Weight plate",
+      "summary": "Hold a plate at the sides and raise it in front of you to eye level with straight arms, then lower slowly.",
+      "key_points": [
+        "Hands at the sides of the plate",
+        "Arms nearly straight, no swinging",
+        "Raise to eye level, lower slowly"
+      ],
+      "movement": "Stand tall holding a weight plate at its sides in front of your thighs. Keeping your arms nearly straight and your core braced, raise the plate in front of you to eye level. Pause, then lower it slowly. Do not lean back or swing it up.",
+      "image_cue": "Front view: plate held at the thighs and raised in front to eye level with straight arms.",
+      "image": "images/affcb4ccca85fb97217f1689d0b7d0b6.webp",
+      "sources": []
+    },
+    {
+      "id": 188,
+      "name": "Hanging knee raise",
+      "equipment": "Pull-up bar or rack",
+      "summary": "Hang from a bar and lift your knees up towards your chest, then lower them slowly.",
+      "key_points": [
+        "Hang with straight arms, shoulders engaged",
+        "Lift the knees to hip height or higher",
+        "Lower slowly, no swinging"
+      ],
+      "movement": "Hang from a pull-up bar with your hands shoulder-width apart and your arms straight. Pull your shoulders down slightly so you are not hanging loose. Brace your core and lift your knees up towards your chest, at least to hip height. Lower them slowly without swinging. Too hard? Do lying knee tucks on the floor.",
+      "image_cue": "Front view: hanging from a bar, knees lifting up to hip height and lowering again.",
+      "image": "images/13466d8dfeb587e751339d0fc97d0002.webp",
+      "sources": []
+    },
+    {
+      "id": 189,
+      "name": "Inverted row",
+      "equipment": "Pull-up bar or rack",
+      "summary": "Hang under a bar set at waist height with your body straight, and pull your chest up to the bar.",
+      "key_points": [
+        "Bar at about waist height",
+        "Body straight from head to heels",
+        "Pull your chest to the bar, lower slowly"
+      ],
+      "movement": "Set a bar in a rack (or a Smith machine) at about waist height. Lie under it and hold it with your hands just wider than shoulder-width, arms straight and heels on the floor. Keep your body straight from head to heels and pull your chest up to the bar, squeezing your shoulder blades together. Lower yourself slowly. Bend your knees to make it easier.",
+      "image_cue": "Side view: body straight under a bar in a rack, pulling the chest up to the bar.",
+      "image": "images/d464b44d274ab678ac3d0faa258c51a9.webp",
+      "sources": []
+    },
+    {
+      "id": 190,
+      "name": "Battle rope slams",
+      "equipment": "Battle rope",
+      "summary": "Lift both ropes high overhead, then slam them down into the floor as hard as you can.",
+      "key_points": [
+        "Athletic stance, knees bent",
+        "Lift both ropes high overhead",
+        "Slam down hard, using the whole body"
+      ],
+      "movement": "Stand facing the anchor with your feet shoulder-width apart and knees bent, holding one rope end in each hand. Lift both ropes up overhead together, rising onto your toes. Then slam them down into the floor as hard as you can, bending your knees and hips as you slam. Go straight into the next slam.",
+      "image_cue": "Front view: both ropes lifted overhead, then slammed down into the floor.",
+      "image": "images/df74fd4f4a87fac773eb08a5c5ed4253.webp",
+      "sources": []
+    },
+    {
+      "id": 191,
+      "name": "Battle rope waves",
+      "equipment": "Battle rope",
+      "summary": "Move your arms up and down one after the other, fast, to make waves in the ropes.",
+      "key_points": [
+        "Athletic stance, knees bent, chest up",
+        "Arms take turns, up and down",
+        "Fast and steady, keep the waves going"
+      ],
+      "movement": "Stand facing the anchor with your feet shoulder-width apart, knees bent and chest up, holding one rope end in each hand. Move one arm up as the other goes down, quickly and steadily, to send waves along the ropes. Keep your core braced and the waves going all the way to the anchor for the whole interval.",
+      "image_cue": "Front view: arms moving up and down one after the other, making waves in the ropes.",
+      "image": "images/dd81cf0bfc9fb18e2b14ade0ae8da7dd.webp",
+      "sources": []
+    },
+    {
+      "id": 192,
+      "name": "Sled pull",
+      "equipment": "Sled",
+      "summary": "Facing the sled, pull the rope in hand over hand to bring the sled towards you.",
+      "key_points": [
+        "Low, wide stance, hips back",
+        "Pull hand over hand",
+        "Keep your back flat, use your legs"
+      ],
+      "movement": "Stand facing the sled with the rope in your hands and your feet wide, knees bent and hips back. Pull the rope in hand over hand, letting it gather behind you, to drag the sled towards you. Keep your back flat and stay low, using your legs and hips as well as your arms. Step back and keep pulling until the sled reaches you.",
+      "image_cue": "Side view: in a low wide stance facing a sled, pulling the rope in hand over hand.",
+      "image": "images/188098879ff80d6e3d55232eef394c39.webp",
+      "sources": []
+    },
+    {
+      "id": 193,
+      "name": "Sled push",
+      "equipment": "Sled",
+      "summary": "Lean into the sled posts and drive it forwards with short, powerful steps.",
+      "key_points": [
+        "Hands on the posts, arms long or bent",
+        "Lean in, body in a straight line",
+        "Short, strong steps, drive through the balls of the feet"
+      ],
+      "movement": "Hold the sled posts with your arms straight or slightly bent. Lean in so your body makes a straight line from your head to your back foot. Drive the sled forwards with short, powerful steps, pushing through the balls of your feet. Keep your head neutral and your hips low, and keep the steps quick until you reach the end.",
+      "image_cue": "Side view: leaning into the sled posts and driving it forwards with short steps.",
+      "image": "images/baec81d505069af22663efa4ebec8704.webp",
+      "sources": []
+    },
+    {
+      "id": 194,
+      "name": "Step-up with knee drive",
+      "equipment": "Box or step",
+      "summary": "Step up onto a box and drive the other knee up high, then step back down.",
+      "key_points": [
+        "Whole foot on the box",
+        "Push through the top leg to stand",
+        "Drive the other knee up to hip height"
+      ],
+      "movement": "Stand facing a box or sturdy step. Put one whole foot on top of it. Push through that foot to step up and stand tall, driving your other knee up to hip height with the opposite arm swinging forward. Step back down with control. Do all the reps on one leg, then switch, or alternate.",
+      "image_cue": "Side view: stepping up onto a box and driving the other knee up high, then stepping down.",
+      "image": "images/66ba1fef519761d7b2b519f4a2b5fe91.webp",
+      "sources": []
+    },
+    {
+      "id": 195,
+      "name": "Box step-over",
+      "equipment": "Box or step",
+      "summary": "Step up onto the box and down the other side, then turn and go back over.",
+      "key_points": [
+        "Whole foot on the box",
+        "Stand tall at the top",
+        "Step down softly on the other side"
+      ],
+      "movement": "Stand side-on or facing a box or sturdy step. Step up onto it with one foot, then bring the other up so you stand tall on top. Step down the other side, one foot at a time, with control. Turn around and step back over. Keep it steady; carry dumbbells to make it harder.",
+      "image_cue": "Side view: stepping up onto a box, standing on top and stepping down the other side.",
+      "image": "images/40a23ba18bd1121617f34b1f19e9a827.webp",
+      "sources": []
+    },
+    {
+      "id": 196,
+      "name": "Box jump",
+      "equipment": "Box or step",
+      "summary": "Swing your arms and jump onto the box, land softly, stand tall, then step down.",
+      "key_points": [
+        "Swing the arms and jump with both feet",
+        "Land softly with the whole foot on the box",
+        "Stand tall, then step down, do not jump down"
+      ],
+      "movement": "Stand facing a sturdy box, about a foot away. Bend your knees, swing your arms back, then swing them forwards and jump onto the box with both feet. Land softly in a quarter squat with your whole feet on the box, then stand up tall. Step back down one foot at a time. Start with a low box. Never jump onto a chair.",
+      "image_cue": "Side view: swinging the arms, jumping onto a box, landing softly and stepping back down.",
+      "image": "images/6d4063e4f4d1be76062a49acd9a9aa09.webp",
+      "sources": []
+    },
+    {
+      "id": 197,
+      "name": "Band lateral walk",
+      "equipment": "Resistance band",
+      "summary": "With a band around your legs, stay in a half squat and step sideways, keeping tension on the band.",
+      "key_points": [
+        "Band just above the knees",
+        "Half squat, chest up",
+        "Step sideways, keep the band tight"
+      ],
+      "movement": "Put a loop band around your legs just above your knees. Stand with your feet hip-width apart and sit into a half squat with your chest up. Step sideways with one foot, then follow with the other, never letting your feet come together so the band stays tight. Take several steps one way, then come back the other way.",
+      "image_cue": "Front view: band above the knees, in a half squat, stepping sideways one way and then the other.",
+      "image": "images/181a417a680df1ac26afb7ec14ac30bd.webp",
+      "sources": []
+    },
+    {
+      "id": 198,
+      "name": "Band squat",
+      "equipment": "Resistance band",
+      "summary": "Stand on a long band with the top at your shoulders, then squat down and stand back up.",
+      "key_points": [
+        "Stand on the band, feet shoulder-width",
+        "Band held at your shoulders",
+        "Squat down, drive up against the band"
+      ],
+      "movement": "Stand on a long resistance band with your feet shoulder-width apart. Hold the top of the band at your shoulders with your hands in front of them. Push your hips back and squat down, keeping your chest up and heels down. Drive up through your heels to stand against the pull of the band.",
+      "image_cue": "Side view: standing on a long band held at the shoulders, squatting down and standing up.",
+      "image": "images/d71f0e29aae68960a2b8a3f60dcc659a.webp",
+      "sources": []
+    },
+    {
+      "id": 199,
+      "name": "Band row",
+      "equipment": "Resistance band",
+      "summary": "With a band anchored in front of you, pull the handles to your ribs and squeeze your shoulder blades.",
+      "key_points": [
+        "Band anchored at chest height",
+        "Slight squat, chest up",
+        "Pull to your ribs, squeeze the shoulder blades"
+      ],
+      "movement": "Anchor a band to a post or rack at about chest height. Hold the ends or handles with your arms straight in front of you and step back until the band is tight. Sit into a slight squat with your chest up. Pull your hands to your ribs, elbows close to your body, squeezing your shoulder blades together. Let your arms straighten slowly.",
+      "image_cue": "Side view: band anchored to a post, pulling the handles in to the ribs.",
+      "image": "images/47bee7e833487e7b891ad64f3af7506f.webp",
+      "sources": []
+    },
+    {
+      "id": 200,
+      "name": "Band pull-apart",
+      "equipment": "Resistance band",
+      "summary": "Hold a band in front of your chest with straight arms and pull it apart until it touches your chest.",
+      "key_points": [
+        "Arms straight at shoulder height",
+        "Pull the band apart wide",
+        "Squeeze the shoulder blades, return slowly"
+      ],
+      "movement": "Stand tall holding a light band in front of you at shoulder height with your hands about shoulder-width apart and your arms straight. Pull the band apart by moving your hands out to the sides until it touches your chest, squeezing your shoulder blades together. Return slowly to the start.",
+      "image_cue": "Front view: arms straight in front holding a band, pulling it apart wide to the chest.",
+      "image": "images/14d53a41de98e13bf35ccf7eb8ea5aff.webp",
+      "sources": []
+    },
+    {
+      "id": 201,
+      "name": "Alternate-foot skip",
+      "equipment": "Skipping rope",
+      "summary": "Skip with a light jog step, landing on one foot at a time as the rope passes under.",
+      "key_points": [
+        "Elbows close, turn the rope with the wrists",
+        "One foot at a time, like jogging",
+        "Stay on the balls of your feet"
+      ],
+      "movement": "Hold the rope handles at hip height with your elbows close to your sides. Turn the rope with your wrists and, as it comes round, step over it with one foot and then the other, like jogging on the spot. Stay light on the balls of your feet and keep a steady rhythm.",
+      "image_cue": "Front view: turning a skipping rope and stepping over it one foot at a time, like jogging.",
+      "image": "images/55c78f156d6c4322b948a23cd5ac10ef.webp",
+      "sources": []
+    },
+    {
+      "id": 202,
+      "name": "Single unders",
+      "equipment": "Skipping rope",
+      "summary": "Jump with both feet once for every turn of the rope.",
+      "key_points": [
+        "Elbows close, turn the rope with the wrists",
+        "Small jumps, both feet together",
+        "Land softly on the balls of your feet"
+      ],
+      "movement": "Hold the rope handles at hip height with your elbows close to your sides. Turn the rope with your wrists and make a small jump with both feet as it comes round, so it passes under you once per jump. Keep the jumps low, land softly on the balls of your feet and keep a steady rhythm.",
+      "image_cue": "Front view: turning a skipping rope with both feet jumping once as it passes under.",
+      "image": "images/442a3f233109b25f864710779b3abf2b.webp",
       "sources": []
     }
   ]

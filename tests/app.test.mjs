@@ -155,19 +155,21 @@ test('donations and comments settings', () => {
   assert.equal(cleanSettings({}).comments.enabled, false);
 });
 
-test('exercise library: the coach\'s 163 exercises load, with equipment groups and sources', () => {
+test('exercise library: the coach\'s 201 exercises load, with equipment groups and sources', () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  assert.equal(lib.exercises.length, 163);
-  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 163);
+  assert.equal(lib.exercises.length, 201);
+  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 201);
   for (let id = 1; id <= 97; id++) {
     const x = lib.exercises.find((e) => e.id === id);
     assert.ok(x.image && x.movement && x.image_cue, `exercise ${id} has a picture, movement and image cue`);
   }
   const count = (q) => lib.exercises.filter((x) => x.equipment === q).length;
-  assert.deepEqual(['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Assault bike', 'Rower', 'Sandbag', 'Medicine ball', 'Mat and bodyweight'].map(count), [28, 40, 19, 7, 5, 4, 2, 3, 2, 53]);
+  assert.deepEqual(lib.equipment.map((q) => q.name), ['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Assault bike', 'Rower', 'Sandbag', 'Medicine ball',
+    'Weight plate', 'Sled', 'Battle rope', 'Resistance band', 'Skipping rope', 'Box or step', 'Pull-up bar or rack', 'Mat and bodyweight']);
+  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [31, 47, 24, 7, 5, 4, 2, 3, 4, 2, 2, 2, 4, 2, 4, 2, 56]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.ok(!lib.exercises.some((e) => /around-the-world/i.test(e.name)), 'around the world is the Halo, not a second exercise');
-  assert.equal(lib.exercises.at(-1).name, 'Side squat on a step');
+  assert.equal(lib.exercises.at(-1).name, 'Single unders');
   for (const id of [1, 2, 12, 17, 26, 28, 31, 42, 43, 48, 49, 51, 72, 80, 89, 90, 91, 92, 40, 45, 50, 55, 93, 94, 95, 96, 97, 5, 7, 9, 10, 11, 32, 33, 34, 35, 36, 37, 38, 39, 41, 62, 64, 66, 68, 69, 44, 65, 76, 85, 110, 151, 78, 79, 81, 83, 84, 56, 57, 67, 74, 75, 46, 47, 52, 53, 54, 20, 21, 22, 23, 24, 25, 27, 29, 30, 58, 59, 60, 61, 63, 70, 71, 73, 86, 87, 88, 3, 4, 6, 8, 13, 14, 15, 16, 18, 19, 77, 82, 145, 146, 147, 148, 149, 150, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 109, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144]) assert.match(lib.exercises.find((e) => e.id === id).image, /\.webp$/, `exercise ${id} has its moving demo`);
   for (const x of lib.exercises.filter((e) => e.image)) assert.ok(fs.existsSync(path.join(ROOT, 'site', x.image)), `${x.name}: picture file exists`);
   const waiting = ['Assault bike']; // added without a picture yet: its page shows the written steps
@@ -286,24 +288,28 @@ test('library search: other names coaches use, words run together, and close mat
   assert.ok(names('shoulder press').length >= 3 && names('shoulder press').every((n) => /overhead press/i.test(n)), names('shoulder press').join());
   assert.deepEqual(names('military press'), names('shoulder press'));
   assert.deepEqual(names('chest press').slice(0, 2), ['Dumbbell chest press', 'Barbell bench press']);
-  assert.deepEqual(names('bench press').slice(0, 2), ['Barbell bench press', 'Dumbbell chest press']);
+  assert.deepEqual(names('bench press').slice(0, 3), ['Barbell bench press', 'Incline bench press', 'Dumbbell chest press']);
   assert.equal(names('press ups')[0], 'Push-up');
   assert.equal(names('pushups')[0], 'Push-up');
   assert.equal(names('situps')[0], 'Sit-up');
   assert.equal(names('deadbug')[0], 'Dead bug');
   assert.ok(names('rdl').every((n) => /romanian deadlift/i.test(n)) && names('rdl').length >= 3);
-  assert.equal(names('star jumps')[0], 'Jumping jack');
+  assert.equal(names('star jumps')[0], 'Star jump'); // its own exercise now, not another name for the jumping jack
+  assert.equal(names('press ups')[0], 'Push-up', 'a new "bottoms-up press" does not push the push-up down');
   assert.equal(names('jump lunges')[0], 'Split jump');
   assert.equal(names("farmers walk")[0], "Farmer's carry");
   assert.equal(names('around the world')[0], 'Halo');
   assert.ok(names('ski erg').every((n) => /^SkiErg/.test(n)) && names('ski erg').length >= 4);
   assert.ok(names('wood chop').includes('Dumbbell woodchop'));
-  assert.deepEqual(names('upright row'), ['Upright row']);
+  assert.deepEqual(names('upright row'), ['Upright row', 'Barbell upright row']);
   // not in the library: nothing found, but similar ones are offered
-  for (const q of ['pull ups', 'skipping', 'hollow hold', 'box jumps']) assert.deepEqual(names(q), [], q);
+  for (const q of ['hollow hold', 'frog jumps', 'yoga']) assert.deepEqual(names(q), [], q);
+  assert.deepEqual(names('box jumps'), ['Box jump']);
+  assert.deepEqual(names('skipping'), ['Alternate-foot skip', 'Single unders'], 'found by their equipment, the skipping rope');
+  assert.deepEqual(names('pull ups'), ['Hanging knee raise', 'Inverted row'], 'no pull-up yet: the moves on the pull-up bar');
   assert.equal(closeMatches(lib, 'hollow hold')[0].name, 'Hollow rock');
-  assert.ok(closeMatches(lib, 'box jumps').every((x) => /jump/i.test(x.name)));
-  assert.deepEqual(closeMatches(lib, 'skipping'), []);
+  assert.ok(closeMatches(lib, 'frog jumps').every((x) => /jump/i.test(x.name)));
+  assert.deepEqual(closeMatches(lib, 'yoga'), []);
   assert.ok(closeMatches(lib, 'x').length === 0, 'too short to guess');
 });
 
@@ -442,6 +448,11 @@ test('what you need: worked out from the exercises, each with what to use instea
   const kit = autoKit([{ name: 'Goblet squat', equipment: 'Dumbbell' }, { name: 'Kettlebell swing', equipment: 'Kettlebell' }, { name: 'Air squat', equipment: 'Mat and bodyweight' }, { name: 'Box step-up', equipment: '' }]);
   assert.deepEqual(kit.map((k) => k.item), ['Dumbbells', 'A kettlebell', 'A bench or step', 'A mat', 'Water and a towel']);
   assert.match(kit[0].instead, /water bottles/);
+  const gym = autoKit([{ name: 'Battle rope waves', equipment: 'Battle rope' }, { name: 'Box jump', equipment: 'Box or step' }, { name: 'Sled pull', equipment: 'Sled' },
+    { name: 'Plate front raise', equipment: 'Weight plate' }, { name: 'Inverted row', equipment: 'Pull-up bar or rack' }, { name: 'Single unders', equipment: 'Skipping rope' }]).map((k) => k.item);
+  assert.deepEqual(gym, ['A bench or step', 'A sturdy box (for box jumps)', 'A weight plate', 'A sled', 'Battle ropes', 'A pull-up bar or a bar in a rack', 'A skipping rope', 'A mat', 'Water and a towel']);
+  assert.ok(!autoKit([{ name: 'Battle rope slams', equipment: 'Battle rope' }]).some((k) => k.item === 'A skipping rope'), 'a battle rope is not a skipping rope');
+  assert.match(autoKit([{ name: 'Box jump', equipment: 'Box or step' }])[1].instead, /Never jump onto a chair/);
   assert.ok(kit.slice(0, 4).every((k) => k.instead), 'every piece of kit has something to use instead');
   assert.ok(noKit(autoKit([{ name: 'Burpee', equipment: 'Mat and bodyweight' }, { name: 'Push-up', equipment: '' }])), 'body weight only: no equipment');
   assert.ok(!noKit(kit));

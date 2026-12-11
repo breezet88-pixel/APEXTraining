@@ -64,7 +64,7 @@ const stem = (w) => (w.length > 3 && /ies$/.test(w) ? `${w.slice(0, -3)}y` : w.l
 // other names for exercises in the library: [what a coach may type, what the library calls it]
 const ALSO_CALLED = [
   [/\b(?:shoulder|military)\s+press(?:es)?\b|\bohp\b/, 'overhead press'], [/\bchest\s+press/, 'bench press'], [/\bbench\s+press/, 'chest press'],
-  [/\bpress[\s-]?ups?\b/, 'push up'], [/\brdls?\b/, 'romanian deadlift'], [/\bstar[\s-]?jumps?\b/, 'jumping jack'],
+  [/\bpress[\s-]?ups?\b/, 'push up'], [/\brdls?\b/, 'romanian deadlift'],
   [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/, 'farmer carry'],
   [/\baround[\s-]the[\s-]worlds?\b/, 'halo'], [/\bbent\s+rows?\b/, 'bent over row'],
 ];
@@ -91,8 +91,16 @@ export function searchLibrary(exercises, query, group = '') {
   const list = (exercises || []).filter((x) => !group || (x.equipment || 'Other') === group);
   if (!words(query).length) return list;
   const lower = String(query).toLowerCase();
-  const found = search(list, query);
-  for (const [re, to] of ALSO_CALLED) if (re.test(lower)) for (const x of search(list, lower.replace(re, to))) if (!found.includes(x)) found.push(x);
+  let found = search(list, query);
+  const phrase = words(query).map((w) => SHORT[w] || stem(w)).join(' ');
+  const named = found.some((x) => words(x.name).map(stem).join(' ').includes(phrase)); // an exercise is called this
+  for (const [re, to] of ALSO_CALLED) {
+    if (!re.test(lower)) continue;
+    const also = search(list, lower.replace(re, to));
+    // the whole search is another name ("press ups"): what it means comes first, then other matches
+    if (!named && !lower.replace(re, '').trim()) found = [...also, ...found.filter((x) => !also.includes(x))];
+    else for (const x of also) if (!found.includes(x)) found.push(x);
+  }
   return found;
 }
 // Nothing found: exercises sharing a word with the search ("hollow hold" → Hollow rock), most words first
