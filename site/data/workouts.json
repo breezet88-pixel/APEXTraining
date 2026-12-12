@@ -1065,6 +1065,197 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 7,
+      "title": "Random 12: 40 sec on, 20 sec off",
+      "description": "12 stations, 3 rounds. 40 sec work, 20 sec rest to get to the next station. After all 12, take a 2 min break, then go again. 3 rounds in total.\n\nA random mix: a cardio machine, legs, upper body and core take turns, so you can push hard on each one.\n\n1. SkiErg double-pole pull\n2. Front-rack reverse lunge\n3. Kettlebell half-kneeling press\n4. Sprawl\n5. Rowing sprint\n6. Dumbbell goblet squat\n7. Kettlebell floor press\n8. Hollow rock\n9. Assault bike sprint\n10. Dumbbell Romanian deadlift\n11. Dumbbell bent-over row\n12. Mountain climber\n\nAbout 40 minutes. Warm up first with 5 minutes of easy cardio and mobility.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-12",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "intervals",
+        "work_sec": 40,
+        "rest_sec": 20,
+        "rounds": 3,
+        "round_rest_sec": 120,
+        "minutes": null,
+        "order": "circuit",
+        "notes": "",
+        "image": ""
+      },
+      "photos": [],
+      "duration_min": 40,
+      "published": true,
+      "updated_at": "2026-12-12T06:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hinge at the hips and pull with your whole body; arms finish by your thighs.",
+          "image": ""
+        },
+        {
+          "library_id": 5,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Bell racked at one shoulder. Step back and lower the back knee softly. Switch shoulders each round.",
+          "image": ""
+        },
+        {
+          "library_id": 10,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Back knee down, squeeze the glute on that side. Press straight up, ribs down. Switch arms halfway.",
+          "image": ""
+        },
+        {
+          "library_id": 165,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hands down, kick back, hips low, then jump in and stand up fast.",
+          "image": ""
+        },
+        {
+          "library_id": 131,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Legs, then body, then arms. Hard and fast for the full 40.",
+          "image": ""
+        },
+        {
+          "library_id": 179,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Dumbbell held upright at your chest. Sit down between your heels, chest up.",
+          "image": ""
+        },
+        {
+          "library_id": 7,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Upper arms touch the floor each rep. Press straight up. Switch arms halfway, or use two bells.",
+          "image": ""
+        },
+        {
+          "library_id": 74,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Lower back pressed into the mat. Bend your knees to make it easier.",
+          "image": ""
+        },
+        {
+          "library_id": 162,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "All-out sprint: arms and legs together for the full 40.",
+          "image": ""
+        },
+        {
+          "library_id": 87,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Soft knees, push your hips back, dumbbells close to your legs. Flat back.",
+          "image": ""
+        },
+        {
+          "library_id": 72,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hinge forwards, flat back. Pull the dumbbells to your hips and squeeze.",
+          "image": ""
+        },
+        {
+          "library_id": 42,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hands under the shoulders, hips level. Drive the knees fast.",
+          "image": ""
+        }
+      ],
+      "kit": [
+        {
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre) or a backpack with books in it."
+        },
+        {
+          "item": "A kettlebell",
+          "instead": "No kettlebell? Hold one dumbbell by its end, or a backpack with books in it by the top strap."
+        },
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do burpees for the same time."
+        },
+        {
+          "item": "A rowing machine",
+          "instead": "No rower? Do squat thrusts or jumping jacks for the same time."
+        },
+        {
+          "item": "An assault bike",
+          "instead": "No assault bike? Use any exercise bike, or do fast high knees for the same time."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ]
     }
   ]
 }
