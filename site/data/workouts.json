@@ -1076,7 +1076,12 @@
       "time": "",
       "club": "",
       "kind": "own",
-      "playlist": [],
+      "playlist": [
+        {
+          "url": "https://youtu.be/3QDrZupMPuE",
+          "title": ""
+        }
+      ],
       "timer": {
         "type": "intervals",
         "work_sec": 40,
