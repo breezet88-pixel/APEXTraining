@@ -3351,6 +3351,66 @@
       "image_cue": "Side view: sitting on the mat, rolling back with the knees to the chest, rocking forwards into a squat with the arms reaching, then jumping up with the arms overhead.",
       "image": "images/c309a888ec006f72808104d92815e231.webp",
       "sources": []
+    },
+    {
+      "id": 213,
+      "name": "Skillmill walking lunge",
+      "equipment": "Skillmill",
+      "summary": "With the belt free to move, do slow walking lunges on the Skillmill, pushing the belt back with each step.",
+      "key_points": [
+        "Belt free (no brake), hold the handles if you need to",
+        "Long step forwards, back knee lowers towards the belt",
+        "Push through the front heel to drive the belt back"
+      ],
+      "movement": "Set the Skillmill so the belt moves freely. Stand tall on the belt and hold the handles lightly for balance if you need to. Take a long step forwards and lower your back knee towards the belt until both knees are bent. Push through your front heel to drive the belt back and bring the back leg through into the next lunge. Keep your chest up and move slowly and under control. Each lunge is one rep.",
+      "image_cue": "Side view: walking lunges on a curved Skillmill belt, back knee lowering towards the belt.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 214,
+      "name": "Step touch burpee",
+      "equipment": "Box or step",
+      "summary": "Do a burpee in front of a step, then stand and tap the top of the step with each foot.",
+      "key_points": [
+        "Chest down, then jump the feet in",
+        "Stand tall, then tap one foot, then the other, on the step",
+        "Light, quick taps; stay on the balls of your feet"
+      ],
+      "movement": "Stand facing a sturdy step. Put your hands on the floor, jump your feet back to a plank and lower your chest to the floor. Push up, jump your feet in and stand. Tap the top of the step with one foot, then the other, light and quick. That is one rep. Go straight into the next burpee.",
+      "image_cue": "Side view: burpee in front of a step, then standing and tapping each foot on top of the step.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 215,
+      "name": "Plate Russian twist",
+      "equipment": "Weight plate",
+      "summary": "Sit leaning back holding a weight plate at your chest and turn it from side to side.",
+      "key_points": [
+        "Lean back with a long spine, chest up",
+        "Turn your chest and the plate to each side",
+        "Feet down to make it easier, lifted to make it harder"
+      ],
+      "movement": "Sit on the mat with your knees bent and hold a weight plate with both hands at your chest. Lean back until you feel your stomach working, keeping your back long and your chest up. Turn your chest and the plate to one side, bringing the plate down beside your hip, then turn to the other side. Each side is one rep. Keep your feet on the floor to make it easier, or lift them to make it harder.",
+      "image_cue": "Front-side view: seated leaning back, turning a weight plate from one hip to the other.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 216,
+      "name": "Inchworm with kettlebell raise",
+      "equipment": "Kettlebell",
+      "summary": "Walk your hands out to a plank and back, then pick up the kettlebell and raise it overhead.",
+      "key_points": [
+        "Fold forwards, walk the hands out to a plank",
+        "Walk back in and stand up",
+        "Lift the bell from the floor and press it overhead"
+      ],
+      "movement": "Stand with a kettlebell on the floor in front of your feet. Fold forwards, put your hands on the floor and walk them out to a high plank. Walk them back in and stand up. Squat down, pick up the kettlebell by the horns and raise it overhead with straight arms, then put it back down. That is one rep.",
+      "image_cue": "Side view: inchworm out to a plank and back, then lifting a kettlebell from the floor to overhead.",
+      "image": "",
+      "sources": []
     }
   ]
 }

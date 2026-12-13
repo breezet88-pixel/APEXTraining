@@ -1560,6 +1560,210 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 9,
+      "title": "AMRAP 10 x 4: pairs of 10",
+      "description": "4 blocks. Each block is an AMRAP 10: as many rounds as you can in 10 minutes.\nDo 10 of the first exercise, then 10 of the second, then back to the first, until the 10 minutes are up. Count your rounds.\n1 min rest between blocks.\n\nBlock 1\nSkiErg double-pole pull (10 cals)\nDumbbell chest press (10 reps)\n\nBlock 2\nSkillmill walking lunge (10 reps)\nStep touch burpee (10 reps)\n\nBlock 3\nPlate Russian twist (10 reps)\nAssault bike (10 cals)\n\nBlock 4\nInchworm with kettlebell raise (10 reps)\nAlternating V-up (10 reps)\n\nAbout 43 minutes. On the machines, 10 means 10 calories.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-14",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "notes": "",
+        "image": "",
+        "block_rest_sec": 60,
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "Block 1: AMRAP 10",
+            "sec": 600,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              1,
+              2
+            ],
+            "mode": "together",
+            "format": "amrap"
+          },
+          {
+            "kind": "work",
+            "name": "Block 2: AMRAP 10",
+            "sec": 600,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              3,
+              4
+            ],
+            "mode": "together",
+            "format": "amrap"
+          },
+          {
+            "kind": "work",
+            "name": "Block 3: AMRAP 10",
+            "sec": 600,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              5,
+              6
+            ],
+            "mode": "together",
+            "format": "amrap"
+          },
+          {
+            "kind": "work",
+            "name": "Block 4: AMRAP 10",
+            "sec": 600,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              7,
+              8
+            ],
+            "mode": "together",
+            "format": "amrap"
+          }
+        ]
+      },
+      "kit": [
+        {
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or do push-ups."
+        },
+        {
+          "item": "A kettlebell",
+          "instead": "No kettlebell? Use one dumbbell or a backpack with books in it."
+        },
+        {
+          "item": "A weight plate",
+          "instead": "No plate? Hold a dumbbell or a filled water bottle at your chest."
+        },
+        {
+          "item": "A step or low box",
+          "instead": "No step? Use the bottom stair, or tap a line on the floor."
+        },
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do 10 burpees instead of 10 calories."
+        },
+        {
+          "item": "A Skillmill",
+          "instead": "No Skillmill? Do walking lunges on the floor."
+        },
+        {
+          "item": "An assault bike",
+          "instead": "No assault bike? Use any exercise bike, or do 20 jumping jacks instead of 10 calories."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 43,
+      "published": true,
+      "updated_at": "2026-12-13T18:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10 cals",
+          "rest_sec": null,
+          "cues": "Count calories on the monitor. Hinge and pull with your whole body.",
+          "image": ""
+        },
+        {
+          "library_id": 69,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Lying on the mat. Upper arms touch the floor each rep, then press straight up.",
+          "image": ""
+        },
+        {
+          "library_id": 213,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Belt free. Long steps, back knee down towards the belt. Each lunge counts as one.",
+          "image": ""
+        },
+        {
+          "library_id": 214,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Burpee, then tap each foot on the step. That is one rep.",
+          "image": ""
+        },
+        {
+          "library_id": 215,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Each side counts as one. Lean back, chest up.",
+          "image": ""
+        },
+        {
+          "library_id": 159,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10 cals",
+          "rest_sec": null,
+          "cues": "Count calories on the monitor. Arms and legs together.",
+          "image": ""
+        },
+        {
+          "library_id": 216,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Walk out to a plank and back, then lift the bell overhead. That is one rep.",
+          "image": ""
+        },
+        {
+          "library_id": 210,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10",
+          "rest_sec": null,
+          "cues": "Each leg counts as one. Reach both hands to the raised foot.",
+          "image": ""
+        }
+      ]
     }
   ]
 }
