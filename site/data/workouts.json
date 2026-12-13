@@ -1261,6 +1261,287 @@
           "instead": ""
         }
       ]
+    },
+    {
+      "id": 8,
+      "title": "7 x 2 min + Tabata finisher",
+      "description": "7 exercises, 2 rounds, then a Tabata finisher.\n2 min per exercise, 5 sec between exercises. 1 min rest after each round.\n\n1. SkiErg double-pole pull\n2. Man maker\n3. Skillmill run\n4. Kettlebell Turkish get-up\n5. Overhead plate lunge onto a step\n6. Assault bike\n7. Kettlebell swing step-in\n\nTabata finisher (bodyweight): 20 sec on, 10 sec rest, each exercise once.\n\n1. Squat thrust\n2. Push-up\n3. Split jump\n4. Hollow rock\n5. Plank jack to pike\n6. Heel taps\n7. Inchworm\n8. Plank shoulder tap\n\nAbout 35 minutes. Pace the 2 min efforts; the Tabata is all-out.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-13",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "notes": "",
+        "image": "",
+        "block_rest_sec": 60,
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "Round 1: 2 min each",
+            "sec": 120,
+            "rounds": 1,
+            "rest_sec": 5,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Round 2: 2 min each",
+            "sec": 120,
+            "rounds": 1,
+            "rest_sec": 5,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Tabata: 20 sec on, 10 sec off",
+            "sec": 20,
+            "rounds": 1,
+            "rest_sec": 10,
+            "exercises": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "mode": "turns"
+          }
+        ]
+      },
+      "kit": [
+        {
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre) or a backpack with books in it."
+        },
+        {
+          "item": "A kettlebell",
+          "instead": "No kettlebell? Hold one dumbbell by its end, or a backpack with books in it by the top strap."
+        },
+        {
+          "item": "A weight plate",
+          "instead": "No plate? Hold a dumbbell or a filled water bottle overhead with both hands."
+        },
+        {
+          "item": "A step or low box",
+          "instead": "No step? Use the bottom stair, or do overhead lunges on the floor."
+        },
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do burpees, or use a rowing machine, for the same time."
+        },
+        {
+          "item": "A Skillmill",
+          "instead": "No Skillmill? Use a treadmill, run outside, or do high knees on the spot."
+        },
+        {
+          "item": "An assault bike",
+          "instead": "No assault bike? Use any exercise bike, or do fast jumping jacks for the same time."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 35,
+      "published": true,
+      "updated_at": "2026-12-13T06:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Hinge and pull with your whole body. Find a pace you can hold for 2 min.",
+          "image": ""
+        },
+        {
+          "library_id": 88,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Plank on the dumbbells, row each side, jump in, clean and press. Steady and controlled; it is a long 2 min.",
+          "image": ""
+        },
+        {
+          "library_id": 31,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Run. Settle into a strong pace you can hold for the full 2 min.",
+          "image": ""
+        },
+        {
+          "library_id": 102,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Arm straight up, eyes on the bell the whole way. Switch arms halfway. Use a light bell.",
+          "image": ""
+        },
+        {
+          "library_id": 208,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Plate locked out overhead. Lunge onto the step and push back. Switch legs each rep.",
+          "image": ""
+        },
+        {
+          "library_id": 159,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Arms and legs together. Steady, then push hard in the last 20 seconds.",
+          "image": ""
+        },
+        {
+          "library_id": 209,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Snap the hips, bell to chest height, step in as it floats.",
+          "image": ""
+        },
+        {
+          "library_id": 148,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "As fast as you can with good form.",
+          "image": ""
+        },
+        {
+          "library_id": 43,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Drop to your knees if you need to keep moving.",
+          "image": ""
+        },
+        {
+          "library_id": 139,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Swap legs in the air, land softly.",
+          "image": ""
+        },
+        {
+          "library_id": 74,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Lower back pressed into the mat.",
+          "image": ""
+        },
+        {
+          "library_id": 83,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Jump the feet out and in, then pike the hips up.",
+          "image": ""
+        },
+        {
+          "library_id": 207,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Shoulders up, tap side to side fast.",
+          "image": ""
+        },
+        {
+          "library_id": 44,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Walk the hands out to a plank and back.",
+          "image": ""
+        },
+        {
+          "library_id": 67,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Feet wide, hips still.",
+          "image": ""
+        }
+      ]
     }
   ]
 }

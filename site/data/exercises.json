@@ -3276,6 +3276,36 @@
       "image_cue": "Side view: lying with knees bent and shoulders lifted, reaching sideways to tap each heel.",
       "image": "images/03573f3089f434c48a48fd6aa45046de.webp",
       "sources": []
+    },
+    {
+      "id": 208,
+      "name": "Overhead plate lunge onto a step",
+      "equipment": "Weight plate",
+      "summary": "Hold a plate overhead with straight arms and lunge forwards onto a step, then push back to standing.",
+      "key_points": [
+        "Plate locked out overhead, ribs down",
+        "Lunge forwards with the whole foot on the step",
+        "Push back through the front heel and switch legs"
+      ],
+      "movement": "Stand facing a sturdy step, about a long stride away, holding a weight plate overhead with straight arms. Step one foot forwards onto the step and bend both knees, lowering your back knee towards the floor. Keep your chest up and the plate over your head. Push through your front heel to step back to standing, then switch legs. Use a light plate to start.",
+      "image_cue": "Side view: plate held overhead, lunging forwards onto a step and stepping back.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 209,
+      "name": "Kettlebell swing step-in",
+      "equipment": "Kettlebell",
+      "summary": "A kettlebell swing where you step your feet in as you finish each swing.",
+      "key_points": [
+        "Hinge, not squat: hips back, flat back",
+        "Snap the hips to float the bell to chest height",
+        "Keep the bell close as your feet move"
+      ],
+      "movement": "Start with your feet wide and the kettlebell on the floor in front of you. Hike it back between your legs and snap your hips forwards to swing it to chest height with long arms. Step your feet in as the bell floats, then step them back out as it swings down for the next rep. Keep your back flat and let your hips do the work.",
+      "image_cue": "Front-side view: kettlebell swing to chest height with the feet stepping in and out.",
+      "image": "",
+      "sources": []
     }
   ]
 }
