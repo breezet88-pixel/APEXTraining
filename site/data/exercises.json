@@ -3358,28 +3358,28 @@
       "equipment": "Skillmill",
       "summary": "With the belt free to move, do slow walking lunges on the Skillmill, pushing the belt back with each step.",
       "key_points": [
-        "Belt free (no brake), hold the handles if you need to",
+        "Belt free (no brake), stand tall in the middle",
         "Long step forwards, back knee lowers towards the belt",
         "Push through the front heel to drive the belt back"
       ],
-      "movement": "Set the Skillmill so the belt moves freely. Stand tall on the belt and hold the handles lightly for balance if you need to. Take a long step forwards and lower your back knee towards the belt until both knees are bent. Push through your front heel to drive the belt back and bring the back leg through into the next lunge. Keep your chest up and move slowly and under control. Each lunge is one rep.",
-      "image_cue": "Side view: walking lunges on a curved Skillmill belt, back knee lowering towards the belt.",
-      "image": "",
+      "movement": "Set the Skillmill so the belt moves freely and stand tall in the middle of the belt. Take a long step forwards and lower your back knee towards the belt until both knees are bent. Push through your front heel to drive the belt back and bring the back leg through into the next lunge. Keep your chest up and move slowly and under control; hold the handles lightly only if you need help with balance. Each lunge is one rep.",
+      "image_cue": "Side view: walking lunges on a curved Skillmill belt, back knee lowering and the belt moving back.",
+      "image": "images/6997eed928d1cb81c51d5cb41f071624.webp",
       "sources": []
     },
     {
       "id": 214,
       "name": "Step touch burpee",
       "equipment": "Box or step",
-      "summary": "Do a burpee in front of a step, then stand and tap the top of the step with each foot.",
+      "summary": "Hands on the step, jump back to a plank and in again, stand up, then tap a foot on top of the step.",
       "key_points": [
-        "Chest down, then jump the feet in",
-        "Stand tall, then tap one foot, then the other, on the step",
-        "Light, quick taps; stay on the balls of your feet"
+        "Hands on the edge of the step, jump the feet back to a plank",
+        "Jump the feet in and stand up tall",
+        "Tap a foot on top of the step, switch feet each rep"
       ],
-      "movement": "Stand facing a sturdy step. Put your hands on the floor, jump your feet back to a plank and lower your chest to the floor. Push up, jump your feet in and stand. Tap the top of the step with one foot, then the other, light and quick. That is one rep. Go straight into the next burpee.",
-      "image_cue": "Side view: burpee in front of a step, then standing and tapping each foot on top of the step.",
-      "image": "",
+      "movement": "Stand facing a sturdy step. Bend down and put your hands on the step, then jump your feet back to a plank with your body in a straight line. Jump your feet back in towards the step and stand up tall. Tap one foot on top of the step and bring it back down. That is one rep. Switch the tapping foot each time and keep it quick and light.",
+      "image_cue": "Side view: hands on a step, jumping back to a plank and in again, standing up and tapping a foot on top of the step.",
+      "image": "images/e58de65bb8b50af428f8864c1b4ba78e.webp",
       "sources": []
     },
     {
@@ -3390,26 +3390,26 @@
       "key_points": [
         "Lean back with a long spine, chest up",
         "Turn your chest and the plate to each side",
-        "Feet down to make it easier, lifted to make it harder"
+        "Feet on the floor; lift them to make it harder"
       ],
-      "movement": "Sit on the mat with your knees bent and hold a weight plate with both hands at your chest. Lean back until you feel your stomach working, keeping your back long and your chest up. Turn your chest and the plate to one side, bringing the plate down beside your hip, then turn to the other side. Each side is one rep. Keep your feet on the floor to make it easier, or lift them to make it harder.",
-      "image_cue": "Front-side view: seated leaning back, turning a weight plate from one hip to the other.",
-      "image": "",
+      "movement": "Sit on the mat with your knees bent and your feet on the floor, holding a weight plate with both hands in front of your chest. Lean back until you feel your stomach working, keeping your back long and your chest up. Turn your chest and the plate to one side, then to the other side. Each side is one rep. Lift your feet off the floor to make it harder.",
+      "image_cue": "Front-side view: seated leaning back, feet on the floor, turning a weight plate from side to side.",
+      "image": "images/a71fea9defe5eb669ee911addeb05c46.webp",
       "sources": []
     },
     {
       "id": 216,
       "name": "Inchworm with kettlebell raise",
       "equipment": "Kettlebell",
-      "summary": "Walk your hands out to a plank and back, then pick up the kettlebell and raise it overhead.",
+      "summary": "Walk your hands out to a plank and back, then pick up the kettlebell and stand up tall with it.",
       "key_points": [
-        "Fold forwards, walk the hands out to a plank",
-        "Walk back in and stand up",
-        "Lift the bell from the floor and press it overhead"
+        "Bell on the floor between your feet",
+        "Fold forwards and walk the hands out to a plank, then back",
+        "Hinge, grip the bell and stand up tall, flat back"
       ],
-      "movement": "Stand with a kettlebell on the floor in front of your feet. Fold forwards, put your hands on the floor and walk them out to a high plank. Walk them back in and stand up. Squat down, pick up the kettlebell by the horns and raise it overhead with straight arms, then put it back down. That is one rep.",
-      "image_cue": "Side view: inchworm out to a plank and back, then lifting a kettlebell from the floor to overhead.",
-      "image": "",
+      "movement": "Stand with a kettlebell on the floor between your feet. Fold forwards, put your hands on the floor and walk them out to a high plank. Walk them back in towards your feet. Grip the kettlebell handle with both hands and, keeping your back flat, drive through your feet to stand up tall with the bell at arm's length. Lower it back to the floor. That is one rep.",
+      "image_cue": "Side view: inchworm out to a plank and back over a kettlebell, then lifting the bell to standing at arm's length.",
+      "image": "images/73ed1a8366a44756541b04c7d71ea63c.webp",
       "sources": []
     }
   ]
