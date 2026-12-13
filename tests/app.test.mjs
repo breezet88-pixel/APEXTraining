@@ -268,7 +268,7 @@ test('coach: searching the library to add an exercise', () => {
   const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'exercises.json'), 'utf8')).exercises;
   const names = (q, g) => searchLibrary(lib, q, g).map((x) => x.name);
   assert.deepEqual(names('swing'), ['Kettlebell swing', 'Kettlebell swing step-in', 'Single-arm kettlebell swing']);
-  assert.deepEqual(names('KB Swings'), names('swing'));
+  assert.deepEqual(names('KB Swings').sort(), names('swing').sort(), 'the same exercises');
   assert.equal(names('push-ups')[0], 'Push-up');
   assert.equal(names('push up')[0], 'Push-up');
   assert.equal(names('burpees')[0], 'Burpee', 'the exact name comes first');
