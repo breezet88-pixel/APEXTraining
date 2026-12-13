@@ -452,6 +452,7 @@ function detailView(id, openLog = false) {
   show(
     h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
     h('article', { class: 'detail' },
+      demoNote(),
       h('h1', {}, w.title),
       w.kind === 'class'
         ? h('p', { class: 'class-line' }, `From ${firstName()}’s class`, w.club ? ` at ${w.club}` : '', w.date ? `, ${niceDate(w.date)}` : '', w.time ? ` · ${w.time}` : '', '.')
@@ -465,7 +466,6 @@ function detailView(id, openLog = false) {
       w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
       notesView(w, plan),
       h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
-      demoNote(),
       planView(w, plan),
       photoGallery(w),
       playlist(w),
@@ -1213,9 +1213,9 @@ function libraryView() {
       g || 'All', ' ', h('span', { class: 'chip-n' }, String(g ? lib.exercises.filter((x) => x.equipment === g).length : lib.exercises.length)))));
   };
   show(
+    demoNote(),
     h('h1', {}, 'Exercise library'),
     h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.'),
-    demoNote(),
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search exercises', 'aria-label': 'Search exercises', oninput: (e) => { query = e.target.value; draw(); } }),
@@ -1235,10 +1235,10 @@ function exerciseView(id) {
   show(
     h('a', { class: 'back', href: '#/exercises' }, '← Exercise library'),
     h('article', { class: 'detail' },
+      x.image ? demoNote(x.name) : null,
       h('h1', {}, x.name),
       x.equipment ? h('span', { class: 'chip static' }, x.equipment) : null,
       x.image ? h('img', { class: 'hero', src: x.image, alt: `How to do ${x.name}` }) : null,
-      x.image ? demoNote(x.name) : null,
       x.summary ? h('p', { class: 'lead' }, x.summary) : null,
       x.muscles || x.benefit ? h('div', { class: 'stretch-info' },
         x.muscles ? h('p', {}, h('b', {}, '💪 Muscles: '), x.muscles) : null,
