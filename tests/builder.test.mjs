@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILD_FORMATS, buildTimer, makeWorkout, choicesOf, buildFormat } from '../site/js/builder.js';
+import { BUILD_FORMATS, buildTimer, makeWorkout, choicesOf, buildFormat, roundsOf } from '../site/js/builder.js';
 import { buildSegments, totalSeconds } from '../site/js/timer.js';
 import { cleanWorkouts } from '../site/js/validate.js';
 
@@ -62,4 +62,15 @@ test('a member\'s own workout has the same shape as the coach\'s, so the timer, 
   const [clean] = cleanWorkouts({ workouts: [{ ...i40, id: 1 }] }).workouts;
   assert.equal(clean.timer.round_rest_sec, 120);
   assert.equal(makeWorkout({ id: 1, format: 'amrap', picks: [] }, '2026-12-14'), null, 'no exercises, no workout');
+});
+
+test('the coach\'s example: 6 exercises, EMOM, 1 min rest, 3 rounds', () => {
+  const names6 = names(6);
+  const secs = (t) => totalSeconds(buildSegments(t, names6));
+  const r = roundsOf('emom', 3, 6, { roundRest: 60 }, secs);
+  assert.deepEqual(r, { rounds: 3, roundSec: 360, restSec: 60, totalSec: 3 * 360 + 2 * 60 }, 'each round 6 min + 1 min rest; no rest after the last');
+  const segs = buildSegments(buildTimer('emom', 3, 6, { roundRest: 60 }), names6);
+  assert.deepEqual([...new Set(segs.filter((s) => s.phase === 'work').map((s) => s.block))], ['Work 1 · Round 1 of 3', 'Work 2 · Round 2 of 3', 'Work 3 · Round 3 of 3']);
+  assert.deepEqual(roundsOf('amrap', 10, 4, { rounds: 2, roundRest: 90 }, (t) => totalSeconds(buildSegments(t, names(4)))), { rounds: 2, roundSec: 600, restSec: 90, totalSec: 1290 });
+  assert.deepEqual(roundsOf('i40', 3, 5, {}, (t) => totalSeconds(buildSegments(t, names(5)))), { rounds: 3, roundSec: 5 * 40 + 4 * 20, restSec: 60, totalSec: 3 * 280 + 2 * 60 });
 });

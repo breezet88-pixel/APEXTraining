@@ -9,7 +9,7 @@ import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
-import { BUILD_FORMATS, buildFormat, settingOf, choicesOf, buildTimer, makeWorkout, MAX_EXERCISES } from './builder.js';
+import { BUILD_FORMATS, buildFormat, settingOf, choicesOf, buildTimer, makeWorkout, roundsOf, MAX_EXERCISES } from './builder.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, history, exKey, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 
 const app = document.getElementById('app');
@@ -518,10 +518,14 @@ function buildView(editId = 0) {
   };
   const drawSummary = () => {
     const n = Math.min(st.picks.length, max());
-    const t = buildTimer(st.format, st.value, n, st.choices);
     accRounds.textContent = n ? `${n} (one per exercise)` : 'One per exercise';
-    const segs = t ? buildSegments(t, st.picks.slice(0, n).map((p) => libById.get(p.library_id)?.name || '')) : [];
-    summary.textContent = !n ? 'Add at least one exercise.' : `${n} exercise${n === 1 ? '' : 's'} · about ${Math.max(1, Math.round(totalSeconds(segs) / 60))} min`;
+    const names = st.picks.slice(0, n).map((p) => libById.get(p.library_id)?.name || '');
+    const r = roundsOf(st.format, st.value, n, st.choices, (t) => (t ? totalSeconds(buildSegments(t, names)) : 0));
+    const time = (sec) => secLabel(Math.round(sec / 15) * 15 || sec);
+    // "1 round: 6 exercises = 6 min, then 1 min rest. 3 rounds = 20 min in total."
+    fill(summary, !n || !r ? 'Add at least one exercise.' : [
+      h('span', { class: 'bs-line' }, r.roundSec ? `1 round: ${n} exercise${n === 1 ? '' : 's'} = ${time(r.roundSec)}${r.restSec ? `, then ${secLabel(r.restSec)} rest` : ''}.` : `${r.rounds} rounds, one more exercise each round.`),
+      h('span', { class: 'bs-line' }, `${r.rounds} round${r.rounds === 1 ? '' : 's'} = ${time(r.totalSec)} in total${r.rounds > 1 && r.restSec ? ' (no rest needed after the last round)' : ''}.`)]);
   };
   const move = (i, d) => { const j = i + d; if (j < 0 || j >= st.picks.length) return; [st.picks[i], st.picks[j]] = [st.picks[j], st.picks[i]]; drawChosen(); };
   const drawChosen = () => {

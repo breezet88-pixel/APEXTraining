@@ -58,7 +58,7 @@ export function buildTimer(id, value, count, more = {}) {
   const base = { minutes: null, order: 'circuit', notes: '', image: '' };
   const all = range(1, count);
   // one block per round, named "Round 1", "Round 2"…, with the chosen rest between rounds
-  const perRound = (n, block) => ({ ...base, type: 'blocks', block_rest_sec: r.roundRest, blocks: range(1, n).map((k) => ({ kind: 'work', name: `Round ${k}`, rounds: 1, rest_sec: 0, ...block(k) })) });
+  const perRound = (n, block) => ({ ...base, type: 'blocks', block_rest_sec: r.roundRest, blocks: range(1, n).map((k) => ({ kind: 'work', name: n > 1 ? `Round ${k} of ${n}` : 'Round 1', rounds: 1, rest_sec: 0, ...block(k) })) });
   switch (id) {
     case 'amrap': return r.rounds > 1 ? perRound(r.rounds, () => ({ sec: v * 60, exercises: all, mode: 'together', format: 'amrap' })) : { ...base, type: 'amrap', minutes: v };
     case 'tabata': return { ...base, type: 'tabata', work_sec: 20, rest_sec: 10, rounds: v, round_rest_sec: r.roundRest };
@@ -100,4 +100,18 @@ export function makeWorkout({ id, title, format, value, choices, picks }, date) 
       reps: String(p.reps || '').trim().slice(0, 40) || defaultReps(format), rest_sec: null, cues: '', image: '' })),
     build: { format, value: v, choices: choicesOf(f, choices), picks: list.map((p) => ({ library_id: Number(p.library_id), reps: String(p.reps || '').trim().slice(0, 40) })) },
   };
+}
+
+// How the rounds add up, for the summary on the build page:
+//   { rounds, roundSec (one round, without the rest after it), restSec (between rounds), totalSec }
+// Accumulator rounds all differ in length, so it gives only the total.
+export function roundsOf(id, value, count, more = {}, secondsOf) {
+  const f = buildFormat(id);
+  if (!f || count < 1) return null;
+  const c = choicesOf(f, more);
+  const total = secondsOf(buildTimer(id, value, count, more));
+  if (id === 'acc50') return { rounds: Math.min(count, MAX_ACCUMULATOR), roundSec: 0, restSec: c.roundRest, totalSec: total };
+  const rounds = f.setting?.key === 'rounds' ? settingOf(f, value) : c.rounds || 1;
+  const one = f.setting?.key === 'rounds' ? secondsOf(buildTimer(id, 1, count, more)) : secondsOf(buildTimer(id, value, count, { ...more, rounds: 1 }));
+  return { rounds, roundSec: one, restSec: rounds > 1 ? c.roundRest || 0 : 0, totalSec: total };
 }

@@ -3802,6 +3802,23 @@
       "sources": []
     },
     {
+      "id": 272,
+      "name": "Skillmill lunges",
+      "equipment": "Skillmill",
+      "summary": "Hands on hips, step one foot back on the free belt into a lunge, sweeping the belt back, then step up and switch legs.",
+      "muscles": "Quads, glutes, hamstrings",
+      "benefit": "Builds single-leg strength and balance, and the moving belt makes every lunge work harder.",
+      "key_points": [
+        "Belt free (no brake), hands on hips, stand tall",
+        "Step one foot back and sweep the belt back as you lower into the lunge",
+        "Push through the front heel to stand, then switch legs"
+      ],
+      "movement": "Set the Skillmill so the belt moves freely and stand tall in the middle of the belt with your hands on your hips. Step one foot back and press it into the belt so the belt sweeps back as you lower into a lunge, both knees bent. Push through your front heel to stand back up and bring your feet together. Switch legs and repeat, keeping your chest up and moving under control. Each lunge is one rep.",
+      "image_cue": "Side view: hands on hips on a curved Skillmill, one foot stepping back into a lunge and sweeping the belt back, then switching legs.",
+      "image": "images/a3262b0457880f349db54237ade109d3.webp",
+      "sources": []
+    },
+    {
       "id": 214,
       "name": "Step touch burpee",
       "equipment": "Box or step",

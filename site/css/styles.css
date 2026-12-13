@@ -462,3 +462,4 @@ body.timer-full{overflow:hidden}
 .stretch-info{background:var(--card);border:1px solid var(--line);border-left:4px solid #2fb36d;border-radius:12px;padding:10px 14px;margin:12px 0}
 .stretch-info p{margin:4px 0}
 .acc-rounds{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
+.build-summary .bs-line{display:block}
