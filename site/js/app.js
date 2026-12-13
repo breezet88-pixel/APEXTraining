@@ -485,47 +485,36 @@ function inPerson() {
 const vaLink = () => data?.settings?.va_link || '';
 const vaButton = () => (vaLink() ? h('a', { class: 'btn small va-link', href: vaLink(), target: '_blank', rel: 'noopener noreferrer' }, `${firstName()}’s classes at Virgin Active ↗`) : null);
 
-// ---------- music library: every class's playlist, newest first ----------
-// Links open YouTube (on phones, the YouTube app), so members play them in their own YouTube account.
+// ---------- music: the coach's YouTube playlists, newest first ----------
+// Just links to YouTube (on phones, the YouTube app), not tied to any workout, so members play them in their own YouTube account.
 function musicItems() {
   if (!data) return [];
   const seen = new Set();
-  const items = [];
-  for (const w of [...data.workouts].sort(byDate)) {
+  const urls = [];
+  for (const w of [...data.workouts].sort((x, y) => -byDate(x, y))) { // oldest first, so a playlist keeps its number
     for (const p of w.playlist || []) {
       if (!p.url || seen.has(p.url)) continue;
       seen.add(p.url);
-      items.push({ url: p.url, title: p.title || `${w.title} playlist`, w });
+      urls.push(p);
     }
   }
-  return items;
+  return urls.map((p, i) => ({ url: p.url, title: p.title || `Playlist ${i + 1}` })).reverse();
 }
 function musicView() {
   setTab('classes');
   setBanner('');
   const today = data.settings.music;
   const items = musicItems();
-  let query = '';
-  const box = h('div', { class: 'music-list' });
-  const draw = () => {
-    const q = query.toLowerCase();
-    const shown = items.filter((x) => !q || [x.title, x.w.title, x.w.category, x.w.club, niceDate(x.w.date)].join(' ').toLowerCase().includes(q));
-    fill(box, shown.length ? shown.map((x) => h('div', { class: 'music-item' },
-      h('a', { class: 'music-play', href: x.url, target: '_blank', rel: 'noopener noreferrer' },
-        h('span', { class: 'music-dot', 'aria-hidden': 'true' }, '▶'),
-        h('span', {}, h('strong', {}, x.title), h('span', { class: 'sub muted' }, `📅 ${[niceDate(x.w.date), x.w.time].filter(Boolean).join(' · ')}`), h('span', { class: 'sub muted' }, `${x.w.title}${x.w.club ? ` · 📍 ${x.w.club}` : ''}`))),
-      h('a', { class: 'music-class', href: `#/w/${x.w.id}` }, 'Open the class →')))
-      : h('p', { class: 'muted' }, items.length ? 'No playlists match.' : `${SITE.coach} adds the playlist to each class after it has been run.`));
-  };
   show(
     classNav('music'),
-    h('h1', {}, '🎵 Playlists'),
+    h('h1', {}, '🎵 Music'),
     h('p', { class: 'muted' }, 'Tap a playlist to play it on YouTube. If you are signed in to YouTube, it opens in your own account.'),
-    today?.url ? [h('h2', {}, 'Today'), musicCard(today)] : null,
-    h('h2', {}, 'From the classes'),
-    items.length > 6 ? h('input', { type: 'search', placeholder: 'Search by class, date or playlist', 'aria-label': 'Search music', oninput: (e) => { query = e.target.value; draw(); } }) : null,
-    box);
-  draw();
+    today?.url ? musicCard(today) : null,
+    h('div', { class: 'music-list' }, items.length ? items.map((x) => h('div', { class: 'music-item' },
+      h('a', { class: 'music-play', href: x.url, target: '_blank', rel: 'noopener noreferrer' },
+        h('span', { class: 'music-dot', 'aria-hidden': 'true' }, '▶'),
+        h('span', {}, h('strong', {}, x.title), h('span', { class: 'sub muted' }, 'Tap to play it on YouTube')))))
+      : h('p', { class: 'muted' }, `${SITE.coach} adds playlists here.`)));
 }
 
 // ---------- this week: the coach's classes, Monday to Sunday ----------
