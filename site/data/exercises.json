@@ -3434,7 +3434,7 @@
       ],
       "movement": "Stand tall with your feet hip-width apart and your arms straight out to the sides at shoulder height. Make small circles with your hands, then gradually make them bigger until your whole arm is moving from the shoulder. After about 15 seconds, change direction. Keep your shoulders down away from your ears.",
       "image_cue": "Front view: arms out to the sides making circles, with arrows showing the direction.",
-      "image": "",
+      "image": "images/2aa09d0aa035364c904f286ae783f4a8.webp",
       "sources": []
     },
     {
@@ -3449,7 +3449,7 @@
       ],
       "movement": "Stand tall with your arms relaxed by your sides. Lift both shoulders up towards your ears, squeeze them back, then let them drop down, making a smooth circle. Keep going slowly, then roll them the other way, forwards.",
       "image_cue": "Side view: shoulders rolling up, back and down, with arrows.",
-      "image": "",
+      "image": "images/5cd970ea73913bf842294471765c443e.webp",
       "sources": []
     },
     {
@@ -3464,22 +3464,22 @@
       ],
       "movement": "Stand or sit tall with your shoulders relaxed. Drop your chin towards your chest, then slowly roll your head so one ear moves towards that shoulder. Roll back through the middle to the other side. Keep the movement slow and smooth, and only roll in a half circle across the front: do not tip your head all the way back.",
       "image_cue": "Front view: head rolling slowly from one shoulder, down through the chin, to the other shoulder.",
-      "image": "",
+      "image": "images/0dbe6bd6aad1c5788df0ecad42d5b53e.webp",
       "sources": []
     },
     {
       "id": 220,
       "name": "Torso twists",
       "equipment": "Warm-up stretches",
-      "summary": "Stand with arms loose and turn your upper body from side to side.",
+      "summary": "Hands at your chest with the elbows out, turn your upper body from side to side.",
       "key_points": [
         "Feet hip-width apart, knees soft",
-        "Turn from the waist, let the arms swing",
-        "Let the back heel lift as you turn"
+        "Fists at your chest, elbows out",
+        "Turn from the waist; let the back heel lift as you turn"
       ],
-      "movement": "Stand with your feet hip-width apart and your knees slightly bent. Let your arms hang loose. Turn your upper body to one side, letting your arms swing around you, then turn to the other side. Let your back heel lift and pivot as you turn. Start gently and turn a little further each time.",
-      "image_cue": "Front view: turning the upper body side to side with the arms swinging loosely.",
-      "image": "",
+      "movement": "Stand with your feet hip-width apart and your knees slightly bent. Bring your fists together in front of your chest with your elbows out to the sides. Turn your upper body to one side, then to the other, keeping your hips fairly still. Let your back heel lift and pivot as you turn. Start gently and turn a little further each time.",
+      "image_cue": "Front view: fists at the chest with elbows out, turning the upper body side to side.",
+      "image": "images/a0310127d1a01c44ca76d7130f31d43e.webp",
       "sources": []
     },
     {
@@ -3494,7 +3494,7 @@
       ],
       "movement": "Stand tall with your feet hip-width apart. Reach one arm up overhead and lean your upper body over to the opposite side, feeling a stretch down your side. Keep your hips still and do not lean forwards. Come back up to the middle and reach with the other arm. Keep alternating at a steady pace.",
       "image_cue": "Front view: one arm reaching overhead while leaning to the opposite side, then the other side.",
-      "image": "",
+      "image": "images/96b347b0bc3e34d5a25ca54a50c4ec49.webp",
       "sources": []
     },
     {
@@ -3509,22 +3509,22 @@
       ],
       "movement": "Stand with your feet a little wider than hip-width apart and your hands on your hips. Push your hips forwards, then round to the side, back and to the other side, making a big, slow circle. Keep your upper body fairly still. After about 15 seconds, circle the other way.",
       "image_cue": "Front view: hands on hips, hips moving in a big circle, with arrows.",
-      "image": "",
+      "image": "images/adffa498d4ccbf71155a65632940c3e9.webp",
       "sources": []
     },
     {
       "id": 223,
       "name": "Leg swings front to back",
       "equipment": "Warm-up stretches",
-      "summary": "Holding a wall, swing one leg forwards and backwards, then switch legs.",
+      "summary": "Hands on your hips, swing one leg forwards and backwards, then switch legs.",
       "key_points": [
-        "Hold a wall or rail for balance",
+        "Hands on your hips (or hold a wall for balance)",
         "Swing from the hip, leg relaxed",
         "Start small and build up the height"
       ],
-      "movement": "Stand side-on to a wall and rest one hand on it for balance. Swing the outside leg forwards and backwards like a pendulum, keeping the standing leg slightly bent and your upper body tall. Start with small swings and let them get bigger. After about 15 swings, turn around and do the other leg.",
-      "image_cue": "Side view: one hand on a wall, the outside leg swinging forwards and backwards.",
-      "image": "",
+      "movement": "Stand tall with your hands on your hips; hold a wall with one hand if you need help with balance. Swing one leg forwards and backwards like a pendulum, keeping the standing leg slightly bent and your upper body tall. Start with small swings and let them get bigger. After about 15 swings, switch legs.",
+      "image_cue": "Side view: hands on hips, one leg swinging forwards and backwards.",
+      "image": "images/d45678fcc282133bb7f9261935e95b31.webp",
       "sources": []
     },
     {
@@ -3554,7 +3554,7 @@
       ],
       "movement": "Stand tall. Step forwards and lift the other knee up towards your chest. Hold it with both hands and pull it in gently, rising onto the toes of your standing foot for a moment. Let go, step forwards with that leg and do the same with the other knee. Walk forwards, or step on the spot if there is no space.",
       "image_cue": "Side view: walking forwards, pulling one knee to the chest with both hands, then the other.",
-      "image": "",
+      "image": "images/35a22ee759234ee183c42083d70b144d.webp",
       "sources": []
     },
     {
@@ -3565,11 +3565,11 @@
       "key_points": [
         "Hold your foot behind you, knees close together",
         "Stand tall, hips pushed slightly forwards",
-        "Reach the other arm up for balance"
+        "Reach the other arm forwards for balance"
       ],
-      "movement": "Stand tall. Step forwards, bend the other knee and hold that foot behind you, pulling your heel towards your glutes. Keep your knees close together and reach your free arm up for balance. Let go, step forwards and do the same with the other leg. Walk forwards, or do it on the spot.",
-      "image_cue": "Side view: walking forwards, holding one foot behind to the glutes with the other arm reaching up.",
-      "image": "",
+      "movement": "Stand tall. Step forwards, bend the other knee and hold that foot behind you, pulling your heel towards your glutes. Keep your knees close together and reach your free arm forwards for balance. Let go, step forwards and do the same with the other leg. Walk forwards, or do it on the spot.",
+      "image_cue": "Side view: walking forwards, holding one foot behind to the glutes with the other arm reaching forwards.",
+      "image": "images/67c1901f5ed7a243bb0d3a9ddc437666.webp",
       "sources": []
     },
     {
@@ -3599,7 +3599,7 @@
       ],
       "movement": "Step one foot forwards into a long lunge and put both hands on the floor inside the front foot. Lower the elbow on the same side as the front leg down towards the floor. Then lift that arm and turn your chest to reach it straight up to the sky, following your hand with your eyes. Bring the hand back down, step back and switch sides.",
       "image_cue": "Side view: long lunge, elbow down inside the front foot, then the chest turning to reach one arm to the sky.",
-      "image": "",
+      "image": "images/cc0b928b7722e986201a3bfa94eda335.webp",
       "sources": []
     },
     {
@@ -3614,7 +3614,7 @@
       ],
       "movement": "Stand tall. Step one foot forwards into a lunge, lowering your back knee towards the floor. As you lunge, reach both arms up overhead and lean back slightly, feeling the stretch in the front of the back hip. Push through the front foot to step back to standing and switch legs. Walk forwards if you have space.",
       "image_cue": "Side view: stepping into a lunge with both arms reaching overhead.",
-      "image": "",
+      "image": "images/da0eccf72dc8dde7110fe6d1d1ef87d3.webp",
       "sources": []
     },
     {
@@ -3629,7 +3629,7 @@
       ],
       "movement": "Start on your hands and knees with your hands under your shoulders and your knees under your hips. Breathe out and round your back up towards the ceiling, tucking your chin and pushing the floor away. Breathe in and let your back dip down, lifting your chest and looking forwards. Move slowly between the two, with your breathing.",
       "image_cue": "Side view: on hands and knees, back rounding up, then dipping down with the chest lifted.",
-      "image": "",
+      "image": "images/babe97ad86c6dcc7850d92d61707d6ba.webp",
       "sources": []
     },
     {
@@ -3644,7 +3644,7 @@
       ],
       "movement": "Start in a plank, then push your hips up high so your body makes an upside-down V, with your heels reaching towards the floor. Lower your hips towards the floor and lift your chest up, arms straight, into a cobra, looking forwards. Push back up into the V. Move slowly and keep your breathing steady.",
       "image_cue": "Side view: hips high in an upside-down V, then the hips lowering and the chest lifting into a cobra.",
-      "image": "",
+      "image": "images/9b8aa621bc6709da38c4e1d1e947a547.webp",
       "sources": []
     },
     {
