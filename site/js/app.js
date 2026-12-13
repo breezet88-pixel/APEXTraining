@@ -418,6 +418,7 @@ function detailView(id, openLog = false) {
       w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
       notesView(w, plan),
       h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
+      demoNote(),
       planView(w, plan),
       photoGallery(w),
       playlist(w),
@@ -1045,6 +1046,7 @@ function libraryView() {
   show(
     h('h1', {}, 'Exercise library'),
     h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.'),
+    demoNote(),
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search exercises', 'aria-label': 'Search exercises', oninput: (e) => { query = e.target.value; draw(); } }),
@@ -1067,6 +1069,7 @@ function exerciseView(id) {
       h('h1', {}, x.name),
       x.equipment ? h('span', { class: 'chip static' }, x.equipment) : null,
       x.image ? h('img', { class: 'hero', src: x.image, alt: `How to do ${x.name}` }) : null,
+      x.image ? demoNote(x.name) : null,
       x.summary ? h('p', { class: 'lead' }, x.summary) : null,
       x.key_points?.length ? [h('h2', {}, 'Key points'), keyPointList(x.key_points)] : null,
       h('h2', {}, 'How to do it'),
@@ -1082,6 +1085,12 @@ const waTo = (p, text) => `https://wa.me/27${p.replace(/\D/g, '').slice(1)}?text
 const waLink = (p) => waTo(p, `Hi Coach ${firstName()}, I would like to make a contribution to Apex Training. Please send me the details.`);
 // Request a workout / ask for advice: WhatsApp the coach (the first number in settings), with a first message ready to finish
 const coachPhone = () => data?.settings.donate?.phones?.[0] || '';
+// The moving demos are drawn, so a few are not exactly right: the written steps are the guide, and members can ask the coach
+function demoNote(name) {
+  const p = coachPhone();
+  const ask = p ? h('a', { href: waTo(p, name ? `Hi Coach ${firstName()}, I am not sure how to do the ${name}. ` : `Hi Coach ${firstName()}, I am not sure how to do this exercise: `), target: '_blank', rel: 'noopener noreferrer' }, `ask ${firstName()}`) : `ask ${firstName()}`;
+  return h('p', { class: 'demo-note' }, '⚠️ ', h('strong', {}, 'Some of the demos are not 100% accurate.'), ' Read the description. If you are not sure, ', ask, '.');
+}
 function askCoach() {
   const p = coachPhone();
   if (!p) return null;
