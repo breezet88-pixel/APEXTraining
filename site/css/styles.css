@@ -1,6 +1,6 @@
 /* Apex Training */
-/* Soft charcoal background (not deep black) on every phone, bright red accents. --accent: red backgrounds and borders; --accent-ink: red text (readable on charcoal). */
-:root{--bg:#262626;--fg:#f2efef;--muted:#bdb6b6;--card:#313131;--line:#474242;--accent:#e10600;--accent-ink:#ff5a4f;--accent-fg:#fff;--soft:#3d2725;--danger:#ff8a80;--bar:#1e1e1e;--bar-fg:#fff;--bar-muted:#c9c2c2;--ink:#f2efef;--ink-fg:#1e1e1e;color-scheme:dark}
+/* Dark grey theme on every phone (a neutral grey, not black), bright red accents. --accent: red backgrounds and borders; --accent-ink: red text (readable on the grey). */
+:root{--bg:#2e3033;--fg:#f2f2f3;--muted:#b9bcc1;--card:#3a3d42;--line:#54585e;--accent:#e10600;--accent-ink:#ff5a4f;--accent-fg:#fff;--soft:#45484d;--danger:#ff8a80;--bar:#232528;--bar-fg:#fff;--bar-muted:#c6c9cd;--ink:#f2f2f3;--ink-fg:#232528;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
