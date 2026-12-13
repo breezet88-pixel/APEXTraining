@@ -3287,54 +3287,54 @@
         "Lunge forwards with the whole foot on the step",
         "Push back through the front heel and switch legs"
       ],
-      "movement": "Stand facing a sturdy step, about a long stride away, holding a weight plate overhead with straight arms. Step one foot forwards onto the step and bend both knees, lowering your back knee towards the floor. Keep your chest up and the plate over your head. Push through your front heel to step back to standing, then switch legs. Use a light plate to start.",
-      "image_cue": "Side view: plate held overhead, lunging forwards onto a step and stepping back.",
-      "image": "",
+      "movement": "Stand a long stride behind a sturdy step, holding a weight plate overhead with straight arms. Step one foot forwards onto the step and bend both knees, lowering your back knee towards the floor. Keep your chest up, your core tight and the plate over your head. Push through your front heel to step back to standing, then switch legs. Use a light plate to start.",
+      "image_cue": "Front-side view: plate held overhead, stepping forwards onto a step into a lunge, then stepping back.",
+      "image": "images/3098278f80c9dedd29a682575ea7356f.webp",
       "sources": []
     },
     {
       "id": 209,
       "name": "Kettlebell swing step-in",
       "equipment": "Kettlebell",
-      "summary": "A kettlebell swing where you step your feet in as you finish each swing.",
+      "summary": "Feet together, step one foot out wide as you hike the kettlebell back, swing it to chest height, then step back in.",
       "key_points": [
-        "Hinge, not squat: hips back, flat back",
+        "Step out wide as the bell goes back between your legs",
         "Snap the hips to float the bell to chest height",
-        "Keep the bell close as your feet move"
+        "Step the feet back together, then switch the stepping leg"
       ],
-      "movement": "Start with your feet wide and the kettlebell on the floor in front of you. Hike it back between your legs and snap your hips forwards to swing it to chest height with long arms. Step your feet in as the bell floats, then step them back out as it swings down for the next rep. Keep your back flat and let your hips do the work.",
-      "image_cue": "Front-side view: kettlebell swing to chest height with the feet stepping in and out.",
-      "image": "",
+      "movement": "Stand tall with your feet together, holding a kettlebell with both hands in front of you. Step one foot out to the side into a wide stance and hinge, letting the bell swing back between your legs. Snap your hips forwards to swing the bell to chest height with long arms. As it comes back down, step your feet back together. Next rep, step out with the other foot. Keep your back flat and let your hips do the work.",
+      "image_cue": "Front view: feet together, stepping out wide as the bell swings back, swinging it to chest height, then stepping back in.",
+      "image": "images/484d8dc9a121fdba3df940b816a0bd85.webp",
       "sources": []
     },
     {
       "id": 210,
       "name": "Alternating V-up",
       "equipment": "Mat and bodyweight",
-      "summary": "Lying flat, lift one straight leg and reach the opposite hand up to meet it, then lower and switch sides.",
+      "summary": "Lying flat, lift one straight leg and reach both hands up to meet it, then lower and switch legs.",
       "key_points": [
-        "Lie flat, arms overhead, legs straight",
-        "Lift one leg and reach the opposite hand to it",
-        "Lower slowly and switch sides"
+        "Start lying flat, legs straight",
+        "Lift one straight leg and your shoulders together",
+        "Reach both hands to the foot, lower slowly, switch"
       ],
-      "movement": "Lie flat on your back with your arms straight overhead and your legs straight. Lift your shoulders and one straight leg at the same time, reaching the opposite hand up to touch your shin or foot. Lower slowly back down and repeat on the other side. Keep your lower back pressed into the mat. Bend the standing leg to make it easier.",
-      "image_cue": "Side view: lying flat, one leg and the opposite arm lifting to meet over the hips, then the other side.",
-      "image": "",
+      "movement": "Lie flat on your back with your legs straight and your arms by your sides. Lift one straight leg as high as you can and, at the same time, curl your shoulders up and reach both hands towards that foot. Lower the leg and your shoulders slowly back to the mat, then do the same with the other leg. Keep the other leg straight and close to the floor. Bend the leg that stays down to make it easier.",
+      "image_cue": "Side view: lying flat, one straight leg lifting as the shoulders curl up and both hands reach to the foot, then the other leg.",
+      "image": "images/314278ad99b5ea15b144a39712ea4cd9.webp",
       "sources": []
     },
     {
       "id": 211,
       "name": "Straight-leg sit-up",
       "equipment": "Mat and bodyweight",
-      "summary": "Lying with your legs straight on the floor, curl all the way up to sitting, reaching for your toes, then lower slowly.",
+      "summary": "Lie on your back with your legs straight up in the air, then crunch up and reach your hands towards your toes.",
       "key_points": [
-        "Legs straight and together on the mat",
-        "Curl up one bit of the spine at a time",
-        "Reach for your toes, then lower slowly"
+        "Legs straight up, together and still",
+        "Lift your shoulders and reach for your toes",
+        "Lower slowly, lower back stays on the mat"
       ],
-      "movement": "Lie on your back with your legs straight and together on the mat and your arms by your ears or across your chest. Brace your stomach and curl up, lifting your head, then your shoulders, then your back, until you are sitting up. Reach towards your toes, then lower slowly back down. Keep your heels on the mat; hook your feet under something if they lift.",
-      "image_cue": "Side view: lying with straight legs, curling up to sitting and reaching for the toes, then lowering.",
-      "image": "",
+      "movement": "Lie on your back and lift your legs straight up towards the ceiling, feet together. Reach both arms up towards your feet. Brace your stomach and curl your head and shoulders off the mat, reaching your hands as close to your toes as you can. Lower your shoulders slowly back down and go again. Keep your legs straight and still and your lower back on the mat. Bend your knees a little if your hamstrings are tight.",
+      "image_cue": "Side view: lying with legs straight up, crunching up with the hands reaching towards the toes, then lowering.",
+      "image": "images/f302c5d27b9d79d3cbb88ce4ce0e36d0.webp",
       "sources": []
     },
     {
