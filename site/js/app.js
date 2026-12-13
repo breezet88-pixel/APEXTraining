@@ -107,13 +107,15 @@ function kitView(w) {
     h('ul', { class: 'kit-list' }, list.map((k) => h('li', {}, h('strong', {}, k.item), k.instead ? h('span', { class: 'sub' }, k.instead) : null))));
 }
 function card(w) {
-  const cover = w.exercises.find((e) => e.image)?.image || w.photos?.[0]?.image;
-  return h('a', { class: 'card', href: `#/w/${w.id}` },
-    cover ? h('img', { src: cover, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
+  const demos = demosOf(w);
+  const cover = demos.length ? null : w.photos?.[0]?.image;
+  return h('a', { class: `card${demos.length ? ' wcard' : ''}`, href: `#/w/${w.id}` },
+    demos.length ? h('div', { class: `card-demos n${demos.length}` }, demos.map((e) => h('img', { src: e.image, alt: e.name, loading: 'lazy' })))
+      : cover ? h('img', { src: cover, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
     h('div', { class: 'card-body' },
       h('h3', {}, w.title),
       w.kind === 'class' && w.club ? h('p', { class: 'class-line' }, `From a class · ${w.club}`) : null, // the date is the group heading
-      h('p', { class: 'muted' }, [w.category, metaLine(w)].filter(Boolean).join(' · ')),
+      h('p', { class: 'muted' }, [typeLabel(w.category), metaLine(w)].filter(Boolean).join(' · ')),
       h('p', { class: 'card-kit' }, kitLine(w)),
       w.playlist?.length ? h('p', { class: 'card-music' }, '🎵 Playlist') : null));
 }
@@ -132,7 +134,17 @@ function playlist(w) {
 const keyPointList = (list) => (list?.length ? h('ul', { class: 'key-points' }, list.map((k) => h('li', {}, k))) : null);
 
 // Labelled facts in a grid ("Sets 4", "Reps 12", "Rest 60 sec"): easy to find what you are looking for
-const kv = (pairs, cls = '') => (pairs.length ? h('dl', { class: `kv ${cls}`.trim() }, pairs.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))) : null);
+// A little picture for each kind of fact, workout type, timing and class, to make the pages easier to scan
+const FACT_ICON = { 'Workout type': '🏷️', Timer: '⏱️', Blocks: '🧱', 'Recovery between blocks': '💧', 'Rest between rounds': '💧', Exercises: '🏋️', 'Total time': '⌛',
+  Every: '⏰', Rounds: '🔁', 'Block time': '⌛', Rest: '⏸️', Order: '↪️', Sets: '🔢', Reps: '🔢', Time: '⏱️', Work: '🔥', Format: '📋', Calories: '🔥', Level: '📶', Weight: '🏋️' };
+const TYPE_ICON = { Conditioning: '🔥', 'Strength and Power': '💪' };
+const typeLabel = (c) => (TYPE_ICON[c] ? `${TYPE_ICON[c]} ${c}` : c);
+const FORMAT_ICON = { amrap: '🔁', tabata: '⚡', emom: '⏱️', e2mom: '⏲️', i40: '🔥', i45: '💥', acc50: '📈' };
+const icon = (e) => h('span', { class: 'ic', 'aria-hidden': 'true' }, e);
+// The workout's own demos (each picture once), for its card: tapping any of them opens that workout
+const demosOf = (w, max = 4) => [...new Map(w.exercises.filter((e) => e.image).map((e) => [e.image, e])).values()].slice(0, max);
+const kv = (pairs, cls = '') => (pairs.length ? h('dl', { class: `kv ${cls}`.trim() }, pairs.map(([k, v]) => h('div', {},
+  h('dt', {}, FACT_ICON[k] ? icon(FACT_ICON[k]) : null, k), h('dd', {}, k === 'Workout type' ? typeLabel(v) : v)))) : null);
 
 function exerciseCard(e) {
   return h('li', { class: 'ex' },
@@ -157,13 +169,13 @@ function planView(w, plan) {
     plan.blocks.map((b) => (b.kind === 'rest'
       ? h('section', { class: 'block-sec rest' }, h('h2', {}, '⏸ ', b.heading), kv(b.facts, 'block-facts'))
       : h('section', { class: 'block-sec' },
-        h('h2', {}, b.heading),
+        h('h2', {}, /warm/i.test(b.heading) ? '🤸 ' : /cool/i.test(b.heading) ? '🧘 ' : '🔥 ', b.heading),
         kv(b.facts, 'block-facts'),
         b.how ? h('p', { class: 'block-how' }, b.how) : null,
         b.exercises.length ? cards(b.exercises)
           : b.notes?.length ? h('ul', { class: 'note-lines block-notes' }, b.notes.map((l) => h('li', {}, l)))
             : h('p', { class: 'muted' }, 'See the coach’s notes for this block.')))),
-    plan.others.length ? h('section', { class: 'block-sec' }, plan.blocks.length ? h('h2', {}, 'Other exercises') : h('h2', {}, 'Exercises'), cards(plan.others)) : null);
+    plan.others.length ? h('section', { class: 'block-sec' }, plan.blocks.length ? h('h2', {}, '🏋️ Other exercises') : h('h2', {}, '🏋️ Exercises'), cards(plan.others)) : null);
 }
 
 // The coach's own write-up, one line each (folded away when the blocks already show it)
@@ -275,7 +287,7 @@ const postNote = () => h('p', { class: 'muted comments-note' }, 'Reading is open
 // Comments under one workout
 function comments(w) {
   if (!commentsOn()) return null;
-  return h('section', { class: 'reviews' }, h('h2', {}, 'Comments & reviews'), postNote(), commentThread(`workout-${w.id}`));
+  return h('section', { class: 'reviews' }, h('h2', {}, '💬 Comments & reviews'), postNote(), commentThread(`workout-${w.id}`));
 }
 
 // Comments go to Breeze Kobola's social media: Facebook and Instagram (links set on the coach page)
@@ -382,13 +394,13 @@ function listView() {
     shown = workouts.filter((w) => (!from || w.kind === from) && (!type || w.category === type) && (!bare || noKit(kitOf(w)))
       && (!q || [w.title, w.category, w.level, w.description, w.club, niceDate(w.date), ...w.exercises.map((e) => e.name), ...kitOf(w).map((k) => k.item)].join(' ').toLowerCase().includes(q)));
     fill(box, shown.length ? groupedByDay(shown, pickCard) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds new workouts regularly.`));
-    fill(chips, kinds.size > 1 ? [['', 'All workouts'], ['own', `${firstName()}’s workouts`], ['class', 'From classes']].map(([v, label]) => chip(v, v === from, label, (x) => { from = x; })) : null,
+    fill(chips, kinds.size > 1 ? [['', 'All workouts'], ['own', `⭐ ${firstName()}’s workouts`], ['class', '🏟️ From classes']].map(([v, label]) => chip(v, v === from, label, (x) => { from = x; })) : null,
       anyBare ? chip(true, bare, '🧰 No equipment', () => { bare = !bare; }) : null);
-    fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c || 'All types', (v) => { type = v; })));
+    fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c ? typeLabel(c) : 'All types', (v) => { type = v; })));
     drawBar();
   };
   show(
-    h('h1', {}, 'Workouts'),
+    h('h1', {}, '🏋️ Workouts'),
     fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
     h('p', { class: 'muted' }, `Every workout ${SITE.coach} has put up, newest first. They are for everyone: at home, outdoors or at any gym. Tap one to do it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
     buildCard(),
@@ -410,7 +422,7 @@ function offlineView() {
   setTab('workouts');
   const saved = Object.values(savedAll());
   setBanner('You are offline. Showing the workouts saved on this device.');
-  show(h('h1', {}, 'Saved workouts'),
+  show(h('h1', {}, '💾 Saved workouts'),
     saved.length ? groupedByDay(saved) : h('p', { class: 'muted' }, 'Nothing is saved on this device yet. When you are online, open a workout and tap “Save for offline use”.'));
 }
 
@@ -438,7 +450,7 @@ const buildCard = () => h('a', { class: 'build-card', href: '#/build' },
   h('span', {}, h('strong', {}, 'Create my own workout'), h('span', { class: 'sub' }, 'Choose your exercises and your timing: AMRAP, Tabata, EMOM, E2MOM, 40:20, 45:15 or Accumulator.')));
 function mySection() {
   const list = Object.values(mineAll()).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
-  return list.length ? h('section', { class: 'mine' }, h('h2', { class: 'day-head' }, 'My workouts', h('span', { class: 'muted' }, ` · on this phone`)),
+  return list.length ? h('section', { class: 'mine' }, h('h2', { class: 'day-head' }, '⭐ My workouts', h('span', { class: 'muted' }, ` · on this phone`)),
     h('div', { class: 'grid' }, list.map(card))) : null;
 }
 
@@ -459,7 +471,7 @@ function detailView(id, openLog = false) {
         : w.kind === 'mine' ? h('p', { class: 'class-line' }, 'Your own workout, saved on this phone', w.date ? ` · ${niceDate(w.date)}` : '')
         : h('p', { class: 'class-line' }, `By ${SITE.coach}`, w.date ? ` · ${niceDate(w.date)}` : ''),
       w.kind === 'mine' ? mineActions(w) : null,
-      h('section', { class: 'glance' }, h('h2', {}, 'At a glance'), kv(plan.glance, 'glance-facts')),
+      h('section', { class: 'glance' }, h('h2', {}, '⚡ At a glance'), kv(plan.glance, 'glance-facts')),
       kitView(w),
       timerPanel(w),
       w.kind === 'mine' ? null : workoutActions(w),
@@ -505,7 +517,7 @@ function buildView(editId = 0) {
       s.options.map((o) => h('option', { value: o, selected: o === value ? true : null }, s.unit === 'sec' ? (o ? secLabel(o) : 'No rest') : `${o} ${s.unit}`))));
   const drawFormats = () => {
     fill(fmtBox, BUILD_FORMATS.map((x) => h('button', { type: 'button', class: `chip${x.id === st.format ? ' on' : ''}`, role: 'radio', 'aria-checked': x.id === st.format ? 'true' : 'false',
-      onclick: () => { st.format = x.id; st.value = ''; st.choices = {}; drawFormats(); drawChosen(); } }, x.label)));
+      onclick: () => { st.format = x.id; st.value = ''; st.choices = {}; drawFormats(); drawChosen(); } }, icon(FORMAT_ICON[x.id] || '⏱️'), x.label)));
     const fx = f();
     const more = choicesOf(fx, st.choices);
     fill(fmtInfo, h('p', {}, fx.how),
@@ -568,17 +580,17 @@ function buildView(editId = 0) {
   };
   show(
     h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
-    h('h1', {}, old ? 'Edit my workout' : 'Create my own workout'),
+    h('h1', {}, old ? '✏️ Edit my workout' : '🛠️ Create my own workout'),
     h('p', { class: 'muted' }, 'Choose your own exercises and your timing, then start the timer. It saves on this phone only.'),
-    h('section', { class: 'build-step' }, h('h2', {}, '1. Choose your timing'), fmtBox, fmtInfo),
-    h('section', { class: 'build-step' }, h('h2', {}, '2. Your exercises'), chosenBox,
-      h('h3', { class: 'build-find' }, 'Add exercises'),
+    h('section', { class: 'build-step' }, h('h2', {}, '⏱️ 1. Choose your timing'), fmtBox, fmtInfo),
+    h('section', { class: 'build-step' }, h('h2', {}, '🏋️ 2. Your exercises'), chosenBox,
+      h('h3', { class: 'build-find' }, '🔎 Add exercises'),
       h('div', { class: 'toolbar' },
         h('input', { type: 'search', placeholder: 'Search the exercise library', 'aria-label': 'Search the exercise library', oninput: (e) => { query = e.target.value; more = 0; drawResults(); } }),
         h('select', { 'aria-label': 'Group', onchange: (e) => { group = e.target.value; more = 0; drawResults(); } },
           h('option', { value: '' }, 'All groups'), groups.map((g) => h('option', { value: g }, g)))),
       results),
-    h('section', { class: 'build-step' }, h('h2', {}, '3. Name it and save'),
+    h('section', { class: 'build-step' }, h('h2', {}, '💾 3. Name it and save'),
       h('input', { type: 'text', value: st.title, maxlength: 80, placeholder: 'Name (optional), e.g. Monday legs', 'aria-label': 'Workout name', oninput: (e) => { st.title = e.target.value; } }),
       summary,
       h('div', { class: 'actions' },
@@ -591,7 +603,6 @@ function buildView(editId = 0) {
 
 // ---------- home: what Apex Training is, at a glance ----------
 // Kept short on purpose: one big next step, the music, and one move to try.
-const STRIP = [1, 88, 74, 13, 40, 36, 12, 59, 84, 162]; // pictures shown on the home screen
 let midnightTimer = 0; // Move of the day: see moveOfDay in common.js
 // The day's move is also kept on the phone, so it can never change before 12am, even if the library changes
 function todaysMove(lib) {
@@ -614,7 +625,6 @@ function homeView() {
   setTab('home');
   setBanner('');
   const lib = (data.library.exercises || []).filter((x) => x.image);
-  const strip = STRIP.map((id) => lib.find((x) => x.id === id)).filter(Boolean);
   const move = todaysMove(lib); // a different move each day, from 12am SA time, the same all day
   // left open overnight: show the new move at 12am
   clearTimeout(midnightTimer);
@@ -629,12 +639,13 @@ function homeView() {
       h('h1', {}, h('span', { class: 'hero-first' }, `${firstName()}’s workouts.`), h('span', { class: 'hl' }, 'Any time. Free.')),
       h('p', { class: 'hero-sub' }, 'For everyone: at home, outdoors or at any gym. Each workout has a timer, music, what you need and how to do every move.'),
       h('a', { class: 'btn hero-go', href: latest ? `#/w/${latest.id}` : '#/workouts' }, latest ? '▶  Start the latest workout' : 'See the workouts'),
-      strip.length ? h('div', { class: 'strip', 'aria-label': 'Some of the moves' }, strip.map((x) =>
-        h('a', { class: 'strip-card', href: `#/e/${x.id}` }, h('img', { src: x.image, alt: x.name, loading: 'lazy' })))) : null),
+      // the moves in the latest workout: tap any of them to open that workout
+      latest && demosOf(latest, 12).length ? h('div', { class: 'strip', 'aria-label': `The moves in ${latest.title}` }, demosOf(latest, 12).map((e) =>
+        h('a', { class: 'strip-card', href: `#/w/${latest.id}` }, h('img', { src: e.image, alt: e.name, loading: 'lazy' })))) : null),
     music?.url ? musicCard(music) : null,
     move ? h('a', { class: 'move', href: `#/e/${move.id}` },
       h('img', { src: move.image, alt: '' }),
-      h('span', {}, h('span', { class: 'kicker' }, 'Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
+      h('span', {}, h('span', { class: 'kicker' }, '⭐ Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
     buildCard(),
     supportCard(),
     askCoach(),
@@ -711,7 +722,7 @@ function weekView(next = false) {
   const count = days.reduce((a, d) => a + classesOn(data.classes, d).length, 0);
   const which = next ? 'next week' : 'this week';
   show(
-    h('h1', {}, 'Weekly classes'),
+    h('h1', {}, '📅 Weekly classes'),
     h('nav', { class: 'seg seg-2', 'aria-label': 'Which week' },
       h('a', { href: '#/classes', class: next ? '' : 'on', 'aria-current': next ? null : 'page' }, 'This week'),
       h('a', { href: '#/classes/next', class: next ? 'on' : '', 'aria-current': next ? 'page' : null }, 'Next week →')),
@@ -734,7 +745,7 @@ function weekView(next = false) {
             t?.description ? h('p', {}, t.description) : h('p', { class: 'muted' }, `Ask ${SITE.coach} about this class.`),
             h('div', { class: 'actions' },
               t?.link ? h('a', { class: 'btn ghost', href: t.link, target: '_blank', rel: 'noopener noreferrer' }, 'Virgin Active page') : null));
-        }) : h('p', { class: 'muted rest' }, 'No classes'));
+        }) : h('p', { class: 'muted rest' }, '😴 No classes'));
     }));
 }
 
@@ -846,7 +857,7 @@ function timerView(id) {
   const paint = () => {
     const s = segs[i];
     box.dataset.phase = s.phase;
-    phase.textContent = s.phase === 'work' ? (s.countUp ? 'GO' : 'WORK') : s.recovery ? 'RECOVERY' : s.phase === 'rest' ? 'REST' : 'GET READY';
+    phase.textContent = s.phase === 'work' ? (s.countUp ? '🔥 GO' : '🔥 WORK') : s.recovery ? '💧 RECOVERY' : s.phase === 'rest' ? '😮‍💨 REST' : '⏳ GET READY';
     clock.textContent = fmt(left);
     label.textContent = s.recovery ? 'Catch your breath, have some water' : s.label;
     const nk = workAfter(i);
@@ -867,7 +878,7 @@ function timerView(id) {
     running = false;
     clearInterval(tick);
     box.dataset.phase = 'done';
-    phase.textContent = 'DONE';
+    phase.textContent = '🎉 DONE';
     clock.textContent = segs[i].countUp ? fmt(left) : '0:00';
     label.textContent = 'Great work!';
     nextEl.textContent = '';
@@ -1076,7 +1087,7 @@ function logPanel(w, open = false) {
 function myExercise(x) {
   const list = history(readLog(), `l:${x.id}`);
   if (!list.length) return null;
-  return h('section', { class: 'mine' }, h('h2', {}, 'Your record'),
+  return h('section', { class: 'mine' }, h('h2', {}, '📋 Your record'),
     h('ul', {}, list.slice(0, 5).map((r) => h('li', {}, `${niceShort(r.day)}: ${setLine(r) || 'done'}`, r.title ? h('span', { class: 'muted' }, ` · ${r.title}`) : null))));
 }
 
@@ -1114,11 +1125,11 @@ function progressView() {
     status.textContent = 'Backup saved. Keep it somewhere safe, for example Google Drive, or send it to yourself on WhatsApp.';
   };
   show(
-    h('h1', {}, 'My progress'),
+    h('h1', {}, '📈 My progress'),
     h('p', { class: 'muted' }, '🔒 Kept only on this phone. No sign-in, and nobody else can see it.'),
     d.log.length ? [
       h('section', { class: 'this-week' },
-        h('h2', {}, 'This week ', h('span', { class: 'muted' }, `· ${short(s.weekStart, { day: 'numeric', month: 'short' })} to ${short(s.days[6].day, { day: 'numeric', month: 'short' })}`)),
+        h('h2', {}, '📅 This week ', h('span', { class: 'muted' }, `· ${short(s.weekStart, { day: 'numeric', month: 'short' })} to ${short(s.days[6].day, { day: 'numeric', month: 'short' })}`)),
         h('p', { class: 'week-count' }, s.week ? `${s.week} workout${s.week === 1 ? '' : 's'} so far` : 'No workouts yet this week'),
         h('ol', { class: 'week-days', 'aria-label': 'This week, Monday to Sunday' }, s.days.map((x) => h('li', {
           class: `${x.count ? 'done' : ''}${x.today ? ' today' : ''}${x.future ? ' future' : ''}`.trim(),
@@ -1128,12 +1139,12 @@ function progressView() {
         h('h2', {}, '🔥 Streaks'),
         streaks.length ? h('div', { class: 'tiles' }, streaks)
           : h('p', { class: 'muted' }, s.streak === 1 ? 'Do a workout next week too, and you have a streak going.' : 'Train on two days in a row, or in two weeks in a row, to start a streak.')),
-      s.thisWeek.length ? h('section', {}, h('h2', {}, 'This week’s workouts'), h('div', { class: 'history' }, s.thisWeek.map((x) => h('div', { class: 'hist' },
+      s.thisWeek.length ? h('section', {}, h('h2', {}, '✅ This week’s workouts'), h('div', { class: 'history' }, s.thisWeek.map((x) => h('div', { class: 'hist' },
           h('div', { class: 'hist-head' }, h('strong', {}, niceDate(x.day)), ' ', x.workout_id && known(x.workout_id) ? h('a', { href: `#/w/${x.workout_id}` }, x.title) : h('span', {}, x.title)),
           Object.values(x.sets).length ? h('p', { class: 'muted' }, Object.values(x.sets).map((v) => `${v.name}: ${setLine(v)}`).join(' · ')) : null,
           x.note ? h('p', {}, x.note) : null,
           confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); }))))) : null,
-    ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer.'),
+    ] : h('div', { class: 'panel' }, h('p', {}, h('strong', {}, '🏁 Nothing logged yet.')), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer.'),
       h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
     Object.keys(d.maxes || {}).length ? h('section', {}, h('h2', {}, '🏋️ Best lifts for % weights'),
       h('p', { class: 'muted' }, 'Used to work out “@ 70%” on Strength and Power workouts. Change one on a workout that uses it.'),
@@ -1142,7 +1153,7 @@ function progressView() {
         h('strong', {}, ` ${m.kg} kg`), m.reps > 1 ? ` × ${m.reps}` : '',
         ' ', h('button', { class: 'linkish', type: 'button', 'aria-label': `Remove ${m.name}`, onclick: () => { writeLog(removeMax(readLog(), k)); progressView(); } }, 'Remove'))))) : null,
     h('section', { class: 'backup' },
-      h('h2', {}, 'Backup'),
+      h('h2', {}, '💾 Backup'),
       h('p', { class: 'muted' }, 'Your progress is only on this phone, so if you clear your browser or change phones it is gone. Save a backup file now and then, and load it on your new phone.'),
       h('div', { class: 'actions' },
         d.log.length || Object.keys(d.maxes || {}).length ? h('button', { class: 'btn ghost', type: 'button', onclick: saveBackup }, 'Save a backup file') : null,
@@ -1167,17 +1178,17 @@ function privacyView() {
   setTab('');
   setBanner('');
   show(
-    h('h1', {}, 'Privacy'),
+    h('h1', {}, '🔒 Privacy'),
     h('p', {}, `Apex Training is run by ${SITE.coach}. It is free and needs no sign-in. This page explains, in plain words, what the app keeps and why (as the Protection of Personal Information Act, POPIA, asks).`),
-    h('h2', {}, 'Nothing is collected'),
+    h('h2', {}, '🚫 Nothing is collected'),
     h('p', {}, 'The app does not count visits and sends nothing about you anywhere.'),
     h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.')),
-    h('h2', {}, 'My progress'),
+    h('h2', {}, '📈 My progress'),
     h('p', {}, 'The workouts you log and the weights you use are kept only on your phone. They are never sent to anyone, including Apex Training. You can delete them at any time on the My progress page.'),
     h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere.'),
-    h('h2', {}, 'Where it is kept'),
+    h('h2', {}, '🌐 Where it is kept'),
     h('p', {}, 'The app is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub, and WhatsApp messages you send, follow those companies’ own privacy rules.'),
-    h('h2', {}, 'Questions'),
+    h('h2', {}, '💬 Questions'),
     h('p', {}, `Ask ${SITE.coach} on Facebook or Instagram.`),
     socialButtons());
 }
@@ -1228,7 +1239,7 @@ function libraryView() {
   };
   show(
     demoNote(),
-    h('h1', {}, 'Exercise library'),
+    h('h1', {}, '🤸 Exercise library'),
     h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.'),
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },
@@ -1257,13 +1268,13 @@ function exerciseView(id) {
       x.muscles || x.benefit ? h('div', { class: 'stretch-info' },
         x.muscles ? h('p', {}, h('b', {}, '💪 Muscles: '), x.muscles) : null,
         x.benefit ? h('p', {}, h('b', {}, '✅ Why it helps: '), x.benefit) : null) : null,
-      x.key_points?.length ? [h('h2', {}, 'Key points'), keyPointList(x.key_points)] : null,
-      h('h2', {}, 'How to do it'),
+      x.key_points?.length ? [h('h2', {}, '🎯 Key points'), keyPointList(x.key_points)] : null,
+      h('h2', {}, '📝 How to do it'),
       h('p', {}, x.movement),
       note?.note ? h('p', { class: 'group-note' }, h('b', {}, `${x.equipment}: `), note.note) : null,
       sourceLinks(x.sources),
       myExercise(x),
-      usedIn.length ? h('div', {}, h('h2', {}, 'In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null));
+      usedIn.length ? h('div', {}, h('h2', {}, '🏋️ In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null));
 }
 
 // "062 531 1081" -> a WhatsApp chat with that number, with a first message ready to send
@@ -1301,7 +1312,7 @@ function supportView() {
     h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn whatsapp', href: waLink(p), target: '_blank', rel: 'noopener noreferrer' }, `WhatsApp ${p}`)))) : null;
   if (!d.url && phones.length) {
     show(
-      h('h1', {}, `Support Coach ${firstName()}`),
+      h('h1', {}, `❤️ Support Coach ${firstName()}`),
       h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ` If you would like to make a contribution or support the app, message ${firstName()} for details on how to contribute.`),
       d.message ? h('p', {}, d.message) : null,
       call,
@@ -1316,7 +1327,7 @@ function supportView() {
   const host = new URL(d.url).hostname;
   const presets = d.amount_url ? d.amounts.map((n) => h('a', { class: 'btn', href: d.amount_url.split('{amount}').join(String(n)), ...out }, `R${n}`)) : [];
   show(
-    h('h1', {}, `Support Coach ${firstName()}`),
+    h('h1', {}, `❤️ Support Coach ${firstName()}`),
     h('p', {}, h('strong', {}, 'Apex Training is free to use.')),
     h('p', {}, d.message || 'If you would like to make a contribution or support the app, you can do it here.'),
     presets.length ? h('div', { class: 'amounts', role: 'group', 'aria-label': 'Choose an amount' }, presets) : null,

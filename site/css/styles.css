@@ -464,3 +464,14 @@ body.timer-full{overflow:hidden}
 .stretch-info p{margin:4px 0}
 .acc-rounds{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
 .build-summary .bs-line{display:block}
+
+/* pictures and emojis that brighten the pages */
+.ic{margin-right:.3em}
+.kv dt .ic{font-size:1.05em;letter-spacing:0}
+/* a workout card shows the workout's own demos across the top; the whole card opens the workout */
+.grid .card.wcard{display:flex;flex-direction:column;align-items:stretch}
+.card-demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#fff}
+.card-demos.n1{grid-template-columns:minmax(0,1fr)}.card-demos.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.card-demos.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid .card .card-demos img{width:100%;height:auto;min-height:0;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;background:#fff}
+.card-demos.n1 img,.card-demos.n2 img{aspect-ratio:4/3;object-fit:contain}
+.build-formats .chip .ic{margin-right:.25em}
