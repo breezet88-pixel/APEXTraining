@@ -5,7 +5,7 @@
 import { SITE } from './config.js';
 import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
-import { typeInfo, classesOn, addDays, weekdayOf, sameClass } from './classes.js';
+import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
@@ -88,11 +88,6 @@ const firstName = () => SITE.coach.split(' ')[0]; // "Breeze"
 const classLine = (w) => [niceDate(w.date), w.time, w.club].filter(Boolean).join(' · ');
 const googleUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(`${q} exercise how to`)}`;
 const googleLink = (q, label) => h('a', { href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, label || `Search Google for “${q}”`);
-// The three parts of Classes: the weekly timetable, the workouts uploaded after each class, and their playlists.
-function classNav(active) {
-  return h('nav', { class: 'seg', 'aria-label': 'Classes' }, [['week', 'See all classes'], ['music', '🎵 Playlists']]
-    .map(([k, label]) => h('a', { href: `#/${k}`, class: k === active ? 'on' : '', 'aria-current': k === active ? 'page' : null }, label)));
-}
 const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || b.id - a.id;
 
 // "🧰 No equipment" or "🧰 Dumbbells, a kettlebell"
@@ -414,7 +409,7 @@ function detailView(id, openLog = false) {
     h('article', { class: 'detail' },
       h('h1', {}, w.title),
       w.kind === 'class'
-        ? h('p', { class: 'class-line' }, `From ${firstName()}’s class`, w.club ? ` at ${w.club}` : '', w.date ? `, ${niceDate(w.date)}` : '', w.time ? ` · ${w.time}` : '', '. ', h('a', { href: '#/week' }, 'See the classes'))
+        ? h('p', { class: 'class-line' }, `From ${firstName()}’s class`, w.club ? ` at ${w.club}` : '', w.date ? `, ${niceDate(w.date)}` : '', w.time ? ` · ${w.time}` : '', '.')
         : h('p', { class: 'class-line' }, `By ${SITE.coach}`, w.date ? ` · ${niceDate(w.date)}` : ''),
       h('section', { class: 'glance' }, h('h2', {}, 'At a glance'), kv(plan.glance, 'glance-facts')),
       kitView(w),
@@ -503,12 +498,11 @@ function musicItems() {
   return urls.map((p, i) => ({ url: p.url, title: p.title || `Playlist ${i + 1}` })).reverse();
 }
 function musicView() {
-  setTab('classes');
+  setTab('');
   setBanner('');
   const today = data.settings.music;
   const items = musicItems();
   show(
-    classNav('music'),
     h('h1', {}, '🎵 Music'),
     h('p', { class: 'muted' }, 'Tap a playlist to play it on YouTube. If you are signed in to YouTube, it opens in your own account.'),
     today?.url ? musicCard(today) : null,
@@ -538,11 +532,10 @@ function weekView() {
   const shortDay = (d) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(`${d}T00:00:00Z`));
   const count = days.reduce((a, d) => a + classesOn(data.classes, d).length, 0);
   show(
-    classNav('week'),
     h('h1', {}, 'Weekly classes'),
     h('p', { class: 'muted' }, count ? `${SITE.coach} also coaches classes in person: ${count} this week. Tap one to see what it is.` : 'No classes on the timetable this week.'),
     vaLink() ? h('div', { class: 'actions' }, vaButton()) : null,
-    h('p', { class: 'muted note' }, 'Can’t make a class, or not a member of the gym? Every workout in this app is for everyone, free: ', h('a', { href: '#/workouts' }, 'see the workouts'), '.'),
+    h('p', { class: 'muted note' }, 'Can’t make a class, or not a member of the gym? Every workout in this app is for everyone, free, under Workouts.'),
     days.map((d) => {
       const list = classesOn(data.classes, d);
       const today = d === now.date;
@@ -550,18 +543,14 @@ function weekView() {
         h('h2', { class: 'day-head' }, today ? `Today · ${shortDay(d)}` : shortDay(d)),
         list.length ? list.map((c) => {
           const t = typeInfo(data.classes, c.type);
-          const w = data.workouts.find((x) => sameClass(x, c));
-          const done = d < now.date || (today && c.time < now.time);
           return h('details', { class: 'week-class' },
             h('summary', {},
               h('span', { class: 'wc-time' }, c.time),
               h('span', { class: 'wc-main' }, h('strong', {}, c.type),
-                h('span', { class: 'sub muted' }, [`📍 ${[c.club, c.place].filter(Boolean).join(', ')}`, t?.minutes ? `${t.minutes} min` : '', c.adhoc ? 'extra class' : ''].filter(Boolean).join(' · '))),
-              w ? h('span', { class: 'wc-tag' }, 'Workout ✓') : null),
+                h('span', { class: 'sub muted' }, [`📍 ${[c.club, c.place].filter(Boolean).join(', ')}`, t?.minutes ? `${t.minutes} min` : '', c.adhoc ? 'extra class' : ''].filter(Boolean).join(' · ')))),
             h('p', { class: 'class-line' }, `📅 ${shortDay(d)}, ${c.time}`, h('br'), `📍 ${[c.club, c.place].filter(Boolean).join(', ')}`),
             t?.description ? h('p', {}, t.description) : h('p', { class: 'muted' }, `Ask ${SITE.coach} about this class.`),
             h('div', { class: 'actions' },
-              w ? h('a', { class: 'btn', href: `#/w/${w.id}` }, done ? '▶ Redo this class' : '▶ Open the workout') : null,
               t?.link ? h('a', { class: 'btn ghost', href: t.link, target: '_blank', rel: 'noopener noreferrer' }, 'Virgin Active page') : null));
         }) : h('p', { class: 'muted rest' }, 'No classes'));
     }));
