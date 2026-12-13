@@ -1,6 +1,6 @@
 // Service worker: makes Apex Training installable and usable offline.
 // Works under any sub-path (e.g. /APEXTraining/ on GitHub Pages).
-const SHELL = 'apex-shell-v144';
+const SHELL = 'apex-shell-v145';
 const RUNTIME = 'apex-runtime-v1';
 const KEEP = [SHELL, RUNTIME, 'apex-saved-v1'];
 const SCOPE = self.registration.scope; // ends with '/'
@@ -20,6 +20,8 @@ const ART = [
   'images/92e5bd9fc7e52bc270a85c74eceda763.webp',
   'images/a8f480783d760d596b633451779c773e.webp',
   'images/542bbb7f2293c26a2fcced53c86ab5ef.webp',
+  'images/5279284e77151716920d9565f52fea7c.webp',
+  'images/b8d6515f46c16b6df9e37f9ffb863d4c.webp',
   'images/687209fce92a693640a398b2642fa5f4.webp',
   'images/6123c8b06c40a1e5f8f687afabbc0730.webp',
   'images/30ecc6426ff64ac38fcd3cb894dfc892.webp',

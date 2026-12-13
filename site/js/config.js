@@ -17,9 +17,11 @@ export const ART = {
   create: 'images/3ef322d808600dd5afe87e39795e23f5.webp',
   music: 'images/92e5bd9fc7e52bc270a85c74eceda763.webp',
   kit: 'images/a8f480783d760d596b633451779c773e.webp',
-  // one picture per exercise library group (none yet for Kettlebell and Dumbbell)
+  // one picture per exercise library group
   groups: {
     'Warm-up stretches': 'images/542bbb7f2293c26a2fcced53c86ab5ef.webp',
+    Kettlebell: 'images/5279284e77151716920d9565f52fea7c.webp',
+    Dumbbell: 'images/b8d6515f46c16b6df9e37f9ffb863d4c.webp',
     'Light barbell': 'images/687209fce92a693640a398b2642fa5f4.webp',
     Skillmill: 'images/6123c8b06c40a1e5f8f687afabbc0730.webp',
     SkiErg: 'images/30ecc6426ff64ac38fcd3cb894dfc892.webp',
@@ -39,6 +41,8 @@ export const ART = {
   },
   // "What you need" items: the first rule that matches the item's name (the automatic names in kit.js, or the coach's own)
   kitItems: [
+    [/dumbbell/i, 'images/b8d6515f46c16b6df9e37f9ffb863d4c.webp'],
+    [/kettlebell/i, 'images/5279284e77151716920d9565f52fea7c.webp'],
     [/barbell/i, 'images/687209fce92a693640a398b2642fa5f4.webp'],
     [/sandbag/i, 'images/0b1bb8863e4b53b2757f613318ab68ce.webp'],
     [/medicine ball|med ball/i, 'images/153e0f5077ace15d1b27928a864e79c3.webp'],
