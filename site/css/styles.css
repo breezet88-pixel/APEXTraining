@@ -401,8 +401,8 @@ body.timer-full{overflow:hidden}
 .ask-coach p{margin:0 0 10px}
 .ask-coach .actions{display:flex;flex-wrap:wrap;gap:8px}
 /* Support Coach: a bold red card with a beating heart, so it catches the eye */
-.support-card{margin:0 0 14px;padding:20px 16px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#ff2a1f 0%,#e10600 45%,#8f0400 100%);box-shadow:0 8px 22px #e1060055}
-.support-card .sc-heart{display:block;font-size:2.4rem;line-height:1;animation:sc-beat 1.6s ease-in-out infinite}
+.support-card{margin:0 0 14px;padding:20px 16px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#ff2a1f 0%,#e10600 45%,#8f0400 100%);box-shadow:0 8px 22px #e1060055;overflow:hidden}
+.support-card .sc-heart{display:inline-block;font-size:2.4rem;line-height:1;animation:sc-beat 1.6s ease-in-out infinite}
 .support-card h2{margin:8px 0 6px;font-size:1.4rem;color:#fff}
 .support-card p{margin:0 0 14px;color:#fff}
 .support-card .sc-btn{display:inline-block;background:#fff;color:#b00500;font-weight:800;font-size:1.05rem;padding:12px 24px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px #0000004d}

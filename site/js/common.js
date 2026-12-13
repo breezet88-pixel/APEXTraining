@@ -152,3 +152,8 @@ export async function hardRefresh() {
   }
   location.reload();
 }
+
+// Move of the day: changes at 12am South African time (UTC+2, no daylight saving), the same move for everyone that day
+const SA_DAY_MS = 86400e3, SA_OFFSET_MS = 2 * 3600e3;
+export const moveIndex = (count, ms = Date.now()) => Math.floor((ms + SA_OFFSET_MS) / SA_DAY_MS) % count;
+export const msToSaMidnight = (ms = Date.now()) => SA_DAY_MS - ((ms + SA_OFFSET_MS) % SA_DAY_MS);

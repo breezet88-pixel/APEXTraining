@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanVaLink, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
-import { libraryIndex, resolveWorkout, searchLibrary, closeMatches } from '../site/js/common.js';
+import { libraryIndex, resolveWorkout, searchLibrary, closeMatches, moveIndex, msToSaMidnight } from '../site/js/common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
 import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, halfwayAt } from '../site/js/timer.js';
@@ -494,4 +494,14 @@ test('donations by phone: South African numbers are tidied, and turn the Support
   assert.throws(() => cleanDonate({ phones: ['0625311081', '0848755467', '0111111111', '0222222222'] }), /up to 3/);
   const s = cleanSettings(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/settings.json'), 'utf8')));
   assert.deepEqual(s.donate.phones, ['062 531 1081'], 'the coach\'s WhatsApp number is published (084 removed)');
+});
+
+test('move of the day changes at 12am South African time', () => {
+  const at = (s) => Date.parse(s);
+  // 23:59 and 00:00 SA time (21:59 and 22:00 UTC) are different days; 00:00 and 23:59 the same day
+  assert.notEqual(moveIndex(1000, at('2026-12-13T21:59:00Z')), moveIndex(1000, at('2026-12-13T22:00:00Z')));
+  assert.equal(moveIndex(1000, at('2026-12-13T22:00:00Z')), moveIndex(1000, at('2026-12-14T21:59:59Z')));
+  // the next day is the next move, so it does not repeat two days running
+  assert.equal(moveIndex(1000, at('2026-12-14T22:00:00Z')), (moveIndex(1000, at('2026-12-13T22:00:00Z')) + 1) % 1000);
+  assert.equal(msToSaMidnight(at('2026-12-13T21:00:00Z')), 3600e3, '11pm in SA: an hour to go');
 });

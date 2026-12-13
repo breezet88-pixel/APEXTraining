@@ -3,7 +3,7 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
-import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE } from './common.js';
+import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, moveIndex, msToSaMidnight } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
@@ -431,7 +431,7 @@ function detailView(id, openLog = false) {
 // ---------- home: what Apex Training is, at a glance ----------
 // Kept short on purpose: one big next step, the music, and one move to try.
 const STRIP = [1, 88, 74, 13, 40, 36, 12, 59, 84, 162]; // pictures shown on the home screen
-const today = () => new Date().toISOString().slice(0, 10);
+let midnightTimer = 0; // Move of the day: see moveIndex in common.js
 function musicCard(m) {
   return h('a', { class: 'music-card', href: m.url, target: '_blank', rel: 'noopener noreferrer' },
     h('span', { class: 'music-icon', 'aria-hidden': 'true' }, '🎵'),
@@ -442,8 +442,10 @@ function homeView() {
   setBanner('');
   const lib = (data.library.exercises || []).filter((x) => x.image);
   const strip = STRIP.map((id) => lib.find((x) => x.id === id)).filter(Boolean);
-  const n = [...today()].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const move = lib.length ? lib[n % lib.length] : null; // a different move each day
+  const move = lib.length ? lib[moveIndex(lib.length)] : null; // a different move each day, from 12am SA time
+  // left open overnight: show the new move at 12am
+  clearTimeout(midnightTimer);
+  midnightTimer = setTimeout(() => { if (/^#?\/?$/.test(location.hash)) homeView(); }, msToSaMidnight() + 1000);
   const latest = [...data.workouts].sort(byDate)[0];
   const music = data.settings.music;
   show(
