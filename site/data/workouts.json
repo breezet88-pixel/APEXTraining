@@ -1764,6 +1764,399 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 10,
+      "title": "Bodyweight Burner: 10 moves, 3 rounds",
+      "description": "No equipment: just you and a mat.\n\n10 exercises, 3 rounds. 45 sec work, 15 sec rest to get to the next one. After all 10, take a 1.5 min break, then go again.\n\n1. Jumping jack\n2. Air squat\n3. Push-up\n4. Reverse lunge\n5. Mountain climber\n6. Glute bridge\n7. Burpee\n8. Plank shoulder tap\n9. Lateral skater bound\n10. Dead bug\n\nAbout 32 minutes. Cardio, legs, upper body and core take turns, so you can keep working hard.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-14",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "intervals",
+        "work_sec": 45,
+        "rest_sec": 15,
+        "rounds": 3,
+        "round_rest_sec": 90,
+        "minutes": null,
+        "order": "circuit",
+        "notes": "",
+        "image": ""
+      },
+      "photos": [],
+      "duration_min": 32,
+      "published": true,
+      "updated_at": "2026-12-13T19:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 54,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Light and quick on the balls of your feet.",
+          "image": ""
+        },
+        {
+          "library_id": 51,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Heels down, chest up, sit back as if into a chair.",
+          "image": ""
+        },
+        {
+          "library_id": 43,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Body in one straight line. Drop to your knees to keep moving.",
+          "image": ""
+        },
+        {
+          "library_id": 92,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Step back and lower the back knee softly. Switch legs each rep.",
+          "image": ""
+        },
+        {
+          "library_id": 42,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Hips level, drive the knees fast.",
+          "image": ""
+        },
+        {
+          "library_id": 91,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Push through your heels, squeeze at the top, lower slowly.",
+          "image": ""
+        },
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Step back instead of jumping to make it easier.",
+          "image": ""
+        },
+        {
+          "library_id": 67,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Feet wide, keep the hips still.",
+          "image": ""
+        },
+        {
+          "library_id": 40,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Land softly on one foot and hold for a moment before you bound back.",
+          "image": ""
+        },
+        {
+          "library_id": 48,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "45 sec",
+          "rest_sec": null,
+          "cues": "Lower back pressed into the mat. Move slowly.",
+          "image": ""
+        }
+      ],
+      "kit": [
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Bodyweight Strength and Core: 4 blocks",
+      "description": "No equipment: just you, a mat and a wall.\n\n3 blocks of 4 exercises: 40 sec work, 20 sec rest, 3 rounds of each block. 1 min break between blocks. Then a Tabata finisher.\n\nBlock 1: Legs\nReverse lunge to knee drive\nSquat jump\nSingle-leg glute bridge\nWall sit\n\nBlock 2: Upper body\nPush-up\nPike push-up\nDiamond push-up\nCommando plank\n\nBlock 3: Core\nHollow rock\nBicycle crunch\nSide plank hip dip\nPlank knee to elbow\n\nTabata finisher: 20 sec on, 10 sec off, 8 rounds\nHigh knees\nSquat thrust (taking turns)\n\nAbout 42 minutes.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-14",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "notes": "",
+        "image": "",
+        "block_rest_sec": 60,
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "Block 1: Legs",
+            "sec": 40,
+            "rounds": 3,
+            "rest_sec": 20,
+            "exercises": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Block 2: Upper body",
+            "sec": 40,
+            "rounds": 3,
+            "rest_sec": 20,
+            "exercises": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Block 3: Core",
+            "sec": 40,
+            "rounds": 3,
+            "rest_sec": 20,
+            "exercises": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "work",
+            "name": "Tabata finisher",
+            "sec": 20,
+            "rounds": 4,
+            "rest_sec": 10,
+            "exercises": [
+              13,
+              14
+            ],
+            "mode": "turns"
+          }
+        ]
+      },
+      "kit": [
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 42,
+      "published": true,
+      "updated_at": "2026-12-13T19:00:00.000Z",
+      "exercises": [
+        {
+          "library_id": 81,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Step back into the lunge, then drive the knee up to hip height. Switch legs each round.",
+          "image": ""
+        },
+        {
+          "library_id": 39,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Swing the arms, jump straight up, land softly back into the squat.",
+          "image": ""
+        },
+        {
+          "library_id": 150,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "One heel pushes, the other leg stays up. Switch legs halfway.",
+          "image": ""
+        },
+        {
+          "library_id": 145,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Back flat on a wall, knees at 90 degrees. Hold.",
+          "image": ""
+        },
+        {
+          "library_id": 43,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Body straight, chest to the floor. Drop to your knees if you need to.",
+          "image": ""
+        },
+        {
+          "library_id": 147,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hips high, lower your head towards the floor between your hands.",
+          "image": ""
+        },
+        {
+          "library_id": 146,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Hands together under your chest, elbows close. Knees down to make it easier.",
+          "image": ""
+        },
+        {
+          "library_id": 204,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Up one hand at a time, down one elbow at a time. Hips still.",
+          "image": ""
+        },
+        {
+          "library_id": 74,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Lower back stays on the mat. Bend your knees to make it easier.",
+          "image": ""
+        },
+        {
+          "library_id": 46,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Slow and controlled; shoulder turns to the opposite knee.",
+          "image": ""
+        },
+        {
+          "library_id": 50,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Dip the hips and lift. Switch sides halfway.",
+          "image": ""
+        },
+        {
+          "library_id": 205,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "3",
+          "reps": "40 sec",
+          "rest_sec": null,
+          "cues": "Knee to the same-side elbow, hips low.",
+          "image": ""
+        },
+        {
+          "library_id": 55,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "All-out: knees to hip height.",
+          "image": ""
+        },
+        {
+          "library_id": 148,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "4",
+          "reps": "20 sec",
+          "rest_sec": null,
+          "cues": "Hands down, jump back, jump in. Fast.",
+          "image": ""
+        }
+      ]
     }
   ]
 }
