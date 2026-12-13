@@ -432,7 +432,7 @@ test('rest ladder: a different rest after each round (the Hyrox ladder: 30 s to 
   assert.deepEqual(segs.slice(1, 10).map((s) => `${s.phase}${s.sec}`), ['work30', 'rest10', 'work60', 'rest15', 'work90', 'rest20', 'work120', 'rest25', 'work30']);
   assert.equal(spokenFor(segs, 3), 'Round 2 of 4. 1 minute.', 'a ladder says how long the round is');
   assert.equal(blockLines(t, names)[0], 'Work 1 · 1: 4 rounds of 30 → 60 → 90 → 120 sec on / 10 → 15 → 20 sec off · Move 1 + Burpee');
-  const plan = workoutPlan({ category: 'Hyrox', exercises: names.map((name) => ({ name })), timer: t });
+  const plan = workoutPlan({ category: 'Conditioning', exercises: names.map((name) => ({ name })), timer: t });
   assert.deepEqual(plan.blocks[0].facts.slice(0, 3), [['Work', '30 → 60 → 90 → 120 sec'], ['Rest', '10 → 15 → 20 sec'], ['Rounds', '4']]);
   assert.deepEqual(plan.glance.find(([k]) => k === 'Exercises'), ['Exercises', '7'], 'the burpee in every block counts once');
   assert.deepEqual(plan.glance.find(([k]) => k === 'Recovery between blocks'), ['Recovery between blocks', '25 sec']);

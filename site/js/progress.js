@@ -62,7 +62,7 @@ export function addEntry(data, { day, workout, sets = {}, note = '' }) {
 }
 export const removeEntry = (data, id) => cleanLog({ ...data, log: data.log.filter((x) => x.id !== id) });
 
-// ---------------------------------------------------------------- % weights (Lift Club: "8 reps @ 70%")
+// ---------------------------------------------------------------- % weights (Strength and Power: "8 reps @ 70%")
 // A one-rep max from a weight and the reps done with it (Epley; a single is the max itself)
 export const oneRepMax = (kg, reps = 1) => (reps <= 1 ? kg : kg * (1 + reps / 30));
 // A weight to load, rounded to the nearest 2.5 kg (the smallest step with 1.25 kg plates each side)

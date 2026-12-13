@@ -31,7 +31,7 @@ async function loadData() {
     const [w, st, lib, cls] = await Promise.all([getJson('workouts.json'), getJson('settings.json'),
       getJson('exercises.json').catch(() => ({ exercises: [] })), getJson('classes.json').catch(() => ({ types: [] }))]);
     const index = libraryIndex(lib);
-    // "about": the coach's short description of the class type (Grid, Hyrox…), kept with the workout so it also works offline
+    // "about": the coach's short description of the class type (Grid, Lift Club…), only when the workout category matches a class name, kept with the workout so it also works offline
     const withAbout = (x) => ({ ...x, about: typeInfo(cls, x.category)?.description || '' });
     data = { workouts: (w.workouts || []).filter((x) => x.published).map((x) => withAbout(resolveWorkout({ ...x, kind: x.kind || (x.club || x.time ? 'class' : 'own') }, index))), settings: st, library: lib, index, classes: cls };
     return true;
@@ -792,7 +792,7 @@ function lastTimeLine(e) {
   return last ? h('p', { class: 'last-time' }, `Your last time: ${setLine(last)} · ${niceShort(last.day)}`) : null;
 }
 
-// Lift Club "@ 70%": the member's own weights, from their best lift (kept on this phone with their progress)
+// Strength and Power "@ 70%": the member's own weights, from their best lift (kept on this phone with their progress)
 function percentLine(e) {
   const pcts = percentsIn(`${e.reps || ''} ${e.cues || ''}`);
   if (!pcts.length || !e.name) return null;
@@ -953,7 +953,7 @@ function progressView() {
     ] : h('div', { class: 'panel' }, h('p', {}, 'Nothing logged yet.'), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer.'),
       h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
     Object.keys(d.maxes || {}).length ? h('section', {}, h('h2', {}, '🏋️ Best lifts for % weights'),
-      h('p', { class: 'muted' }, 'Used to work out “@ 70%” on Lift Club workouts. Change one on a workout that uses it.'),
+      h('p', { class: 'muted' }, 'Used to work out “@ 70%” on Strength and Power workouts. Change one on a workout that uses it.'),
       h('ul', { class: 'pbs' }, Object.entries(d.maxes).map(([k, m]) => h('li', {},
         /^l:\d+$/.test(k) && data?.index.get(Number(k.slice(2))) ? h('a', { href: `#/e/${k.slice(2)}` }, m.name || 'Exercise') : m.name || 'Exercise',
         h('strong', {}, ` ${m.kg} kg`), m.reps > 1 ? ` × ${m.reps}` : '',
