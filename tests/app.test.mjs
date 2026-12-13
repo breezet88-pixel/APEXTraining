@@ -493,5 +493,5 @@ test('donations by phone: South African numbers are tidied, and turn the Support
   assert.throws(() => cleanDonate({ phones: ['12345'] }), /South African phone number/);
   assert.throws(() => cleanDonate({ phones: ['0625311081', '0848755467', '0111111111', '0222222222'] }), /up to 3/);
   const s = cleanSettings(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/settings.json'), 'utf8')));
-  assert.deepEqual(s.donate.phones, ['062 531 1081', '084 875 5467'], 'the coach\'s numbers are published');
+  assert.deepEqual(s.donate.phones, ['062 531 1081'], 'the coach\'s WhatsApp number is published (084 removed)');
 });

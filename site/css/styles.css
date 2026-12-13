@@ -397,3 +397,7 @@ body.timer-full{overflow:hidden}
 .strip-card img{aspect-ratio:9/16}
 .move img{width:63px;height:112px}
 .ex img{width:auto;max-width:100%;height:min(340px,60vh);max-height:none;aspect-ratio:9/16;display:block;margin:8px auto}
+.ask-coach{background:var(--card);border:1px solid var(--line);border-left:4px solid #25d366;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.ask-coach h2{margin:0 0 6px;font-size:1.1rem}
+.ask-coach p{margin:0 0 10px}
+.ask-coach .actions{display:flex;flex-wrap:wrap;gap:8px}

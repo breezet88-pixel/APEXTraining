@@ -386,6 +386,7 @@ function listView() {
     box,
     workouts.length ? bar : null,
     status,
+    askCoach(),
     supportCard());
   draw();
 }
@@ -461,6 +462,7 @@ function homeView() {
     move ? h('a', { class: 'move', href: `#/e/${move.id}` },
       h('img', { src: move.image, alt: '' }),
       h('span', {}, h('span', { class: 'kicker' }, 'Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
+    askCoach(),
     inPerson(),
     supportCard());
 }
@@ -1096,7 +1098,21 @@ function exerciseView(id) {
 }
 
 // "062 531 1081" -> a WhatsApp chat with that number, with a first message ready to send
-const waLink = (p) => `https://wa.me/27${p.replace(/\D/g, '').slice(1)}?text=${encodeURIComponent(`Hi Coach ${firstName()}, I would like to make a contribution to Apex Training. Please send me the details.`)}`;
+const waTo = (p, text) => `https://wa.me/27${p.replace(/\D/g, '').slice(1)}?text=${encodeURIComponent(text)}`;
+const waLink = (p) => waTo(p, `Hi Coach ${firstName()}, I would like to make a contribution to Apex Training. Please send me the details.`);
+// Request a workout / ask for advice: WhatsApp the coach (the first number in settings), with a first message ready to finish
+const coachPhone = () => data?.settings.donate?.phones?.[0] || '';
+function askCoach() {
+  const p = coachPhone();
+  if (!p) return null;
+  const out = { target: '_blank', rel: 'noopener noreferrer' };
+  return h('section', { class: 'ask-coach' },
+    h('h2', {}, `💬 Ask Coach ${firstName()}`),
+    h('p', {}, `Want a workout made for you, or have a question about your training? Message ${firstName()} on WhatsApp.`),
+    h('div', { class: 'actions' },
+      h('a', { class: 'btn whatsapp', href: waTo(p, `Hi Coach ${firstName()}, I would like to request a workout. Here is what I am looking for: `), ...out }, 'Request a workout'),
+      h('a', { class: 'btn whatsapp', href: waTo(p, `Hi Coach ${firstName()}, I would like some advice about: `), ...out }, 'Ask for advice')));
+}
 // Donations are on with a payment link or phone numbers to contact the coach
 const donateOn = () => !!(data?.settings.donate?.url || data?.settings.donate?.phones?.length);
 function supportView() {
