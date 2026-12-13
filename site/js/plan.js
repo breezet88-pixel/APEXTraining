@@ -3,6 +3,7 @@
 // Pure data (no page code): the members' app and the downloaded workout both use it.
 import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, ladderLabel, restLadderLabel, TIMER_TYPES } from './timer.js';
 import { formatOf } from './formats.js';
+import { buildFormat } from './builder.js';
 
 const SHORT_TYPE = { blocks: 'Blocks', intervals: 'Intervals', tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', fortime: 'For time' };
 
@@ -32,7 +33,8 @@ export function workoutPlan(w) {
   const total = totalSeconds(segs);
   const glance = [];
   if (w.category) glance.push(['Workout type', w.category]);
-  if (t) glance.push(['Timer', SHORT_TYPE[t.type] || TIMER_TYPES[t.type] || t.type]);
+  const own = w.kind === 'mine' ? buildFormat(w.build?.format) : null; // a member's own workout: its timing's name (E2MOM, 40:20…)
+  if (t) glance.push(['Timer', own?.label || SHORT_TYPE[t.type] || TIMER_TYPES[t.type] || t.type]);
   const blocks = [];
   const inBlock = new Set();
   if (t?.type === 'blocks') {
@@ -68,8 +70,9 @@ export function workoutPlan(w) {
         notes: ex.length ? [] : notesByBlock(w.description)[keyOf(b.name || '')] || [] });
     });
     const work = blocks.filter((b) => b.kind === 'work').length;
-    glance.push(['Blocks', String(work)]);
-    if (recover.size) glance.push(['Recovery between blocks', secLabel(t.blockRest)]);
+    const acc = own?.id === 'acc50'; // the accumulator's blocks are its rounds
+    glance.push([acc ? 'Rounds' : 'Blocks', String(work)]);
+    if (recover.size) glance.push([acc ? 'Rest between rounds' : 'Recovery between blocks', secLabel(t.blockRest)]);
   } else if (t) {
     // one timer for the whole class: shown as a single block
     const facts = [];
@@ -92,7 +95,7 @@ export function workoutPlan(w) {
     if (facts.length) {
       blocks.push({ kind: 'work', heading: 'The whole workout', facts, exercises: names.map((_, i) => i) });
       names.forEach((_, i) => inBlock.add(i + 1));
-      glance.push(['Blocks', '1']);
+      if (!own) glance.push(['Blocks', '1']);
     }
   }
   glance.push(['Exercises', String(new Set(names.map((x) => x.toLowerCase())).size)]); // the same exercise twice counts once

@@ -55,7 +55,7 @@ async function workoutSection(w, pictureAsDataUrl) {
   }
   const notes = noteLines(w.description);
   return `<h1>${esc(w.title)}</h1>` +
-    `${when ? `<p class="meta"><b>${w.kind === 'own' || (!w.kind && !w.club && !w.time) ? 'Date' : 'Class'}:</b> ${esc(when)}</p>` : ''}` +
+    `${when ? `<p class="meta"><b>${w.kind === 'own' || w.kind === 'mine' || (!w.kind && !w.club && !w.time) ? 'Date' : 'Class'}:</b> ${esc(when)}</p>` : ''}` +
     `<h2>At a glance</h2>${kv(plan.glance)}${timerHtml}` +
     `<h2>What you need</h2><ul class="notes">${kit}</ul>` +
     `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}` +

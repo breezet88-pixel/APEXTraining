@@ -9,6 +9,7 @@ import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
+import { BUILD_FORMATS, buildFormat, settingOf, restsOf, buildTimer, makeWorkout, MAX_EXERCISES } from './builder.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, history, exKey, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 
 const app = document.getElementById('app');
@@ -38,7 +39,7 @@ async function loadData() {
   } catch { return false; }
 }
 
-const byId = (id) => data?.workouts.find((w) => w.id === id) || savedAll()[id] || null;
+const byId = (id) => data?.workouts.find((w) => w.id === id) || mineAll()[id] || savedAll()[id] || null;
 
 // ---------- small bits ----------
 function setBanner(msg) { banner.textContent = msg || ''; banner.hidden = !msg; }
@@ -192,6 +193,19 @@ function removeSaved(w) {
   delete all[w.id];
   try { localStorage.setItem(SAVED_KEY, JSON.stringify(all)); } catch { /* ignore */ }
 }
+
+// ---------- the member's own workouts (Create my own workout): kept on this phone only ----------
+const MINE_KEY = 'apex.mine'; // { id: workout }; ids from 900001 so they never clash with the coach's
+const MINE_FROM = 900001;
+function mineAll() { try { return JSON.parse(localStorage.getItem(MINE_KEY) || '{}') || {}; } catch { return {}; } }
+function putMine(w) {
+  try { localStorage.setItem(MINE_KEY, JSON.stringify({ ...mineAll(), [w.id]: w })); return true; } catch { return false; }
+}
+function dropMine(id) {
+  const all = mineAll(); delete all[id];
+  try { localStorage.setItem(MINE_KEY, JSON.stringify(all)); } catch { /* ignore */ }
+}
+const nextMineId = () => Math.max(MINE_FROM - 1, ...Object.keys(mineAll()).map(Number).filter(Number.isFinite)) + 1;
 
 function toDataUrl(blob) {
   return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); });
@@ -376,6 +390,8 @@ function listView() {
     h('h1', {}, 'Workouts'),
     fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
     h('p', { class: 'muted' }, `Every workout ${SITE.coach} has put up, newest first. They are for everyone: at home, outdoors or at any gym. Tap one to do it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
+    buildCard(),
+    mySection(),
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search by name, type, exercise or equipment', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
       kinds.size > 1 || anyBare ? chips : null,
@@ -397,6 +413,34 @@ function offlineView() {
     saved.length ? groupedByDay(saved) : h('p', { class: 'muted' }, 'Nothing is saved on this device yet. When you are online, open a workout and tap “Save for offline use”.'));
 }
 
+// Your own workout: change it, delete it, or download it
+function mineActions(w) {
+  const status = h('p', { class: 'muted', role: 'status' });
+  return h('div', {},
+    h('div', { class: 'actions' },
+      data ? h('a', { class: 'btn ghost', href: `#/build/${w.id}` }, '✏️ Edit') : null,
+      h('button', { class: 'btn ghost', type: 'button', onclick: async (e) => {
+        e.target.disabled = true; status.textContent = 'Preparing your download…';
+        try { await download(w); status.textContent = 'Downloaded. Open the file on any device, or print it to PDF.'; }
+        catch { status.textContent = 'Could not download. Check your connection and try again.'; }
+        e.target.disabled = false;
+      } }, 'Download'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => {
+        if (!confirm(`Delete “${w.title}” from this phone?`)) return;
+        dropMine(w.id); location.hash = '#/workouts';
+      } }, '🗑 Delete')),
+    status);
+}
+// The way in: on the home page and at the top of Workouts
+const buildCard = () => h('a', { class: 'build-card', href: '#/build' },
+  h('span', { class: 'bc-icon', 'aria-hidden': 'true' }, '🛠️'),
+  h('span', {}, h('strong', {}, 'Create my own workout'), h('span', { class: 'sub' }, 'Choose your exercises and your timing: AMRAP, Tabata, EMOM, E2MOM, 40:20, 45:15 or Accumulator.')));
+function mySection() {
+  const list = Object.values(mineAll()).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
+  return list.length ? h('section', { class: 'mine' }, h('h2', { class: 'day-head' }, 'My workouts', h('span', { class: 'muted' }, ` · on this phone`)),
+    h('div', { class: 'grid' }, list.map(card))) : null;
+}
+
 function detailView(id, openLog = false) {
   setTab('workouts');
   const w = byId(id);
@@ -410,11 +454,13 @@ function detailView(id, openLog = false) {
       h('h1', {}, w.title),
       w.kind === 'class'
         ? h('p', { class: 'class-line' }, `From ${firstName()}’s class`, w.club ? ` at ${w.club}` : '', w.date ? `, ${niceDate(w.date)}` : '', w.time ? ` · ${w.time}` : '', '.')
+        : w.kind === 'mine' ? h('p', { class: 'class-line' }, 'Your own workout, saved on this phone', w.date ? ` · ${niceDate(w.date)}` : '')
         : h('p', { class: 'class-line' }, `By ${SITE.coach}`, w.date ? ` · ${niceDate(w.date)}` : ''),
+      w.kind === 'mine' ? mineActions(w) : null,
       h('section', { class: 'glance' }, h('h2', {}, 'At a glance'), kv(plan.glance, 'glance-facts')),
       kitView(w),
       timerPanel(w),
-      workoutActions(w),
+      w.kind === 'mine' ? null : workoutActions(w),
       w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
       notesView(w, plan),
       h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
@@ -423,9 +469,116 @@ function detailView(id, openLog = false) {
       photoGallery(w),
       playlist(w),
       logPanel(w, openLog),
-      socialOn() ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this workout'), socialButtons()) : null,
-      data ? comments(w) : null));
+      socialOn() && w.kind !== 'mine' ? h('section', { class: 'comment-on' }, h('h2', {}, '💬 Comment on this workout'), socialButtons()) : null,
+      data && w.kind !== 'mine' ? comments(w) : null));
   if (openLog) document.getElementById('log')?.scrollIntoView();
+}
+
+// ---------- Create my own workout: pick a timing and exercises; it saves on this phone ----------
+function buildView(editId = 0) {
+  setTab('workouts');
+  setBanner('');
+  const old = editId ? mineAll()[editId] : null;
+  const lib = data.library.exercises || [];
+  const libById = new Map(lib.map((x) => [x.id, x]));
+  const st = {
+    format: old?.build?.format || 'i40',
+    value: old?.build?.value ?? '',
+    rests: { ...(old?.build?.rests || {}) },
+    title: old?.title || '',
+    picks: (old?.build?.picks || []).filter((p) => libById.has(p.library_id)).map((p) => ({ ...p })),
+  };
+  let query = ''; let group = ''; let more = 0;
+  const groups = (data.library.equipment || []).map((g) => g.name);
+  const fmtBox = h('div', { class: 'build-formats', role: 'radiogroup', 'aria-label': 'Timing' });
+  const fmtInfo = h('div', { class: 'build-info' });
+  const chosenBox = h('div', { class: 'build-chosen' });
+  const results = h('div', { class: 'build-results' });
+  const summary = h('p', { class: 'build-summary', role: 'status' });
+  const msg = h('p', { class: 'muted', role: 'status' });
+  const f = () => buildFormat(st.format);
+  const max = () => f()?.max || MAX_EXERCISES;
+  const selectOf = (s, value, set) => h('label', { class: 'build-set' }, h('span', {}, s.label),
+    h('select', { onchange: (e) => { set(Number(e.target.value)); drawSummary(); } },
+      s.options.map((o) => h('option', { value: o, selected: o === value ? true : null }, s.unit === 'sec' ? (o ? secLabel(o) : 'No rest') : `${o} ${s.unit}`))));
+  const drawFormats = () => {
+    fill(fmtBox, BUILD_FORMATS.map((x) => h('button', { type: 'button', class: `chip${x.id === st.format ? ' on' : ''}`, role: 'radio', 'aria-checked': x.id === st.format ? 'true' : 'false',
+      onclick: () => { st.format = x.id; st.value = ''; st.rests = {}; drawFormats(); drawChosen(); } }, x.label)));
+    const fx = f();
+    const rests = restsOf(fx, st.rests);
+    fill(fmtInfo, h('p', {}, fx.how),
+      h('div', { class: 'build-sets' },
+        fx.setting ? selectOf(fx.setting, settingOf(fx, st.value), (v) => { st.value = v; }) : null,
+        (fx.rests || []).map((r) => selectOf(r, rests[r.key], (v) => { st.rests[r.key] = v; }))),
+      fx.max ? h('p', { class: 'muted note' }, `Up to ${fx.max} exercises for this one.`) : null);
+    drawSummary();
+  };
+  const drawSummary = () => {
+    const n = Math.min(st.picks.length, max());
+    const t = buildTimer(st.format, st.value, n, st.rests);
+    const segs = t ? buildSegments(t, st.picks.slice(0, n).map((p) => libById.get(p.library_id)?.name || '')) : [];
+    summary.textContent = !n ? 'Add at least one exercise.' : `${n} exercise${n === 1 ? '' : 's'} · about ${Math.max(1, Math.round(totalSeconds(segs) / 60))} min`;
+  };
+  const move = (i, d) => { const j = i + d; if (j < 0 || j >= st.picks.length) return; [st.picks[i], st.picks[j]] = [st.picks[j], st.picks[i]]; drawChosen(); };
+  const drawChosen = () => {
+    const fx = f();
+    fill(chosenBox, st.picks.length ? h('ol', { class: 'build-list' }, st.picks.map((p, i) => {
+      const x = libById.get(p.library_id);
+      return h('li', { class: i >= max() ? 'over' : '' },
+        x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('span', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
+        h('div', { class: 'bl-main' }, h('strong', {}, x.name),
+          fx.reps ? h('input', { type: 'text', value: p.reps || '', maxlength: 40, placeholder: 'Reps, e.g. 10 reps or 12 cals', 'aria-label': `Reps for ${x.name}`, oninput: (e) => { p.reps = e.target.value; } }) : null,
+          i >= max() ? h('span', { class: 'sub' }, `Not used: ${fx.label} takes up to ${max()}.`) : null),
+        h('div', { class: 'bl-btns' },
+          h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Move ${x.name} up`, disabled: i === 0, onclick: () => move(i, -1) }, '↑'),
+          h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Move ${x.name} down`, disabled: i === st.picks.length - 1, onclick: () => move(i, 1) }, '↓'),
+          h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Remove ${x.name}`, onclick: () => { st.picks.splice(i, 1); drawChosen(); drawResults(); } }, '✕')));
+    })) : h('p', { class: 'muted' }, 'No exercises yet. Find them below and tap + to add them, in the order you want to do them.'));
+    drawSummary();
+  };
+  const drawResults = () => {
+    const list = searchLibrary(lib, query, group);
+    const shownN = 24 + more;
+    const full = st.picks.length >= MAX_EXERCISES;
+    fill(results, list.length ? [h('div', { class: 'grid lib-grid build-grid' }, list.slice(0, shownN).map((x) => {
+      const n = st.picks.filter((p) => p.library_id === x.id).length;
+      return h('button', { type: 'button', class: `card build-pick${n ? ' picked' : ''}`, disabled: full, 'aria-label': `Add ${x.name}`,
+        onclick: () => { if (st.picks.length >= MAX_EXERCISES) return; st.picks.push({ library_id: x.id, reps: '' }); drawChosen(); drawResults(); } },
+        x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, / stretches$/.test(x.equipment) ? '🧘' : '🏋️'),
+        h('div', { class: 'card-body' }, h('h3', {}, x.name), h('span', { class: 'add-tag' }, n ? `✓ Added${n > 1 ? ` ×${n}` : ''} · + again` : '+ Add')));
+    })), list.length > shownN ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { more += 24; drawResults(); } }, `Show more (${list.length - shownN} more)`) : null]
+      : h('p', { class: 'muted' }, `Nothing found for “${query}”.`), full ? h('p', { class: 'muted note' }, `That is the most: ${MAX_EXERCISES} exercises.`) : null);
+  };
+  const save = (start) => {
+    const n = Math.min(st.picks.length, max());
+    if (!n) { msg.textContent = 'Add at least one exercise first.'; return; }
+    const raw = makeWorkout({ id: old?.id || nextMineId(), title: st.title, format: st.format, value: st.value, rests: st.rests, picks: st.picks }, old?.date || saToday());
+    const w = resolveWorkout(raw, data.index);
+    w.duration_min = Math.max(1, Math.round(totalSeconds(buildSegments(w.timer, w.exercises.map(timerName))) / 60));
+    if (!putMine(w)) { msg.textContent = 'Your browser would not let us save on this phone.'; return; }
+    location.hash = start ? `#/t/${w.id}` : `#/w/${w.id}`;
+  };
+  show(
+    h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
+    h('h1', {}, old ? 'Edit my workout' : 'Create my own workout'),
+    h('p', { class: 'muted' }, 'Choose your own exercises and your timing, then start the timer. It saves on this phone only.'),
+    h('section', { class: 'build-step' }, h('h2', {}, '1. Choose your timing'), fmtBox, fmtInfo),
+    h('section', { class: 'build-step' }, h('h2', {}, '2. Your exercises'), chosenBox,
+      h('h3', { class: 'build-find' }, 'Add exercises'),
+      h('div', { class: 'toolbar' },
+        h('input', { type: 'search', placeholder: 'Search the exercise library', 'aria-label': 'Search the exercise library', oninput: (e) => { query = e.target.value; more = 0; drawResults(); } }),
+        h('select', { 'aria-label': 'Group', onchange: (e) => { group = e.target.value; more = 0; drawResults(); } },
+          h('option', { value: '' }, 'All groups'), groups.map((g) => h('option', { value: g }, g)))),
+      results),
+    h('section', { class: 'build-step' }, h('h2', {}, '3. Name it and save'),
+      h('input', { type: 'text', value: st.title, maxlength: 80, placeholder: 'Name (optional), e.g. Monday legs', 'aria-label': 'Workout name', oninput: (e) => { st.title = e.target.value; } }),
+      summary,
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'btn', onclick: () => save(true) }, '▶ Save and start the timer'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => save(false) }, 'Save')),
+      msg),
+    h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE));
+  drawFormats(); drawChosen(); drawResults();
 }
 
 // ---------- home: what Apex Training is, at a glance ----------
@@ -462,6 +615,7 @@ function homeView() {
     move ? h('a', { class: 'move', href: `#/e/${move.id}` },
       h('img', { src: move.image, alt: '' }),
       h('span', {}, h('span', { class: 'kicker' }, 'Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
+    buildCard(),
     supportCard(),
     askCoach(),
     inPerson());
@@ -1159,6 +1313,8 @@ async function route() {
   else if (!data) offlineView();                       // offline and nothing cached: show what is saved
   else if (path === '/' || path === '') homeView();
   else if (path === '/workouts') listView();
+  else if (path === '/build') buildView();
+  else if ((m = path.match(/^\/build\/(\d+)$/))) buildView(Number(m[1]));
   else if (path === '/week' || path === '/classes') weekView();
   else if (path === '/week/next' || path === '/classes/next') weekView(true);
   else if (path === '/music') musicView();
