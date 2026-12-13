@@ -70,7 +70,7 @@ export function workoutPlan(w) {
         notes: ex.length ? [] : notesByBlock(w.description)[keyOf(b.name || '')] || [] });
     });
     const work = blocks.filter((b) => b.kind === 'work').length;
-    const acc = own?.id === 'acc50'; // the accumulator's blocks are its rounds
+    const acc = !!own; // a member's own workout: its blocks are its rounds
     glance.push([acc ? 'Rounds' : 'Blocks', String(work)]);
     if (recover.size) glance.push([acc ? 'Rest between rounds' : 'Recovery between blocks', secLabel(t.blockRest)]);
   } else if (t) {

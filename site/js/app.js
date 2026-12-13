@@ -9,7 +9,7 @@ import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
-import { BUILD_FORMATS, buildFormat, settingOf, restsOf, buildTimer, makeWorkout, MAX_EXERCISES } from './builder.js';
+import { BUILD_FORMATS, buildFormat, settingOf, choicesOf, buildTimer, makeWorkout, MAX_EXERCISES } from './builder.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, history, exKey, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
 
 const app = document.getElementById('app');
@@ -484,7 +484,7 @@ function buildView(editId = 0) {
   const st = {
     format: old?.build?.format || 'i40',
     value: old?.build?.value ?? '',
-    rests: { ...(old?.build?.rests || {}) },
+    choices: { ...(old?.build?.choices || old?.build?.rests || {}) },
     title: old?.title || '',
     picks: (old?.build?.picks || []).filter((p) => libById.has(p.library_id)).map((p) => ({ ...p })),
   };
@@ -496,6 +496,7 @@ function buildView(editId = 0) {
   const results = h('div', { class: 'build-results' });
   const summary = h('p', { class: 'build-summary', role: 'status' });
   const msg = h('p', { class: 'muted', role: 'status' });
+  const accRounds = h('p', { class: 'acc-rounds' }); // the accumulator: one round per exercise
   const f = () => buildFormat(st.format);
   const max = () => f()?.max || MAX_EXERCISES;
   const selectOf = (s, value, set) => h('label', { class: 'build-set' }, h('span', {}, s.label),
@@ -503,19 +504,21 @@ function buildView(editId = 0) {
       s.options.map((o) => h('option', { value: o, selected: o === value ? true : null }, s.unit === 'sec' ? (o ? secLabel(o) : 'No rest') : `${o} ${s.unit}`))));
   const drawFormats = () => {
     fill(fmtBox, BUILD_FORMATS.map((x) => h('button', { type: 'button', class: `chip${x.id === st.format ? ' on' : ''}`, role: 'radio', 'aria-checked': x.id === st.format ? 'true' : 'false',
-      onclick: () => { st.format = x.id; st.value = ''; st.rests = {}; drawFormats(); drawChosen(); } }, x.label)));
+      onclick: () => { st.format = x.id; st.value = ''; st.choices = {}; drawFormats(); drawChosen(); } }, x.label)));
     const fx = f();
-    const rests = restsOf(fx, st.rests);
+    const more = choicesOf(fx, st.choices);
     fill(fmtInfo, h('p', {}, fx.how),
       h('div', { class: 'build-sets' },
         fx.setting ? selectOf(fx.setting, settingOf(fx, st.value), (v) => { st.value = v; }) : null,
-        (fx.rests || []).map((r) => selectOf(r, rests[r.key], (v) => { st.rests[r.key] = v; }))),
+        fx.id === 'acc50' ? h('div', { class: 'build-set' }, h('span', {}, 'Rounds'), accRounds) : null,
+        (fx.choices || []).map((r) => selectOf(r, more[r.key], (v) => { st.choices[r.key] = v; }))),
       fx.max ? h('p', { class: 'muted note' }, `Up to ${fx.max} exercises for this one.`) : null);
     drawSummary();
   };
   const drawSummary = () => {
     const n = Math.min(st.picks.length, max());
-    const t = buildTimer(st.format, st.value, n, st.rests);
+    const t = buildTimer(st.format, st.value, n, st.choices);
+    accRounds.textContent = n ? `${n} (one per exercise)` : 'One per exercise';
     const segs = t ? buildSegments(t, st.picks.slice(0, n).map((p) => libById.get(p.library_id)?.name || '')) : [];
     summary.textContent = !n ? 'Add at least one exercise.' : `${n} exercise${n === 1 ? '' : 's'} · about ${Math.max(1, Math.round(totalSeconds(segs) / 60))} min`;
   };
@@ -552,7 +555,7 @@ function buildView(editId = 0) {
   const save = (start) => {
     const n = Math.min(st.picks.length, max());
     if (!n) { msg.textContent = 'Add at least one exercise first.'; return; }
-    const raw = makeWorkout({ id: old?.id || nextMineId(), title: st.title, format: st.format, value: st.value, rests: st.rests, picks: st.picks }, old?.date || saToday());
+    const raw = makeWorkout({ id: old?.id || nextMineId(), title: st.title, format: st.format, value: st.value, choices: st.choices, picks: st.picks }, old?.date || saToday());
     const w = resolveWorkout(raw, data.index);
     w.duration_min = Math.max(1, Math.round(totalSeconds(buildSegments(w.timer, w.exercises.map(timerName))) / 60));
     if (!putMine(w)) { msg.textContent = 'Your browser would not let us save on this phone.'; return; }

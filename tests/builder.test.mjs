@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILD_FORMATS, buildTimer, makeWorkout, restsOf, buildFormat } from '../site/js/builder.js';
+import { BUILD_FORMATS, buildTimer, makeWorkout, choicesOf, buildFormat } from '../site/js/builder.js';
 import { buildSegments, totalSeconds } from '../site/js/timer.js';
 import { cleanWorkouts } from '../site/js/validate.js';
 
@@ -12,13 +12,17 @@ test('create my own workout: the seven timings the coach asked for', () => {
   assert.deepEqual(BUILD_FORMATS.map((f) => f.label), ['AMRAP', 'Tabata', 'EMOM', 'E2MOM', '40:20', '45:15', 'Accumulator 50 sec']);
 });
 
-test('AMRAP, EMOM and E2MOM: the clock sets the pace', () => {
-  assert.equal(totalSeconds(plan('amrap', 15, 3)), 15 * 60);
-  const emom = work(plan('emom', 10, 3));
-  assert.equal(emom.length, 10);
-  assert.deepEqual(emom.slice(0, 4).map((s) => `${s.label} ${s.sec}`), ['Move 1 60', 'Move 2 60', 'Move 3 60', 'Move 1 60'], 'one exercise per minute, in turn');
-  const e2 = work(plan('e2mom', 20, 2));
-  assert.equal(e2.length, 10);
+test('AMRAP, EMOM and E2MOM: the clock sets the pace, with a number of rounds', () => {
+  assert.equal(totalSeconds(plan('amrap', 15, 3)), 15 * 60, 'one round by default');
+  const am = plan('amrap', 10, 3, { rounds: 3, roundRest: 90 });
+  assert.deepEqual(am.map((s) => `${s.phase} ${s.sec}`), ['work 600', 'rest 90', 'work 600', 'rest 90', 'work 600'], '3 rounds of a 10 min AMRAP, 90 sec between');
+  const emom = plan('emom', 4, 3);
+  assert.equal(work(emom).length, 12, '4 rounds of 3 exercises, a minute each');
+  assert.deepEqual(work(emom).slice(0, 4).map((s) => `${s.label} ${s.sec}`), ['Move 1 60', 'Move 2 60', 'Move 3 60', 'Move 1 60'], 'one exercise per minute, in turn');
+  assert.equal(emom.filter((s) => s.phase === 'rest').length, 0, 'no rest between rounds unless chosen');
+  assert.equal(totalSeconds(plan('emom', 2, 3, { roundRest: 60 })), 6 * 60 + 60);
+  const e2 = work(plan('e2mom', 2, 4));
+  assert.equal(e2.length, 8);
   assert.ok(e2.every((s) => s.sec === 120));
   assert.equal(totalSeconds(plan('amrap', 99, 3)), 12 * 60, 'a choice that is not offered falls back to the default');
 });
@@ -41,16 +45,17 @@ test('Accumulator 50 sec: add one exercise each round; the member picks the rest
   const rests = acc.filter((s) => s.phase === 'rest').map((s) => s.sec);
   assert.deepEqual(rests, [45, 15, 45, 15, 15, 45, 15, 15, 15]);
   assert.equal(work(plan('acc50', '', 12)).length, 36, 'kept to 8 exercises (1 + 2 + … + 8)');
-  assert.deepEqual(restsOf(buildFormat('acc50')), { rest: 10, roundRest: 30 });
+  assert.deepEqual(choicesOf(buildFormat('acc50')), { rest: 10, roundRest: 30 });
+  assert.deepEqual(choicesOf(buildFormat('amrap')), { rounds: 1, roundRest: 60 });
 });
 
 test('a member\'s own workout has the same shape as the coach\'s, so the timer, page and download work', () => {
-  const w = makeWorkout({ id: 900001, title: '  ', format: 'emom', value: 12, picks: [{ library_id: 1, reps: '10 reps' }, { library_id: 36, reps: '' }] }, '2026-12-14');
+  const w = makeWorkout({ id: 900001, title: '  ', format: 'emom', value: 3, picks: [{ library_id: 1, reps: '10 reps' }, { library_id: 36, reps: '' }] }, '2026-12-14');
   assert.equal(w.title, 'My EMOM workout');
   assert.equal(w.kind, 'mine');
   assert.deepEqual(w.exercises.map((e) => [e.library_id, e.reps]), [[1, '10 reps'], [36, '']]);
-  assert.deepEqual(w.build, { format: 'emom', value: 12, rests: {}, picks: [{ library_id: 1, reps: '10 reps' }, { library_id: 36, reps: '' }] });
-  const i40 = makeWorkout({ id: 900002, title: 'Legs', format: 'i40', value: 3, rests: { roundRest: 120 }, picks: [{ library_id: 51 }] }, '2026-12-14');
+  assert.deepEqual(w.build, { format: 'emom', value: 3, choices: { roundRest: 0 }, picks: [{ library_id: 1, reps: '10 reps' }, { library_id: 36, reps: '' }] });
+  const i40 = makeWorkout({ id: 900002, title: 'Legs', format: 'i40', value: 3, choices: { roundRest: 120 }, picks: [{ library_id: 51 }] }, '2026-12-14');
   assert.equal(i40.exercises[0].reps, '40 sec');
   assert.equal(i40.timer.round_rest_sec, 120);
   // the coach's own checks accept it
