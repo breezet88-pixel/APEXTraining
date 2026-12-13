@@ -1038,7 +1038,7 @@ function libraryView() {
     // the library's exercises by name (other names and plurals work too); best matches first
     const shown = q ? searchLibrary(lib.exercises, q, group) : lib.exercises.filter((x) => !group || x.equipment === group);
     const card = (x) => h('a', { class: 'card', href: `#/e/${x.id}` },
-      x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
+      x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, / stretches$/.test(x.equipment) ? '🧘' : '🏋️'),
       h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null));
     const sections = groups.filter((g) => !group || g === group).map((g) => {
       const items = shown.filter((x) => x.equipment === g);

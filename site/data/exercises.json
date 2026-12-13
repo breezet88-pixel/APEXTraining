@@ -100,6 +100,16 @@
       "name": "Mat and bodyweight",
       "note": "Use the mat for kneeling and lying exercises. Perform jumps and travelling movements on a stable, non-slip floor with enough clear space.",
       "sources": []
+    },
+    {
+      "name": "Warm-up stretches",
+      "note": "Before a workout: moving stretches to warm the joints and muscles. Do each one for about 30 to 45 seconds, starting small and building up.",
+      "sources": []
+    },
+    {
+      "name": "Cool-down stretches",
+      "note": "After a workout: hold each stretch for about 30 seconds each side, breathing slowly. Stretch to mild tension, never pain.",
+      "sources": []
     }
   ],
   "exercises": [
@@ -3410,6 +3420,756 @@
       "movement": "Stand with a kettlebell on the floor between your feet. Fold forwards, put your hands on the floor and walk them out to a high plank. Walk them back in towards your feet. Grip the kettlebell handle with both hands and, keeping your back flat, drive through your feet to stand up tall with the bell at arm's length. Lower it back to the floor. That is one rep.",
       "image_cue": "Side view: inchworm out to a plank and back over a kettlebell, then lifting the bell to standing at arm's length.",
       "image": "images/73ed1a8366a44756541b04c7d71ea63c.webp",
+      "sources": []
+    },
+    {
+      "id": 217,
+      "name": "Arm circles",
+      "equipment": "Warm-up stretches",
+      "summary": "Arms out to the sides, make circles from small to big, forwards then backwards.",
+      "key_points": [
+        "Arms straight out at shoulder height",
+        "Start small, make the circles bigger",
+        "Forwards for half the time, then backwards"
+      ],
+      "movement": "Stand tall with your feet hip-width apart and your arms straight out to the sides at shoulder height. Make small circles with your hands, then gradually make them bigger until your whole arm is moving from the shoulder. After about 15 seconds, change direction. Keep your shoulders down away from your ears.",
+      "image_cue": "Front view: arms out to the sides making circles, with arrows showing the direction.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 218,
+      "name": "Shoulder rolls",
+      "equipment": "Warm-up stretches",
+      "summary": "Roll your shoulders up, back and down in slow circles.",
+      "key_points": [
+        "Arms relaxed by your sides",
+        "Lift the shoulders up, squeeze back, drop down",
+        "Slow and smooth, then roll the other way"
+      ],
+      "movement": "Stand tall with your arms relaxed by your sides. Lift both shoulders up towards your ears, squeeze them back, then let them drop down, making a smooth circle. Keep going slowly, then roll them the other way, forwards.",
+      "image_cue": "Side view: shoulders rolling up, back and down, with arrows.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 219,
+      "name": "Neck rolls",
+      "equipment": "Warm-up stretches",
+      "summary": "Slowly roll your head in a half circle from one shoulder to the other.",
+      "key_points": [
+        "Shoulders relaxed and down",
+        "Chin down, then ear towards each shoulder",
+        "Slow half circles only, never all the way back"
+      ],
+      "movement": "Stand or sit tall with your shoulders relaxed. Drop your chin towards your chest, then slowly roll your head so one ear moves towards that shoulder. Roll back through the middle to the other side. Keep the movement slow and smooth, and only roll in a half circle across the front: do not tip your head all the way back.",
+      "image_cue": "Front view: head rolling slowly from one shoulder, down through the chin, to the other shoulder.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 220,
+      "name": "Torso twists",
+      "equipment": "Warm-up stretches",
+      "summary": "Stand with arms loose and turn your upper body from side to side.",
+      "key_points": [
+        "Feet hip-width apart, knees soft",
+        "Turn from the waist, let the arms swing",
+        "Let the back heel lift as you turn"
+      ],
+      "movement": "Stand with your feet hip-width apart and your knees slightly bent. Let your arms hang loose. Turn your upper body to one side, letting your arms swing around you, then turn to the other side. Let your back heel lift and pivot as you turn. Start gently and turn a little further each time.",
+      "image_cue": "Front view: turning the upper body side to side with the arms swinging loosely.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 221,
+      "name": "Standing side reach",
+      "equipment": "Warm-up stretches",
+      "summary": "Reach one arm overhead and lean to the side, then switch sides.",
+      "key_points": [
+        "Feet hip-width apart, hips still",
+        "Reach up and over, long through the side",
+        "Come back to the middle, then switch"
+      ],
+      "movement": "Stand tall with your feet hip-width apart. Reach one arm up overhead and lean your upper body over to the opposite side, feeling a stretch down your side. Keep your hips still and do not lean forwards. Come back up to the middle and reach with the other arm. Keep alternating at a steady pace.",
+      "image_cue": "Front view: one arm reaching overhead while leaning to the opposite side, then the other side.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 222,
+      "name": "Hip circles",
+      "equipment": "Warm-up stretches",
+      "summary": "Hands on your hips, make big circles with your hips, then change direction.",
+      "key_points": [
+        "Feet hip-width apart, hands on hips",
+        "Big, slow circles",
+        "Change direction halfway"
+      ],
+      "movement": "Stand with your feet a little wider than hip-width apart and your hands on your hips. Push your hips forwards, then round to the side, back and to the other side, making a big, slow circle. Keep your upper body fairly still. After about 15 seconds, circle the other way.",
+      "image_cue": "Front view: hands on hips, hips moving in a big circle, with arrows.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 223,
+      "name": "Leg swings front to back",
+      "equipment": "Warm-up stretches",
+      "summary": "Holding a wall, swing one leg forwards and backwards, then switch legs.",
+      "key_points": [
+        "Hold a wall or rail for balance",
+        "Swing from the hip, leg relaxed",
+        "Start small and build up the height"
+      ],
+      "movement": "Stand side-on to a wall and rest one hand on it for balance. Swing the outside leg forwards and backwards like a pendulum, keeping the standing leg slightly bent and your upper body tall. Start with small swings and let them get bigger. After about 15 swings, turn around and do the other leg.",
+      "image_cue": "Side view: one hand on a wall, the outside leg swinging forwards and backwards.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 224,
+      "name": "Leg swings side to side",
+      "equipment": "Warm-up stretches",
+      "summary": "Facing a wall, swing one leg across your body and out to the side, then switch.",
+      "key_points": [
+        "Both hands on the wall",
+        "Swing across the body, then out to the side",
+        "Hips face the wall the whole time"
+      ],
+      "movement": "Stand facing a wall with both hands on it. Swing one leg across in front of your body, then out to the side, like a pendulum. Keep your hips facing the wall and your standing leg slightly bent. Start small and let the swings get bigger. After about 15 swings, switch legs.",
+      "image_cue": "Front view: hands on a wall, one leg swinging across the body and out to the side.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 225,
+      "name": "Walking knee hug",
+      "equipment": "Warm-up stretches",
+      "summary": "Step forwards, pull one knee up to your chest, then step and switch legs.",
+      "key_points": [
+        "Stand tall on the standing leg",
+        "Pull the knee into your chest with both hands",
+        "Rise onto your toes for a moment, then step"
+      ],
+      "movement": "Stand tall. Step forwards and lift the other knee up towards your chest. Hold it with both hands and pull it in gently, rising onto the toes of your standing foot for a moment. Let go, step forwards with that leg and do the same with the other knee. Walk forwards, or step on the spot if there is no space.",
+      "image_cue": "Side view: walking forwards, pulling one knee to the chest with both hands, then the other.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 226,
+      "name": "Walking quad stretch",
+      "equipment": "Warm-up stretches",
+      "summary": "Step forwards, pull one heel up to your glutes, then step and switch legs.",
+      "key_points": [
+        "Hold your foot behind you, knees close together",
+        "Stand tall, hips pushed slightly forwards",
+        "Reach the other arm up for balance"
+      ],
+      "movement": "Stand tall. Step forwards, bend the other knee and hold that foot behind you, pulling your heel towards your glutes. Keep your knees close together and reach your free arm up for balance. Let go, step forwards and do the same with the other leg. Walk forwards, or do it on the spot.",
+      "image_cue": "Side view: walking forwards, holding one foot behind to the glutes with the other arm reaching up.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 227,
+      "name": "Walking toe touch",
+      "equipment": "Warm-up stretches",
+      "summary": "Kick one straight leg up and reach the opposite hand towards it, then switch legs as you walk.",
+      "key_points": [
+        "Legs straight, kick from the hip",
+        "Reach the opposite hand to the toes",
+        "Only as high as feels comfortable"
+      ],
+      "movement": "Stand tall with one arm straight out in front of you. Kick the opposite leg straight up towards your hand, keeping both legs straight, and touch your toes if you can. Lower the leg, step forwards and kick the other leg towards the other hand. Keep the kicks controlled and only as high as feels comfortable. Also called the Frankenstein walk.",
+      "image_cue": "Side view: walking forwards, kicking one straight leg up to the opposite hand.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 228,
+      "name": "World's greatest stretch",
+      "equipment": "Warm-up stretches",
+      "summary": "Lunge forwards, put your elbow down inside the front foot, then turn and reach the arm up to the sky.",
+      "key_points": [
+        "Long lunge, back leg straight",
+        "Elbow down towards the inside of the front foot",
+        "Turn the chest and reach up, eyes follow the hand"
+      ],
+      "movement": "Step one foot forwards into a long lunge and put both hands on the floor inside the front foot. Lower the elbow on the same side as the front leg down towards the floor. Then lift that arm and turn your chest to reach it straight up to the sky, following your hand with your eyes. Bring the hand back down, step back and switch sides.",
+      "image_cue": "Side view: long lunge, elbow down inside the front foot, then the chest turning to reach one arm to the sky.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 229,
+      "name": "Lunge with overhead reach",
+      "equipment": "Warm-up stretches",
+      "summary": "Step into a lunge and reach both arms up overhead, then step back and switch legs.",
+      "key_points": [
+        "Long step, back knee lowers towards the floor",
+        "Reach both arms up and lean back slightly",
+        "Push back to standing and switch"
+      ],
+      "movement": "Stand tall. Step one foot forwards into a lunge, lowering your back knee towards the floor. As you lunge, reach both arms up overhead and lean back slightly, feeling the stretch in the front of the back hip. Push through the front foot to step back to standing and switch legs. Walk forwards if you have space.",
+      "image_cue": "Side view: stepping into a lunge with both arms reaching overhead.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 230,
+      "name": "Cat-cow",
+      "equipment": "Warm-up stretches",
+      "summary": "On your hands and knees, round your back up to the ceiling, then let it dip down as you lift your chest.",
+      "key_points": [
+        "Hands under shoulders, knees under hips",
+        "Round up: chin to chest, push the floor away",
+        "Dip down: chest forward, eyes up"
+      ],
+      "movement": "Start on your hands and knees with your hands under your shoulders and your knees under your hips. Breathe out and round your back up towards the ceiling, tucking your chin and pushing the floor away. Breathe in and let your back dip down, lifting your chest and looking forwards. Move slowly between the two, with your breathing.",
+      "image_cue": "Side view: on hands and knees, back rounding up, then dipping down with the chest lifted.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 231,
+      "name": "Downward dog to cobra",
+      "equipment": "Warm-up stretches",
+      "summary": "From hips up high in an upside-down V, sweep down and lift your chest into a cobra, then push back.",
+      "key_points": [
+        "Downward dog: hips high, heels reaching down",
+        "Lower the hips and lift the chest, arms straight",
+        "Push back up into the V"
+      ],
+      "movement": "Start in a plank, then push your hips up high so your body makes an upside-down V, with your heels reaching towards the floor. Lower your hips towards the floor and lift your chest up, arms straight, into a cobra, looking forwards. Push back up into the V. Move slowly and keep your breathing steady.",
+      "image_cue": "Side view: hips high in an upside-down V, then the hips lowering and the chest lifting into a cobra.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 247,
+      "name": "Wrist circles",
+      "equipment": "Warm-up stretches",
+      "summary": "Clasp your hands together and roll your wrists in circles, both ways.",
+      "key_points": [
+        "Fingers laced, elbows relaxed",
+        "Roll the wrists in big, smooth circles",
+        "Change direction halfway"
+      ],
+      "movement": "Lace your fingers together in front of your chest with your elbows relaxed. Roll your wrists in big, smooth circles, moving them through their full range. After about 15 seconds, change direction. Good before push-ups, planks and anything with weights in your hands.",
+      "image_cue": "Front view: hands clasped in front of the chest, wrists rolling in circles.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 248,
+      "name": "Ankle circles",
+      "equipment": "Warm-up stretches",
+      "summary": "Lift one foot and draw big circles with your toes, both ways, then switch feet.",
+      "key_points": [
+        "Stand tall, hold a wall if you need to",
+        "Big circles from the ankle, not the knee",
+        "About 10 each way, then switch feet"
+      ],
+      "movement": "Stand tall on one leg, holding a wall for balance if you need to. Lift the other foot slightly off the floor and draw big, slow circles with your toes, moving only at the ankle. Do about 10 one way and 10 the other way, then switch feet. You can also rest the toes on the floor and roll the ankle around.",
+      "image_cue": "Side view: standing on one leg, the lifted foot drawing circles at the ankle.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 249,
+      "name": "Arm swings open and hug",
+      "equipment": "Warm-up stretches",
+      "summary": "Swing your arms wide open, then swing them in to hug yourself, swapping which arm is on top.",
+      "key_points": [
+        "Arms out wide at shoulder height",
+        "Swing in to a hug, then open again",
+        "Swap which arm is on top each time"
+      ],
+      "movement": "Stand tall with your arms out wide at shoulder height. Swing them in across your chest to give yourself a hug, then swing them back out wide, opening up your chest. Swap which arm is on top each time. Start gently and build up the speed and range.",
+      "image_cue": "Front view: arms swinging out wide, then crossing in front of the chest in a hug.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 250,
+      "name": "Open the gate",
+      "equipment": "Warm-up stretches",
+      "summary": "Lift one knee up in front, then turn it out to the side and down, like opening a gate. Switch legs.",
+      "key_points": [
+        "Stand tall, hands on hips or out for balance",
+        "Knee up in front, then open it out to the side",
+        "Slow and controlled, switch legs each rep"
+      ],
+      "movement": "Stand tall with your hands on your hips. Lift one knee up in front of you to hip height, then turn it out to the side, opening the hip, and lower the foot back down. Switch legs. Do the reverse (out to the side first, then round to the front) to close the gate. Hold a wall if you need help with balance.",
+      "image_cue": "Front view: knee lifting in front, then turning out to the side before the foot lowers.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 251,
+      "name": "Lunge with twist",
+      "equipment": "Warm-up stretches",
+      "summary": "Step into a lunge and turn your chest towards the front leg, then step back and switch.",
+      "key_points": [
+        "Long step, back knee lowers towards the floor",
+        "Turn the chest towards the front knee",
+        "Hips stay square, switch sides each rep"
+      ],
+      "movement": "Stand tall with your arms out in front of you. Step one foot forwards into a lunge, lowering your back knee towards the floor. Turn your chest and arms towards the side of the front leg, keeping your hips facing forwards. Turn back to the middle, push back to standing and switch legs.",
+      "image_cue": "Front-side view: in a lunge, the chest and arms turning towards the front leg.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 252,
+      "name": "Side lunge shift",
+      "equipment": "Warm-up stretches",
+      "summary": "In a wide stance, shift your weight from one bent knee to the other, keeping the other leg straight.",
+      "key_points": [
+        "Feet wide, toes forwards",
+        "Sit into one hip, the other leg straight",
+        "Shift slowly across to the other side"
+      ],
+      "movement": "Stand with your feet wide apart and your toes pointing forwards. Bend one knee and sit your hips back over that foot, keeping the other leg straight so you feel a stretch along the inside of the thigh. Shift your weight slowly across to the other side. Keep your chest up and your heels down.",
+      "image_cue": "Front view: wide stance, sitting into one bent knee with the other leg straight, then shifting across.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 253,
+      "name": "Spiderman lunge",
+      "equipment": "Warm-up stretches",
+      "summary": "From a plank, step one foot up outside your hand and sink your hips, then step back and switch.",
+      "key_points": [
+        "Start in a high plank",
+        "Foot steps up to the outside of the hand",
+        "Sink the hips, then step back and switch"
+      ],
+      "movement": "Start in a high plank with your hands under your shoulders. Step one foot forwards to the outside of the same hand. Let your hips sink towards the floor and feel the stretch in your hips and groin. Step back to the plank and switch legs. Keep the back leg straight.",
+      "image_cue": "Side view: high plank with one foot stepped up outside the hand and the hips sinking low.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 254,
+      "name": "Squat to stand",
+      "equipment": "Warm-up stretches",
+      "summary": "Fold down to hold your toes, drop into a deep squat with your chest up, then straighten your legs.",
+      "key_points": [
+        "Fold forwards and hold your toes",
+        "Drop the hips into a deep squat, chest up",
+        "Lift the hips and straighten the legs, still holding the toes"
+      ],
+      "movement": "Stand with your feet shoulder-width apart. Fold forwards and hold the tips of your toes, bending your knees as much as you need to. Drop your hips into a deep squat, lifting your chest and pushing your knees out with your elbows. Then lift your hips and straighten your legs as far as you can while still holding your toes. Repeat slowly.",
+      "image_cue": "Side view: holding the toes, dropping into a deep squat with the chest up, then straightening the legs.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 255,
+      "name": "Open book",
+      "equipment": "Warm-up stretches",
+      "summary": "Lying on your side with your knees bent, open your top arm across your body like a book and back.",
+      "key_points": [
+        "Lie on your side, knees bent up in front",
+        "Top arm opens across to the other side",
+        "Eyes follow the hand, knees stay together"
+      ],
+      "movement": "Lie on your side with your knees bent up in front of you at hip height and your arms straight out in front, palms together. Keeping your knees together on the floor, lift your top arm and open it across your body to the other side, turning your chest and following your hand with your eyes. Bring it back to close the book. Do 8 to 10, then switch sides.",
+      "image_cue": "Top view: lying on the side with knees bent, the top arm opening across the body like a book.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 256,
+      "name": "Butt kicks",
+      "equipment": "Warm-up stretches",
+      "summary": "Jog on the spot, kicking your heels up towards your glutes.",
+      "key_points": [
+        "Light and quick on the balls of your feet",
+        "Heels kick up towards the glutes",
+        "Arms swing in time"
+      ],
+      "movement": "Jog lightly on the spot or slowly forwards. With each step, kick your heel up towards your glutes, keeping your knees pointing down. Stay light on the balls of your feet and swing your arms in time. Start slowly and build up the pace.",
+      "image_cue": "Side view: jogging on the spot with the heels kicking up to the glutes.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 232,
+      "name": "Standing quad stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Hold one foot behind you, pulling your heel towards your glutes. Hold, then switch legs.",
+      "key_points": [
+        "Knees close together",
+        "Stand tall, hips pushed slightly forwards",
+        "Hold a wall if you need to"
+      ],
+      "movement": "Stand tall and hold a wall for balance if you need to. Bend one knee and hold that foot behind you, pulling your heel gently towards your glutes. Keep your knees close together and push your hips slightly forwards to feel the stretch down the front of your thigh. Hold for about 30 seconds, then switch legs.",
+      "image_cue": "Side view: standing on one leg, holding the other foot behind to the glutes.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 233,
+      "name": "Standing hamstring stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Put one heel forwards with the leg straight and hinge over it. Hold, then switch legs.",
+      "key_points": [
+        "Front leg straight, toes up",
+        "Back knee bent, hands on the thighs",
+        "Hinge from the hips with a flat back"
+      ],
+      "movement": "Stand tall and put one heel on the floor in front of you with that leg straight and the toes pointing up. Bend your back knee slightly and rest your hands on your thighs. Keeping your back flat, hinge forwards from your hips until you feel the stretch down the back of the straight leg. Hold for about 30 seconds, then switch legs.",
+      "image_cue": "Side view: one heel forwards with the leg straight, hinging over it with a flat back.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 234,
+      "name": "Standing calf stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Hands on a wall, step one foot back and press that heel into the floor. Hold, then switch legs.",
+      "key_points": [
+        "Hands on the wall, back leg straight",
+        "Back heel pressed into the floor",
+        "Toes of both feet point forwards"
+      ],
+      "movement": "Stand facing a wall and put both hands on it. Step one foot back, keeping that leg straight and the heel pressed into the floor. Bend the front knee and lean towards the wall until you feel the stretch in the back calf. Keep both feet pointing forwards. Hold for about 30 seconds, then switch legs.",
+      "image_cue": "Side view: hands on a wall, one leg stepped back with the heel pressed down.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 235,
+      "name": "Kneeling hip flexor stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Half-kneeling, push your hips forwards to stretch the front of the back hip. Hold, then switch.",
+      "key_points": [
+        "One knee down, front foot flat",
+        "Squeeze the glute of the back leg",
+        "Push the hips forwards, chest up"
+      ],
+      "movement": "Kneel on one knee with the other foot flat on the floor in front of you, both knees bent to about 90 degrees. Squeeze the glute of the back leg and gently push your hips forwards until you feel a stretch at the front of the back hip. Keep your chest up. Reach the arm on the kneeling side up overhead to stretch further. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Side view: half-kneeling with the hips pushed forwards and one arm reaching up.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 236,
+      "name": "Figure-4 stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Lying on your back, cross one ankle over the other knee and pull the legs towards you. Hold, then switch.",
+      "key_points": [
+        "Ankle across the opposite knee",
+        "Hold behind the thigh of the bottom leg",
+        "Pull in gently, head and shoulders relaxed"
+      ],
+      "movement": "Lie on your back with your knees bent and feet flat. Cross one ankle over the opposite knee. Reach through and hold behind the thigh of the bottom leg, then gently pull both legs towards your chest until you feel a stretch in the glute of the crossed leg. Keep your head and shoulders relaxed on the mat. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Side view: lying on the back, one ankle crossed over the other knee, pulling the legs in.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 237,
+      "name": "Pigeon stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Front shin across the mat, back leg long behind you; lean forwards over the front leg. Hold, then switch.",
+      "key_points": [
+        "Front shin across the mat, back leg straight",
+        "Hips square to the front",
+        "Lean forwards slowly, breathe"
+      ],
+      "movement": "From your hands and knees, bring one knee forwards and lay that shin across the mat in front of you. Slide the other leg straight back behind you. Keep your hips square to the front. Stay up on your hands, or lean forwards over the front leg onto your forearms for a deeper stretch in the glute. Hold for about 30 seconds, then switch sides. Put a cushion under the front hip if it does not reach the floor.",
+      "image_cue": "Side view: front shin across the mat, back leg long, leaning forwards over the front leg.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 238,
+      "name": "Butterfly stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Sitting with the soles of your feet together, let your knees drop towards the floor.",
+      "key_points": [
+        "Soles of the feet together, heels close in",
+        "Sit tall, hold your feet",
+        "Let the knees drop; lean forwards to go deeper"
+      ],
+      "movement": "Sit tall on the mat and put the soles of your feet together, drawing your heels in towards you. Hold your feet with your hands and let your knees drop towards the floor. Keep your back long. Lean forwards from your hips to go deeper. Hold for about 30 seconds.",
+      "image_cue": "Front view: sitting with the soles of the feet together and the knees dropping out to the sides.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 239,
+      "name": "Seated forward fold",
+      "equipment": "Cool-down stretches",
+      "summary": "Sitting with your legs straight out, reach forwards towards your toes and hold.",
+      "key_points": [
+        "Legs straight and together",
+        "Hinge from the hips, back long",
+        "Reach as far as is comfortable, breathe"
+      ],
+      "movement": "Sit on the mat with your legs straight out in front of you and your feet together. Sit tall, then hinge forwards from your hips and reach your hands towards your toes, keeping your back as long as you can. Go only as far as is comfortable and hold, breathing slowly. Bend your knees a little if your hamstrings are tight. Hold for about 30 seconds.",
+      "image_cue": "Side view: sitting with straight legs, folding forwards with the hands reaching to the toes.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 240,
+      "name": "Lying spinal twist",
+      "equipment": "Cool-down stretches",
+      "summary": "Lying on your back, bring one knee across your body and look the other way. Hold, then switch.",
+      "key_points": [
+        "Arms out wide, shoulders on the mat",
+        "Knee across the body towards the floor",
+        "Look the other way and breathe"
+      ],
+      "movement": "Lie on your back with your arms out wide. Bend one knee up and let it fall across your body towards the floor on the other side, helping it with the opposite hand. Keep both shoulders on the mat and turn your head to look the other way. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Top view: lying on the back, one knee across the body to the floor, arms wide, head turned away.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 241,
+      "name": "Child's pose",
+      "equipment": "Cool-down stretches",
+      "summary": "Kneeling with your knees wide, sit back on your heels and reach your arms long in front of you.",
+      "key_points": [
+        "Knees wide, big toes together",
+        "Sit back towards your heels",
+        "Arms long, forehead down, breathe"
+      ],
+      "movement": "Kneel on the mat with your knees wide apart and your big toes touching. Sit back towards your heels and walk your hands forwards, lowering your chest and forehead towards the mat. Reach your arms long in front of you and relax. Breathe slowly into your back. Hold for about 30 seconds or longer.",
+      "image_cue": "Side view: kneeling, sitting back on the heels with the arms reaching long and the forehead down.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 242,
+      "name": "Cobra stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Lying face down, press your chest up with your hips staying on the mat.",
+      "key_points": [
+        "Hands under the shoulders",
+        "Press the chest up, hips stay down",
+        "Shoulders down, only as high as is comfortable"
+      ],
+      "movement": "Lie face down with your hands on the mat under your shoulders and your legs long. Press through your hands and lift your chest, keeping your hips on the mat. Keep your shoulders down away from your ears and only go as high as feels comfortable for your lower back. Hold for about 30 seconds.",
+      "image_cue": "Side view: lying face down, chest pressed up with straight arms and the hips on the mat.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 243,
+      "name": "Cross-body shoulder stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Pull one straight arm across your chest with the other hand. Hold, then switch.",
+      "key_points": [
+        "Arm straight across the chest",
+        "Pull it in just above the elbow",
+        "Shoulder down, not up by your ear"
+      ],
+      "movement": "Stand or sit tall. Bring one straight arm across your chest. With the other hand, hold it just above the elbow and gently pull it in towards your chest until you feel a stretch at the back of the shoulder. Keep that shoulder down. Hold for about 30 seconds, then switch arms.",
+      "image_cue": "Front view: one straight arm pulled across the chest by the other hand.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 244,
+      "name": "Overhead triceps stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Reach one hand down your back and gently push that elbow with the other hand. Hold, then switch.",
+      "key_points": [
+        "Hand reaches down between the shoulder blades",
+        "Other hand gently pushes the elbow",
+        "Stand tall, ribs down"
+      ],
+      "movement": "Stand or sit tall. Reach one arm up, bend the elbow and let your hand drop down your back between your shoulder blades. With your other hand, gently push that elbow back and down until you feel a stretch at the back of the upper arm. Keep your ribs down and your head up. Hold for about 30 seconds, then switch arms.",
+      "image_cue": "Front-side view: one hand down the back, the other hand gently pushing the raised elbow.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 245,
+      "name": "Chest opener",
+      "equipment": "Cool-down stretches",
+      "summary": "Clasp your hands behind your back, straighten your arms and lift them to open your chest.",
+      "key_points": [
+        "Hands clasped behind your back",
+        "Squeeze the shoulder blades together",
+        "Lift the arms and the chest, look ahead"
+      ],
+      "movement": "Stand tall and clasp your hands behind your back. Straighten your arms and squeeze your shoulder blades together. Gently lift your arms away from your back and open your chest, looking straight ahead. Hold for about 30 seconds, breathing slowly.",
+      "image_cue": "Side view: hands clasped behind the back, arms straight and lifting, chest open.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 246,
+      "name": "Neck side stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Tilt your ear towards your shoulder with a gentle hand on your head. Hold, then switch.",
+      "key_points": [
+        "Shoulders down and relaxed",
+        "Ear towards the shoulder, face forwards",
+        "Light hand on the head, no pulling hard"
+      ],
+      "movement": "Sit or stand tall with your shoulders relaxed. Tilt your head so one ear moves towards that shoulder, keeping your face forwards. Rest that hand lightly on the side of your head for a little more stretch; do not pull hard. Let the other shoulder drop down. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Front view: head tilted to one side with a light hand on it, the other shoulder dropping down.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 257,
+      "name": "Wall chest stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "With your forearm on a wall or door frame, turn your body away to stretch the chest. Hold, then switch.",
+      "key_points": [
+        "Forearm on the wall, elbow at shoulder height",
+        "Turn your chest and feet away",
+        "Gentle stretch across the chest and shoulder"
+      ],
+      "movement": "Stand side-on to a wall or in a doorway. Put your forearm flat against it with your elbow at shoulder height. Step forwards with the near foot and slowly turn your chest and feet away from the wall until you feel a stretch across your chest and the front of your shoulder. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Top-side view: forearm on a wall at shoulder height, the body turning away.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 258,
+      "name": "Side child's pose",
+      "equipment": "Cool-down stretches",
+      "summary": "In child's pose, walk both hands over to one side to stretch along the opposite side. Hold, then switch.",
+      "key_points": [
+        "Sit back towards your heels",
+        "Walk both hands across to one side",
+        "Feel the stretch down the other side, breathe"
+      ],
+      "movement": "Kneel and sit back into child's pose with your arms reaching long in front of you. Walk both hands over to one side until you feel a stretch along the opposite side of your back, from your hip to your armpit. Keep your hips sitting back. Hold for about 30 seconds, then walk the hands to the other side.",
+      "image_cue": "Top view: in child's pose with both hands walked across to one side.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 259,
+      "name": "Thread the needle",
+      "equipment": "Cool-down stretches",
+      "summary": "On hands and knees, slide one arm under your body and rest that shoulder on the mat. Hold, then switch.",
+      "key_points": [
+        "Start on your hands and knees",
+        "Slide one arm under, palm up",
+        "Rest the shoulder and ear down, hips stay up"
+      ],
+      "movement": "Start on your hands and knees. Slide one arm under your body, across to the other side, palm up, until that shoulder and the side of your head rest on the mat. Keep your hips up over your knees. Feel the stretch across the back of the shoulder and upper back. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Side view: on hands and knees, one arm threaded under the body with the shoulder resting on the mat.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 260,
+      "name": "Wrist stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Stretch each wrist with the palm up, then the palm down, pulling the fingers gently back. Switch hands.",
+      "key_points": [
+        "Arm straight out in front",
+        "Palm up: pull the fingers down and back",
+        "Palm down: press the back of the hand down"
+      ],
+      "movement": "Hold one arm straight out in front of you with the palm facing up. With the other hand, gently pull the fingers down and back towards you until you feel a stretch along the inside of the forearm. Hold for about 15 seconds. Turn the palm down and gently press the back of the hand down for another 15 seconds. Switch hands.",
+      "image_cue": "Front-side view: one arm out straight, the other hand pulling the fingers back, then pressing the back of the hand down.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 261,
+      "name": "Frog stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "On your knees and forearms with your knees wide, push your hips back to stretch the inner thighs.",
+      "key_points": [
+        "Knees wide, ankles in line with the knees",
+        "Forearms down, back flat",
+        "Push the hips back slowly, breathe"
+      ],
+      "movement": "Kneel on the mat and spread your knees wide apart, with your ankles in line with your knees and your feet turned out. Lower onto your forearms. Keeping your back flat, slowly push your hips back until you feel a stretch along your inner thighs. Go gently: this one can be strong. Hold for about 30 seconds.",
+      "image_cue": "Top-side view: on the forearms with the knees wide apart and the hips pushing back.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 262,
+      "name": "Standing IT band stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Cross one leg behind the other and lean your hips out to the side. Hold, then switch.",
+      "key_points": [
+        "Cross the back leg behind the front leg",
+        "Push the hip out to the side of the back leg",
+        "Reach the arm overhead and lean over"
+      ],
+      "movement": "Stand tall and cross one leg behind the other. Push the hip of the back leg out to the side and lean your upper body the other way, reaching the arm on the back-leg side up and over your head. Feel the stretch down the outside of the back hip and thigh. Hold for about 30 seconds, then switch sides.",
+      "image_cue": "Front view: one leg crossed behind the other, the hip pushed out and the arm reaching over.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 263,
+      "name": "Happy baby",
+      "equipment": "Cool-down stretches",
+      "summary": "Lying on your back, hold the outside of your feet with your knees wide and pull them down gently.",
+      "key_points": [
+        "Knees bent and wide, towards your armpits",
+        "Hold the outside of the feet, soles up",
+        "Back and head stay on the mat; rock gently"
+      ],
+      "movement": "Lie on your back and bring your knees towards your chest, then open them wide towards your armpits. Hold the outside of your feet, with the soles facing up and your shins straight up. Gently pull your knees down towards the floor, keeping your back and head on the mat. Rock gently side to side if it feels good. Hold for about 30 seconds.",
+      "image_cue": "Side view: lying on the back holding the outside of the feet, knees wide.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 264,
+      "name": "Lying hamstring stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Lying on your back, lift one straight leg and pull it gently towards you. Hold, then switch.",
+      "key_points": [
+        "Other leg bent, foot flat (or straight on the mat)",
+        "Hold behind the thigh or calf, or use a towel",
+        "Leg straight, pull gently, head on the mat"
+      ],
+      "movement": "Lie on your back with both knees bent and feet flat. Lift one leg up and straighten it towards the ceiling. Hold behind your thigh or calf, or loop a towel around your foot, and gently pull the leg towards you until you feel a stretch down the back of it. Keep your head and hips on the mat. Hold for about 30 seconds, then switch legs.",
+      "image_cue": "Side view: lying on the back with one straight leg lifted and held behind the calf.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 265,
+      "name": "Kneeling shin stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Kneel and sit back on your heels with the tops of your feet flat on the mat.",
+      "key_points": [
+        "Knees together, tops of the feet on the mat",
+        "Sit back onto your heels",
+        "Lean back on your hands to go deeper"
+      ],
+      "movement": "Kneel on the mat with your knees together and the tops of your feet flat on the floor. Sit back onto your heels. Feel the stretch along the fronts of your shins and ankles. To go deeper, put your hands on the floor behind you and lean back, lifting your knees slightly. Hold for about 30 seconds. Put a folded towel under your knees if they are sore.",
+      "image_cue": "Side view: kneeling, sitting back on the heels with the tops of the feet flat.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 266,
+      "name": "Upper back stretch",
+      "equipment": "Cool-down stretches",
+      "summary": "Clasp your hands in front, push them away and round your upper back.",
+      "key_points": [
+        "Hands clasped, arms straight in front",
+        "Push the hands away, round the upper back",
+        "Chin down, breathe into your back"
+      ],
+      "movement": "Stand or sit tall and clasp your hands together in front of you with your arms straight at shoulder height. Push your hands away from you and round your upper back, letting your shoulder blades spread apart and your chin drop. Feel the stretch between your shoulder blades. Hold for about 30 seconds, breathing slowly.",
+      "image_cue": "Side view: hands clasped and pushed forwards, upper back rounded, chin down.",
+      "image": "",
       "sources": []
     }
   ]
