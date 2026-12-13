@@ -295,9 +295,11 @@ function commentsView() {
 
 function supportCard() {
   if (!donateOn()) return null;
-  return h('div', { class: 'support-card' },
+  return h('section', { class: 'support-card' },
+    h('span', { class: 'sc-heart', 'aria-hidden': 'true' }, '❤️'),
+    h('h2', {}, `Support Coach ${firstName()}`),
     h('p', {}, `Apex Training is free to use. If you would like to make a contribution or support the app, message ${firstName()} for details on how to contribute.`),
-    h('a', { href: '#/support' }, `♥ Support Coach ${firstName()}`));
+    h('a', { class: 'sc-btn', href: '#/support' }, '♥ How to contribute'));
 }
 
 // ---------- views ----------
@@ -462,9 +464,9 @@ function homeView() {
     move ? h('a', { class: 'move', href: `#/e/${move.id}` },
       h('img', { src: move.image, alt: '' }),
       h('span', {}, h('span', { class: 'kicker' }, 'Move of the day'), h('strong', {}, move.name), h('span', { class: 'sub' }, move.summary || 'Tap to see how to do it'))) : null,
+    supportCard(),
     askCoach(),
-    inPerson(),
-    supportCard());
+    inPerson());
 }
 
 // A small note at the bottom of home: the coach also runs classes in person. The app is for everyone, so this stays low-key.
@@ -1080,7 +1082,7 @@ function exerciseView(id) {
       x.key_points?.length ? [h('h2', {}, 'Key points'), keyPointList(x.key_points)] : null,
       h('h2', {}, 'How to do it'),
       h('p', {}, x.movement),
-      note?.note ? h('p', { class: 'support-card' }, h('b', {}, `${x.equipment}: `), note.note) : null,
+      note?.note ? h('p', { class: 'group-note' }, h('b', {}, `${x.equipment}: `), note.note) : null,
       sourceLinks(x.sources),
       myExercise(x),
       usedIn.length ? h('div', {}, h('h2', {}, 'In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null));

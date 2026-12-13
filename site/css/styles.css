@@ -65,8 +65,7 @@ label{display:block;font-weight:600;font-size:.9rem;margin:0 0 4px}
 select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
 /* donations */
 .foot{max-width:960px;margin:0 auto;padding:20px 16px 28px;color:var(--muted);font-size:.9rem;text-align:center}
-.support-card{margin:18px 0;background:var(--soft);border-radius:14px;padding:12px 14px}
-.support-card p{margin:0 0 6px}
+.group-note{margin:18px 0;background:var(--soft);border-radius:14px;padding:12px 14px}
 .amounts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 a.btn{display:inline-block;text-decoration:none;text-align:center;line-height:1.4}
 /* comments (GitHub Discussions via giscus) */
@@ -401,3 +400,12 @@ body.timer-full{overflow:hidden}
 .ask-coach h2{margin:0 0 6px;font-size:1.1rem}
 .ask-coach p{margin:0 0 10px}
 .ask-coach .actions{display:flex;flex-wrap:wrap;gap:8px}
+/* Support Coach: a bold red card with a beating heart, so it catches the eye */
+.support-card{margin:0 0 14px;padding:20px 16px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#ff2a1f 0%,#e10600 45%,#8f0400 100%);box-shadow:0 8px 22px #e1060055}
+.support-card .sc-heart{display:block;font-size:2.4rem;line-height:1;animation:sc-beat 1.6s ease-in-out infinite}
+.support-card h2{margin:8px 0 6px;font-size:1.4rem;color:#fff}
+.support-card p{margin:0 0 14px;color:#fff}
+.support-card .sc-btn{display:inline-block;background:#fff;color:#b00500;font-weight:800;font-size:1.05rem;padding:12px 24px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px #0000004d}
+.support-card .sc-btn:active{transform:scale(.97)}
+@keyframes sc-beat{0%,100%{transform:scale(1)}14%{transform:scale(1.2)}28%{transform:scale(1)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.support-card .sc-heart{animation:none}}
