@@ -4,18 +4,21 @@
     {
       "name": "Grid",
       "description": "A short, intense class that mixes high-intensity intervals, functional fitness and mobility. You push, pull, squat, hinge, twist and lunge to build strength, burn energy and move better. All levels; bring a towel and water.",
-      "link": "https://virginactive.co.za/gym-classes/grid"
+      "link": "https://virginactive.co.za/gym-classes/grid",
+      "image": "images/bac236a436e83f4353a9877af983167e.webp"
     },
     {
       "name": "Lift Club",
       "description": "A 45-minute barbell strength class for all levels. You learn safe lifting technique and build strength and muscle, in 6-week blocks so you can see your progress, and you can join at any time. Bring a towel and water.",
       "minutes": 45,
-      "link": "https://www.virginactive.co.za/gym-classes/lift-club"
+      "link": "https://www.virginactive.co.za/gym-classes/lift-club",
+      "image": "images/542fe21024c6e5e377f5de7fff78d2fe.webp"
     },
     {
       "name": "Hyrox",
       "description": "A HYROX race simulation, through Virgin Active's HYROX partnership. You run and work through the race stations: SkiErg, sled push and pull, burpee broad jumps, rowing, farmer's carry, sandbag lunges and wall balls, building running, strength and endurance for race day.",
-      "link": "https://hello.virginactive.co.za/support/solutions/articles/201000127146-hyrox-partnership"
+      "link": "https://hello.virginactive.co.za/support/solutions/articles/201000127146-hyrox-partnership",
+      "image": "images/995376b57c7100a5007f60d4cba6ad01.webp"
     }
   ],
   "weekly": [

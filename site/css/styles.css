@@ -475,3 +475,36 @@ body.timer-full{overflow:hidden}
 .grid .card .card-demos img{width:100%;height:auto;min-height:0;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;background:#fff}
 .card-demos.n1 img,.card-demos.n2 img{aspect-ratio:4/3;object-fit:contain}
 .build-formats .chip .ic{margin-right:.25em}
+
+/* the coach's own pictures */
+.type-tile{display:inline-flex;align-items:flex-end;width:calc(50% - 6px);max-width:220px;min-height:84px;padding:10px 12px;margin:0 4px 6px 0;background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--fg);font:inherit;font-weight:800;font-size:1rem;cursor:pointer;vertical-align:top;text-align:left}
+.type-tile>.wm{top:4px;transform:none;height:calc(100% - 8px);max-width:70%;opacity:.22}
+.type-tile.on{border-color:var(--accent,#e10600);box-shadow:0 0 0 2px var(--accent,#e10600) inset}
+.ask-coach{overflow:hidden}
+
+/* exercise library: one drop-down per equipment group */
+.lib-drop{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lib-drop>summary{list-style:none;cursor:pointer;padding:8px 12px;border-left:5px solid var(--accent,#e10600)}
+.lib-drop>summary::-webkit-details-marker{display:none}
+.lib-drop>summary h2{margin:0;font-size:1.05rem;text-transform:none;letter-spacing:0}
+.lib-drop>summary .group-name{flex:1;min-width:0}
+.lib-drop>summary h2::after{content:"▾";flex:none;font-size:1.2rem;color:var(--muted);transition:transform .2s}
+.lib-drop[open]>summary h2::after{transform:rotate(180deg)}
+.lib-drop>.note{margin:8px 12px 0}
+.lib-drop>.lib-grid{padding:10px 12px 12px}
+/* the coach's drawings as faint watermarks: the section's background shows through, its text sits on top */
+.has-wm{position:relative;isolation:isolate;overflow:hidden}
+.wm{position:absolute;z-index:-1;right:-4px;top:50%;transform:translateY(-50%);height:170%;max-height:260px;width:auto;max-width:62%;object-fit:contain;opacity:.13;pointer-events:none;user-select:none}
+.head-art{padding:4px 0 2px;min-height:96px}
+.head-art>.wm{height:150%;max-height:240px;opacity:.11}
+.kit-list li.has-wm>.wm{height:160%;max-width:45%;opacity:.15}
+.lib-drop>summary.has-wm>.wm{height:220%;max-width:50%;right:28px;opacity:.15}
+.group-head{display:flex;align-items:center;gap:10px;min-height:40px}
+.start-panel{min-height:200px}.start-panel>.wm{height:100%;max-height:none;opacity:.12}
+.glance>.wm{top:0;transform:none;height:200px;opacity:.1}
+.week-class>summary>.wm{height:190%;max-width:45%;opacity:.16}
+.coach-wave{position:absolute;z-index:-1;right:0;bottom:0;height:100%;max-height:220px;width:auto;pointer-events:none}
+.ask-coach{position:relative;isolation:isolate;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.coach-wave{display:none}}
+.type-tiles:has(.type-tile){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.type-tiles .type-tile{width:auto;max-width:none;margin:0}

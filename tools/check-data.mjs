@@ -1,6 +1,7 @@
 // Checks the published data before it goes live (runs on every change, and with `npm run check`).
 // Fails if a data file is broken or a workout points to a picture that is not in site/images.
 import fs from 'node:fs';
+import { artImages } from '../site/js/config.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanWorkouts, cleanClasses, cleanSettings, cleanLibrary, checkLinks, usedImages, IMAGE_PATH } from '../site/js/validate.js';
@@ -14,10 +15,14 @@ export function checkData(siteDir = SITE_DIR) {
   cleanSettings(read('settings.json'));
   const library = cleanLibrary(read('exercises.json'));
   checkLinks(workouts, library);
-  const used = usedImages(workouts, library);
+  const used = new Set([...usedImages(workouts, library), ...classes.types.map((t) => t.image).filter(Boolean), ...artImages()]);
   const stored = fs.readdirSync(path.join(siteDir, 'images')).map((f) => `images/${f}`).filter((p) => IMAGE_PATH.test(p));
   const missing = [...used].filter((p) => !stored.includes(p));
   if (missing.length) throw new Error(`Pictures missing from site/images: ${missing.join(', ')}`);
+  // the coach's pictures are kept for offline use, so the service worker must list every one
+  const sw = fs.readFileSync(path.join(siteDir, 'sw.js'), 'utf8');
+  const notKept = [...classes.types.map((t) => t.image).filter(Boolean), ...artImages()].filter((p) => !sw.includes(`'${p}'`));
+  if (notKept.length) throw new Error(`Pictures not kept for offline in sw.js: ${notKept.join(', ')}`);
   return { workouts: workouts.workouts.length, library: library.exercises.length, pictures: stored.length, classes: classes.weekly.length };
 }
 

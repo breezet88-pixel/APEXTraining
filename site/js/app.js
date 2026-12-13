@@ -2,7 +2,7 @@
 // workouts from the classes the coach runs),
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
-import { SITE } from './config.js';
+import { SITE, ART, kitArt } from './config.js';
 import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, moveOfDay, saDay, msToSaMidnight } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
@@ -99,12 +99,16 @@ function kitLine(w) {
   return `🧰 ${items.join(', ')}`;
 }
 // What you need, and what to use if you don't have it
+// One of the coach's drawings as a faint watermark behind a section (the section has class 'has-wm')
+const wm = (src) => (src ? h('img', { class: 'wm', src, alt: '', 'aria-hidden': 'true', loading: 'lazy' }) : null);
+// A page title with a watermark behind it
+const headArt = (src, ...text) => h('div', { class: 'head-art has-wm' }, wm(src), ...text);
 function kitView(w) {
   const list = kitOf(w);
   return h('section', { class: 'kit' },
     h('h2', {}, '🧰 What you need'),
     noKit(list) ? h('p', { class: 'okline' }, 'No equipment needed: you can do this one anywhere.') : null,
-    h('ul', { class: 'kit-list' }, list.map((k) => h('li', {}, h('strong', {}, k.item), k.instead ? h('span', { class: 'sub' }, k.instead) : null))));
+    h('ul', { class: 'kit-list' }, list.map((k) => h('li', { class: kitArt(k.item) ? 'has-wm' : null }, wm(kitArt(k.item)), h('strong', {}, k.item), k.instead ? h('span', { class: 'sub' }, k.instead) : null))));
 }
 function card(w) {
   const demos = demosOf(w);
@@ -360,7 +364,7 @@ function listView() {
   const types = [...new Set(workouts.map((w) => w.category).filter(Boolean))].sort();
   const anyBare = workouts.some((w) => noKit(kitOf(w))) && workouts.some((w) => !noKit(kitOf(w)));
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show' });
-  const typeChips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Workout type' });
+  const typeChips = h('div', { class: 'chips type-tiles', role: 'group', 'aria-label': 'Workout type' });
   const chip = (value, on, label, pick) => h('button', { class: `chip${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => { pick(value); draw(); } }, label);
   const get = async (list, btn) => {
     if (btn) btn.disabled = true;
@@ -396,7 +400,11 @@ function listView() {
     fill(box, shown.length ? groupedByDay(shown, pickCard) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds new workouts regularly.`));
     fill(chips, kinds.size > 1 ? [['', 'All workouts'], ['own', `⭐ ${firstName()}’s workouts`], ['class', '🏟️ From classes']].map(([v, label]) => chip(v, v === from, label, (x) => { from = x; })) : null,
       anyBare ? chip(true, bare, '🧰 No equipment', () => { bare = !bare; }) : null);
-    fill(typeChips, ['', ...types].map((c) => chip(c, c === type, c ? typeLabel(c) : 'All types', (v) => { type = v; })));
+    // picture tiles (tap again to show all types); plain chips if a type has no picture
+    fill(typeChips, (types.every((c) => ART.types[c]) ? types : ['', ...types]).map((c) => (c && ART.types[c]
+      ? h('button', { class: `type-tile has-wm${c === type ? ' on' : ''}`, 'aria-pressed': c === type ? 'true' : 'false', onclick: () => { type = c === type ? '' : c; draw(); } },
+        wm(ART.types[c]), h('span', {}, typeLabel(c)))
+      : chip(c, c === type, c ? typeLabel(c) : 'All types', (v) => { type = v; }))));
     drawBar();
   };
   show(
@@ -471,7 +479,7 @@ function detailView(id, openLog = false) {
         : w.kind === 'mine' ? h('p', { class: 'class-line' }, 'Your own workout, saved on this phone', w.date ? ` · ${niceDate(w.date)}` : '')
         : h('p', { class: 'class-line' }, `By ${SITE.coach}`, w.date ? ` · ${niceDate(w.date)}` : ''),
       w.kind === 'mine' ? mineActions(w) : null,
-      h('section', { class: 'glance' }, h('h2', {}, '⚡ At a glance'), kv(plan.glance, 'glance-facts')),
+      h('section', { class: 'glance has-wm' }, wm(ART.types[w.category]), h('h2', {}, '⚡ At a glance'), kv(plan.glance, 'glance-facts')),
       kitView(w),
       timerPanel(w),
       w.kind === 'mine' ? null : workoutActions(w),
@@ -580,8 +588,8 @@ function buildView(editId = 0) {
   };
   show(
     h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
-    h('h1', {}, old ? '✏️ Edit my workout' : '🛠️ Create my own workout'),
-    h('p', { class: 'muted' }, 'Choose your own exercises and your timing, then start the timer. It saves on this phone only.'),
+    headArt(ART.create, h('h1', {}, old ? '✏️ Edit my workout' : '🛠️ Create my own workout'),
+      h('p', { class: 'muted' }, 'Choose your own exercises and your timing, then start the timer. It saves on this phone only.')),
     h('section', { class: 'build-step' }, h('h2', {}, '⏱️ 1. Choose your timing'), fmtBox, fmtInfo),
     h('section', { class: 'build-step' }, h('h2', {}, '🏋️ 2. Your exercises'), chosenBox,
       h('h3', { class: 'build-find' }, '🔎 Add exercises'),
@@ -691,8 +699,8 @@ function musicView() {
   const today = data.settings.music;
   const items = musicItems();
   show(
-    h('h1', {}, '🎵 Music'),
-    h('p', { class: 'muted' }, 'Tap a playlist to play it on YouTube. If you are signed in to YouTube, it opens in your own account.'),
+    headArt(ART.music, h('h1', {}, '🎵 Music'),
+      h('p', { class: 'muted' }, 'Tap a playlist to play it on YouTube. If you are signed in to YouTube, it opens in your own account.')),
     today?.url ? musicCard(today) : null,
     h('div', { class: 'music-list' }, items.length ? items.map((x) => h('div', { class: 'music-item' },
       h('a', { class: 'music-play', href: x.url, target: '_blank', rel: 'noopener noreferrer' },
@@ -737,7 +745,7 @@ function weekView(next = false) {
         list.length ? list.map((c) => {
           const t = typeInfo(data.classes, c.type);
           return h('details', { class: 'week-class' },
-            h('summary', {},
+            h('summary', { class: t?.image ? 'has-wm' : null }, wm(t?.image),
               h('span', { class: 'wc-time' }, c.time),
               h('span', { class: 'wc-main' }, h('strong', {}, c.type),
                 h('span', { class: 'sub muted' }, [`📍 ${[c.club, c.place].filter(Boolean).join(', ')}`, t?.minutes ? `${t.minutes} min` : '', c.adhoc ? 'extra class' : ''].filter(Boolean).join(' · ')))),
@@ -884,7 +892,8 @@ function timerView(id) {
     nextEl.textContent = '';
     step.textContent = '';
     drawn = -1;
-    nowPanel.replaceChildren(h('p', { class: 'tex-tag' }, 'Done'), h('p', { class: 'tex-name' }, 'Great work! Log it below, or start again.'));
+    nowPanel.classList.add('has-wm');
+    nowPanel.replaceChildren(wm(ART.done), h('p', { class: 'tex-tag' }, 'Done'), h('p', { class: 'tex-name' }, 'Great work! Log it below, or start again.'));
     nextPanel.replaceChildren();
     nextPanel.hidden = true;
     beep(660, 700);
@@ -1144,7 +1153,7 @@ function progressView() {
           Object.values(x.sets).length ? h('p', { class: 'muted' }, Object.values(x.sets).map((v) => `${v.name}: ${setLine(v)}`).join(' · ')) : null,
           x.note ? h('p', {}, x.note) : null,
           confirmDelete('Delete', 'Delete this entry?', () => { writeLog(removeEntry(readLog(), x.id)); progressView(); }))))) : null,
-    ] : h('div', { class: 'panel' }, h('p', {}, h('strong', {}, '🏁 Nothing logged yet.')), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer.'),
+    ] : h('div', { class: 'panel has-wm start-panel' }, wm(ART.start), h('p', {}, h('strong', {}, '🏁 Nothing logged yet.')), h('p', { class: 'muted' }, 'Open a workout and tap “✓ I did this workout”, or finish the class timer.'),
       h('a', { class: 'btn', href: '#/workouts' }, 'Pick a workout')),
     Object.keys(d.maxes || {}).length ? h('section', {}, h('h2', {}, '🏋️ Best lifts for % weights'),
       h('p', { class: 'muted' }, 'Used to work out “@ 70%” on Strength and Power workouts. Change one on a workout that uses it.'),
@@ -1206,10 +1215,9 @@ function libraryView() {
   const groups = (lib.equipment || []).map((q) => q.name);
   for (const x of lib.exercises) if (x.equipment && !groups.includes(x.equipment)) groups.push(x.equipment);
   let query = '';
-  let group = '';
+  const group = ''; // every group shows, each as its own drop-down
   const list = h('div');
   const online = h('div');
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Equipment' });
   const draw = () => {
     const q = query.trim();
     // the library's exercises by name (other names and plurals work too); best matches first
@@ -1221,8 +1229,10 @@ function libraryView() {
       const items = shown.filter((x) => x.equipment === g);
       if (!items.length) return null;
       const note = lib.equipment?.find((x) => x.name === g)?.note;
-      return h('section', { class: 'lib-group' },
-        h('h2', {}, g, ' ', h('span', { class: 'muted' }, `(${items.length})`)),
+      // a drop-down per group: closed until tapped, open when searching
+      return h('details', { class: 'lib-group lib-drop', open: !!q },
+        h('summary', { class: ART.groups[g] ? 'has-wm' : null }, wm(ART.groups[g]), h('h2', { class: 'group-head' },
+          h('span', { class: 'group-name' }, g), h('span', { class: 'chip-n' }, String(items.length)))),
         note ? h('p', { class: 'muted note' }, note) : null,
         h('div', { class: 'grid lib-grid' }, items.map(card)));
     });
@@ -1234,18 +1244,15 @@ function libraryView() {
       close.length ? h('section', { class: 'lib-group' }, h('h2', {}, 'Similar in the library'), h('div', { class: 'grid lib-grid' }, close.map(card))) : null)
       : h('p', { class: 'muted pad' }, 'The exercise library is empty.'));
     fill(online, q && shown.length ? h('p', { class: 'google-search' }, 'Not what you need? ', googleLink(q)) : null);
-    fill(chips, ['', ...groups].map((g) => h('button', { class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': g === group ? 'true' : 'false', onclick: () => { group = g; draw(); } },
-      g || 'All', ' ', h('span', { class: 'chip-n' }, String(g ? lib.exercises.filter((x) => x.equipment === g).length : lib.exercises.length)))));
   };
   show(
     demoNote(),
-    h('h1', {}, '🤸 Exercise library'),
-    h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.'),
+    headArt(ART.kit, h('h1', {}, '🤸 Exercise library'),
+      h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.')),
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search exercises', 'aria-label': 'Search exercises', oninput: (e) => { query = e.target.value; draw(); } }),
-      online,
-      chips),
+      online),
     list);
   draw();
 }
@@ -1271,7 +1278,7 @@ function exerciseView(id) {
       x.key_points?.length ? [h('h2', {}, '🎯 Key points'), keyPointList(x.key_points)] : null,
       h('h2', {}, '📝 How to do it'),
       h('p', {}, x.movement),
-      note?.note ? h('p', { class: 'group-note' }, h('b', {}, `${x.equipment}: `), note.note) : null,
+      note?.note ? h('p', { class: `group-note${ART.groups[x.equipment] ? ' has-wm' : ''}` }, wm(ART.groups[x.equipment]), h('b', {}, `${x.equipment}: `), note.note) : null,
       sourceLinks(x.sources),
       myExercise(x),
       usedIn.length ? h('div', {}, h('h2', {}, '🏋️ In these workouts'), h('ul', {}, usedIn.map((w) => h('li', {}, h('a', { href: `#/w/${w.id}` }, w.title))))) : null));
@@ -1293,6 +1300,7 @@ function askCoach() {
   if (!p) return null;
   const out = { target: '_blank', rel: 'noopener noreferrer' };
   return h('section', { class: 'ask-coach' },
+    h('img', { class: 'coach-wave', src: ART.coachWave, alt: '', 'aria-hidden': 'true', loading: 'lazy' }),
     h('h2', {}, `💬 Ask Coach ${firstName()}`),
     h('p', {}, `Want a workout made for you, or have a question about your training? Message ${firstName()} on WhatsApp.`),
     h('div', { class: 'actions' },
@@ -1312,8 +1320,8 @@ function supportView() {
     h('div', { class: 'actions' }, phones.map((p) => h('a', { class: 'btn whatsapp', href: waLink(p), target: '_blank', rel: 'noopener noreferrer' }, `WhatsApp ${p}`)))) : null;
   if (!d.url && phones.length) {
     show(
-      h('h1', {}, `❤️ Support Coach ${firstName()}`),
-      h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ` If you would like to make a contribution or support the app, message ${firstName()} for details on how to contribute.`),
+      headArt(ART.thanks, h('h1', {}, `❤️ Support Coach ${firstName()}`),
+        h('p', {}, h('strong', {}, 'Apex Training is free to use.'), ` If you would like to make a contribution or support the app, message ${firstName()} for details on how to contribute.`)),
       d.message ? h('p', {}, d.message) : null,
       call,
       h('a', { class: 'back', href: '#/' }, '← Back'));
@@ -1327,9 +1335,9 @@ function supportView() {
   const host = new URL(d.url).hostname;
   const presets = d.amount_url ? d.amounts.map((n) => h('a', { class: 'btn', href: d.amount_url.split('{amount}').join(String(n)), ...out }, `R${n}`)) : [];
   show(
-    h('h1', {}, `❤️ Support Coach ${firstName()}`),
-    h('p', {}, h('strong', {}, 'Apex Training is free to use.')),
-    h('p', {}, d.message || 'If you would like to make a contribution or support the app, you can do it here.'),
+    headArt(ART.thanks, h('h1', {}, `❤️ Support Coach ${firstName()}`),
+      h('p', {}, h('strong', {}, 'Apex Training is free to use.')),
+      h('p', {}, d.message || 'If you would like to make a contribution or support the app, you can do it here.')),
     presets.length ? h('div', { class: 'amounts', role: 'group', 'aria-label': 'Choose an amount' }, presets) : null,
     h('a', { class: presets.length ? 'btn ghost' : 'btn', href: d.url, ...out }, presets.length ? 'Choose another amount' : 'Contribute'),
     h('p', { class: 'muted note' }, `You pay on the secure ${host} page, not here. Apex Training never sees your card or bank details. Contributions are voluntary gifts.`),
