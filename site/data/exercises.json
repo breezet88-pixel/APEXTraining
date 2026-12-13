@@ -4049,7 +4049,7 @@
       ],
       "movement": "Stand side-on to a wall or a doorway. Put your palm flat against it with your arm straight at shoulder height, slightly behind you. Slowly turn your chest and feet away from the wall until you feel a stretch across your chest and the front of your shoulder. Keep the shoulder down, away from your ear. For a different angle, bend the elbow and put your forearm on the wall. Hold for about 30 seconds, then switch sides.",
       "image_cue": "Front view: side-on to a wall, palm flat with the arm straight, the chest turning away.",
-      "image": "images/b8f9c1476d6d02a50b28ab4a2efcd782.webp",
+      "image": "images/d6c466ef2f4eb221aaf160f97fb53146.webp",
       "sources": []
     },
     {
@@ -4191,15 +4191,15 @@
       "id": 268,
       "name": "Biceps wall stretch",
       "equipment": "Cool-down stretches",
-      "summary": "Palm on a wall behind you with the thumb up, arm straight, then turn away until you feel the front of the arm.",
+      "summary": "Arm straight out to the side with your palm flat on a wall, then turn away until you feel the front of the arm.",
       "key_points": [
-        "Arm straight, palm on the wall, thumb pointing up",
-        "Hand at or just below shoulder height",
-        "Turn the body away slowly"
+        "Arm straight out to the side at shoulder height",
+        "Palm flat on the wall, fingers pointing up",
+        "Turn the body away slowly, shoulder down"
       ],
-      "movement": "Stand side-on to a wall, slightly in front of it. Reach the arm nearest the wall back and put your palm flat on the wall at or just below shoulder height, thumb pointing up and the arm straight. Slowly turn your body away from the wall until you feel a stretch along the front of the upper arm and the elbow. Keep the shoulder down. Hold for about 30 seconds, then switch arms.",
-      "image_cue": "Side view: palm on the wall behind, arm straight, the body turning away.",
-      "image": "",
+      "movement": "Stand side-on to a wall, about an arm's length away. Put the palm of the arm nearest the wall flat on it at shoulder height, fingers pointing up and the arm straight. Slowly turn your body away from the wall until you feel a stretch along the front of the upper arm and the elbow. Keep the shoulder down. Hold for about 30 seconds, then switch arms.",
+      "image_cue": "Front view: side-on to a wall, the arm straight out with the palm flat on the wall, the body turning away.",
+      "image": "images/c218603e4ec8b2941eb5fb52de19f763.webp",
       "sources": []
     },
     {
@@ -4214,7 +4214,7 @@
       ],
       "movement": "Sit or stand tall with your shoulders relaxed and down. Slowly drop your chin towards your chest. Rest your hands lightly on the back of your head and let their weight add a little stretch down the back of your neck and upper back. Do not pull. Breathe slowly and hold for about 30 seconds, then lift your head slowly.",
       "image_cue": "Side view: standing tall, chin dropped to the chest, hands resting on the back of the head.",
-      "image": "",
+      "image": "images/ae50f85e5f0d52bfd4d7d189a17fbb80.webp",
       "sources": []
     },
     {
@@ -4224,12 +4224,12 @@
       "summary": "Step one foot back and bend both knees with the back heel down, to stretch low in the calf and the Achilles.",
       "key_points": [
         "Short step back, back heel down",
-        "Bend both knees and sink down",
+        "Hands on the front thigh, bend both knees",
         "Feel it low in the calf, above the heel"
       ],
-      "movement": "Stand facing a wall with your hands on it, or with your hands on your hips. Take a short step back with one foot. Keeping the back heel pressed into the floor, bend both knees and sink your hips down until you feel a stretch low in the back calf, just above the heel. Keep both feet pointing forwards. Hold for about 30 seconds, then switch legs.",
-      "image_cue": "Side view: short staggered stance, both knees bent, the back heel down.",
-      "image": "",
+      "movement": "Stand tall and take a short step back with one foot. Rest your hands on your front thigh. Keeping the back heel pressed into the floor, bend both knees and sink your hips down until you feel a stretch low in the back calf, just above the heel. Keep both feet pointing forwards. You can also do it with your hands on a wall. Hold for about 30 seconds, then switch legs.",
+      "image_cue": "Side view: short staggered stance, hands on the front thigh, both knees bent, the back heel down.",
+      "image": "images/473e2e8b308d316a2081d473147a346e.webp",
       "sources": []
     },
     {
@@ -4244,7 +4244,7 @@
       ],
       "movement": "Kneel on the mat with your knees together and your toes tucked under, so the balls of your feet are on the floor. Slowly sit your hips back towards your heels until you feel a stretch along the soles of your feet and your toes. Keep your back tall with your hands on your thighs. Lean forwards onto your hands to make it easier. Hold for about 20 to 30 seconds.",
       "image_cue": "Side view: kneeling with the toes tucked under, sitting back on the heels.",
-      "image": "",
+      "image": "images/0ee5c0de46ac5fc4097db134faabcc57.webp",
       "sources": []
     }
   ]
