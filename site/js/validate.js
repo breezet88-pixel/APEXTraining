@@ -54,7 +54,7 @@ export function cleanPlaylist(list) {
     let u;
     try { u = new URL(url); } catch { fail(`Playlist link ${i + 1} is not a valid web address. In YouTube, tap Share → Copy link, then paste it here.`); }
     if (!YOUTUBE_HOSTS.includes(u.hostname.toLowerCase())) fail(`Playlist link ${i + 1} must be a YouTube link (youtube.com or youtu.be). In YouTube, tap Share → Copy link, then paste it here.`);
-    return { url, title: text(item.title, 80, `Playlist link ${i + 1} name`) };
+    return { url, title: text(item.title, 150, `Playlist link ${i + 1} name`) };
   });
 }
 
