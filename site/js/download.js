@@ -37,6 +37,7 @@ async function workoutSection(w, pictureAsDataUrl) {
     return `<section><h3>${i + 1}. ${esc(e.name)}</h3>${kv(exerciseFacts(e))}` +
       (dataPic(pic) ? `<img src="${pic}" alt="How to do ${esc(e.name)}">` : '') +
       (e.muscles ? `<p><b>Muscles:</b> ${esc(e.muscles)}</p>` : '') +
+      (e.benefit ? `<p><b>Why it helps:</b> ${esc(e.benefit)}</p>` : '') +
       (e.equipment ? `<p><b>Equipment:</b> ${esc(e.equipment)}</p>` : '') +
       (e.key_points?.length ? `<ul class="kp">${e.key_points.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : '') +
       (e.movement ? `<p>${esc(e.movement)}</p>` : '') +

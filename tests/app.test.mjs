@@ -514,10 +514,10 @@ test('next week: cancelled weekly classes are left off that day only', () => {
   assert.equal(on('2026-12-23'), '17:30 18:30', 'the week after is back to normal');
 });
 
-test('every warm-up and cool-down stretch says which muscles it stretches and why it helps', () => {
+test('every exercise and stretch says which muscles it works and why it helps', () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  const stretches = lib.exercises.filter((e) => / stretches$/.test(e.equipment));
-  assert.equal(stretches.length, 55);
-  assert.deepEqual(stretches.filter((e) => !e.muscles || !e.benefit).map((e) => e.name), []);
+  assert.equal(lib.exercises.filter((e) => / stretches$/.test(e.equipment)).length, 55);
+  assert.deepEqual(lib.exercises.filter((e) => !e.muscles || !e.benefit).map((e) => e.name), []);
+  assert.equal(lib.exercises.find((e) => e.name === 'Kettlebell swing').muscles, 'Glutes, hamstrings, lower back, core, grip');
   assert.equal(lib.exercises.find((e) => e.name === 'Standing quad stretch').muscles, 'Quads (front of the thigh), hip flexors');
 });
