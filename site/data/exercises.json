@@ -2364,7 +2364,7 @@
     },
     {
       "id": 139,
-      "name": "Split jump",
+      "name": "Plyo lunge (split jump)",
       "equipment": "Mat and bodyweight",
       "summary": "From a lunge, jump up and swap legs in the air to land in a lunge on the other side.",
       "key_points": [
@@ -3304,6 +3304,36 @@
       ],
       "movement": "Start with your feet wide and the kettlebell on the floor in front of you. Hike it back between your legs and snap your hips forwards to swing it to chest height with long arms. Step your feet in as the bell floats, then step them back out as it swings down for the next rep. Keep your back flat and let your hips do the work.",
       "image_cue": "Front-side view: kettlebell swing to chest height with the feet stepping in and out.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 210,
+      "name": "Alternating V-up",
+      "equipment": "Mat and bodyweight",
+      "summary": "Lying flat, lift one straight leg and reach the opposite hand up to meet it, then lower and switch sides.",
+      "key_points": [
+        "Lie flat, arms overhead, legs straight",
+        "Lift one leg and reach the opposite hand to it",
+        "Lower slowly and switch sides"
+      ],
+      "movement": "Lie flat on your back with your arms straight overhead and your legs straight. Lift your shoulders and one straight leg at the same time, reaching the opposite hand up to touch your shin or foot. Lower slowly back down and repeat on the other side. Keep your lower back pressed into the mat. Bend the standing leg to make it easier.",
+      "image_cue": "Side view: lying flat, one leg and the opposite arm lifting to meet over the hips, then the other side.",
+      "image": "",
+      "sources": []
+    },
+    {
+      "id": 211,
+      "name": "Straight-leg sit-up",
+      "equipment": "Mat and bodyweight",
+      "summary": "Lying with your legs straight on the floor, curl all the way up to sitting, reaching for your toes, then lower slowly.",
+      "key_points": [
+        "Legs straight and together on the mat",
+        "Curl up one bit of the spine at a time",
+        "Reach for your toes, then lower slowly"
+      ],
+      "movement": "Lie on your back with your legs straight and together on the mat and your arms by your ears or across your chest. Brace your stomach and curl up, lifting your head, then your shoulders, then your back, until you are sitting up. Reach towards your toes, then lower slowly back down. Keep your heels on the mat; hook your feet under something if they lift.",
+      "image_cue": "Side view: lying with straight legs, curling up to sitting and reaching for the toes, then lowering.",
       "image": "",
       "sources": []
     }

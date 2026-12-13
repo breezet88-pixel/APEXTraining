@@ -1264,8 +1264,8 @@
     },
     {
       "id": 8,
-      "title": "7 x 2 min + Tabata finisher",
-      "description": "7 exercises, 2 rounds, then a Tabata finisher.\n2 min per exercise, 5 sec between exercises. 1 min rest after each round.\n\n1. SkiErg double-pole pull\n2. Man maker\n3. Skillmill run\n4. Kettlebell Turkish get-up\n5. Overhead plate lunge onto a step\n6. Assault bike\n7. Kettlebell swing step-in\n\nTabata finisher (bodyweight): 20 sec on, 10 sec rest, each exercise once.\n\n1. Squat thrust\n2. Push-up\n3. Split jump\n4. Hollow rock\n5. Plank jack to pike\n6. Heel taps\n7. Inchworm\n8. Plank shoulder tap\n\nAbout 35 minutes. Pace the 2 min efforts; the Tabata is all-out.",
+      "title": "8 x 2 min + Double Tabata finisher",
+      "description": "8 exercises, 2 rounds, then a double Tabata finisher.\n2 min per exercise, 5 sec between exercises. 1 min rest after each round.\n\n1. SkiErg double-pole pull\n2. Man maker\n3. Skillmill run\n4. Kettlebell Turkish get-up\n5. Overhead plate lunge onto a step\n6. Assault bike\n7. Kettlebell swing step-in\n8. Alternating V-up\n\nDouble Tabata finisher (bodyweight): 40 sec on, 20 sec recovery, each exercise once.\n\n1. Air squat\n2. Push-up\n3. Plyo lunge (split jump)\n4. Straight-leg sit-up\n5. Tyson push-up shoulder tap\n6. Heel taps\n7. Inchworm\n8. Burpee\n\nAbout 43 minutes. Pace the 2 min efforts; the double Tabata is all-out.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-13",
@@ -1292,7 +1292,8 @@
               4,
               5,
               6,
-              7
+              7,
+              8
             ],
             "mode": "turns"
           },
@@ -1309,25 +1310,26 @@
               4,
               5,
               6,
-              7
+              7,
+              8
             ],
             "mode": "turns"
           },
           {
             "kind": "work",
-            "name": "Tabata: 20 sec on, 10 sec off",
-            "sec": 20,
+            "name": "Double Tabata: 40 sec on, 20 sec off",
+            "sec": 40,
             "rounds": 1,
-            "rest_sec": 10,
+            "rest_sec": 20,
             "exercises": [
-              8,
               9,
               10,
               11,
               12,
               13,
               14,
-              15
+              15,
+              16
             ],
             "mode": "turns"
           }
@@ -1372,7 +1374,7 @@
         }
       ],
       "photos": [],
-      "duration_min": 35,
+      "duration_min": 43,
       "published": true,
       "updated_at": "2026-12-13T06:00:00.000Z",
       "exercises": [
@@ -1454,14 +1456,25 @@
           "image": ""
         },
         {
-          "library_id": 148,
+          "library_id": 210,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "2",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Reach for the opposite foot, lower slowly, switch sides. Bend the bottom leg if you need to.",
+          "image": ""
+        },
+        {
+          "library_id": 51,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
-          "cues": "As fast as you can with good form.",
+          "cues": "Sit down between your heels, chest up. Keep a quick, steady pace.",
           "image": ""
         },
         {
@@ -1470,7 +1483,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
           "cues": "Drop to your knees if you need to keep moving.",
           "image": ""
@@ -1481,31 +1494,31 @@
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
-          "cues": "Swap legs in the air, land softly.",
+          "cues": "Swap legs in the air, land softly in a lunge.",
           "image": ""
         },
         {
-          "library_id": 74,
+          "library_id": 211,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
-          "cues": "Lower back pressed into the mat.",
+          "cues": "Legs straight, curl up and reach for your toes.",
           "image": ""
         },
         {
-          "library_id": 83,
+          "library_id": 157,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
-          "cues": "Jump the feet out and in, then pike the hips up.",
+          "cues": "Swoop the chest down low between your hands and push up. Add the shoulder tap at the top if you can.",
           "image": ""
         },
         {
@@ -1514,7 +1527,7 @@
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
           "cues": "Shoulders up, tap side to side fast.",
           "image": ""
@@ -1525,20 +1538,20 @@
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
           "cues": "Walk the hands out to a plank and back.",
           "image": ""
         },
         {
-          "library_id": 67,
+          "library_id": 41,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "1",
-          "reps": "20 sec",
+          "reps": "40 sec",
           "rest_sec": null,
-          "cues": "Feet wide, hips still.",
+          "cues": "Full burpee, all-out to finish.",
           "image": ""
         }
       ]
