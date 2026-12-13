@@ -16,7 +16,9 @@ export const ART = {
   done: 'images/dd36673ec0d224beaecd198161939751.webp',
   create: 'images/3ef322d808600dd5afe87e39795e23f5.webp',
   music: 'images/92e5bd9fc7e52bc270a85c74eceda763.webp',
-  kit: 'images/a8f480783d760d596b633451779c773e.webp',
+  workouts: 'images/a472ee0e196f56cda2f1862ab5c476c6.webp',
+  exercises: 'images/c7eb67bc8d214d6124e4db3feb25bbd6.webp',
+  progress: 'images/b1c8a45b6228ecb78ef99a1c91a53713.webp',
   // one picture per exercise library group
   groups: {
     'Warm-up stretches': 'images/542bbb7f2293c26a2fcced53c86ab5ef.webp',
@@ -63,4 +65,4 @@ export const ART = {
   ],
 };
 export const kitArt = (item) => ART.kitItems.find(([re]) => re.test(item))?.[1] || '';
-export const artImages = () => [...new Set([...Object.values(ART.types), ART.coachWave, ART.thanks, ART.start, ART.done, ART.create, ART.music, ART.kit, ...Object.values(ART.groups), ...ART.kitItems.map((r) => r[1])])];
+export const artImages = () => [...new Set([...Object.values(ART.types), ART.coachWave, ART.thanks, ART.start, ART.done, ART.create, ART.music, ART.workouts, ART.exercises, ART.progress, ...Object.values(ART.groups), ...ART.kitItems.map((r) => r[1])])];

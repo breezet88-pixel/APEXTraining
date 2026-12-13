@@ -155,6 +155,7 @@ function exerciseCard(e) {
     h('h3', {}, e.library_id && data ? h('a', { href: `#/e/${e.library_id}` }, e.name) : e.name),
     kv(exerciseFacts(e), 'ex-facts'),
     e.image ? h('img', { src: e.image, alt: `How to do ${e.name}`, loading: 'lazy' }) : null,
+    e.summary ? h('p', { class: 'demo-how' }, h('b', {}, '📖 How: '), e.summary) : null,
     e.muscles ? h('p', {}, h('b', {}, '💪 Muscles: '), e.muscles) : null,
     e.benefit ? h('p', {}, h('b', {}, '✅ Why it helps: '), e.benefit) : null,
     e.equipment ? h('p', {}, h('b', {}, 'Equipment: '), e.equipment) : null,
@@ -408,9 +409,9 @@ function listView() {
     drawBar();
   };
   show(
-    h('h1', {}, '🏋️ Workouts'),
-    fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
-    h('p', { class: 'muted' }, `Every workout ${SITE.coach} has put up, newest first. They are for everyone: at home, outdoors or at any gym. Tap one to do it, or download one or as many as you like: each download opens on any device without internet and can be printed.`),
+    headArt(ART.workouts, h('h1', {}, '🏋️ Workouts'),
+      fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
+      h('p', { class: 'muted' }, `Every workout ${SITE.coach} has put up, newest first. They are for everyone: at home, outdoors or at any gym. Tap one to do it, or download one or as many as you like: each download opens on any device without internet and can be printed.`)),
     buildCard(),
     mySection(),
     h('div', { class: 'toolbar' },
@@ -573,7 +574,7 @@ function buildView(editId = 0) {
       return h('button', { type: 'button', class: `card build-pick${n ? ' picked' : ''}`, disabled: full, 'aria-label': `Add ${x.name}`,
         onclick: () => { if (st.picks.length >= MAX_EXERCISES) return; st.picks.push({ library_id: x.id, reps: '' }); drawChosen(); drawResults(); } },
         x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, / stretches$/.test(x.equipment) ? '🧘' : '🏋️'),
-        h('div', { class: 'card-body' }, h('h3', {}, x.name), h('span', { class: 'add-tag' }, n ? `✓ Added${n > 1 ? ` ×${n}` : ''} · + again` : '+ Add')));
+        h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null, h('span', { class: 'add-tag' }, n ? `✓ Added${n > 1 ? ` ×${n}` : ''} · + again` : '+ Add')));
     })), list.length > shownN ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { more += 24; drawResults(); } }, `Show more (${list.length - shownN} more)`) : null]
       : h('p', { class: 'muted' }, `Nothing found for “${query}”.`), full ? h('p', { class: 'muted note' }, `That is the most: ${MAX_EXERCISES} exercises.`) : null);
   };
@@ -828,7 +829,8 @@ function timerView(id) {
         // one line per exercise: its name, then its reps or time
         list.length ? list.map((e) => {
           const f = exerciseFacts(e).filter(([key]) => key !== 'Sets').map(([key, v]) => `${key} ${v}`).join(' · ');
-          return h('div', { class: list.length > 1 ? 'tex-one multi' : 'tex-one' }, h('p', { class: 'tex-name' }, timerName(e)), f ? h('p', { class: 'tex-facts' }, f) : null);
+          return h('div', { class: list.length > 1 ? 'tex-one multi' : 'tex-one' }, h('p', { class: 'tex-name' }, timerName(e)), f ? h('p', { class: 'tex-facts' }, f) : null,
+            tag !== 'Next' && list.length <= 2 && e.summary ? h('p', { class: 'tex-how' }, e.summary) : null);
         }) : h('p', { class: 'tex-name' }, sg.label),
         roundOf(sg) ? h('p', { class: 'tex-round' }, roundOf(sg)) : null)));
   };
@@ -1134,8 +1136,8 @@ function progressView() {
     status.textContent = 'Backup saved. Keep it somewhere safe, for example Google Drive, or send it to yourself on WhatsApp.';
   };
   show(
-    h('h1', {}, '📈 My progress'),
-    h('p', { class: 'muted' }, '🔒 Kept only on this phone. No sign-in, and nobody else can see it.'),
+    headArt(ART.progress, h('h1', {}, '📈 My progress'),
+      h('p', { class: 'muted' }, '🔒 Kept only on this phone. No sign-in, and nobody else can see it.')),
     d.log.length ? [
       h('section', { class: 'this-week' },
         h('h2', {}, '📅 This week ', h('span', { class: 'muted' }, `· ${short(s.weekStart, { day: 'numeric', month: 'short' })} to ${short(s.days[6].day, { day: 'numeric', month: 'short' })}`)),
@@ -1224,7 +1226,8 @@ function libraryView() {
     const shown = q ? searchLibrary(lib.exercises, q, group) : lib.exercises.filter((x) => !group || x.equipment === group);
     const card = (x) => h('a', { class: 'card', href: `#/e/${x.id}` },
       x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, / stretches$/.test(x.equipment) ? '🧘' : '🏋️'),
-      h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null));
+      h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null,
+        x.muscles ? h('p', { class: 'card-muscles' }, '💪 ', x.muscles) : null));
     const sections = groups.filter((g) => !group || g === group).map((g) => {
       const items = shown.filter((x) => x.equipment === g);
       if (!items.length) return null;
@@ -1247,7 +1250,7 @@ function libraryView() {
   };
   show(
     demoNote(),
-    headArt(ART.kit, h('h1', {}, '🤸 Exercise library'),
+    headArt(ART.exercises, h('h1', {}, '🤸 Exercise library'),
       h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.')),
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },
