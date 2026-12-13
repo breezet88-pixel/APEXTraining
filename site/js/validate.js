@@ -299,7 +299,14 @@ export function cleanClasses(data) {
     if (!validDay(date)) fail(`Ad hoc class ${i + 1}: the date is not a real date.`);
     return { date, ...slot(c, `Ad hoc class ${i + 1}`) };
   }).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
-  return { version: 1, types, weekly, extra };
+  const cancelled = list(data.cancelled, 1000, 'Cancelled classes').map((c, i) => {
+    const date = text(c?.date, 10, `Cancelled class ${i + 1} date`, true);
+    if (!validDay(date)) fail(`Cancelled class ${i + 1}: the date is not a real date.`);
+    const time = text(c?.time, 5, `Cancelled class ${i + 1} time`, true);
+    if (!TIME.test(time)) fail(`Cancelled class ${i + 1}: the time must look like 06:00.`);
+    return { date, time };
+  }).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  return { version: 1, types, weekly, extra, cancelled };
 }
 
 function httpsUrl(v, label, placeholder) {

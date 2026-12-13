@@ -4,7 +4,8 @@
 //   { version: 1,
 //     types:  [{ name, description }],
 //     weekly: [{ day: 0-6 (0 = Sunday), time: 'HH:MM', type, club }],
-//     extra:  [{ date: 'YYYY-MM-DD', time: 'HH:MM', type, club }] }   <- ad hoc classes
+//     extra:  [{ date: 'YYYY-MM-DD', time: 'HH:MM', type, club }],      <- ad hoc classes
+//     cancelled: [{ date: 'YYYY-MM-DD', time: 'HH:MM' }] }              <- a weekly class not on that day
 
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Monday first
@@ -23,8 +24,9 @@ export function classesOn(classes, day) {
     ...(classes.extra || []).filter((c) => c.date === day).map((c) => ({ date: day, time: c.time, type: c.type, club: c.club, place: c.place || '', adhoc: true })),
     ...(classes.weekly || []).filter((c) => c.day === wd).map((c) => ({ date: day, time: c.time, type: c.type, club: c.club, place: c.place || '', adhoc: false })),
   ];
+  const off = new Set((classes.cancelled || []).filter((c) => c.date === day).map((c) => c.time));
   const seen = new Set();
-  return list.filter((c) => { const k = `${c.time}|${c.club.toLowerCase()}`; if (seen.has(k)) return false; seen.add(k); return true; })
+  return list.filter((c) => c.adhoc || !off.has(c.time)).filter((c) => { const k = `${c.time}|${c.club.toLowerCase()}`; if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => a.time.localeCompare(b.time));
 }
 

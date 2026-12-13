@@ -57,7 +57,7 @@ test('class schedule: the coach\'s timetable loads, bad entries are refused', ()
     [{ types: [{ name: 'Grid' }, { name: 'grid' }] }, /twice/],
   ];
   for (const [data, msg] of bad) assert.throws(() => cleanClasses(data), msg, JSON.stringify(data));
-  assert.deepEqual(cleanClasses(undefined), { version: 1, types: [], weekly: [], extra: [] });
+  assert.deepEqual(cleanClasses(undefined), { version: 1, types: [], weekly: [], extra: [], cancelled: [] });
   assert.equal(validDay('2026-11-20'), true);
   assert.equal(validDay('2026-13-01'), false);
 });
@@ -504,4 +504,12 @@ test('move of the day changes at 12am South African time', () => {
   // the next day is the next move, so it does not repeat two days running
   assert.equal(moveIndex(1000, at('2026-12-14T22:00:00Z')), (moveIndex(1000, at('2026-12-13T22:00:00Z')) + 1) % 1000);
   assert.equal(msToSaMidnight(at('2026-12-13T21:00:00Z')), 3600e3, '11pm in SA: an hour to go');
+});
+
+test('next week: cancelled weekly classes are left off that day only', () => {
+  const cls = cleanClasses(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/classes.json'), 'utf8')));
+  const on = (d) => classesOn(cls, d).map((c) => c.time).join(' ');
+  assert.deepEqual(['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'].map(on),
+    ['06:30', '06:00', '', '', '06:30 17:30', '', '09:00']);
+  assert.equal(on('2026-12-23'), '17:30 18:30', 'the week after is back to normal');
 });
