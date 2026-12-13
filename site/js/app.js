@@ -431,7 +431,7 @@ function detailView(id, openLog = false) {
 
 // ---------- home: what Apex Training is, at a glance ----------
 // Kept short on purpose: one big next step, the music, and one move to try.
-const STRIP = [1, 88, 74, 13, 40, 36, 12, 59, 84]; // pictures shown on the home screen
+const STRIP = [1, 88, 74, 13, 40, 36, 12, 59, 84, 162]; // pictures shown on the home screen
 const today = () => new Date().toISOString().slice(0, 10);
 function musicCard(m) {
   return h('a', { class: 'music-card', href: m.url, target: '_blank', rel: 'noopener noreferrer' },

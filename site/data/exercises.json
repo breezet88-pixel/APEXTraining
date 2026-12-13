@@ -3336,6 +3336,21 @@
       "image_cue": "Side view: lying with straight legs, curling up to sitting and reaching for the toes, then lowering.",
       "image": "",
       "sources": []
+    },
+    {
+      "id": 212,
+      "name": "Reverse burpee",
+      "equipment": "Mat and bodyweight",
+      "summary": "Squat down, roll back onto your shoulders, rock forwards onto your feet and jump up.",
+      "key_points": [
+        "Sit back low and roll onto your upper back",
+        "Rock forwards with momentum, feet under you",
+        "Stand and jump, land softly"
+      ],
+      "movement": "Stand with your feet hip-width apart. Squat down, sit back onto the mat and roll onto your upper back, bringing your knees towards your chest and keeping your chin tucked. Rock forwards with momentum, plant your feet under you and come up out of the squat into a jump. Land softly and go straight into the next rep. Need it easier? Stand up without the jump, or use your hands to help you up.",
+      "image_cue": "Side view: squatting down, rolling back onto the upper back, rocking forwards onto the feet and jumping up.",
+      "image": "",
+      "sources": []
     }
   ]
 }
