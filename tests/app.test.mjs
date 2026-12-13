@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanVaLink, cleanWorkouts, cleanClasses, cleanTimer, cleanMusic, cleanSocial, usedImages, cleanSettings, cleanDonate, cleanComments, cleanLibrary, checkLinks, validDay, DataError } from '../site/js/validate.js';
-import { libraryIndex, resolveWorkout, searchLibrary, closeMatches, moveIndex, msToSaMidnight } from '../site/js/common.js';
+import { libraryIndex, resolveWorkout, searchLibrary, closeMatches, moveIndex, moveOfDay, msToSaMidnight } from '../site/js/common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from '../site/js/download.js';
 import { classesOn, suggestClass, typeInfo, clubsOf, weekdayOf } from '../site/js/classes.js';
 import { buildSegments, timerSummary, totalSeconds, blockLines, blockTitles, spokenFor, halfwayAt } from '../site/js/timer.js';
@@ -504,6 +504,25 @@ test('move of the day changes at 12am South African time', () => {
   // the next day is the next move, so it does not repeat two days running
   assert.equal(moveIndex(1000, at('2026-12-14T22:00:00Z')), (moveIndex(1000, at('2026-12-13T22:00:00Z')) + 1) % 1000);
   assert.equal(msToSaMidnight(at('2026-12-13T21:00:00Z')), 3600e3, '11pm in SA: an hour to go');
+});
+
+test('move of the day stays the same all day, even when exercises are added that day', () => {
+  const at = (s) => Date.parse(s);
+  const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')).exercises.filter((x) => x.image);
+  let changed = 0, repeats = 0, prev = null;
+  for (let d = 0; d < 365; d++) {
+    const morning = at('2026-12-13T22:00:00Z') + d * 86400e3; // 12am SA
+    const pick = moveOfDay(lib, morning);
+    assert.equal(moveOfDay(lib, morning + 86399e3).id, pick.id, 'same move at 11:59pm');
+    // a new exercise with a demo is added during the day: the move only changes if the new one is not even in the list
+    const more = [...lib, { id: 9000 + d, image: 'x.webp' }];
+    if (moveOfDay(more, morning + 3600e3).id !== pick.id) changed++;
+    if (prev === pick.id) repeats++;
+    prev = pick.id;
+  }
+  assert.ok(changed <= 5, `adding an exercise changed the move on ${changed} of 365 days`);
+  assert.equal(repeats, 0, 'never the same move two days running');
+  assert.ok(new Set(Array.from({ length: 60 }, (_, d) => moveOfDay(lib, at('2026-12-13T22:00:00Z') + d * 86400e3).id)).size >= 50, 'varies from day to day');
 });
 
 test('next week: cancelled weekly classes are left off that day only', () => {

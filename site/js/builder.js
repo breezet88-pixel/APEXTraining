@@ -113,5 +113,6 @@ export function roundsOf(id, value, count, more = {}, secondsOf) {
   if (id === 'acc50') return { rounds: Math.min(count, MAX_ACCUMULATOR), roundSec: 0, restSec: c.roundRest, totalSec: total };
   const rounds = f.setting?.key === 'rounds' ? settingOf(f, value) : c.rounds || 1;
   const one = f.setting?.key === 'rounds' ? secondsOf(buildTimer(id, 1, count, more)) : secondsOf(buildTimer(id, value, count, { ...more, rounds: 1 }));
-  return { rounds, roundSec: one, restSec: rounds > 1 ? c.roundRest || 0 : 0, totalSec: total };
+  // the rest the timer really gives between rounds (with none chosen, Tabata, 40:20 and 45:15 keep their usual short rest)
+  return { rounds, roundSec: one, restSec: rounds > 1 ? Math.round((total - one * rounds) / (rounds - 1)) : 0, totalSec: total };
 }

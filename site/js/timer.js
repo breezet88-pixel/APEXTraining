@@ -39,6 +39,9 @@ export function secLabel(s) {
   return s % 60 ? `${Math.floor(s / 60)} min ${s % 60} sec` : `${s / 60} min`;
 }
 
+// A rough length for "about …": whole minutes (36 min 35 sec -> about 37 min); under a minute stays in seconds
+export const aboutTime = (sec) => `about ${sec >= 60 ? `${Math.round(sec / 60)} min` : secLabel(sec)}`;
+
 // The timer with defaults filled in (Tabata is 20/10 x 8 unless the coach changed it).
 export function effective(t) {
   if (!t || !t.type) return null;

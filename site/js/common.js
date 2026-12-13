@@ -156,5 +156,17 @@ export async function hardRefresh() {
 
 // Move of the day: changes at 12am South African time (UTC+2, no daylight saving), the same move for everyone that day
 const SA_DAY_MS = 86400e3, SA_OFFSET_MS = 2 * 3600e3;
-export const moveIndex = (count, ms = Date.now()) => Math.floor((ms + SA_OFFSET_MS) / SA_DAY_MS) % count;
+export const saDay = (ms = Date.now()) => Math.floor((ms + SA_OFFSET_MS) / SA_DAY_MS);
+export const moveIndex = (count, ms = Date.now()) => saDay(ms) % count;
+// The move for a day, from the exercises with a demo. Each exercise gets a score for that day and the top one wins,
+// so adding (or removing) other exercises during the day does not change it: the same move stays all day.
+// Never the same move two days running.
+const score = (day, id) => { let x = 2166136261; for (const c of `${day}:${id}`) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; x ^= x >>> 13; x = Math.imul(x, 0x5bd1e995) >>> 0; return x ^ (x >>> 15); };
+const rank = (list, day) => [...list].sort((a, b) => score(day, b.id) - score(day, a.id) || a.id - b.id);
+export function moveOfDay(list, ms = Date.now()) {
+  if (!list.length) return null;
+  const day = saDay(ms);
+  const [first, second] = rank(list, day);
+  return second && first.id === rank(list, day - 1)[0].id ? second : first;
+}
 export const msToSaMidnight = (ms = Date.now()) => SA_DAY_MS - ((ms + SA_OFFSET_MS) % SA_DAY_MS);

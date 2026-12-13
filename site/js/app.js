@@ -3,10 +3,10 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE } from './config.js';
-import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, moveIndex, msToSaMidnight } from './common.js';
+import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, moveOfDay, saDay, msToSaMidnight } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
-import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC } from './timer.js';
+import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC, aboutTime } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { BUILD_FORMATS, buildFormat, settingOf, choicesOf, buildTimer, makeWorkout, roundsOf, MAX_EXERCISES } from './builder.js';
@@ -521,7 +521,7 @@ function buildView(editId = 0) {
     accRounds.textContent = n ? `${n} (one per exercise)` : 'One per exercise';
     const names = st.picks.slice(0, n).map((p) => libById.get(p.library_id)?.name || '');
     const r = roundsOf(st.format, st.value, n, st.choices, (t) => (t ? totalSeconds(buildSegments(t, names)) : 0));
-    const time = (sec) => secLabel(Math.round(sec / 15) * 15 || sec);
+    const time = (sec) => secLabel(sec);
     // "1 round: 6 exercises = 6 min, then 1 min rest. 3 rounds = 20 min in total."
     fill(summary, !n || !r ? 'Add at least one exercise.' : [
       h('span', { class: 'bs-line' }, r.roundSec ? `1 round: ${n} exercise${n === 1 ? '' : 's'} = ${time(r.roundSec)}${r.restSec ? `, then ${secLabel(r.restSec)} rest` : ''}.` : `${r.rounds} rounds, one more exercise each round.`),
@@ -592,7 +592,19 @@ function buildView(editId = 0) {
 // ---------- home: what Apex Training is, at a glance ----------
 // Kept short on purpose: one big next step, the music, and one move to try.
 const STRIP = [1, 88, 74, 13, 40, 36, 12, 59, 84, 162]; // pictures shown on the home screen
-let midnightTimer = 0; // Move of the day: see moveIndex in common.js
+let midnightTimer = 0; // Move of the day: see moveOfDay in common.js
+// The day's move is also kept on the phone, so it can never change before 12am, even if the library changes
+function todaysMove(lib) {
+  const day = saDay();
+  try {
+    const kept = JSON.parse(localStorage.getItem('apex.move') || 'null');
+    const x = kept?.day === day && lib.find((e) => e.id === kept.id);
+    if (x) return x;
+  } catch { /* nothing kept */ }
+  const x = moveOfDay(lib);
+  try { if (x) localStorage.setItem('apex.move', JSON.stringify({ day, id: x.id })); } catch { /* private browsing */ }
+  return x;
+}
 function musicCard(m) {
   return h('a', { class: 'music-card', href: m.url, target: '_blank', rel: 'noopener noreferrer' },
     h('span', { class: 'music-icon', 'aria-hidden': 'true' }, '🎵'),
@@ -603,7 +615,7 @@ function homeView() {
   setBanner('');
   const lib = (data.library.exercises || []).filter((x) => x.image);
   const strip = STRIP.map((id) => lib.find((x) => x.id === id)).filter(Boolean);
-  const move = lib.length ? lib[moveIndex(lib.length)] : null; // a different move each day, from 12am SA time
+  const move = todaysMove(lib); // a different move each day, from 12am SA time, the same all day
   // left open overnight: show the new move at 12am
   clearTimeout(midnightTimer);
   midnightTimer = setTimeout(() => { if (/^#?\/?$/.test(location.hash)) homeView(); }, msToSaMidnight() + 1000);
@@ -744,7 +756,7 @@ function timerPanel(w) {
   const total = totalSeconds(segs);
   return h('section', { class: 'timer-panel' },
     h('h2', {}, w.kind === 'own' ? '⏱ Timer' : '⏱ Class timer'),
-    summary ? h('p', { class: 'facts' }, summary, total ? h('span', { class: 'muted' }, ` · about ${secLabel(total)}`) : null) : null,
+    summary ? h('p', { class: 'facts' }, summary, total ? h('span', { class: 'muted' }, ` · ${aboutTime(total)}`) : null) : null,
     w.timer?.notes ? h('p', {}, w.timer.notes) : null,
     w.timer?.image ? h('img', { src: w.timer.image, alt: `${SITE.coach}’s timer settings`, loading: 'lazy' }) : null,
     segs.length ? h('a', { class: 'btn', href: `#/t/${w.id}` }, '▶ Start the timer') : null);
@@ -891,7 +903,9 @@ function timerView(id) {
       if (after !== before && after > 0 && after <= COUNTDOWN_SEC) { if (voice && sound && s.sec >= COUNTDOWN_SEC + 3) talk(String(after)); else beep(880, 120); }
       if (left <= 0) {
         if (i === segs.length - 1) { finish(); return; }
+        const over = -left; // the bit of time past zero carries into the next step, so the timer keeps true time
         go(i + 1);
+        left = segs[i].countUp ? over : left - over;
         beep(segs[i].phase === 'work' ? 1320 : 520, 400);
         talk(spokenFor(segs, i));
       }

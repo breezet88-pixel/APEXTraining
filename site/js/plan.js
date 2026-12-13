@@ -1,7 +1,7 @@
 // A workout laid out to scan, not read: what kind of workout it is, how many blocks, each block's timing,
 // and for every exercise its sets, reps, time and rest as separate labelled facts.
 // Pure data (no page code): the members' app and the downloaded workout both use it.
-import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, ladderLabel, restLadderLabel, TIMER_TYPES } from './timer.js';
+import { effective, blockTitles, blockSeconds, blockExercises, buildSegments, totalSeconds, secLabel, recoveryAfter, ladderLabel, restLadderLabel, TIMER_TYPES, aboutTime } from './timer.js';
 import { formatOf } from './formats.js';
 import { buildFormat } from './builder.js';
 
@@ -99,7 +99,7 @@ export function workoutPlan(w) {
     }
   }
   glance.push(['Exercises', String(new Set(names.map((x) => x.toLowerCase())).size)]); // the same exercise twice counts once
-  if (total) glance.push(['Total time', `about ${secLabel(total)}`]);
+  if (total) glance.push(['Total time', aboutTime(total)]);
   else if (w.duration_min) glance.push(['Total time', `${w.duration_min} min`]);
   const others = names.map((_, i) => i).filter((i) => !inBlock.has(i + 1));
   return { glance, blocks, others };

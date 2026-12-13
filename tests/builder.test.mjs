@@ -74,3 +74,12 @@ test('the coach\'s example: 6 exercises, EMOM, 1 min rest, 3 rounds', () => {
   assert.deepEqual(roundsOf('amrap', 10, 4, { rounds: 2, roundRest: 90 }, (t) => totalSeconds(buildSegments(t, names(4)))), { rounds: 2, roundSec: 600, restSec: 90, totalSec: 1290 });
   assert.deepEqual(roundsOf('i40', 3, 5, {}, (t) => totalSeconds(buildSegments(t, names(5)))), { rounds: 3, roundSec: 5 * 40 + 4 * 20, restSec: 60, totalSec: 3 * 280 + 2 * 60 });
 });
+
+test('the summary adds up on every timing: 1 round x rounds + the rest between rounds = the timer total', () => {
+  for (const f of BUILD_FORMATS.filter((x) => x.id !== 'acc50')) for (const roundRest of [0, 60]) for (const n of [1, 3, 6]) {
+    const r = roundsOf(f.id, f.setting.key === 'rounds' ? 3 : 5, n, { rounds: 3, roundRest }, (t) => totalSeconds(buildSegments(t, names(n))));
+    assert.equal(r.roundSec * r.rounds + r.restSec * (r.rounds - 1), r.totalSec, `${f.label}, ${n} exercises, ${roundRest} sec between rounds`);
+  }
+  // Tabata with no extra rest between rounds still has its usual 10 sec between them
+  assert.equal(roundsOf('tabata', 3, 2, { roundRest: 0 }, (t) => totalSeconds(buildSegments(t, names(2)))).restSec, 10);
+});
