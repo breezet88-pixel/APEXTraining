@@ -1272,7 +1272,12 @@
       "time": "",
       "club": "",
       "kind": "own",
-      "playlist": [],
+      "playlist": [
+        {
+          "url": "https://youtu.be/n9MaqrBpkYI",
+          "title": ""
+        }
+      ],
       "timer": {
         "type": "blocks",
         "notes": "",
