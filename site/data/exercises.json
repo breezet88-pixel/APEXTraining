@@ -3427,6 +3427,8 @@
       "name": "Arm circles",
       "equipment": "Warm-up stretches",
       "summary": "Arms out to the sides, make circles from small to big, forwards then backwards.",
+      "muscles": "Shoulders, upper back",
+      "benefit": "Warms up the shoulder joints and gets blood into the shoulders before pressing, pulling and anything overhead.",
       "key_points": [
         "Arms straight out at shoulder height",
         "Start small, make the circles bigger",
@@ -3442,6 +3444,8 @@
       "name": "Shoulder rolls",
       "equipment": "Warm-up stretches",
       "summary": "Roll your shoulders up, back and down in slow circles.",
+      "muscles": "Shoulders, upper back, neck (traps)",
+      "benefit": "Loosens stiff shoulders and the top of the back, especially after sitting at a desk or driving.",
       "key_points": [
         "Arms relaxed by your sides",
         "Lift the shoulders up, squeeze back, drop down",
@@ -3457,6 +3461,8 @@
       "name": "Neck rolls",
       "equipment": "Warm-up stretches",
       "summary": "Slowly roll your head in a half circle from one shoulder to the other.",
+      "muscles": "Neck",
+      "benefit": "Gently loosens the neck so you can move your head freely and are less likely to tweak it during burpees, sit-ups and lifts.",
       "key_points": [
         "Shoulders relaxed and down",
         "Chin down, then ear towards each shoulder",
@@ -3472,6 +3478,8 @@
       "name": "Torso twists",
       "equipment": "Warm-up stretches",
       "summary": "Hands at your chest with the elbows out, turn your upper body from side to side.",
+      "muscles": "Upper back, sides (obliques), lower back",
+      "benefit": "Warms up your spine for turning, so twisting moves like Russian twists, wood chops and swings feel smoother.",
       "key_points": [
         "Feet hip-width apart, knees soft",
         "Fists at your chest, elbows out",
@@ -3487,6 +3495,8 @@
       "name": "Standing side reach",
       "equipment": "Warm-up stretches",
       "summary": "Reach one arm overhead and lean to the side, then switch sides.",
+      "muscles": "Sides of the body (obliques, lats)",
+      "benefit": "Opens up the sides of your body and ribcage so you can breathe deeply and reach overhead more easily.",
       "key_points": [
         "Feet hip-width apart, hips still",
         "Reach up and over, long through the side",
@@ -3502,6 +3512,8 @@
       "name": "Hip circles",
       "equipment": "Warm-up stretches",
       "summary": "Hands on your hips, make big circles with your hips, then change direction.",
+      "muscles": "Hips, lower back",
+      "benefit": "Loosens the hip joints and lower back, getting them ready for squats, lunges and running.",
       "key_points": [
         "Feet hip-width apart, hands on hips",
         "Big, slow circles",
@@ -3517,6 +3529,8 @@
       "name": "Leg swings front to back",
       "equipment": "Warm-up stretches",
       "summary": "Hands on your hips, swing one leg forwards and backwards, then switch legs.",
+      "muscles": "Hamstrings, hip flexors, glutes",
+      "benefit": "Takes your hips through a full swing forwards and back, getting them ready for running, lunges and kicks.",
       "key_points": [
         "Hands on your hips (or hold a wall for balance)",
         "Swing from the hip, leg relaxed",
@@ -3532,6 +3546,8 @@
       "name": "Leg swings side to side",
       "equipment": "Warm-up stretches",
       "summary": "Facing a wall, swing one leg across your body and out to the side, then switch.",
+      "muscles": "Inner thighs (adductors), outer hips",
+      "benefit": "Warms up the inner thighs and outer hips for side-to-side moves like side lunges, skaters and lateral shuffles.",
       "key_points": [
         "Both hands on the wall",
         "Swing across the body, then out to the side",
@@ -3547,6 +3563,8 @@
       "name": "Walking knee hug",
       "equipment": "Warm-up stretches",
       "summary": "Step forwards, pull one knee up to your chest, then step and switch legs.",
+      "muscles": "Glutes, hamstrings",
+      "benefit": "Opens the back of the hips and gets your balance working before squats, lunges and running.",
       "key_points": [
         "Stand tall on the standing leg",
         "Pull the knee into your chest with both hands",
@@ -3562,6 +3580,8 @@
       "name": "Walking quad stretch",
       "equipment": "Warm-up stretches",
       "summary": "Step forwards, pull one heel up to your glutes, then step and switch legs.",
+      "muscles": "Quads (front of the thigh), hip flexors",
+      "benefit": "Warms up the front of the thighs and hips while working on balance: good before running, jumping and lunges.",
       "key_points": [
         "Hold your foot behind you, knees close together",
         "Stand tall, hips pushed slightly forwards",
@@ -3577,6 +3597,8 @@
       "name": "Walking toe touch",
       "equipment": "Warm-up stretches",
       "summary": "Step one heel forwards with the toes up, hinge down and reach both hands to the toes, then stand and switch.",
+      "muscles": "Hamstrings, calves",
+      "benefit": "Wakes up the back of the legs gradually, so they are ready for running, deadlifts and kettlebell swings.",
       "key_points": [
         "Heel down, toes up, front leg straight",
         "Hinge at the hips, reach both hands to the toes",
@@ -3592,6 +3614,8 @@
       "name": "World's greatest stretch",
       "equipment": "Warm-up stretches",
       "summary": "Lunge forwards, put your elbow down inside the front foot, then turn and reach the arm up to the sky.",
+      "muscles": "Hip flexors, groin, hamstrings, upper back",
+      "benefit": "Warms up the hips, legs and upper back all in one move: a great all-rounder when time is short.",
       "key_points": [
         "Long lunge, back leg straight",
         "Elbow down towards the inside of the front foot",
@@ -3607,6 +3631,8 @@
       "name": "Lunge with overhead reach",
       "equipment": "Warm-up stretches",
       "summary": "Step into a lunge and reach both arms up overhead, then step back and switch legs.",
+      "muscles": "Hip flexors, quads, sides of the body",
+      "benefit": "Opens the front of the hip and lengthens the whole side of the body, getting you ready for lunges and overhead work.",
       "key_points": [
         "Long step, back knee lowers towards the floor",
         "Reach both arms up and lean back slightly",
@@ -3622,6 +3648,8 @@
       "name": "Cat-cow",
       "equipment": "Warm-up stretches",
       "summary": "On your hands and knees, round your back up to the ceiling, then let it dip down as you lift your chest.",
+      "muscles": "Spine, lower back, abs",
+      "benefit": "Moves your spine gently in both directions, easing stiffness in the back before you load it.",
       "key_points": [
         "Hands under shoulders, knees under hips",
         "Round up: chin to chest, push the floor away",
@@ -3637,6 +3665,8 @@
       "name": "Downward dog to cobra",
       "equipment": "Warm-up stretches",
       "summary": "From hips up high in an upside-down V, sweep down and lift your chest into a cobra, then push back.",
+      "muscles": "Hamstrings, calves, shoulders, abs, hip flexors",
+      "benefit": "Lengthens the back of the legs, then opens the front of the body, warming up from top to toe.",
       "key_points": [
         "Downward dog: hips high, heels reaching down",
         "Lower the hips and lift the chest, arms straight",
@@ -3652,6 +3682,8 @@
       "name": "Wrist circles",
       "equipment": "Warm-up stretches",
       "summary": "Arms bent in front of you, make loose fists and circle your wrists, both ways.",
+      "muscles": "Wrists, forearms",
+      "benefit": "Gets your wrists ready to take weight in push-ups, planks, burpees and anything with weights in your hands.",
       "key_points": [
         "Elbows bent, forearms in front of you",
         "Loose fists, roll the wrists in big circles",
@@ -3667,6 +3699,8 @@
       "name": "Ankle circles",
       "equipment": "Warm-up stretches",
       "summary": "Rest the toes of one foot on the floor and roll the ankle round in circles, both ways, then switch feet.",
+      "muscles": "Ankles, calves",
+      "benefit": "Loosens the ankles so you land softly and are less likely to roll an ankle when running, jumping or skipping.",
       "key_points": [
         "Stand tall, hands on hips",
         "Toes on the floor, roll the ankle round",
@@ -3682,6 +3716,8 @@
       "name": "Arm swings open and hug",
       "equipment": "Warm-up stretches",
       "summary": "Swing your arms wide open, then swing them in to hug yourself, swapping which arm is on top.",
+      "muscles": "Chest, shoulders, upper back",
+      "benefit": "Opens the chest and warms up the shoulders and upper back for push-ups, rows and pressing.",
       "key_points": [
         "Arms out wide at shoulder height",
         "Swing in to a hug, then open again",
@@ -3697,6 +3733,8 @@
       "name": "Open the gate",
       "equipment": "Warm-up stretches",
       "summary": "Lift one knee up in front, then turn it out to the side and down, like opening a gate. Switch legs.",
+      "muscles": "Hips, groin, glutes",
+      "benefit": "Takes the hip joint through a full circle, getting it ready for squats, lunges and side-to-side moves.",
       "key_points": [
         "Stand tall, hands on hips or out for balance",
         "Knee up in front, then open it out to the side",
@@ -3712,6 +3750,8 @@
       "name": "Lunge with twist",
       "equipment": "Warm-up stretches",
       "summary": "Step into a lunge with your hands at your chest and turn your chest towards the front leg, then switch.",
+      "muscles": "Hip flexors, quads, glutes, upper back",
+      "benefit": "Warms up the legs while turning the upper back, so you are ready for both lunges and twisting moves.",
       "key_points": [
         "Hands together at the chest",
         "Lunge, back knee lowers towards the floor",
@@ -3727,6 +3767,8 @@
       "name": "Side lunge shift",
       "equipment": "Warm-up stretches",
       "summary": "In a wide stance, shift your weight from one bent knee to the other, keeping the other leg straight.",
+      "muscles": "Inner thighs (adductors), glutes, quads",
+      "benefit": "Opens the inner thighs and warms up the legs for side lunges, sumo squats and lateral moves.",
       "key_points": [
         "Feet wide, toes forwards, hands together at the chest",
         "Sit into one hip, the other leg straight",
@@ -3742,6 +3784,8 @@
       "name": "Spiderman lunge",
       "equipment": "Warm-up stretches",
       "summary": "From a plank, step one foot up outside your hand and sink your hips, then step back and switch.",
+      "muscles": "Hip flexors, groin, glutes, hamstrings",
+      "benefit": "Opens the hips and groin deeply while your arms hold you up, getting the whole body warm.",
       "key_points": [
         "Start in a high plank",
         "Foot steps up to the outside of the hand",
@@ -3757,6 +3801,8 @@
       "name": "Squat to stand",
       "equipment": "Warm-up stretches",
       "summary": "Fold down to hold your toes, drop into a deep squat with your chest up, then straighten your legs.",
+      "muscles": "Hamstrings, groin, glutes, lower back, ankles",
+      "benefit": "Helps you sit deeper into a squat with your chest up, and warms up the back of the legs.",
       "key_points": [
         "Fold forwards and hold your toes",
         "Drop the hips into a deep squat, chest up",
@@ -3772,6 +3818,8 @@
       "name": "Open book",
       "equipment": "Warm-up stretches",
       "summary": "Sitting on one hip with your knees bent to the side, reach one arm forwards, then sweep it up and open it behind you.",
+      "muscles": "Upper back, chest, shoulders",
+      "benefit": "Opens the chest and gets your upper back turning freely: good before rows, presses and anything overhead.",
       "key_points": [
         "Sit on one hip, knees bent to the side, one hand on the mat",
         "Reach the free arm forwards, then sweep it up and back",
@@ -3787,6 +3835,8 @@
       "name": "Butt kicks",
       "equipment": "Warm-up stretches",
       "summary": "Jog on the spot, kicking your heels up towards your glutes.",
+      "muscles": "Quads, hamstrings, calves",
+      "benefit": "Raises your heart rate and warms the legs up quickly, getting them ready for running and jumping.",
       "key_points": [
         "Light and quick on the balls of your feet",
         "Heels kick up towards the glutes",
@@ -3802,6 +3852,8 @@
       "name": "Two-point reverse lunge",
       "equipment": "Warm-up stretches",
       "summary": "Step back into a lunge with your hands at your chest and turn towards the front leg, then stand and switch.",
+      "muscles": "Quads, glutes, hip flexors, upper back",
+      "benefit": "Warms up the legs with a gentle reverse lunge and turns the upper back, getting you ready for lunges and twisting moves.",
       "key_points": [
         "Hands together at the chest",
         "Step back, back knee lowers towards the floor",
@@ -3817,6 +3869,8 @@
       "name": "Standing quad stretch",
       "equipment": "Cool-down stretches",
       "summary": "Hold one foot behind you, pulling your heel towards your glutes. Hold, then switch legs.",
+      "muscles": "Quads (front of the thigh), hip flexors",
+      "benefit": "Eases tightness in the front of the thighs after running, squats, lunges and cycling.",
       "key_points": [
         "Knees close together",
         "Stand tall, hips pushed slightly forwards",
@@ -3832,6 +3886,8 @@
       "name": "Standing hamstring stretch",
       "equipment": "Cool-down stretches",
       "summary": "Put one heel forwards with the leg straight and hinge over it. Hold, then switch legs.",
+      "muscles": "Hamstrings (back of the thigh), calves",
+      "benefit": "Helps the back of the legs relax after running, deadlifts and swings, and can ease a tight lower back.",
       "key_points": [
         "Front leg straight, toes up",
         "Back knee bent, hands on the thighs",
@@ -3847,6 +3903,8 @@
       "name": "Standing calf stretch",
       "equipment": "Cool-down stretches",
       "summary": "Step one foot back with the heel down and the leg straight, lean forwards over the bent front knee. Switch legs.",
+      "muscles": "Calves (upper calf)",
+      "benefit": "Eases tight calves after running, skipping and jumping, and helps keep your ankles moving well.",
       "key_points": [
         "Back leg straight, heel pressed into the floor",
         "Hands on the front thigh, lean forwards",
@@ -3862,6 +3920,8 @@
       "name": "Kneeling hip flexor stretch",
       "equipment": "Cool-down stretches",
       "summary": "Half-kneeling, push your hips forwards to stretch the front of the back hip. Hold, then switch.",
+      "muscles": "Hip flexors, quads",
+      "benefit": "Opens the front of the hips, which get tight from sitting, cycling and running. Can ease a stiff lower back.",
       "key_points": [
         "One knee down, front foot flat",
         "Squeeze the glute of the back leg",
@@ -3877,6 +3937,8 @@
       "name": "Figure-4 stretch",
       "equipment": "Cool-down stretches",
       "summary": "Lying back, cross one ankle over the other knee and gently press or pull until you feel it in the glute. Switch sides.",
+      "muscles": "Glutes, outer hips",
+      "benefit": "Relaxes the glutes and outer hips after squats, lunges and running. Can ease tightness in the lower back.",
       "key_points": [
         "Ankle across the opposite knee, bottom foot on the floor",
         "Hands on the crossed leg, press the knee gently away",
@@ -3892,6 +3954,8 @@
       "name": "Pigeon stretch",
       "equipment": "Cool-down stretches",
       "summary": "Front shin across the mat, back leg long behind you; lean forwards over the front leg. Hold, then switch.",
+      "muscles": "Glutes, outer hips, hip flexors",
+      "benefit": "A deep stretch for tight hips and glutes after leg days, running and lots of sitting.",
       "key_points": [
         "Front shin across the mat, back leg straight",
         "Hips square to the front",
@@ -3907,6 +3971,8 @@
       "name": "Butterfly stretch",
       "equipment": "Cool-down stretches",
       "summary": "Sitting with the soles of your feet together, let your knees drop towards the floor.",
+      "muscles": "Inner thighs (adductors), groin, hips",
+      "benefit": "Gently opens the inner thighs and hips after squats, lunges and side-to-side moves.",
       "key_points": [
         "Soles of the feet together, heels close in",
         "Sit tall, hold your feet",
@@ -3922,6 +3988,8 @@
       "name": "Seated forward fold",
       "equipment": "Cool-down stretches",
       "summary": "Sitting with your legs straight out, reach forwards towards your toes and hold.",
+      "muscles": "Hamstrings, calves, lower back",
+      "benefit": "Lengthens the whole back of the body, easing tightness after running, deadlifts and long days of sitting.",
       "key_points": [
         "Legs straight and together",
         "Hinge from the hips, back long",
@@ -3937,6 +4005,8 @@
       "name": "Lying spinal twist",
       "equipment": "Cool-down stretches",
       "summary": "Lying on your back, bring one knee across your body and look the other way. Hold, then switch.",
+      "muscles": "Lower back, glutes, sides of the body, chest",
+      "benefit": "Gently twists the spine to ease a stiff lower back, and helps you relax and slow your breathing at the end.",
       "key_points": [
         "Arms out wide, shoulders on the mat",
         "Knee across the body towards the floor",
@@ -3952,6 +4022,8 @@
       "name": "Child's pose",
       "equipment": "Cool-down stretches",
       "summary": "Kneeling with your knees wide, sit back on your heels and reach your arms long in front of you.",
+      "muscles": "Lower back, glutes, shoulders, lats",
+      "benefit": "A calm, resting stretch that eases the lower back and helps you breathe slowly and wind down.",
       "key_points": [
         "Knees wide, big toes together",
         "Sit back towards your heels",
@@ -3967,6 +4039,8 @@
       "name": "Cobra stretch",
       "equipment": "Cool-down stretches",
       "summary": "Lying face down, press your chest up with your hips staying on the mat.",
+      "muscles": "Abs, hip flexors, lower back",
+      "benefit": "Opens the front of the body after sit-ups, crunches and lots of sitting. Go only as high as is comfortable.",
       "key_points": [
         "Hands under the shoulders",
         "Press the chest up, hips stay down",
@@ -3982,6 +4056,8 @@
       "name": "Cross-body shoulder stretch",
       "equipment": "Cool-down stretches",
       "summary": "Pull one straight arm across your chest with the other hand. Hold, then switch.",
+      "muscles": "Back of the shoulder, upper back",
+      "benefit": "Eases tight shoulders after rows, pull-ups, battle ropes and pressing.",
       "key_points": [
         "Arm straight across the chest",
         "Pull it in just above the elbow",
@@ -3997,6 +4073,8 @@
       "name": "Overhead triceps stretch",
       "equipment": "Cool-down stretches",
       "summary": "Reach one hand down your back and gently push that elbow with the other hand. Hold, then switch.",
+      "muscles": "Triceps (back of the upper arm), lats",
+      "benefit": "Eases the back of the arms after push-ups, dips and presses, and helps your arms go overhead freely.",
       "key_points": [
         "Hand reaches down between the shoulder blades",
         "Other hand gently pushes the elbow",
@@ -4012,6 +4090,8 @@
       "name": "Chest opener",
       "equipment": "Cool-down stretches",
       "summary": "Clasp your hands behind your back, straighten your arms and lift them to open your chest.",
+      "muscles": "Chest, front of the shoulders, biceps",
+      "benefit": "Opens a tight chest and helps undo rounded shoulders from push-ups, pressing and sitting at a desk.",
       "key_points": [
         "Hands clasped behind your back",
         "Squeeze the shoulder blades together",
@@ -4027,6 +4107,8 @@
       "name": "Neck side stretch",
       "equipment": "Cool-down stretches",
       "summary": "Tilt your ear towards your shoulder with a gentle hand on your head. Hold, then switch.",
+      "muscles": "Side of the neck, top of the shoulders (traps)",
+      "benefit": "Eases tension in the neck and shoulders, where many people hold stress.",
       "key_points": [
         "Shoulders down and relaxed",
         "Ear towards the shoulder, face forwards",
@@ -4042,6 +4124,8 @@
       "name": "Wall chest stretch",
       "equipment": "Cool-down stretches",
       "summary": "Palm on a wall with your arm straight at shoulder height, then turn your chest away from the wall. Switch sides.",
+      "muscles": "Chest, front of the shoulders, biceps",
+      "benefit": "Stretches one side of the chest at a time, easing tightness after push-ups, chest presses and burpees.",
       "key_points": [
         "Stand side-on, palm flat on the wall",
         "Arm straight at shoulder height",
@@ -4057,6 +4141,8 @@
       "name": "Side child's pose",
       "equipment": "Cool-down stretches",
       "summary": "In child's pose, walk both hands over to one side to stretch along the opposite side. Hold, then switch.",
+      "muscles": "Lats, sides of the body, lower back",
+      "benefit": "Lengthens the sides of the back after pull-ups, rows, SkiErg and anything overhead.",
       "key_points": [
         "Sit back towards your heels",
         "Walk both hands across to one side",
@@ -4072,6 +4158,8 @@
       "name": "Thread the needle",
       "equipment": "Cool-down stretches",
       "summary": "On hands and knees, slide one arm under your body and rest that shoulder on the mat. Hold, then switch.",
+      "muscles": "Upper back, back of the shoulders",
+      "benefit": "Eases a stiff upper back and shoulders, and gently turns the spine.",
       "key_points": [
         "Start on your hands and knees",
         "Slide one arm under, palm up",
@@ -4087,6 +4175,8 @@
       "name": "Wrist stretch",
       "equipment": "Cool-down stretches",
       "summary": "Arm straight out, fingers up, and gently pull the fingers back with the other hand. Then fingers down. Switch hands.",
+      "muscles": "Forearms, wrists",
+      "benefit": "Eases tight forearms and wrists after push-ups, planks, holding weights and gripping bars and ropes.",
       "key_points": [
         "Arm straight out in front, fingers pointing up",
         "Other hand gently pulls the fingers back towards you",
@@ -4102,6 +4192,8 @@
       "name": "Frog stretch",
       "equipment": "Cool-down stretches",
       "summary": "On your knees and forearms with your knees wide, push your hips back to stretch the inner thighs.",
+      "muscles": "Inner thighs (adductors), groin, hips",
+      "benefit": "A deep stretch for the inner thighs and hips. Go gently: it can be strong.",
       "key_points": [
         "Knees wide, ankles in line with the knees",
         "On your hands, or lower to the forearms to go deeper",
@@ -4117,6 +4209,8 @@
       "name": "Standing IT band stretch",
       "equipment": "Cool-down stretches",
       "summary": "Cross one leg behind the other and lean your hips out to the side. Hold, then switch.",
+      "muscles": "Outer hip and thigh, sides of the body",
+      "benefit": "Eases tightness down the outside of the hip and thigh, which often gets tight from running and cycling.",
       "key_points": [
         "Cross the back leg behind the front leg",
         "Push the hip out to the side of the back leg",
@@ -4132,6 +4226,8 @@
       "name": "Happy baby",
       "equipment": "Cool-down stretches",
       "summary": "Lying on your back, hold the outside of your feet with your knees wide and pull them down gently.",
+      "muscles": "Inner thighs, groin, hamstrings, lower back",
+      "benefit": "Opens the hips and lets the lower back relax on the floor. A calming way to finish.",
       "key_points": [
         "Knees bent and wide, towards your armpits",
         "Hold the outside of the feet, soles up",
@@ -4147,6 +4243,8 @@
       "name": "Lying hamstring stretch",
       "equipment": "Cool-down stretches",
       "summary": "Lying on your back, lift one straight leg and pull it gently towards you. Hold, then switch.",
+      "muscles": "Hamstrings, calves",
+      "benefit": "Stretches the back of the leg while your lower back is supported on the floor, so it is gentle on the back.",
       "key_points": [
         "One leg straight up, the other long on the mat",
         "Hold behind the thigh or calf, or use a towel",
@@ -4162,6 +4260,8 @@
       "name": "Kneeling shin stretch",
       "equipment": "Cool-down stretches",
       "summary": "Kneel and sit back on your heels with the tops of your feet flat on the mat.",
+      "muscles": "Shins, tops of the feet, ankles",
+      "benefit": "Eases the shins and the fronts of the ankles after running, skipping and jumping.",
       "key_points": [
         "Knees together, tops of the feet on the mat",
         "Sit back onto your heels",
@@ -4177,6 +4277,8 @@
       "name": "Upper back stretch",
       "equipment": "Cool-down stretches",
       "summary": "Clasp your hands in front, push them away and round your upper back.",
+      "muscles": "Upper back, between the shoulder blades (rhomboids), back of the shoulders",
+      "benefit": "Eases tightness between the shoulder blades after rows, pulling and long hours at a desk.",
       "key_points": [
         "Hands clasped, arms straight in front",
         "Push the hands away, round the upper back",
@@ -4192,6 +4294,8 @@
       "name": "Biceps wall stretch",
       "equipment": "Cool-down stretches",
       "summary": "Arm straight out to the side with your palm flat on a wall, then turn away until you feel the front of the arm.",
+      "muscles": "Biceps, front of the shoulder, forearms",
+      "benefit": "Eases the front of the arms after curls, rows, pull-ups and carrying.",
       "key_points": [
         "Arm straight out to the side at shoulder height",
         "Palm flat on the wall, fingers pointing up",
@@ -4207,6 +4311,8 @@
       "name": "Neck forward stretch",
       "equipment": "Cool-down stretches",
       "summary": "Drop your chin to your chest and let your hands rest on the back of your head for a gentle stretch down the back of the neck.",
+      "muscles": "Back of the neck, upper back",
+      "benefit": "Eases a stiff neck from looking down at your phone or desk, and helps your shoulders relax.",
       "key_points": [
         "Sit or stand tall, shoulders down",
         "Chin drops slowly towards the chest",
@@ -4222,6 +4328,8 @@
       "name": "Bent-knee calf stretch",
       "equipment": "Cool-down stretches",
       "summary": "Step one foot back and bend both knees with the back heel down, to stretch low in the calf and the Achilles.",
+      "muscles": "Lower calf (soleus), Achilles",
+      "benefit": "Stretches low in the calf, just above the heel, which can stay tight after running and jumping.",
       "key_points": [
         "Short step back, back heel down",
         "Hands on the front thigh, bend both knees",
@@ -4237,6 +4345,8 @@
       "name": "Kneeling toe stretch",
       "equipment": "Cool-down stretches",
       "summary": "Kneel with your toes tucked under and sit back towards your heels to stretch the soles of the feet.",
+      "muscles": "Soles of the feet, toes",
+      "benefit": "Eases tired feet and stiff toes after running, jumping and long days on your feet.",
       "key_points": [
         "Kneel with the toes tucked under",
         "Sit back towards the heels slowly",

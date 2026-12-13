@@ -231,6 +231,8 @@ export function cleanLibrary(data) {
       name: text(e.name, 120, `${label} name`, true),
       equipment: text(e.equipment, 40, `${label} equipment`),
       summary: text(e.summary, 200, `${label} short description`),
+      ...(e.muscles ? { muscles: text(e.muscles, 120, `${label} muscles`) } : {}),   // stretches: which muscles it stretches
+      ...(e.benefit ? { benefit: text(e.benefit, 300, `${label} benefit`) } : {}),   // stretches: why it helps
       key_points: keyPoints(e.key_points, label),
       movement: text(e.movement, 2000, `${label} movement description`),
       image_cue: text(e.image_cue, 1000, `${label} image cue`),

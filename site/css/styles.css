@@ -459,3 +459,5 @@ body.timer-full{overflow:hidden}
 .build-pick .add-tag{display:block;font-size:.75rem;font-weight:700;color:var(--accent-ink)}
 .build-results>.btn{margin-top:10px;width:100%}
 .build-summary{font-weight:700;margin:10px 0}
+.stretch-info{background:var(--card);border:1px solid var(--line);border-left:4px solid #2fb36d;border-radius:12px;padding:10px 14px;margin:12px 0}
+.stretch-info p{margin:4px 0}
