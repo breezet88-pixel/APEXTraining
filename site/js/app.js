@@ -102,6 +102,8 @@ function kitLine(w) {
 // One of the coach's drawings as a faint watermark behind a section (the section has class 'has-wm')
 const wm = (src) => (src ? h('img', { class: 'wm', src, alt: '', 'aria-hidden': 'true', loading: 'lazy' }) : null);
 // A page title with a watermark behind it
+// A page title with a small drawing in front of it
+const miniTitle = (src, text, tag = 'h1') => h(tag, { class: 'mini-h' }, h('img', { class: 'mini-art', src, alt: '' }), h('span', {}, text));
 const headArt = (src, ...text) => h('div', { class: 'head-art has-wm' }, wm(src), ...text);
 function kitView(w) {
   const list = kitOf(w);
@@ -409,7 +411,7 @@ function listView() {
     drawBar();
   };
   show(
-    headArt(ART.workouts, h('h1', {}, '🏋️ Workouts'),
+    headArt(ART.workouts, miniTitle(ART.mini.workouts, 'Workouts'),
       fresh.size ? h('p', { class: 'okline' }, `${fresh.size} new workout${fresh.size === 1 ? '' : 's'} since your last visit.`) : null,
       h('p', { class: 'muted' }, `Every workout ${SITE.coach} has put up, newest first. They are for everyone: at home, outdoors or at any gym. Tap one to do it, or download one or as many as you like: each download opens on any device without internet and can be printed.`)),
     buildCard(),
@@ -455,7 +457,7 @@ function mineActions(w) {
 }
 // The way in: on the home page and at the top of Workouts
 const buildCard = () => h('a', { class: 'build-card', href: '#/build' },
-  h('span', { class: 'bc-icon', 'aria-hidden': 'true' }, '🛠️'),
+  h('img', { class: 'bc-icon mini-art', src: ART.mini.build, alt: '' }),
   h('span', {}, h('strong', {}, 'Create my own workout'), h('span', { class: 'sub' }, 'Choose your exercises and your timing: AMRAP, Tabata, EMOM, E2MOM, 40:20, 45:15 or Accumulator.')));
 function mySection() {
   const list = Object.values(mineAll()).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id);
@@ -589,7 +591,7 @@ function buildView(editId = 0) {
   };
   show(
     h('a', { class: 'back', href: '#/workouts' }, '← Workouts'),
-    headArt(ART.create, h('h1', {}, old ? '✏️ Edit my workout' : '🛠️ Create my own workout'),
+    headArt(ART.create, miniTitle(ART.mini.build, old ? 'Edit my workout' : 'Create my own workout'),
       h('p', { class: 'muted' }, 'Choose your own exercises and your timing, then start the timer. It saves on this phone only.')),
     h('section', { class: 'build-step' }, h('h2', {}, '⏱️ 1. Choose your timing'), fmtBox, fmtInfo),
     h('section', { class: 'build-step' }, h('h2', {}, '🏋️ 2. Your exercises'), chosenBox,
@@ -1136,7 +1138,7 @@ function progressView() {
     status.textContent = 'Backup saved. Keep it somewhere safe, for example Google Drive, or send it to yourself on WhatsApp.';
   };
   show(
-    headArt(ART.progress, h('h1', {}, '📈 My progress'),
+    headArt(ART.progress, miniTitle(ART.mini.progress, 'My progress'),
       h('p', { class: 'muted' }, '🔒 Kept only on this phone. No sign-in, and nobody else can see it.')),
     d.log.length ? [
       h('section', { class: 'this-week' },
@@ -1250,7 +1252,7 @@ function libraryView() {
   };
   show(
     demoNote(),
-    headArt(ART.exercises, h('h1', {}, '🤸 Exercise library'),
+    headArt(ART.exercises, miniTitle(ART.mini.library, 'Exercise library'),
       h('p', { class: 'muted' }, 'Tap an exercise to see how to do it. Can’t find one? Search, then use “Search Google”.')),
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },

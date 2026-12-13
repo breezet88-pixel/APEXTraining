@@ -523,3 +523,7 @@ body.timer-full{overflow:hidden}
 .lib-grid .card .summary{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem;line-height:1.3;margin:0}
 .lib-grid .card-muscles{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.76rem;margin:0}
 .build-pick .card-body{text-align:left}
+/* the coach's small drawings in front of page titles */
+.mini-h{display:flex;align-items:center;gap:12px}
+.mini-art{flex:none;width:56px;height:56px;padding:3px;border-radius:14px;background:#fff;object-fit:contain}
+.build-card .bc-icon.mini-art{width:52px;height:52px;font-size:0}

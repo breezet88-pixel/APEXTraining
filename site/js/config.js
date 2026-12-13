@@ -19,6 +19,13 @@ export const ART = {
   workouts: 'images/a472ee0e196f56cda2f1862ab5c476c6.webp',
   exercises: 'images/c7eb67bc8d214d6124e4db3feb25bbd6.webp',
   progress: 'images/b1c8a45b6228ecb78ef99a1c91a53713.webp',
+  // small full-colour drawings beside page titles, in place of an emoji
+  mini: {
+    workouts: 'images/99f8cac3bfca661cc114e07ea5d8184e.webp',
+    build: 'images/252b0748f71a119eea13b52df799e4c7.webp',
+    progress: 'images/12f37cb075fd9bba4914778164346860.webp',
+    library: 'images/90cd9a52674a0909a0864fffc6115ebd.webp',
+  },
   // one picture per exercise library group
   groups: {
     'Warm-up stretches': 'images/542bbb7f2293c26a2fcced53c86ab5ef.webp',
@@ -65,4 +72,4 @@ export const ART = {
   ],
 };
 export const kitArt = (item) => ART.kitItems.find(([re]) => re.test(item))?.[1] || '';
-export const artImages = () => [...new Set([...Object.values(ART.types), ART.coachWave, ART.thanks, ART.start, ART.done, ART.create, ART.music, ART.workouts, ART.exercises, ART.progress, ...Object.values(ART.groups), ...ART.kitItems.map((r) => r[1])])];
+export const artImages = () => [...new Set([...Object.values(ART.types), ART.coachWave, ART.thanks, ART.start, ART.done, ART.create, ART.music, ART.workouts, ART.exercises, ART.progress, ...Object.values(ART.mini), ...Object.values(ART.groups), ...ART.kitItems.map((r) => r[1])])];
