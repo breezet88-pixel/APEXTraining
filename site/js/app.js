@@ -1029,14 +1029,14 @@ function libraryView() {
       return h('section', { class: 'lib-group' },
         h('h2', {}, g, ' ', h('span', { class: 'muted' }, `(${items.length})`)),
         note ? h('p', { class: 'muted note' }, note) : null,
-        h('div', { class: 'grid' }, items.map(card)));
+        h('div', { class: 'grid lib-grid' }, items.map(card)));
     });
     const close = shown.length || !q ? [] : closeMatches(lib.exercises, q, group);
     // not in the library: search Google for it, and show anything similar that is
     fill(list, sections.some(Boolean) ? sections : q ? h('div', { class: 'not-found' },
       h('p', {}, h('strong', {}, `“${q}” is not in the library${group ? ` under ${group}` : ''}.`)),
       h('a', { class: 'btn', href: googleUrl(q), target: '_blank', rel: 'noopener noreferrer' }, `Search Google for “${q}”`),
-      close.length ? h('section', { class: 'lib-group' }, h('h2', {}, 'Similar in the library'), h('div', { class: 'grid' }, close.map(card))) : null)
+      close.length ? h('section', { class: 'lib-group' }, h('h2', {}, 'Similar in the library'), h('div', { class: 'grid lib-grid' }, close.map(card))) : null)
       : h('p', { class: 'muted pad' }, 'The exercise library is empty.'));
     fill(online, q && shown.length ? h('p', { class: 'google-search' }, 'Not what you need? ', googleLink(q)) : null);
     fill(chips, ['', ...groups].map((g) => h('button', { class: `chip${g === group ? ' on' : ''}`, 'aria-pressed': g === group ? 'true' : 'false', onclick: () => { group = g; draw(); } },

@@ -164,9 +164,9 @@ test('exercise library: the coach\'s 265 exercises load, with equipment groups a
     assert.ok(x.image && x.movement && x.image_cue, `exercise ${id} has a picture, movement and image cue`);
   }
   const count = (q) => lib.exercises.filter((x) => x.equipment === q).length;
-  assert.deepEqual(lib.equipment.map((q) => q.name), ['Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Assault bike', 'Rower', 'Sandbag', 'Medicine ball',
-    'Weight plate', 'Sled', 'Battle rope', 'Resistance band', 'Skipping rope', 'Box or step', 'Pull-up bar or rack', 'Mat and bodyweight', 'Warm-up stretches', 'Cool-down stretches']);
-  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [33, 47, 24, 8, 5, 4, 2, 3, 4, 4, 2, 2, 4, 2, 5, 2, 64, 25, 25]);
+  assert.deepEqual(lib.equipment.map((q) => q.name), ['Warm-up stretches', 'Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Assault bike', 'Rower', 'Sandbag', 'Medicine ball',
+    'Weight plate', 'Sled', 'Battle rope', 'Resistance band', 'Skipping rope', 'Box or step', 'Pull-up bar or rack', 'Mat and bodyweight', 'Cool-down stretches']);
+  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [25, 33, 47, 24, 8, 5, 4, 2, 3, 4, 4, 2, 2, 4, 2, 5, 2, 64, 25]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.ok(!lib.exercises.some((e) => /around-the-world/i.test(e.name)), 'around the world is the Halo, not a second exercise');
   assert.equal(lib.exercises.at(-1).name, 'Upper back stretch');

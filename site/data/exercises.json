@@ -12,6 +12,11 @@
   },
   "equipment": [
     {
+      "name": "Warm-up stretches",
+      "note": "Before a workout: moving stretches to warm the joints and muscles. Do each one for about 30 to 45 seconds, starting small and building up.",
+      "sources": []
+    },
+    {
       "name": "Kettlebell",
       "note": "",
       "sources": []
@@ -99,11 +104,6 @@
     {
       "name": "Mat and bodyweight",
       "note": "Use the mat for kneeling and lying exercises. Perform jumps and travelling movements on a stable, non-slip floor with enough clear space.",
-      "sources": []
-    },
-    {
-      "name": "Warm-up stretches",
-      "note": "Before a workout: moving stretches to warm the joints and muscles. Do each one for about 30 to 45 seconds, starting small and building up.",
       "sources": []
     },
     {
