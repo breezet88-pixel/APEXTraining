@@ -526,17 +526,22 @@ function nextClass() {
   }
   return null;
 }
-function weekView() {
+// This week or next week ("#/classes/next"), Monday to Sunday in South African time
+function weekView(next = false) {
   setTab('classes');
   setBanner('');
   const now = nowIn(SITE.timezone);
-  const monday = addDays(now.date, -((weekdayOf(now.date) + 6) % 7));
+  const monday = addDays(now.date, -((weekdayOf(now.date) + 6) % 7) + (next ? 7 : 0));
   const days = [...Array(7)].map((_, i) => addDays(monday, i));
   const shortDay = (d) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(`${d}T00:00:00Z`));
   const count = days.reduce((a, d) => a + classesOn(data.classes, d).length, 0);
+  const which = next ? 'next week' : 'this week';
   show(
     h('h1', {}, 'Weekly classes'),
-    h('p', { class: 'muted' }, count ? `${SITE.coach} also coaches classes in person: ${count} this week. Tap one to see what it is.` : 'No classes on the timetable this week.'),
+    h('nav', { class: 'seg seg-2', 'aria-label': 'Which week' },
+      h('a', { href: '#/classes', class: next ? '' : 'on', 'aria-current': next ? null : 'page' }, 'This week'),
+      h('a', { href: '#/classes/next', class: next ? 'on' : '', 'aria-current': next ? 'page' : null }, 'Next week →')),
+    h('p', { class: 'muted' }, `${shortDay(days[0])} to ${shortDay(days[6])}. `, count ? `${SITE.coach} also coaches classes in person: ${count} ${which}. Tap one to see what it is.` : `No classes on the timetable ${which}.`),
     vaLink() ? h('div', { class: 'actions' }, vaButton()) : null,
     h('p', { class: 'muted note' }, 'Can’t make a class, or not a member of the gym? Every workout in this app is for everyone, free, under Workouts.'),
     days.map((d) => {
@@ -1155,6 +1160,7 @@ async function route() {
   else if (path === '/' || path === '') homeView();
   else if (path === '/workouts') listView();
   else if (path === '/week' || path === '/classes') weekView();
+  else if (path === '/week/next' || path === '/classes/next') weekView(true);
   else if (path === '/music') musicView();
   else if (path === '/exercises') libraryView();
   else if ((m = path.match(/^\/e\/(\d+)$/))) exerciseView(Number(m[1]));
