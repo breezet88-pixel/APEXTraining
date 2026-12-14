@@ -540,3 +540,17 @@ test('every exercise and stretch says which muscles it works and why it helps', 
   assert.equal(lib.exercises.find((e) => e.name === 'Kettlebell swing').muscles, 'Glutes, hamstrings, lower back, core, grip');
   assert.equal(lib.exercises.find((e) => e.name === 'Standing quad stretch').muscles, 'Quads (front of the thigh), hip flexors');
 });
+
+test('a ladder built as one timer block per round shows its real blocks and rests at a glance', () => {
+  const work = (b, r) => ({ kind: 'work', name: `Block ${b}, round ${r}`, sec: 30 * r, rounds: 1, rest_sec: 15, exercises: [1, 2], mode: 'turns' });
+  const blocks = [1, 2, 3, 4].map((r) => work(1, r)).concat([{ kind: 'rest', name: 'Rest before Block 2', sec: 90 }], [1, 2, 3, 4].map((r) => work(2, r)));
+  const w = { category: 'Conditioning', exercises: [{ name: 'A' }, { name: 'B' }], timer: { type: 'blocks', block_rest_sec: 60, rounds_per_block: 4, blocks } };
+  const g = Object.fromEntries(workoutPlan(w).glance);
+  assert.equal(g.Blocks, '2');
+  assert.equal(g['Rounds per block'], '4');
+  assert.equal(g['Rest between rounds'], '1 min');
+  assert.equal(g['Rest between blocks'], '1 min 30 sec');
+  // without it, every timer block still counts as a block
+  const plain = Object.fromEntries(workoutPlan({ ...w, timer: { ...w.timer, rounds_per_block: undefined } }).glance);
+  assert.equal(plain.Blocks, '8');
+});

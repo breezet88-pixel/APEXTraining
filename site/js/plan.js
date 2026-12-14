@@ -71,8 +71,17 @@ export function workoutPlan(w) {
     });
     const work = blocks.filter((b) => b.kind === 'work').length;
     const acc = !!own; // a member's own workout: its blocks are its rounds
-    glance.push([acc ? 'Rounds' : 'Blocks', String(work)]);
-    if (recover.size) glance.push([acc ? 'Rest between rounds' : 'Recovery between blocks', secLabel(t.blockRest)]);
+    const per = Number(w.timer?.rounds_per_block) || 0; // the coach's ladder: each timer block is one round of a bigger block
+    const restBlock = e => e.kind === 'rest' && Number(e.sec);
+    if (per > 1) {
+      glance.push(['Blocks', String(Math.ceil(work / per))], ['Rounds per block', String(per)]);
+      if (recover.size) glance.push(['Rest between rounds', secLabel(t.blockRest)]);
+      const between = t.blocks.find(restBlock);
+      if (between) glance.push(['Rest between blocks', secLabel(Number(between.sec))]);
+    } else {
+      glance.push([acc ? 'Rounds' : 'Blocks', String(work)]);
+      if (recover.size) glance.push([acc ? 'Rest between rounds' : 'Recovery between blocks', secLabel(t.blockRest)]);
+    }
   } else if (t) {
     // one timer for the whole class: shown as a single block
     const facts = [];

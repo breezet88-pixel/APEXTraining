@@ -141,7 +141,7 @@ const keyPointList = (list) => (list?.length ? h('ul', { class: 'key-points' }, 
 
 // Labelled facts in a grid ("Sets 4", "Reps 12", "Rest 60 sec"): easy to find what you are looking for
 // A little picture for each kind of fact, workout type, timing and class, to make the pages easier to scan
-const FACT_ICON = { 'Workout type': '🏷️', Timer: '⏱️', Blocks: '🧱', 'Recovery between blocks': '💧', 'Rest between rounds': '💧', Exercises: '🏋️', 'Total time': '⌛',
+const FACT_ICON = { 'Workout type': '🏷️', Timer: '⏱️', Blocks: '🧱', 'Recovery between blocks': '💧', 'Rest between rounds': '💧', 'Rounds per block': '🔁', 'Rest between blocks': '💧', Exercises: '🏋️', 'Total time': '⌛',
   Every: '⏰', Rounds: '🔁', 'Block time': '⌛', Rest: '⏸️', Order: '↪️', Sets: '🔢', Reps: '🔢', Time: '⏱️', Work: '🔥', Format: '📋', Calories: '🔥', Level: '📶', Weight: '🏋️' };
 const TYPE_ICON = { Conditioning: '🔥', 'Strength and Power': '💪' };
 const typeLabel = (c) => (TYPE_ICON[c] ? `${TYPE_ICON[c]} ${c}` : c);

@@ -79,6 +79,8 @@ export function cleanTimer(t) {
     minutes: intOrNull(t.minutes, 0, 300, 'Timer minutes'),
     order: t.order === 'station' ? 'station' : 'circuit',
     ...(type === 'blocks' ? { blocks: cleanBlocks(t.blocks), block_rest_sec: intOrNull(t.block_rest_sec, 0, 3600, 'Timer recovery between blocks (seconds)') ?? 120 } : {}),
+    // blocks: when each timer block is one round of a bigger block (a ladder), how many rounds make a block
+    ...(type === 'blocks' && t.rounds_per_block ? { rounds_per_block: intOrNull(t.rounds_per_block, 2, 20, 'Timer rounds per block') } : {}),
     notes,
     image,
   };
