@@ -566,3 +566,13 @@ test('a ladder with no rest between rounds says so at a glance', () => {
   assert.equal(segs.filter((s) => s.phase === 'rest').length, 1); // only the rest between the two blocks
   assert.equal(totalSeconds(segs), 2 * 600 + 60);
 });
+
+test('a variation keeps its own name but shows the library demo', () => {
+  const index = new Map([[165, { id: 165, name: 'Sprawl', equipment: 'Mat and bodyweight', image: 'images/x.webp', summary: 'Drop down, kick back, jump in.', movement: 'm', key_points: [] }]]);
+  const own = resolveWorkout({ exercises: [{ library_id: 165, name: 'Sprawl with tuck jump', cues: 'Add a tuck jump.' }, { library_id: 165, name: '' }] }, index).exercises;
+  assert.equal(own[0].name, 'Sprawl with tuck jump');
+  assert.equal(own[0].image, 'images/x.webp');
+  assert.equal(own[0].variation, true);
+  assert.equal(own[1].name, 'Sprawl');
+  assert.equal(own[1].variation, false);
+});

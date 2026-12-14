@@ -2059,7 +2059,7 @@
     {
       "id": 12,
       "title": "Full Body Ladder: 30 sec to 2 min",
-      "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\nNo rest inside a block: go straight from A to B and on to the next round. After both 2 min exercises, rest 1 min, then start the next block.\n\nWarm-up first (3 to 5 min): jumping jacks, bodyweight squats, hip hinges and arm circles.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Squat jacks + Kettlebell swings\nBlock 4: Push-ups and toe touches + Sit-ups\n\nCool-down after: stretch your hip flexors, hamstrings, glutes, chest and lats.\n\nAbout 43 minutes on the timer.",
+      "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\nNo rest inside a block: go straight from A to B and on to the next round. After both 2 min exercises, rest 1 min, then start the next block.\n\nWarm-up first (3 to 5 min): jumping jacks, bodyweight squats, hip hinges and arm circles.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Jumping jacks + Kettlebell swings\nBlock 4: Push-ups + Sit-ups\n\nCool-down after: stretch your hip flexors, hamstrings, glutes, chest and lats.\n\nAbout 43 minutes on the timer.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-14",
@@ -2304,7 +2304,7 @@
       "photos": [],
       "duration_min": 43,
       "published": true,
-      "updated_at": "2026-12-14T05:27:51.675Z",
+      "updated_at": "2026-12-14T05:54:34.166Z",
       "exercises": [
         {
           "library_id": 42,
@@ -2373,33 +2373,36 @@
           "image": ""
         },
         {
-          "name": "Mountain climber step-in",
-          "muscles": "Shoulders, core, hip flexors",
+          "library_id": 42,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "From a high plank, step one foot in towards your hands, step it back, then the other foot. Steady and controlled.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Bodyweight squat with overhead reach",
-          "muscles": "Quads, glutes, shoulders",
+          "library_id": 2,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "No weight. Squat down, then reach both arms overhead as you stand tall.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Sprawl with tuck jump",
-          "muscles": "Full body, legs, core",
+          "library_id": 165,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "30 sec",
           "rest_sec": null,
-          "cues": "Hands down, kick your feet back and sink the hips, jump your feet in, stand and do a tuck jump.",
+          "cues": "",
           "image": ""
         },
         {
@@ -2425,63 +2428,69 @@
           "image": ""
         },
         {
-          "name": "Reverse lunge with dumbbell curl",
-          "muscles": "Legs, glutes, biceps",
-          "equipment": "Dumbbells",
+          "library_id": 92,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
           "sets": "1",
           "reps": "1 min",
           "rest_sec": null,
-          "cues": "Step back into a lunge holding the dumbbells, then curl them as you stand. Switch legs each time.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Sprawl: jump back, step in",
-          "muscles": "Full body, core, legs",
+          "library_id": 165,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "90 sec",
           "rest_sec": null,
-          "cues": "Hands down and jump your feet back, then step your feet in one at a time and stand.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Dumbbell reverse lunge",
-          "muscles": "Quads, glutes, hamstrings",
-          "equipment": "Dumbbells",
+          "library_id": 92,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
           "sets": "1",
           "reps": "90 sec",
           "rest_sec": null,
-          "cues": "Hold the dumbbells at your sides and step back into a lunge, then push through the front foot to stand. Switch legs each time.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Walk-out sprawl",
-          "muscles": "Shoulders, core, legs",
+          "library_id": 165,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "Hands down, step one foot back then the other, then step them in one at a time and stand. No jumping.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Reverse lunge with overhead reach",
-          "muscles": "Legs, glutes, shoulders",
+          "library_id": 92,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "No weight. Step back into a lunge and reach both arms overhead, then step in and switch legs.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Squat jack",
-          "muscles": "Legs, glutes, cardio",
+          "library_id": 54,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "30 sec",
           "rest_sec": null,
-          "cues": "Fast: jump your feet wide into a squat, then jump them back together, reaching overhead.",
+          "cues": "Fast: as quick as you can.",
           "image": ""
         },
         {
@@ -2496,13 +2505,14 @@
           "image": ""
         },
         {
-          "name": "Squat jack",
-          "muscles": "Legs, glutes, cardio",
+          "library_id": 54,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "1 min",
           "rest_sec": null,
-          "cues": "Steady pace: jump your feet wide into a squat, then jump them back together.",
+          "cues": "Steady pace.",
           "image": ""
         },
         {
@@ -2517,13 +2527,14 @@
           "image": ""
         },
         {
-          "name": "Squat step-out",
-          "muscles": "Legs, glutes",
+          "library_id": 51,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "90 sec",
           "rest_sec": null,
-          "cues": "No jump: step one foot out wide into a squat, step back in, then the other side.",
+          "cues": "",
           "image": ""
         },
         {
@@ -2538,53 +2549,58 @@
           "image": ""
         },
         {
-          "name": "Step jack",
-          "muscles": "Shoulders, legs, cardio",
+          "library_id": 54,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "Step one foot out to the side as your arms go overhead, step back in, then the other side.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Bodyweight good morning",
-          "muscles": "Hamstrings, glutes, lower back",
+          "library_id": 119,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "Hands behind your head, soft knees. Push your hips back with a flat back until you feel the hamstrings, then stand tall.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Renegade push-up",
-          "muscles": "Chest, back, shoulders, core",
-          "equipment": "Dumbbells",
-          "sets": "1",
-          "reps": "30 sec",
-          "rest_sec": null,
-          "cues": "In a plank on the dumbbells: one push-up, then row one dumbbell, then the other. Feet wide for balance.",
-          "image": ""
-        },
-        {
-          "name": "V-up",
-          "muscles": "Abs, hip flexors",
+          "library_id": 17,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "30 sec",
           "rest_sec": null,
-          "cues": "Lying flat, lift your straight legs and your chest together and reach your hands to your toes, then lower slowly.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Push-up to prone toe touch",
-          "muscles": "Chest, shoulders, core, hamstrings",
+          "library_id": 210,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "1",
+          "reps": "30 sec",
+          "rest_sec": null,
+          "cues": "",
+          "image": ""
+        },
+        {
+          "library_id": 43,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "1 min",
           "rest_sec": null,
-          "cues": "Do a push-up, then push your hips up and reach one hand back to touch the opposite foot. Switch sides each time.",
+          "cues": "",
           "image": ""
         },
         {
@@ -2599,13 +2615,14 @@
           "image": ""
         },
         {
-          "name": "Knee push-up to prone toe touch",
-          "muscles": "Chest, shoulders, core",
+          "library_id": 43,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "90 sec",
           "rest_sec": null,
-          "cues": "A push-up on your knees, then lift to a plank, push your hips up and touch the opposite foot. Switch sides each time.",
+          "cues": "",
           "image": ""
         },
         {
@@ -2620,23 +2637,25 @@
           "image": ""
         },
         {
-          "name": "Plank toe touch",
-          "muscles": "Core, shoulders, hamstrings",
+          "library_id": 67,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "From a plank, push your hips up and reach one hand back to touch the opposite foot, then back to plank. Switch sides.",
+          "cues": "",
           "image": ""
         },
         {
-          "name": "Crunch",
-          "muscles": "Abs",
+          "library_id": 140,
+          "name": "",
+          "muscles": "",
           "equipment": "",
           "sets": "1",
           "reps": "2 min",
           "rest_sec": null,
-          "cues": "Knees bent, hands by your head. Curl your shoulders off the floor, then lower slowly.",
+          "cues": "",
           "image": ""
         }
       ]

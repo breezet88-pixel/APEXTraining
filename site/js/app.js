@@ -832,7 +832,7 @@ function timerView(id) {
         list.length ? list.map((e) => {
           const f = exerciseFacts(e).filter(([key]) => key !== 'Sets').map(([key, v]) => `${key} ${v}`).join(' · ');
           return h('div', { class: list.length > 1 ? 'tex-one multi' : 'tex-one' }, h('p', { class: 'tex-name' }, timerName(e)), f ? h('p', { class: 'tex-facts' }, f) : null,
-            tag !== 'Next' && list.length <= 2 && e.summary ? h('p', { class: 'tex-how' }, e.summary) : null);
+            tag !== 'Next' && list.length <= 2 && (e.variation ? e.cues : e.summary) ? h('p', { class: 'tex-how' }, e.variation ? e.cues : e.summary) : null); // a variation: the coach's note, not the base move's
         }) : h('p', { class: 'tex-name' }, sg.label),
         roundOf(sg) ? h('p', { class: 'tex-round' }, roundOf(sg)) : null)));
   };
