@@ -2059,7 +2059,7 @@
     {
       "id": 12,
       "title": "Full Body Ladder: 30 sec to 2 min",
-      "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\n15 sec rest between exercises, 1 min rest between rounds, 90 sec between blocks.\n\nWarm-up first (3 to 5 min): jumping jacks, bodyweight squats, hip hinges and arm circles.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Squat jacks + Kettlebell swings\nBlock 4: Push-ups and toe touches + Sit-ups\n\nCool-down after: stretch your hip flexors, hamstrings, glutes, chest and lats.\n\nAbout 61 minutes on the timer.",
+      "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\nNo rest inside a block: go straight from A to B and on to the next round. After both 2 min exercises, rest 1 min, then start the next block.\n\nWarm-up first (3 to 5 min): jumping jacks, bodyweight squats, hip hinges and arm circles.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Squat jacks + Kettlebell swings\nBlock 4: Push-ups and toe touches + Sit-ups\n\nCool-down after: stretch your hip flexors, hamstrings, glutes, chest and lats.\n\nAbout 43 minutes on the timer.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-14",
@@ -2071,7 +2071,7 @@
         "type": "blocks",
         "notes": "Warm up for 3 to 5 min before you start, and stretch after.",
         "image": "",
-        "block_rest_sec": 60,
+        "block_rest_sec": 0,
         "rounds_per_block": 4,
         "blocks": [
           {
@@ -2079,7 +2079,7 @@
             "name": "Block 1, round 1: 30 sec",
             "sec": 30,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               1,
               2
@@ -2091,7 +2091,7 @@
             "name": "Block 1, round 2: 1 min",
             "sec": 60,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               3,
               4
@@ -2103,7 +2103,7 @@
             "name": "Block 1, round 3: 90 sec",
             "sec": 90,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               5,
               6
@@ -2115,7 +2115,7 @@
             "name": "Block 1, round 4: 2 min",
             "sec": 120,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               7,
               8
@@ -2125,14 +2125,14 @@
           {
             "kind": "rest",
             "name": "Rest before Block 2",
-            "sec": 90
+            "sec": 60
           },
           {
             "kind": "work",
             "name": "Block 2, round 1: 30 sec",
             "sec": 30,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               9,
               10
@@ -2144,7 +2144,7 @@
             "name": "Block 2, round 2: 1 min",
             "sec": 60,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               11,
               12
@@ -2156,7 +2156,7 @@
             "name": "Block 2, round 3: 90 sec",
             "sec": 90,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               13,
               14
@@ -2168,7 +2168,7 @@
             "name": "Block 2, round 4: 2 min",
             "sec": 120,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               15,
               16
@@ -2178,14 +2178,14 @@
           {
             "kind": "rest",
             "name": "Rest before Block 3",
-            "sec": 90
+            "sec": 60
           },
           {
             "kind": "work",
             "name": "Block 3, round 1: 30 sec",
             "sec": 30,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               17,
               18
@@ -2197,7 +2197,7 @@
             "name": "Block 3, round 2: 1 min",
             "sec": 60,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               19,
               20
@@ -2209,7 +2209,7 @@
             "name": "Block 3, round 3: 90 sec",
             "sec": 90,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               21,
               22
@@ -2221,7 +2221,7 @@
             "name": "Block 3, round 4: 2 min",
             "sec": 120,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               23,
               24
@@ -2231,14 +2231,14 @@
           {
             "kind": "rest",
             "name": "Rest before Block 4",
-            "sec": 90
+            "sec": 60
           },
           {
             "kind": "work",
             "name": "Block 4, round 1: 30 sec",
             "sec": 30,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               25,
               26
@@ -2250,7 +2250,7 @@
             "name": "Block 4, round 2: 1 min",
             "sec": 60,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               27,
               28
@@ -2262,7 +2262,7 @@
             "name": "Block 4, round 3: 90 sec",
             "sec": 90,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               29,
               30
@@ -2274,7 +2274,7 @@
             "name": "Block 4, round 4: 2 min",
             "sec": 120,
             "rounds": 1,
-            "rest_sec": 15,
+            "rest_sec": 0,
             "exercises": [
               31,
               32
@@ -2302,9 +2302,9 @@
         }
       ],
       "photos": [],
-      "duration_min": 61,
+      "duration_min": 43,
       "published": true,
-      "updated_at": "2026-12-14T05:25:55.617Z",
+      "updated_at": "2026-12-14T05:27:51.675Z",
       "exercises": [
         {
           "library_id": 42,

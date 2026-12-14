@@ -554,3 +554,15 @@ test('a ladder built as one timer block per round shows its real blocks and rest
   const plain = Object.fromEntries(workoutPlan({ ...w, timer: { ...w.timer, rounds_per_block: undefined } }).glance);
   assert.equal(plain.Blocks, '8');
 });
+
+test('a ladder with no rest between rounds says so at a glance', () => {
+  const work = (b, r) => ({ kind: 'work', name: `Block ${b}, round ${r}`, sec: 30 * r, rounds: 1, rest_sec: 0, exercises: [1, 2], mode: 'turns' });
+  const blocks = [1, 2, 3, 4].map((r) => work(1, r)).concat([{ kind: 'rest', name: 'Rest before Block 2', sec: 60 }], [1, 2, 3, 4].map((r) => work(2, r)));
+  const w = { exercises: [{ name: 'A' }, { name: 'B' }], timer: { type: 'blocks', block_rest_sec: 0, rounds_per_block: 4, blocks } };
+  const g = Object.fromEntries(workoutPlan(w).glance);
+  assert.equal(g['Rest between rounds'], 'None');
+  assert.equal(g['Rest between blocks'], '1 min');
+  const segs = buildSegments(w.timer, ['A', 'B']);
+  assert.equal(segs.filter((s) => s.phase === 'rest').length, 1); // only the rest between the two blocks
+  assert.equal(totalSeconds(segs), 2 * 600 + 60);
+});

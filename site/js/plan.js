@@ -75,7 +75,7 @@ export function workoutPlan(w) {
     const restBlock = e => e.kind === 'rest' && Number(e.sec);
     if (per > 1) {
       glance.push(['Blocks', String(Math.ceil(work / per))], ['Rounds per block', String(per)]);
-      if (recover.size) glance.push(['Rest between rounds', secLabel(t.blockRest)]);
+      glance.push(['Rest between rounds', recover.size ? secLabel(t.blockRest) : 'None']);
       const between = t.blocks.find(restBlock);
       if (between) glance.push(['Rest between blocks', secLabel(Number(between.sec))]);
     } else {
