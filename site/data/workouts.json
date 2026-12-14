@@ -2063,9 +2063,9 @@
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-14",
-      "time": "",
-      "club": "",
-      "kind": "own",
+      "time": "06:30",
+      "club": "Virgin Active Rosebank",
+      "kind": "class",
       "playlist": [],
       "timer": {
         "type": "blocks",
@@ -2304,7 +2304,7 @@
       "photos": [],
       "duration_min": 61,
       "published": true,
-      "updated_at": "2026-12-14T04:19:31.622Z",
+      "updated_at": "2026-12-14T05:25:55.617Z",
       "exercises": [
         {
           "library_id": 42,
