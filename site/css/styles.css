@@ -527,3 +527,11 @@ body.timer-full{overflow:hidden}
 .mini-h{display:flex;align-items:center;gap:12px}
 .mini-art{flex:none;width:56px;height:56px;padding:3px;border-radius:14px;background:#fff;object-fit:contain}
 .build-card .bc-icon.mini-art{width:52px;height:52px;font-size:0}
+/* warm-up and cool-down: the stretches as small cards, 3 across on phones */
+.stretch-sec .stretch-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+@media (min-width:600px){.stretch-sec .stretch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.stretch-sec .stretch-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.stretch-sec .stretch-grid .card img,.stretch-sec .stretch-grid .card .ph{aspect-ratio:1/1}
+.stretch-sec .stretch-grid .card-body{padding:6px 6px 8px;gap:2px}
+.stretch-sec .stretch-grid .card h3{font-size:.78rem}
+.stretch-sec .stretch-grid .card-muscles{font-size:.7rem;font-weight:500}

@@ -141,6 +141,12 @@ export function cleanKit(list) {
   return list.map((k, i) => ({ item: text(k?.item, 60, `What you need, item ${i + 1}`, true), instead: text(k?.instead, 200, `What you need, item ${i + 1}: instead`) }));
 }
 
+function cleanIds(list, label) {
+  if (list === undefined || list === null) return [];
+  if (!Array.isArray(list) || list.length > 12) fail(`${label} can have up to 12 stretches.`);
+  return [...new Set(list.map((id, i) => intOrNull(id, 1, 1e9, `${label} stretch ${i + 1}`) ?? fail(`${label} stretch ${i + 1} is not valid.`)))];
+}
+
 export function cleanWorkout(w, label = 'Workout') {
   if (!w || typeof w !== 'object') fail(`${label} is not valid.`);
   const date = text(w.date, 10, 'Date');
@@ -161,6 +167,9 @@ export function cleanWorkout(w, label = 'Workout') {
     // 'own': the coach's own workout, for anyone, anywhere; 'class': from a class the coach ran (date, time and club)
     kind: w.kind === 'own' || w.kind === 'class' ? w.kind : w.club || w.time ? 'class' : 'own',
     kit: cleanKit(w.kit),
+    // stretches from the library to do before and after: their ids, in order
+    warmup: cleanIds(w.warmup, 'Warm-up'),
+    cooldown: cleanIds(w.cooldown, 'Cool-down'),
     playlist: cleanPlaylist(w.playlist),
     timer: ((t) => { // a block can only name exercises the workout has
       for (const b of t.blocks || []) if (b.exercises) b.exercises = b.exercises.filter((k) => k <= exercises.length);

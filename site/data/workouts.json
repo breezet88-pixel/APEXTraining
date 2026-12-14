@@ -42,6 +42,22 @@
           }
         ]
       },
+      "warmup": [
+        217,
+        218,
+        249,
+        255,
+        247,
+        230
+      ],
+      "cooldown": [
+        257,
+        244,
+        243,
+        246,
+        259,
+        260
+      ],
       "photos": [],
       "duration_min": null,
       "published": true,
@@ -144,6 +160,22 @@
           }
         ]
       },
+      "warmup": [
+        248,
+        222,
+        226,
+        253,
+        254,
+        230
+      ],
+      "cooldown": [
+        235,
+        232,
+        237,
+        238,
+        233,
+        241
+      ],
       "photos": [],
       "duration_min": null,
       "published": true,
@@ -369,6 +401,22 @@
         "notes": "",
         "image": ""
       },
+      "warmup": [
+        217,
+        222,
+        252,
+        267,
+        231,
+        248
+      ],
+      "cooldown": [
+        232,
+        237,
+        238,
+        235,
+        245,
+        242
+      ],
       "photos": [],
       "duration_min": null,
       "published": true,
@@ -530,6 +578,22 @@
         "notes": "",
         "image": ""
       },
+      "warmup": [
+        256,
+        223,
+        222,
+        249,
+        255,
+        228
+      ],
+      "cooldown": [
+        233,
+        232,
+        234,
+        236,
+        258,
+        244
+      ],
       "photos": [],
       "duration_min": 42,
       "published": true,
@@ -751,6 +815,22 @@
           }
         ]
       },
+      "warmup": [
+        217,
+        220,
+        252,
+        228,
+        223,
+        248
+      ],
+      "cooldown": [
+        232,
+        234,
+        238,
+        258,
+        243,
+        240
+      ],
       "kit": [
         {
           "item": "Dumbbells",
@@ -963,6 +1043,22 @@
           }
         ]
       },
+      "warmup": [
+        256,
+        223,
+        224,
+        249,
+        254,
+        247
+      ],
+      "cooldown": [
+        233,
+        232,
+        238,
+        245,
+        244,
+        260
+      ],
       "kit": [
         {
           "item": "Dumbbells",
@@ -1093,6 +1189,22 @@
         "notes": "",
         "image": ""
       },
+      "warmup": [
+        217,
+        222,
+        228,
+        251,
+        231,
+        247
+      ],
+      "cooldown": [
+        232,
+        264,
+        236,
+        245,
+        244,
+        241
+      ],
       "photos": [],
       "duration_min": 40,
       "published": true,
@@ -1340,6 +1452,23 @@
           }
         ]
       },
+      "warmup": [
+        217,
+        249,
+        222,
+        253,
+        254,
+        231
+      ],
+      "cooldown": [
+        232,
+        233,
+        234,
+        235,
+        257,
+        242,
+        240
+      ],
       "kit": [
         {
           "item": "Dumbbells",
@@ -1632,6 +1761,22 @@
           }
         ]
       },
+      "warmup": [
+        217,
+        249,
+        220,
+        226,
+        227,
+        228
+      ],
+      "cooldown": [
+        232,
+        264,
+        245,
+        258,
+        240,
+        242
+      ],
       "kit": [
         {
           "item": "Dumbbells",
@@ -1787,6 +1932,22 @@
         "notes": "",
         "image": ""
       },
+      "warmup": [
+        217,
+        222,
+        225,
+        226,
+        231,
+        248
+      ],
+      "cooldown": [
+        232,
+        236,
+        233,
+        234,
+        257,
+        242
+      ],
       "photos": [],
       "duration_min": 36,
       "published": true,
@@ -1951,6 +2112,23 @@
           }
         ]
       },
+      "warmup": [
+        247,
+        217,
+        255,
+        221,
+        267,
+        231
+      ],
+      "cooldown": [
+        235,
+        232,
+        245,
+        244,
+        258,
+        242,
+        260
+      ],
       "kit": [
         {
           "item": "A mat",
@@ -2059,7 +2237,7 @@
     {
       "id": 12,
       "title": "Full Body Ladder: 30 sec to 2 min",
-      "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\nNo rest inside a block: go straight from A to B and on to the next round. After both 2 min exercises, rest 1 min, then start the next block.\n\nWarm-up first (3 to 5 min): jumping jacks, bodyweight squats, hip hinges and arm circles.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Jumping jacks + Kettlebell swings\nBlock 4: Push-ups + Sit-ups\n\nCool-down after: stretch your hip flexors, hamstrings, glutes, chest and lats.\n\nAbout 43 minutes on the timer.",
+      "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\nNo rest inside a block: go straight from A to B and on to the next round. After both 2 min exercises, rest 1 min, then start the next block.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Jumping jacks + Kettlebell swings\nBlock 4: Push-ups + Sit-ups\n\nAbout 43 minutes on the timer.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-14",
@@ -2283,6 +2461,24 @@
           }
         ]
       },
+      "warmup": [
+        217,
+        222,
+        254,
+        223,
+        251,
+        231
+      ],
+      "cooldown": [
+        232,
+        233,
+        234,
+        235,
+        236,
+        245,
+        244,
+        258
+      ],
       "kit": [
         {
           "item": "A kettlebell",

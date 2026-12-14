@@ -2,7 +2,7 @@
 // offline on any device and can be printed to PDF. Any workout in the library can be downloaded.
 import { timerSummary } from './timer.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
-import { HEALTH_NOTE } from './common.js';
+import { HEALTH_NOTE, STRETCH_HOW } from './common.js';
 import { kitOf } from './kit.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -55,6 +55,18 @@ async function workoutSection(w, pictureAsDataUrl) {
     for (const i of plan.others) html += await card(i);
     parts.push(`${html}</div>`);
   }
+  const stretches = async (list, title, how) => {
+    if (!list?.length) return '';
+    let html = `<div class="block"><h2>${esc(title)}</h2><p><i>${esc(how)}</i></p>`;
+    for (const x of list) {
+      const pic = x.image ? await pictureAsDataUrl(x.image).catch(() => null) : null;
+      html += `<section><h3>${esc(x.name)}</h3>${dataPic(pic) ? `<img class="small" src="${pic}" alt="How to do ${esc(x.name)}">` : ''}` +
+        `${x.summary ? `<p class="lead"><b>How:</b> ${esc(x.summary)}</p>` : ''}${x.muscles ? `<p><b>Muscles:</b> ${esc(x.muscles)}</p>` : ''}</section>`;
+    }
+    return `${html}</div>`;
+  };
+  const warm = await stretches(w.warmupMoves, 'Warm-up', STRETCH_HOW.warm[1]);
+  const cool = await stretches(w.cooldownMoves, 'Cool-down', STRETCH_HOW.cool[1]);
   const notes = noteLines(w.description);
   return `<h1>${esc(w.title)}</h1>` +
     `${when ? `<p class="meta"><b>${w.kind === 'own' || w.kind === 'mine' || (!w.kind && !w.club && !w.time) ? 'Date' : 'Class'}:</b> ${esc(when)}</p>` : ''}` +
@@ -62,7 +74,7 @@ async function workoutSection(w, pictureAsDataUrl) {
     `<h2>What you need</h2><ul class="notes">${kit}</ul>` +
     `${w.about ? `<p><b>About ${esc(w.category)}:</b> ${esc(w.about)}</p>` : ''}` +
     `${notes.length ? `<p><b>Coach’s notes:</b></p>${lines(notes)}` : ''}` +
-    `${music ? `<p><b>Playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}<p class="meta">${esc(HEALTH_NOTE)}</p>${parts.join('')}`;
+    `${music ? `<p><b>Playlist:</b></p><ul>${music}</ul>` : ''}${photos.join('')}<p class="meta">${esc(HEALTH_NOTE)}</p>${warm}${parts.join('')}${cool}`;
 }
 
 const STYLE = '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#111}h1{margin:0 0 4px}.meta{color:#555;margin:0 0 12px}' +
@@ -71,7 +83,7 @@ const STYLE = '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;ma
   'article.workout{border-top:4px solid #c40500;margin-top:28px;padding-top:12px;break-before:page}.toc li{margin:4px 0}' +
   '.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:8px 0 12px}.kv div{border:1px solid #ddd;border-radius:8px;padding:4px 8px}' +
   '.kv dt{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#666}.kv dd{margin:0;font-weight:700}' +
-  '.block{border-top:3px solid #c40500;margin-top:20px;padding-top:6px}.block.rest{border-top-color:#bbb}.block>h2{font-size:1.25rem}h3{margin:0 0 4px;font-size:1.1rem}.notes{margin:4px 0;padding-left:20px}</style>';
+  '.block{border-top:3px solid #c40500;margin-top:20px;padding-top:6px}.block.rest{border-top-color:#bbb}.block>h2{font-size:1.25rem}h3{margin:0 0 4px;font-size:1.1rem}.notes{margin:4px 0;padding-left:20px}img.small{max-width:220px}</style>';
 const wrap = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>${STYLE}</head><body>${body}</body></html>`;
 // the same picture is fetched once, even when several workouts use it
 const once = (pictureAsDataUrl) => { const seen = new Map(); return (p) => { if (!seen.has(p)) seen.set(p, pictureAsDataUrl(p)); return seen.get(p); }; };

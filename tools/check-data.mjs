@@ -15,6 +15,15 @@ export function checkData(siteDir = SITE_DIR) {
   cleanSettings(read('settings.json'));
   const library = cleanLibrary(read('exercises.json'));
   checkLinks(workouts, library);
+  // every workout has a warm-up and a cool-down, picked from the library's warm-up and cool-down stretches
+  const groupOf = new Map(library.exercises.map((x) => [x.id, x.equipment]));
+  for (const w of workouts.workouts) {
+    for (const [key, group] of [['warmup', 'Warm-up stretches'], ['cooldown', 'Cool-down stretches']]) {
+      if (!w[key].length) throw new Error(`Workout ${w.id} (${w.title}) has no ${key === 'warmup' ? 'warm-up' : 'cool-down'}.`);
+      const wrong = w[key].filter((id) => groupOf.get(id) !== group);
+      if (wrong.length) throw new Error(`Workout ${w.id} ${key}: ${wrong.join(', ')} not in ${group}.`);
+    }
+  }
   const used = new Set([...usedImages(workouts, library), ...classes.types.map((t) => t.image).filter(Boolean), ...artImages()]);
   const stored = fs.readdirSync(path.join(siteDir, 'images')).map((f) => `images/${f}`).filter((p) => IMAGE_PATH.test(p));
   const missing = [...used].filter((p) => !stored.includes(p));

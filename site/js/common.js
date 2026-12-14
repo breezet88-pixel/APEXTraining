@@ -43,7 +43,16 @@ export function resolveExercise(e, index) {
   return { ...e, name: e.name || x.name, variation: !!e.name && e.name !== x.name, equipment: x.equipment, image: x.image, summary: x.summary || '', movement: x.movement, key_points: x.key_points || [],
     muscles: e.muscles || x.muscles || '', benefit: x.benefit || '' };
 }
-export const resolveWorkout = (w, index) => ({ ...w, exercises: w.exercises.map((e) => resolveExercise(e, index)) });
+// how to do the warm-up and the cool-down (the workout page and downloads)
+export const STRETCH_HOW = {
+  warm: ['🤸 Warm-up', 'About 5 min before you start. Do each move for 30 to 45 sec, easy at first, then a little bigger.'],
+  cool: ['🧘 Cool-down', 'About 5 min after you finish. Hold each stretch for 30 sec, on both sides. Breathe slowly; it should not hurt.'],
+};
+const moves = (ids, index) => (ids || []).map((id) => index.get(id)).filter(Boolean)
+  .map((x) => ({ id: x.id, name: x.name, image: x.image || '', summary: x.summary || '', muscles: x.muscles || '' }));
+// warm-up and cool-down stretches come whole from the library, so a saved copy still has them offline
+export const resolveWorkout = (w, index) => ({ ...w, exercises: w.exercises.map((e) => resolveExercise(e, index)),
+  warmupMoves: moves(w.warmup, index), cooldownMoves: moves(w.cooldown, index) });
 
 export function factsLine(e) {
   return [e.sets && e.reps ? `${e.sets} × ${e.reps}` : e.sets || e.reps, restLabel(e.rest_sec)].filter(Boolean).join(' · ');

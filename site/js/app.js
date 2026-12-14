@@ -3,7 +3,7 @@
 // download or save any workout for offline use, look up exercises, and read and post comments.
 // Display only: the content comes from the data files the coach publishes.
 import { SITE, ART, kitArt } from './config.js';
-import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, moveOfDay, saDay, msToSaMidnight } from './common.js';
+import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, STRETCH_HOW, moveOfDay, saDay, msToSaMidnight } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
 import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC, aboutTime } from './timer.js';
@@ -185,6 +185,16 @@ function planView(w, plan) {
     plan.others.length ? h('section', { class: 'block-sec' }, plan.blocks.length ? h('h2', {}, '🏋️ Other exercises') : h('h2', {}, '🏋️ Exercises'), cards(plan.others)) : null);
 }
 
+// The warm-up before the workout and the cool-down after it: library stretches picked for the muscles it works
+function stretchView(list, kind) {
+  if (!list?.length) return null;
+  const [title, how] = STRETCH_HOW[kind];
+  return h('section', { class: `block-sec stretch-sec ${kind}` }, h('h2', {}, title), h('p', { class: 'block-how' }, how),
+    h('div', { class: 'grid lib-grid stretch-grid' }, list.map((x) => h('a', { class: 'card', href: `#/e/${x.id}` },
+      x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🧘'),
+      h('div', { class: 'card-body' }, h('h3', {}, x.name), x.muscles ? h('p', { class: 'card-muscles' }, '💪 ', x.muscles) : null)))));
+}
+
 // The coach's own write-up, one line each (folded away when the blocks already show it)
 function notesView(w, plan) {
   const lines = noteLines(w.description);
@@ -202,7 +212,7 @@ const isSaved = (id) => !!savedAll()[id];
 async function saveOffline(w) {
   if ('caches' in window) {
     const cache = await caches.open(PIC_CACHE);
-    await Promise.all([...w.exercises.map((e) => e.image), w.timer?.image, ...(w.photos || []).map((p) => p.image)].filter(Boolean).map((p) => cache.add(p).catch(() => {})));
+    await Promise.all([...w.exercises.map((e) => e.image), ...[...(w.warmupMoves || []), ...(w.cooldownMoves || [])].map((x) => x.image), w.timer?.image, ...(w.photos || []).map((p) => p.image)].filter(Boolean).map((p) => cache.add(p).catch(() => {})));
   }
   try { localStorage.setItem(SAVED_KEY, JSON.stringify({ ...savedAll(), [w.id]: w })); }
   catch { throw new Error('Your browser would not let us save on this device.'); }
@@ -489,7 +499,9 @@ function detailView(id, openLog = false) {
       w.about ? h('p', { class: 'about' }, h('b', {}, `About ${w.category}: `), w.about) : null,
       notesView(w, plan),
       h('p', { class: 'health-note' }, '⚕️ ', HEALTH_NOTE),
+      stretchView(w.warmupMoves, 'warm'),
       planView(w, plan),
+      stretchView(w.cooldownMoves, 'cool'),
       photoGallery(w),
       playlist(w),
       logPanel(w, openLog),

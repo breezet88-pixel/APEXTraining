@@ -576,3 +576,17 @@ test('a variation keeps its own name but shows the library demo', () => {
   assert.equal(own[1].name, 'Sprawl');
   assert.equal(own[1].variation, false);
 });
+
+test('a workout keeps its warm-up and cool-down stretches, and they show in the download', async () => {
+  const [w] = cleanWorkouts({ workouts: [{ id: 1, title: 'T', warmup: [217, '217', 222], cooldown: [232], exercises: [] }] }).workouts;
+  assert.deepEqual(w.warmup, [217, 222]);
+  assert.deepEqual(w.cooldown, [232]);
+  assert.deepEqual(cleanWorkouts({ workouts: [{ id: 2, title: 'U', exercises: [] }] }).workouts[0].warmup, []);
+  assert.throws(() => cleanWorkouts({ workouts: [{ id: 3, title: 'V', warmup: 'arm circles', exercises: [] }] }), DataError);
+  const index = libraryIndex({ exercises: [{ id: 217, name: 'Arm circles', muscles: 'Shoulders', image: 'images/a.webp' }, { id: 232, name: 'Standing quad stretch', muscles: 'Quads' }] });
+  const r = resolveWorkout(w, index);
+  assert.deepEqual(r.warmupMoves.map((x) => x.name), ['Arm circles']); // an unknown id is skipped
+  assert.equal(r.cooldownMoves[0].muscles, 'Quads');
+  const page = await buildWorkoutPage(r, 'Site', async () => null);
+  assert.ok(page.indexOf('Warm-up') < page.indexOf('Cool-down') && page.includes('Arm circles') && page.includes('Standing quad stretch'));
+});
