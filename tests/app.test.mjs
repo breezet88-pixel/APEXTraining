@@ -245,9 +245,10 @@ test('pages carry a security policy', () => {
     assert.match(s, /http-equiv="Content-Security-Policy"/, page);
     assert.match(s, /object-src 'none'/, page);
   }
-  // the app talks only to its own site: nothing is sent anywhere else
+  // the app talks only to its own site and the visit counter it names in config.js: nothing is sent anywhere else
   const connect = fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8').match(/connect-src ([^;]+);/)[1];
-  assert.equal(connect, "'self'");
+  const counter = fs.readFileSync(path.join(ROOT, 'site/js/config.js'), 'utf8').match(/counter: '([^']*)'/)[1];
+  assert.equal(connect, counter ? `'self' ${counter}` : "'self'");
 });
 
 test('published data passes the same check the deploy runs', () => {
@@ -589,4 +590,14 @@ test('a workout keeps its warm-up and cool-down stretches, and they show in the 
   assert.equal(r.cooldownMoves[0].muscles, 'Quads');
   const page = await buildWorkoutPage(r, 'Site', async () => null);
   assert.ok(page.indexOf('Warm-up') < page.indexOf('Cool-down') && page.includes('Arm circles') && page.includes('Standing quad stretch'));
+});
+
+test('visit counting sends only a page name, never anything personal', async () => {
+  const { pageOf } = await import('../site/js/count.js');
+  assert.equal(pageOf('#/w/12'), 'w:12');
+  assert.equal(pageOf('/t/3'), 't:3');
+  assert.equal(pageOf('/e/217'), 'e:217');
+  assert.equal(pageOf('/'), 'home');
+  assert.equal(pageOf('/classes/next'), null);
+  assert.equal(pageOf('/build/123?name=Thandi'), null);
 });

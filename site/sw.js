@@ -1,10 +1,10 @@
 // Service worker: makes Apex Training installable and usable offline.
 // Works under any sub-path (e.g. /APEXTraining/ on GitHub Pages).
-const SHELL = 'apex-shell-v154';
+const SHELL = 'apex-shell-v155';
 const RUNTIME = 'apex-runtime-v1';
 const KEEP = [SHELL, RUNTIME, 'apex-saved-v1'];
 const SCOPE = self.registration.scope; // ends with '/'
-const ASSETS = ['', 'index.html', 'css/styles.css', 'js/app.js', 'js/common.js', 'js/config.js', 'js/download.js', 'js/classes.js', 'js/timer.js', 'js/plan.js', 'js/formats.js', 'js/kit.js', 'js/progress.js', 'js/builder.js',
+const ASSETS = ['', 'index.html', 'css/styles.css', 'js/app.js', 'js/common.js', 'js/config.js', 'js/download.js', 'js/classes.js', 'js/timer.js', 'js/plan.js', 'js/formats.js', 'js/kit.js', 'js/count.js', 'js/progress.js', 'js/builder.js',
   'manifest.webmanifest', 'icons/apex-logo.jpg', 'icons/favicon-48.png', 'icons/icon-192.png'].map((p) => new URL(p, SCOPE).href);
 const ART = [
   'images/bac236a436e83f4353a9877af983167e.webp',

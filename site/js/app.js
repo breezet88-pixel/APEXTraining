@@ -8,6 +8,7 @@ import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './d
 import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC, aboutTime } from './timer.js';
 import { kitOf, noKit } from './kit.js';
+import { countingOn, countVisit, countingOff, setCounting } from './count.js';
 import { workoutPlan, exerciseFacts, noteLines } from './plan.js';
 import { BUILD_FORMATS, buildFormat, settingOf, choicesOf, buildTimer, makeWorkout, roundsOf, MAX_EXERCISES } from './builder.js';
 import { readLog, writeLog, addEntry, removeEntry, stats, history, exKey, backupFile, mergeBackup, saToday, percentsIn, bestMax, setMax, removeMax, roundKg } from './progress.js';
@@ -1202,17 +1203,28 @@ function confirmDelete(text, question, onYes) {
 function privacyView() {
   setTab('');
   setBanner('');
+  const gpc = navigator.globalPrivacyControl === true;
+  const box = h('input', { type: 'checkbox', id: 'count-me', checked: !countingOff(), disabled: gpc, onchange: (e) => { setCounting(e.target.checked); privacyView(); } });
   show(
     h('h1', {}, '🔒 Privacy'),
     h('p', {}, `Apex Training is run by ${SITE.coach}. It is free and needs no sign-in. This page explains, in plain words, what the app keeps and why (as the Protection of Personal Information Act, POPIA, asks).`),
-    h('h2', {}, '🚫 Nothing is collected'),
-    h('p', {}, 'The app does not count visits and sends nothing about you anywhere.'),
-    h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.')),
+    ...(countingOn() ? [
+      h('h2', {}, '👀 Counting visits'),
+      h('p', {}, `To know which workouts and exercises are useful, the app counts how many times each page is opened per day, and how many phones visited that day. It sends only the page (for example “workout 12”) and whether this is the phone’s first visit today. ${SITE.coach} sees totals only.`),
+      h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.'),
+        h('li', {}, 'Your internet address (IP address) is not stored, and nothing can link a count back to you or your phone.')),
+      h('p', { class: 'panel' }, box, ' ', h('label', { for: 'count-me' }, 'Count my visits on this phone'),
+        gpc ? h('span', { class: 'muted note' }, ' Your browser asks websites not to track you (Global Privacy Control), so this phone is never counted.') : null),
+    ] : [
+      h('h2', {}, '🚫 Nothing is collected'),
+      h('p', {}, 'The app does not count visits and sends nothing about you anywhere.'),
+      h('ul', {}, h('li', {}, 'No names, email addresses or phone numbers.'), h('li', {}, 'No cookies, no advertising, no tracking on other websites.')),
+    ]),
     h('h2', {}, '📈 My progress'),
     h('p', {}, 'The workouts you log and the weights you use are kept only on your phone. They are never sent to anyone, including Apex Training. You can delete them at any time on the My progress page.'),
     h('p', {}, 'To mark new workouts, your phone remembers which workouts you have already seen. That list also stays on your phone and is never sent anywhere.'),
     h('h2', {}, '🌐 Where it is kept'),
-    h('p', {}, 'The app is hosted on GitHub Pages. Comments you post on Facebook, Instagram or GitHub, and WhatsApp messages you send, follow those companies’ own privacy rules.'),
+    h('p', {}, `The app is hosted on GitHub Pages${countingOn() ? ', and the visit totals are kept by Cloudflare, a web hosting company' : ''}. Comments you post on Facebook, Instagram or GitHub, and WhatsApp messages you send, follow those companies’ own privacy rules.`),
     h('h2', {}, '💬 Questions'),
     h('p', {}, `Ask ${SITE.coach} on Facebook or Instagram.`),
     socialButtons());
@@ -1389,6 +1401,7 @@ async function route() {
   ml.hidden = !musicItems().length && !data?.settings.music?.url;
   ml.classList.toggle('on', path === '/music');
   if (!(path.endsWith('/log'))) window.scrollTo(0, 0);
+  countVisit(path);
 }
 addEventListener('hashchange', route);
 route();

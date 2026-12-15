@@ -13,7 +13,7 @@ It runs entirely on **GitHub**, free, with no server to look after:
 | Exercise pictures and demos | files in `site/images/` in this repository |
 | My progress (each member's logged workouts and best lifts), which workouts they have seen | only on the member's own phone |
 
-Nothing is sent anywhere: no visit counting, no problem reports, no accounts. Free to use for everyone; contributions are voluntary and unlock nothing. GitHub Pages has no visitor limit, only a soft 100 GB/month bandwidth guideline (roughly 100,000 workout views a month with pictures).
+Only visit totals are sent (js/count.js, to the counter at apex-inbox.breezet88-pixel.workers.dev): the page opened and whether it is a phone's first visit that day. No names, cookies, IP addresses or accounts; members can switch it off on the Privacy page. No problem reports. Free to use for everyone; contributions are voluntary and unlock nothing. GitHub Pages has no visitor limit, only a soft 100 GB/month bandwidth guideline (roughly 100,000 workout views a month with pictures).
 
 ## Publishing
 
@@ -29,7 +29,7 @@ Repository *Settings* → *Pages* → *Build and deployment* → Source: **GitHu
 - **Classes**: the week's timetable with each class type's description and its Virgin Active page, plus a note that every workout in the app is for everyone.
 - **Support Coach Breeze**: on home and its own page: *Apex Training is free to use. If you would like to make a contribution or support the app, message Breeze for details on how to contribute.*, with a WhatsApp button for each number in `settings.json` (`donate.phones`); a payment link (`donate.url`) also works.
 - **↻ Refresh** (bottom of every page): a hard refresh that fetches fresh copies of every file, keeping workouts saved for offline use. When a new version is published, the app loads it by itself on the next open (not in the middle of the timer or while typing).
-- **Privacy** (footer): a plain-English page (POPIA). Nothing is collected; progress and the list of seen workouts stay on the phone.
+- **Privacy** (footer): a plain-English page (POPIA). Explains the visit counting (with a switch to turn it off on that phone); progress and the list of seen workouts stay on the phone.
 - **Health note**: workouts, the timer and downloads say to train within your limits and to check with a doctor first if injured, unwell, pregnant or new to exercise.
 
 ## Good to know

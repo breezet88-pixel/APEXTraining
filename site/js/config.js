@@ -3,6 +3,7 @@ export const SITE = {
   name: 'Apex Training',
   coach: 'Breeze Kobola', // shown to members wherever the app talks about the coach
   repo: 'breezet88-pixel/APEXTraining', // the GitHub repository (comments use it)
+  counter: 'https://apex-inbox.breezet88-pixel.workers.dev', // visit counts (js/count.js). Empty: switched off
   timezone: 'Africa/Johannesburg',       // South African time: decides "today" for class dates and the class schedule
 };
 
