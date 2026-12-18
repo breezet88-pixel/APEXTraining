@@ -2859,7 +2859,7 @@
     {
       "id": 13,
       "title": "Accumulator Up and Down: 3 x 3",
-      "description": "3 blocks, 3 exercises each. 1 min per exercise, straight from one exercise to the next. Each block builds up, then back down:\nRound 1: exercise 1, then rest 10 sec\nRound 2: exercises 1 and 2, then rest 10 sec\nRound 3: exercises 1, 2 and 3, then rest 30 sec\nRound 4: exercise 3, then rest 10 sec\nRound 5: exercises 3 and 2, then rest 10 sec\nRound 6: exercises 3, 2 and 1, then rest 1 min and start the next block\nYou do each exercise for 4 minutes in its block, so pace yourself.\n\nBlock 1, cardio: Burpees, Kettlebell swings, Lateral skater bounds\nBlock 2, legs: Goblet squats, Dumbbell Romanian deadlifts, Kettlebell goblet reverse lunges\nBlock 3, upper body and core: Dumbbell overhead presses, Renegade rows, Russian twists\n\nAbout 42 minutes on the timer.",
+      "description": "3 blocks, 3 exercises each. 1 min per exercise, straight from one exercise to the next. Each block builds up, then back down:\nRound 1: exercise 1, then rest 10 sec\nRound 2: exercises 1 and 2, then rest 10 sec\nRound 3: exercises 1, 2 and 3, then rest 30 sec\nRound 4: exercise 3, then rest 10 sec\nRound 5: exercises 3 and 2, then rest 10 sec\nRound 6: exercises 3, 2 and 1, then rest 1 min and start the next block\nYou do each exercise for 4 minutes in its block, so pace yourself.\n\nBlock 1, cardio: Burpees, Kettlebell swings, Lateral skater bounds\nBlock 2, legs: Goblet squats, Dumbbell Romanian deadlifts, Walking lunges\nBlock 3, upper body and core: Dumbbell overhead presses, Renegade rows, Russian twists\n\nAbout 42 minutes on the timer.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-18",
@@ -3216,7 +3216,7 @@
       "photos": [],
       "duration_min": 42,
       "published": true,
-      "updated_at": "2026-12-18T01:50:33.355Z",
+      "updated_at": "2026-12-18T01:55:07.933Z",
       "exercises": [
         {
           "library_id": 41,
@@ -3274,14 +3274,14 @@
           "image": ""
         },
         {
-          "library_id": 176,
+          "library_id": 14,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "",
           "reps": "1 min",
           "rest_sec": null,
-          "cues": "Bell at your chest, step back into a lunge and drive up through the front heel. Swap legs every rep.",
+          "cues": "Dumbbells by your sides, long steps forwards, back knee towards the floor. No space? Lunge forwards and step back to the start.",
           "image": ""
         },
         {
