@@ -610,10 +610,10 @@ test('an accumulator that builds up and back down shows its rests and repeats at
   assert.equal(g.Blocks, '3');
   assert.equal(g['Rounds per block'], '6');
   assert.equal(g['Rest between rounds'], '10 sec or 30 sec');
-  assert.equal(g['Rest between blocks'], '30 sec');
+  assert.equal(g['Rest between blocks'], '1 min');
   assert.equal(g.Exercises, '9');
   const work = p.blocks.filter((b) => b.kind === 'work');
   assert.deepEqual(work[3].again, ['Move 3']); // round 4 is exercise 3 again
   assert.deepEqual(work[5].again, ['Move 3', 'Move 2', 'Move 1']);
-  assert.equal(totalSeconds(buildSegments(w.timer, named.exercises.map((e) => e.name))), 2430);
+  assert.equal(totalSeconds(buildSegments(w.timer, named.exercises.map((e) => e.name))), 2490);
 });
