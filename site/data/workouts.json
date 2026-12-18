@@ -2486,7 +2486,7 @@
         },
         {
           "item": "Dumbbells",
-          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or a backpack with books in it. For renegade push-ups, do push-ups on the floor."
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or a backpack with books in it. For renegade rows, do bent-over rows."
         },
         {
           "item": "A mat",
@@ -2852,6 +2852,469 @@
           "reps": "2 min",
           "rest_sec": null,
           "cues": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Accumulator Up and Down: 3 x 3",
+      "description": "3 blocks, 3 exercises each. 1 min per exercise, straight from one exercise to the next. Each block builds up, then back down:\nRound 1: exercise 1, then rest 10 sec\nRound 2: exercises 1 and 2, then rest 10 sec\nRound 3: exercises 1, 2 and 3, then rest 30 sec\nRound 4: exercise 3, then rest 10 sec\nRound 5: exercises 3 and 2, then rest 10 sec\nRound 6: exercises 3, 2 and 1, then rest 30 sec and start the next block\nYou do each exercise for 4 minutes in its block, so pace yourself.\n\nBlock 1, cardio: Burpees, Kettlebell swings, Lateral skater bounds\nBlock 2, legs: Goblet squats, Dumbbell Romanian deadlifts, Kettlebell goblet reverse lunges\nBlock 3, upper body and core: Push-ups, Renegade rows, Russian twists\n\nAbout 41 minutes on the timer.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-18",
+      "time": "",
+      "club": "Virgin Active Rosebank",
+      "kind": "class",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "notes": "Warm up for 3 to 5 min before you start, and stretch after.",
+        "block_rest_sec": 0,
+        "rounds_per_block": 6,
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "Block 1 cardio, round 1",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              1
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 1 cardio, round 2",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              1,
+              2
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 1 cardio, round 3",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              1,
+              2,
+              3
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 30
+          },
+          {
+            "kind": "work",
+            "name": "Block 1 cardio, round 4",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              3
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 1 cardio, round 5",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              3,
+              2
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 1 cardio, round 6",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              3,
+              2,
+              1
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest before Block 2",
+            "sec": 30
+          },
+          {
+            "kind": "work",
+            "name": "Block 2 legs, round 1",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              4
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 2 legs, round 2",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              4,
+              5
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 2 legs, round 3",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              4,
+              5,
+              6
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 30
+          },
+          {
+            "kind": "work",
+            "name": "Block 2 legs, round 4",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              6
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 2 legs, round 5",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              6,
+              5
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 2 legs, round 6",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              6,
+              5,
+              4
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest before Block 3",
+            "sec": 30
+          },
+          {
+            "kind": "work",
+            "name": "Block 3 upper and core, round 1",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              7
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 3 upper and core, round 2",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              7,
+              8
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 3 upper and core, round 3",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              7,
+              8,
+              9
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 30
+          },
+          {
+            "kind": "work",
+            "name": "Block 3 upper and core, round 4",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              9
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 3 upper and core, round 5",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              9,
+              8
+            ],
+            "mode": "turns"
+          },
+          {
+            "kind": "rest",
+            "name": "Rest",
+            "sec": 10
+          },
+          {
+            "kind": "work",
+            "name": "Block 3 upper and core, round 6",
+            "sec": 60,
+            "rounds": 1,
+            "rest_sec": 0,
+            "exercises": [
+              9,
+              8,
+              7
+            ],
+            "mode": "turns"
+          }
+        ],
+        "image": ""
+      },
+      "warmup": [
+        217,
+        222,
+        256,
+        254,
+        251,
+        231
+      ],
+      "cooldown": [
+        232,
+        233,
+        236,
+        235,
+        245,
+        244,
+        258,
+        240
+      ],
+      "kit": [
+        {
+          "item": "A kettlebell",
+          "instead": "No kettlebell? Hold one dumbbell by its end, or a backpack with books in it by the top strap."
+        },
+        {
+          "item": "Dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or a backpack with books in it. For renegade rows, do bent-over rows."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 41,
+      "published": true,
+      "updated_at": "2026-12-18T01:14:20.650Z",
+      "exercises": [
+        {
+          "library_id": 41,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Steady, not a sprint: you do these 4 times in this block. Step back instead of jumping if you need to.",
+          "image": ""
+        },
+        {
+          "library_id": 1,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Snap the hips forwards and let the bell float to chest height. Keep it powerful, not rushed.",
+          "image": ""
+        },
+        {
+          "library_id": 40,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Bound side to side and land softly on one leg. Smaller hops if you are tired, but keep moving.",
+          "image": ""
+        },
+        {
+          "library_id": 2,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Hold the bell at your chest, sit deep, stand tall. A heavier bell than you think.",
+          "image": ""
+        },
+        {
+          "library_id": 87,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Soft knees, push the hips back and slide the dumbbells down your thighs. Squeeze the glutes to stand.",
+          "image": ""
+        },
+        {
+          "library_id": 176,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Bell at your chest, step back into a lunge and drive up through the front heel. Swap legs every rep.",
+          "image": ""
+        },
+        {
+          "library_id": 43,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Chest to the floor, body in one straight line. Drop to your knees when the form goes.",
+          "image": ""
+        },
+        {
+          "library_id": 17,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Feet wide for balance. Row one dumbbell to your hip, put it down softly, then the other side.",
+          "image": ""
+        },
+        {
+          "library_id": 58,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "1 min",
+          "rest_sec": null,
+          "cues": "Sit back with your chest up and turn the dumbbell from hip to hip. Feet down if you need to.",
           "image": ""
         }
       ]

@@ -601,3 +601,19 @@ test('visit counting sends only a page name, never anything personal', async () 
   assert.equal(pageOf('/classes/next'), null);
   assert.equal(pageOf('/build/123?name=Thandi'), null);
 });
+
+test('an accumulator that builds up and back down shows its rests and repeats at a glance', () => {
+  const w = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/workouts.json'), 'utf8')).workouts.find((x) => x.id === 13);
+  const named = { ...w, exercises: w.exercises.map((e, i) => ({ ...e, name: `Move ${i + 1}` })) };
+  const p = workoutPlan(named);
+  const g = Object.fromEntries(p.glance);
+  assert.equal(g.Blocks, '3');
+  assert.equal(g['Rounds per block'], '6');
+  assert.equal(g['Rest between rounds'], '10 sec or 30 sec');
+  assert.equal(g['Rest between blocks'], '30 sec');
+  assert.equal(g.Exercises, '9');
+  const work = p.blocks.filter((b) => b.kind === 'work');
+  assert.deepEqual(work[3].again, ['Move 3']); // round 4 is exercise 3 again
+  assert.deepEqual(work[5].again, ['Move 3', 'Move 2', 'Move 1']);
+  assert.equal(totalSeconds(buildSegments(w.timer, named.exercises.map((e) => e.name))), 2430);
+});

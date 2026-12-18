@@ -46,7 +46,9 @@ export function workoutPlan(w) {
       const sec = Number(b.sec) || 0;
       if (sec) { recovery(); lastRan = i; }
       if (b.kind === 'rest') { blocks.push({ kind: 'rest', heading: b.name || titles[i], facts: [['Rest', sec ? secLabel(sec) : 'not set']], exercises: [] }); return; }
-      const ex = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length && !inBlock.has(k));
+      const refs = (b.exercises || []).map(Number).filter((k) => k >= 1 && k <= names.length);
+      const ex = refs.filter((k) => !inBlock.has(k));
+      const again = [...new Set(refs.filter((k) => inBlock.has(k)))].map((k) => names[k - 1]); // shown in an earlier block (an accumulator)
       ex.forEach((k) => inBlock.add(k));
       const restLadder = Array.isArray(b.rest_ladder) && b.rest_ladder.length > 1;
       const rest = restLadder ? 1 : Number(b.rest_sec) || 0;
@@ -66,8 +68,8 @@ export function workoutPlan(w) {
       if (ex.length > 1 || eachOnce) facts.push(['Order', eachOnce ? 'Each exercise once, in order' : turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
       if (sec && !once) facts.push(['Block time', secLabel(blockSeconds(b, names))]);
       const heading = headingOf(b, titles[i]);
-      blocks.push({ kind: 'work', heading, facts, how: fmt?.how || '', exercises: ex.map((k) => k - 1),
-        notes: ex.length ? [] : notesByBlock(w.description)[keyOf(b.name || '')] || [] });
+      blocks.push({ kind: 'work', heading, facts, how: fmt?.how || '', exercises: ex.map((k) => k - 1), again,
+        notes: ex.length || again.length ? [] : notesByBlock(w.description)[keyOf(b.name || '')] || [] });
     });
     const work = blocks.filter((b) => b.kind === 'work').length;
     const acc = !!own; // a member's own workout: its blocks are its rounds
@@ -75,9 +77,12 @@ export function workoutPlan(w) {
     const restBlock = e => e.kind === 'rest' && Number(e.sec);
     if (per > 1) {
       glance.push(['Blocks', String(Math.ceil(work / per))], ['Rounds per block', String(per)]);
-      glance.push(['Rest between rounds', recover.size ? secLabel(t.blockRest) : 'None']);
-      const between = t.blocks.find(restBlock);
-      if (between) glance.push(['Rest between blocks', secLabel(Number(between.sec))]);
+      // a rest block after the last round of a block is "between blocks"; any other is "between rounds"
+      const inside = new Set(recover.size ? [t.blockRest] : []); const between = new Set(); let done = 0;
+      t.blocks.forEach((e) => { if (e.kind === 'work' && Number(e.sec)) done++; else if (restBlock(e)) (done % per ? inside : between).add(Number(e.sec)); });
+      const list = (set) => [...set].sort((a, b) => a - b).map(secLabel).join(' or ');
+      glance.push(['Rest between rounds', inside.size ? list(inside) : 'None']);
+      if (between.size) glance.push(['Rest between blocks', list(between)]);
     } else {
       glance.push([acc ? 'Rounds' : 'Blocks', String(work)]);
       if (recover.size) glance.push([acc ? 'Rest between rounds' : 'Recovery between blocks', secLabel(t.blockRest)]);

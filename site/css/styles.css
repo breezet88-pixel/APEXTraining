@@ -535,3 +535,4 @@ body.timer-full{overflow:hidden}
 .stretch-sec .stretch-grid .card-body{padding:6px 6px 8px;gap:2px}
 .stretch-sec .stretch-grid .card h3{font-size:.78rem}
 .stretch-sec .stretch-grid .card-muscles{font-size:.7rem;font-weight:500}
+.block-again{margin:6px 0 4px;font-weight:600;color:var(--muted, #b9bcc2)}

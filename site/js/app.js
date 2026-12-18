@@ -180,7 +180,9 @@ function planView(w, plan) {
         h('h2', {}, /warm/i.test(b.heading) ? '🤸 ' : /cool/i.test(b.heading) ? '🧘 ' : '🔥 ', b.heading),
         kv(b.facts, 'block-facts'),
         b.how ? h('p', { class: 'block-how' }, b.how) : null,
+        b.again?.length ? h('p', { class: 'block-again' }, '🔁 ', b.exercises.length ? 'Also: ' : 'Again: ', b.again.join(', '), ' (shown above)') : null,
         b.exercises.length ? cards(b.exercises)
+          : b.again?.length ? null
           : b.notes?.length ? h('ul', { class: 'note-lines block-notes' }, b.notes.map((l) => h('li', {}, l)))
             : h('p', { class: 'muted' }, 'See the coach’s notes for this block.')))),
     plan.others.length ? h('section', { class: 'block-sec' }, plan.blocks.length ? h('h2', {}, '🏋️ Other exercises') : h('h2', {}, '🏋️ Exercises'), cards(plan.others)) : null);
