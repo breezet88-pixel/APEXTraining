@@ -3321,15 +3321,20 @@
     },
     {
       "id": 14,
-      "title": "Hyrox Engine: 6 x 2 min, 3 rounds",
+      "title": "Engine Builder: 6 x 2 min, 3 rounds",
       "description": "6 exercises, 2 min each, one straight after the other with no rest. Rest 1 min after all 6, then go again. 3 rounds.\n\n1. SkiErg (no SkiErg: water bottle swings with a 5 litre bottle filled with water)\n2. Skillmill run (no Skillmill: high knees or shuttle runs)\n3. Side hops over the step (no step: knee tucks)\n4. Assault bike (no bike: bicycle kicks on the floor)\n5. Reverse burpees\n6. Burpee broad jumps\n\nAt home all you need is a 5 litre water bottle and some floor space.\n\nAbout 38 minutes on the timer.",
       "category": "Conditioning",
       "level": "All levels",
       "date": "2026-12-20",
-      "time": "10:00",
+      "time": "09:00",
       "club": "Virgin Active Rosebank",
       "kind": "class",
-      "playlist": [],
+      "playlist": [
+        {
+          "url": "https://youtu.be/iXHmLQ6avV8",
+          "title": "Urban Pop Mix 2024 | DJ Erico 254 ft Halsey, Dua Lipa, Khalid"
+        }
+      ],
       "timer": {
         "type": "intervals",
         "work_sec": 120,
@@ -3392,7 +3397,7 @@
       "photos": [],
       "duration_min": 38,
       "published": true,
-      "updated_at": "2026-12-20T06:44:03.203Z",
+      "updated_at": "2026-12-20T06:53:02.337Z",
       "exercises": [
         {
           "library_id": 36,
