@@ -3318,6 +3318,149 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 14,
+      "title": "Hyrox Engine: 6 x 2 min, 3 rounds",
+      "description": "6 exercises, 2 min each, one straight after the other with no rest. Rest 1 min after all 6, then go again. 3 rounds.\n\n1. SkiErg (no SkiErg: water bottle swings with a 5 litre bottle filled with water)\n2. Skillmill run (no Skillmill: high knees or shuttle runs)\n3. Side hops over the step (no step: knee tucks)\n4. Assault bike (no bike: bicycle kicks on the floor)\n5. Reverse burpees\n6. Burpee broad jumps\n\nAt home all you need is a 5 litre water bottle and some floor space.\n\nAbout 38 minutes on the timer.",
+      "category": "Conditioning",
+      "level": "All levels",
+      "date": "2026-12-20",
+      "time": "10:00",
+      "club": "Virgin Active Rosebank",
+      "kind": "class",
+      "playlist": [],
+      "timer": {
+        "type": "intervals",
+        "work_sec": 120,
+        "rest_sec": 0,
+        "rounds": 3,
+        "round_rest_sec": 60,
+        "minutes": null,
+        "order": "circuit",
+        "notes": "Warm up for 3 to 5 min before you start, and stretch after.",
+        "image": ""
+      },
+      "warmup": [
+        256,
+        223,
+        224,
+        249,
+        254,
+        248
+      ],
+      "cooldown": [
+        232,
+        233,
+        234,
+        270,
+        235,
+        236,
+        258,
+        243
+      ],
+      "kit": [
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do water bottle swings: fill a 5 litre bottle with water and swing it like a kettlebell."
+        },
+        {
+          "item": "A Skillmill",
+          "instead": "No Skillmill? Do high knees on the spot, or shuttle runs."
+        },
+        {
+          "item": "A step",
+          "instead": "No step? Do knee tucks instead of the side hops."
+        },
+        {
+          "item": "An assault bike",
+          "instead": "No assault bike? Do bicycle kicks on the floor."
+        },
+        {
+          "item": "A 5 litre water bottle",
+          "instead": "Only if you train at home: filled with water, for the swings."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 38,
+      "published": true,
+      "updated_at": "2026-12-20T06:44:03.203Z",
+      "exercises": [
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Steady, strong pulls: hinge at the hips and drive the handles to your thighs.\nNo SkiErg? Water bottle swings: a 5 litre bottle filled with water, swung like a kettlebell.",
+          "image": ""
+        },
+        {
+          "library_id": 31,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Tall posture, quick feet. Find a pace you can hold for the full 2 minutes.\nNo Skillmill? High knees on the spot, or shuttle runs.",
+          "image": ""
+        },
+        {
+          "library_id": 166,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Hop side to side over the step, feet together, landing softly.\nNo step? Knee tucks.",
+          "image": ""
+        },
+        {
+          "library_id": 159,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Push and pull the handles while you pedal. Steady, then push the last 30 seconds.\nNo assault bike? Bicycle kicks on the floor.",
+          "image": ""
+        },
+        {
+          "library_id": 212,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Roll back onto your shoulders, rock forwards onto your feet and jump. On the floor, no kit needed.",
+          "image": ""
+        },
+        {
+          "library_id": 137,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Burpee, then jump forwards as far as you can and land softly. Turn around and come back. On the floor, no kit needed.",
+          "image": ""
+        }
+      ]
     }
   ]
 }
