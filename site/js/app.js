@@ -344,15 +344,15 @@ function supportCard() {
     h('a', { class: 'sc-btn', href: '#/support' }, '♥ How to contribute'));
 }
 
-// ---------- Apex merch: coming soon (nothing can be ordered or paid for yet) ----------
+// ---------- Apex branded apparel: coming soon (nothing can be ordered or paid for yet) ----------
 const MERCH = [
   { icon: '👕', name: 'T-shirts', sub: 'With the Apex logo, for training and every day.' },
   { icon: '🧢', name: 'Caps', sub: 'The Apex logo on the front.' },
   { icon: '🩳', name: 'Shorts', sub: 'Training shorts with the Apex logo.' },
 ];
-const merchCard = () => h('a', { class: 'build-card merch-card', href: '#/merch' },
+const merchCard = () => h('a', { class: 'build-card merch-card', href: '#/apparel' },
   h('span', { class: 'bc-icon', 'aria-hidden': 'true' }, '🛍️'),
-  h('span', {}, h('strong', {}, 'Apex merch ', h('span', { class: 'soon-pill' }, 'Coming soon')), h('span', { class: 'sub' }, 'T-shirts, caps and shorts with the Apex logo.')));
+  h('span', {}, h('strong', {}, 'Apex branded apparel ', h('span', { class: 'soon-pill' }, 'Coming soon')), h('span', { class: 'sub' }, 'T-shirts, caps and shorts with the Apex logo.')));
 function merchView() {
   setTab('');
   setBanner('');
@@ -360,15 +360,15 @@ function merchView() {
   show(
     h('section', { class: 'merch-hero' },
       h('span', { class: 'hero-logo' }, h('img', { src: 'icons/apex-logo.jpg', alt: 'Apex by Breeze logo', width: 1000, height: 916 })),
-      h('h1', {}, '🛍️ Apex merch'),
+      h('h1', {}, '🛍️ Apex branded apparel'),
       h('p', { class: 'soon-big' }, 'Coming soon'),
-      h('p', {}, 'Apex T-shirts, caps and shorts are on the way. You can’t order yet: this page will open for orders when they are ready.')),
+      h('p', {}, 'Apex T-shirts, caps and shorts are on the way. You can’t order yet: this page will open for orders when the apparel is ready.')),
     h('div', { class: 'merch-grid' }, MERCH.map((m) => h('div', { class: 'merch-item' },
       h('span', { class: 'merch-icon', 'aria-hidden': 'true' }, m.icon),
       h('h2', {}, m.name), h('p', { class: 'sub' }, m.sub), h('span', { class: 'soon-pill' }, 'Coming soon')))),
     p ? h('section', { class: 'panel merch-tell' }, h('h2', {}, '🔔 Want to be the first to know?'),
-      h('p', {}, `Message ${firstName()} on WhatsApp and you will hear as soon as the merch is ready.`),
-      h('a', { class: 'btn whatsapp', href: waTo(p, `Hi Coach ${firstName()}, please let me know when the Apex merch is ready. I am interested in: `), target: '_blank', rel: 'noopener noreferrer' }, 'Tell me when it’s ready')) : null,
+      h('p', {}, `Message ${firstName()} on WhatsApp and you will hear as soon as the apparel is ready.`),
+      h('a', { class: 'btn whatsapp', href: waTo(p, `Hi Coach ${firstName()}, please let me know when the Apex branded apparel is ready. I am interested in: `), target: '_blank', rel: 'noopener noreferrer' }, 'Tell me when it’s ready')) : null,
     h('a', { class: 'back', href: '#/' }, '← Back'));
 }
 
@@ -1425,7 +1425,7 @@ async function route() {
   else if (path === '/exercises') libraryView();
   else if ((m = path.match(/^\/e\/(\d+)$/))) exerciseView(Number(m[1]));
   else if (path === '/support') supportView();
-  else if (path === '/merch') merchView();
+  else if (path === '/apparel' || path === '/merch') merchView();
   else if (path === '/comments') commentsView();
   else listView();
   document.getElementById('support-link').hidden = !donateOn();

@@ -29,7 +29,7 @@ Repository *Settings* → *Pages* → *Build and deployment* → Source: **GitHu
 - **Classes**: the week's timetable with each class type's description and its Virgin Active page, plus a note that every workout in the app is for everyone.
 - **Support Coach Breeze**: on home and its own page: *Apex Training is free to use. If you would like to make a contribution or support the app, message Breeze for details on how to contribute.*, with a WhatsApp button for each number in `settings.json` (`donate.phones`); a payment link (`donate.url`) also works.
 - **↻ Refresh** (bottom of every page): a hard refresh that fetches fresh copies of every file, keeping workouts saved for offline use. When a new version is published, the app loads it by itself on the next open (not in the middle of the timer or while typing).
-- **Merch** (home card and footer): T-shirts, caps and shorts, marked *Coming soon*. Nothing can be ordered yet; a WhatsApp button lets members ask to hear when it is ready.
+- **Branded apparel** (home card and footer): T-shirts, caps and shorts, marked *Coming soon*. Nothing can be ordered yet; a WhatsApp button lets members ask to hear when it is ready.
 - **Privacy** (footer): a plain-English page (POPIA). Explains the visit counting (with a switch to turn it off on that phone); progress and the list of seen workouts stay on the phone.
 - **Health note**: workouts, the timer and downloads say to train within your limits and to check with a doctor first if injured, unwell, pregnant or new to exercise.
 

@@ -19,7 +19,7 @@ export function pageOf(path) {
   const m = p.match(/^\/([wet])\/(\d{1,9})(\/|$)/);
   if (m) return `${m[1]}:${m[2]}`;
   return { '/': 'home', '': 'home', '/week': 'week', '/classes': 'week', '/workouts': 'workouts', '/music': 'music', '/exercises': 'exercises',
-    '/comments': 'comments', '/support': 'support', '/merch': 'merch', '/progress': 'progress', '/privacy': 'privacy' }[p] || null;
+    '/comments': 'comments', '/support': 'support', '/apparel': 'apparel', '/merch': 'apparel', '/progress': 'progress', '/privacy': 'privacy' }[p] || null;
 }
 
 export const countingOff = () => get(NOCOUNT) === '1' || navigator.globalPrivacyControl === true;
