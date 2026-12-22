@@ -3466,6 +3466,210 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 15,
+      "title": "Two-Hand Full Body EMOM: 2 x 25 min",
+      "description": "Full body with dumbbells and a kettlebell only. Every exercise uses both hands on the weight, and both arms or both legs work together: no single-arm, single-leg or alternating moves.\n\nEMOM: every minute on the minute. At the start of each minute do the reps, then rest until the next minute starts. One round is 5 minutes, one exercise per minute. Pick a weight that lets you finish the reps in about 40 seconds.\n\nBlock A (lower body and power): 5 rounds, 25 minutes\n1. Kettlebell swing x 15\n2. Goblet squat x 12\n3. Dumbbell Romanian deadlift x 12\n4. Dumbbell thruster x 10\n5. Kettlebell sumo deadlift high pull x 12\n\nRest 1 minute.\n\nBlock B (upper body and core): 5 rounds, 25 minutes\n6. Dumbbell chest press (on the floor) x 12\n7. Dumbbell bent-over row x 12\n8. Dumbbell overhead press x 10\n9. Halo x 8 (4 each way)\n10. Russian twist x 20 (10 each side)\n\nAbout 51 minutes on the timer.",
+      "category": "Strength and Power",
+      "level": "All levels",
+      "date": "2026-12-22",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "blocks",
+        "notes": "Warm up for 3 to 5 min before you start, and stretch after.",
+        "block_rest_sec": 60,
+        "image": "",
+        "blocks": [
+          {
+            "kind": "work",
+            "name": "A",
+            "sec": 60,
+            "rounds": 5,
+            "rest_sec": 0,
+            "exercises": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "mode": "turns",
+            "format": "emom"
+          },
+          {
+            "kind": "work",
+            "name": "B",
+            "sec": 60,
+            "rounds": 5,
+            "rest_sec": 0,
+            "exercises": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "mode": "turns",
+            "format": "emom"
+          }
+        ]
+      },
+      "warmup": [
+        217,
+        222,
+        254,
+        223,
+        255,
+        230
+      ],
+      "cooldown": [
+        232,
+        233,
+        236,
+        235,
+        245,
+        244,
+        266,
+        240
+      ],
+      "kit": [
+        {
+          "item": "A kettlebell",
+          "instead": "No kettlebell? Hold one dumbbell by its ends with both hands."
+        },
+        {
+          "item": "A pair of dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles (1.5 or 2 litre), or a backpack with books in it held with both hands."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": 51,
+      "published": true,
+      "updated_at": "2026-12-22T13:21:24.343Z",
+      "exercises": [
+        {
+          "library_id": 1,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "15 reps",
+          "rest_sec": null,
+          "cues": "Both hands on the bell. Snap the hips, arms stay long, bell floats to chest height.",
+          "image": ""
+        },
+        {
+          "library_id": 2,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "12 reps",
+          "rest_sec": null,
+          "cues": "Both hands on the bell at your chest. Sit deep between your heels, chest up.",
+          "image": ""
+        },
+        {
+          "library_id": 87,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "12 reps",
+          "rest_sec": null,
+          "cues": "One dumbbell in each hand. Soft knees, push the hips back, flat back, squeeze the glutes to stand.",
+          "image": ""
+        },
+        {
+          "library_id": 13,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10 reps",
+          "rest_sec": null,
+          "cues": "Both dumbbells at your shoulders. Squat, then drive up and press both overhead in one move.",
+          "image": ""
+        },
+        {
+          "library_id": 178,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "12 reps",
+          "rest_sec": null,
+          "cues": "Both hands on the handle, wide stance. Drive from the floor and pull the bell to your chest, elbows high.",
+          "image": ""
+        },
+        {
+          "library_id": 69,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "12 reps",
+          "rest_sec": null,
+          "cues": "On the floor, both dumbbells. Lower until your upper arms touch the floor, then press up together.",
+          "image": ""
+        },
+        {
+          "library_id": 72,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "12 reps",
+          "rest_sec": null,
+          "cues": "Both dumbbells. Hinge with a flat back and row both to your lower ribs at the same time.",
+          "image": ""
+        },
+        {
+          "library_id": 21,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "10 reps",
+          "rest_sec": null,
+          "cues": "Both dumbbells at your shoulders, ribs down. Press both straight up together.",
+          "image": ""
+        },
+        {
+          "library_id": 12,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "8 circles (4 each way)",
+          "rest_sec": null,
+          "cues": "Both hands on the bell, held upside down. Slow circles around your head, keep your core tight.",
+          "image": ""
+        },
+        {
+          "library_id": 58,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "20 touches (10 each side)",
+          "rest_sec": null,
+          "cues": "Both hands on one dumbbell. Lean back with a long spine and turn it from hip to hip. Feet down if you need to.",
+          "image": ""
+        }
+      ]
     }
   ]
 }

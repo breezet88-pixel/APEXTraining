@@ -65,7 +65,7 @@ export function workoutPlan(w) {
       else if (rest) facts.push(['Rest', secLabel(rest)]);
       const eachOnce = turns && rounds === 1 && !ladder; // every exercise once, one after the other
       if (!once && !eachOnce) facts.push(['Rounds', String(rounds)]);
-      if (ex.length > 1 || eachOnce) facts.push(['Order', eachOnce ? 'Each exercise once, in order' : turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
+      if (ex.length > 1 || eachOnce) facts.push(['Order', eachOnce ? 'Each exercise once, in order' : turns && /^e2?mom$/.test(b.format || '') ? `A new exercise every ${secLabel(sec)}, in order` : turns ? 'One exercise per round, taking turns' : 'All exercises each round']);
       if (sec && !once) facts.push(['Block time', secLabel(blockSeconds(b, names))]);
       const heading = headingOf(b, titles[i]);
       blocks.push({ kind: 'work', heading, facts, how: fmt?.how || '', exercises: ex.map((k) => k - 1), again,
