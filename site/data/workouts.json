@@ -3678,9 +3678,9 @@
       "category": "Strength and Power",
       "level": "All levels",
       "date": "2026-12-27",
-      "time": "09:00",
-      "club": "Virgin Active Rosebank",
-      "kind": "class",
+      "time": "",
+      "club": "",
+      "kind": "own",
       "playlist": [],
       "timer": {
         "type": "",
@@ -3722,7 +3722,7 @@
       "photos": [],
       "duration_min": null,
       "published": true,
-      "updated_at": "2026-12-27T19:38:52.326Z",
+      "updated_at": "2026-12-27T20:01:18.334Z",
       "exercises": [
         {
           "library_id": 72,
