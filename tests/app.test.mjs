@@ -157,8 +157,8 @@ test('donations and comments settings', () => {
 
 test('exercise library: the coach\'s 265 exercises load, with equipment groups and sources', () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  assert.equal(lib.exercises.length, 271);
-  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 271);
+  assert.equal(lib.exercises.length, 277);
+  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 277);
   for (let id = 1; id <= 97; id++) {
     const x = lib.exercises.find((e) => e.id === id);
     assert.ok(x.image && x.movement && x.image_cue, `exercise ${id} has a picture, movement and image cue`);
@@ -166,7 +166,7 @@ test('exercise library: the coach\'s 265 exercises load, with equipment groups a
   const count = (q) => lib.exercises.filter((x) => x.equipment === q).length;
   assert.deepEqual(lib.equipment.map((q) => q.name), ['Warm-up stretches', 'Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Assault bike', 'Rower', 'Sandbag', 'Medicine ball',
     'Weight plate', 'Sled', 'Battle rope', 'Resistance band', 'Skipping rope', 'Box or step', 'Pull-up bar or rack', 'Mat and bodyweight', 'Cool-down stretches']);
-  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [26, 33, 47, 24, 9, 5, 4, 2, 3, 4, 4, 2, 2, 4, 2, 5, 2, 64, 29]);
+  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [26, 33, 53, 24, 9, 5, 4, 2, 3, 4, 4, 2, 2, 4, 2, 5, 2, 64, 29]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.ok(!lib.exercises.some((e) => /around-the-world/i.test(e.name)), 'around the world is the Halo, not a second exercise');
   assert.equal(lib.exercises.at(-1).name, 'Kneeling toe stretch');
@@ -287,7 +287,7 @@ test('coach: searching the library to add an exercise', () => {
 test('library search: other names coaches use, words run together, and close matches when it is not there', () => {
   const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'exercises.json'), 'utf8')).exercises;
   const names = (q) => searchLibrary(lib, q).map((x) => x.name);
-  assert.ok(names('shoulder press').length >= 3 && names('shoulder press').every((n) => /overhead press/i.test(n)), names('shoulder press').join());
+  assert.ok(names('shoulder press').length >= 3 && names('shoulder press').every((n) => /overhead press|shoulder press/i.test(n)), names('shoulder press').join());
   assert.deepEqual(names('military press'), names('shoulder press'));
   assert.deepEqual(names('chest press').slice(0, 2), ['Dumbbell chest press', 'Barbell bench press']);
   assert.deepEqual(names('bench press').slice(0, 3), ['Barbell bench press', 'Incline bench press', 'Dumbbell chest press']);

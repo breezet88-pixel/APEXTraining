@@ -74,7 +74,7 @@ const SHORT = { kb: 'kettlebell', db: 'dumbbell', bb: 'barbell', bw: 'bodyweight
 const stem = (w) => (w.length > 3 && /ies$/.test(w) ? `${w.slice(0, -3)}y` : w.length > 3 && /(ch|sh|ss|x)es$/.test(w) ? w.slice(0, -2) : w.length > 2 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
 // other names for exercises in the library: [what a coach may type, what the library calls it]
 const ALSO_CALLED = [
-  [/\b(?:shoulder|military)\s+press(?:es)?\b|\bohp\b/, 'overhead press'], [/\bchest\s+press/, 'bench press'], [/\bbench\s+press/, 'chest press'],
+  [/\b(?:shoulder|military)\s+press(?:es)?\b|\bohp\b/, 'overhead press'], [/\bmilitary\s+press(?:es)?\b/, 'shoulder press'], [/\bchest\s+press/, 'bench press'], [/\bbench\s+press/, 'chest press'],
   [/\bpress[\s-]?ups?\b/, 'push up'], [/\brdls?\b/, 'romanian deadlift'],
   [/\bjump(?:ing)?\s+lunges?\b|\blunge\s+jumps?\b/, 'split jump'], [/\bfarmer'?s?\s+(?:walks?|carry|carries)\b/, 'farmer carry'],
   [/\baround[\s-]the[\s-]worlds?\b/, 'halo'], [/\bbent\s+rows?\b/, 'bent over row'],

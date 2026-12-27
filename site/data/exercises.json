@@ -3326,6 +3326,108 @@
       "sources": []
     },
     {
+      "id": 273,
+      "name": "Bent-over row (one dumbbell, both hands)",
+      "equipment": "Dumbbell",
+      "summary": "Hinge forward with a flat back, holding one dumbbell with both hands, and row it up to your lower ribs.",
+      "muscles": "Upper back, lats, back of the shoulders, biceps",
+      "benefit": "Builds a strong upper back for good posture, using just one dumbbell.",
+      "key_points": [
+        "Hinge from the hips, flat back, knees soft",
+        "Both hands on the one dumbbell, arms long",
+        "Row to the lower ribs, lower slowly"
+      ],
+      "movement": "Stand with your feet hip-width apart and your knees soft. Hold one dumbbell with both hands. Hinge forward from the hips with a flat back until your chest faces the floor at about 45 degrees, arms hanging long. Pull your elbows back and row the dumbbell up to your lower ribs, squeezing your shoulder blades together. Lower it slowly until your arms are straight, and repeat.",
+      "image_cue": "Side view: hinged forward with a flat back, one dumbbell held in both hands, rowed up to the lower ribs.",
+      "image": "images/e56bb8c8b1f43713418969ad44bba3fa.webp",
+      "sources": []
+    },
+    {
+      "id": 274,
+      "name": "Bicep curl (one dumbbell, both hands)",
+      "equipment": "Dumbbell",
+      "summary": "Hold one dumbbell by the handle with both hands and curl it up to your chest, elbows by your sides.",
+      "muscles": "Biceps, forearms",
+      "benefit": "Builds stronger arms and grip with just one dumbbell.",
+      "key_points": [
+        "Both hands on the handle, arms straight",
+        "Elbows stay by your sides",
+        "Curl to the chest, lower slowly, no swinging"
+      ],
+      "movement": "Stand tall with your feet hip-width apart. Hold one dumbbell by the handle with both hands in front of your thighs, arms straight. Keeping your elbows by your sides, curl the dumbbell up to your chest. Lower it slowly until your arms are straight again. Do not swing your body.",
+      "image_cue": "Front view: one dumbbell held by the handle in both hands, curled from the thighs up to the chest.",
+      "image": "images/405c3b85282c48d97478fabda973d82f.webp",
+      "sources": []
+    },
+    {
+      "id": 275,
+      "name": "Double-arm shoulder press (one dumbbell)",
+      "equipment": "Dumbbell",
+      "summary": "Hold one heavier dumbbell with both hands and press it straight overhead.",
+      "muscles": "Shoulders, triceps, upper back, core",
+      "benefit": "Builds strong shoulders and arms, and a steady core, with one heavier dumbbell.",
+      "key_points": [
+        "Dumbbell at your chest, then held level in front of your face",
+        "Ribs down, squeeze your glutes",
+        "Press straight overhead with both arms, lower with control"
+      ],
+      "movement": "Stand tall with your feet hip-width apart. Hold one heavier dumbbell upright at your chest with both hands. Bring it up in front of your face, holding it level with a hand on each end. Brace your stomach and press it straight overhead until both arms are straight. Lower it slowly back in front of your face and repeat. Do not lean back.",
+      "image_cue": "Front view: one dumbbell brought up from the chest, held level in both hands, and pressed straight overhead.",
+      "image": "images/aac0cf51c91963e3e1a2528ada4e3a60.webp",
+      "sources": []
+    },
+    {
+      "id": 276,
+      "name": "Standing skull crusher (one dumbbell)",
+      "equipment": "Dumbbell",
+      "summary": "Standing, hold one dumbbell overhead with both hands, bend only your elbows to lower it behind your head, then straighten.",
+      "muscles": "Triceps",
+      "benefit": "Builds the backs of your arms, which help with every push and press.",
+      "key_points": [
+        "Arms straight overhead, both hands on the dumbbell",
+        "Upper arms stay still, elbows point up",
+        "Lower behind the head, then straighten"
+      ],
+      "movement": "Stand tall with your feet hip-width apart. Hold one dumbbell overhead with both hands cupping the top end, arms straight. Keeping your upper arms still and your elbows pointing up, bend your elbows to lower the dumbbell behind your head. Straighten your arms to lift it back up. Keep your ribs down so your back does not arch.",
+      "image_cue": "Side view standing: one dumbbell overhead in both hands, lowered behind the head by bending the elbows, then straightened.",
+      "image": "images/c061777e19140172c61fca3aed5ae1ca.webp",
+      "sources": []
+    },
+    {
+      "id": 277,
+      "name": "Dumbbell goblet forward lunge",
+      "equipment": "Dumbbell",
+      "summary": "Hold one dumbbell at your chest, step forwards into a lunge, then push back to standing.",
+      "muscles": "Quads, glutes, hamstrings, core",
+      "benefit": "Builds strong legs and balance, one leg at a time.",
+      "key_points": [
+        "Dumbbell held upright at your chest",
+        "Big step forwards, back knee drops towards the floor",
+        "Push off the front foot back to standing; alternate legs"
+      ],
+      "movement": "Stand tall holding one dumbbell upright at your chest with both hands, elbows tucked in. Take a big step forwards and bend both knees until the back knee is just above the floor and the front knee is over the ankle. Keep your chest up. Push off the front foot to step back to standing. Alternate legs.",
+      "image_cue": "Side view: one dumbbell held at the chest, stepping forwards into a lunge and pushing back to standing.",
+      "image": "images/78a8f8aa99c0171dbf157dc7da8c722f.webp",
+      "sources": []
+    },
+    {
+      "id": 278,
+      "name": "Single dumbbell devil press (alternating arms)",
+      "equipment": "Dumbbell",
+      "summary": "A burpee with one hand on a dumbbell, then swing it from the floor to overhead with that arm. Switch arms every rep.",
+      "muscles": "Full body: chest, glutes, hamstrings, shoulders, core",
+      "benefit": "A hard full-body move that builds power and fitness with one dumbbell.",
+      "key_points": [
+        "One hand on the dumbbell, chest down to the floor",
+        "Jump the feet in, flat back",
+        "Swing it overhead with one arm; switch arms every rep"
+      ],
+      "movement": "Place one dumbbell on the floor. Put one hand on the handle and the other hand flat on the floor, and jump your feet back to a plank. Lower your chest to the floor and push back up. Jump your feet in, wide, either side of the dumbbell. With a flat back, drive your hips forwards and swing the dumbbell from between your legs straight overhead in one move, arm straight. Lower it back to the floor, switch hands and repeat.",
+      "image_cue": "Side three-quarter view: one hand on the dumbbell, chest to the floor, jump in, then the dumbbell swung overhead with one straight arm.",
+      "image": "images/e04b788948e94f9959c6082c39bc4bfb.webp",
+      "sources": []
+    },
+    {
       "id": 186,
       "name": "Plate ground-to-overhead",
       "equipment": "Weight plate",

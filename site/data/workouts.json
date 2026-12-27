@@ -3674,7 +3674,7 @@
     {
       "id": 16,
       "title": "8 x 8 x 8: 8 moves, 8 reps, 8 rounds",
-      "description": "8 exercises, 8 reps each, 8 rounds, all with one dumbbell held in both hands (only the devil press uses one arm at a time). No timer: work through it at your own pace until all 8 rounds are done.\nOne round is 8 reps of every exercise, in order. Rest when you need to, then start the next round.\n\n1. Bent-over row\n2. Arm curls\n3. Shoulder press\n4. Skull crushers\n5. Squats\n6. Goblet forward lunges\n7. Twists\n8. Devil press (alternating arms)\n\nThat is 512 reps in total. Most people take about 40 to 50 minutes.",
+      "description": "8 exercises, 8 reps each, 8 rounds, all with one dumbbell held in both hands (only the devil press uses one arm at a time). No timer: work through it at your own pace until all 8 rounds are done.\nOne round is 8 reps of every exercise, in order. Rest when you need to, then start the next round.\n\n1. Bent-over row\n2. Arm curls\n3. Shoulder press\n4. Standing skull crushers\n5. Squats\n6. Goblet forward lunges\n7. Twists\n8. Devil press (alternating arms)\n\nThat is 512 reps in total. Most people take about 40 to 50 minutes.",
       "category": "Strength and Power",
       "level": "All levels",
       "date": "2026-12-27",
@@ -3722,50 +3722,50 @@
       "photos": [],
       "duration_min": null,
       "published": true,
-      "updated_at": "2026-12-27T20:01:18.334Z",
+      "updated_at": "2026-12-27T20:11:01.536Z",
       "exercises": [
         {
-          "library_id": 72,
+          "library_id": 273,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "8",
           "reps": "8 reps",
           "rest_sec": null,
-          "cues": "One dumbbell, both hands holding the handle. Hinge with a flat back and row it to your lower ribs.",
+          "cues": "",
           "image": ""
         },
         {
-          "library_id": 70,
+          "library_id": 274,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "8",
           "reps": "8 reps",
           "rest_sec": null,
-          "cues": "One dumbbell, both hands cupping the top end. Elbows by your sides, curl it to your chest, then lower slowly.",
+          "cues": "",
           "image": ""
         },
         {
-          "library_id": 21,
+          "library_id": 275,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "8",
           "reps": "8 reps",
           "rest_sec": null,
-          "cues": "One heavier dumbbell, both hands cupping the top end at your chest. Ribs down, press it straight overhead with both arms.",
+          "cues": "",
           "image": ""
         },
         {
-          "library_id": 110,
+          "library_id": 276,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "8",
           "reps": "8 reps",
           "rest_sec": null,
-          "cues": "Lying on your back, one dumbbell held with both hands. Only the elbows bend: lower it behind your head, then straighten.",
+          "cues": "",
           "image": ""
         },
         {
@@ -3780,14 +3780,14 @@
           "image": ""
         },
         {
-          "library_id": 52,
+          "library_id": 277,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "8",
           "reps": "8 reps",
           "rest_sec": null,
-          "cues": "Hold the dumbbell at your chest with both hands. Step forwards into a lunge, then push back to standing. Alternate legs.",
+          "cues": "",
           "image": ""
         },
         {
@@ -3802,14 +3802,14 @@
           "image": ""
         },
         {
-          "library_id": 116,
+          "library_id": 278,
           "name": "",
           "muscles": "",
           "equipment": "",
           "sets": "8",
           "reps": "8 reps",
           "rest_sec": null,
-          "cues": "One dumbbell, one arm per rep, alternating arms. Hand on the dumbbell, chest to the floor, jump the feet in, then swing it overhead.",
+          "cues": "",
           "image": ""
         }
       ]
