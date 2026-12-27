@@ -160,6 +160,8 @@ export function cleanWorkout(w, label = 'Workout') {
     title: text(w.title, 120, 'Title', true),
     description: text(w.description, 2000, 'Description'),
     category: text(w.category, 40, 'Class type'),
+    // goals it suits (ids from the exercise library's goals: weight-loss, toning, muscle-gain, conditioning, cardio)
+    goals: (Array.isArray(w.goals) ? [...new Set(w.goals.map((x) => text(x, 40, 'Goal')).filter(Boolean))] : []).slice(0, 5),
     level: text(w.level, 40, 'Level'),
     date,
     time,

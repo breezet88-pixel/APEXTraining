@@ -628,9 +628,9 @@ test('a workout with no timer says so at a glance, with its rounds and reps', ()
   assert.equal(mixed.Rounds, undefined);
 });
 
-test('exercise library by goal: four goals, every exercise but the stretches has at least one, unknown goals are refused', async () => {
+test('exercise library by goal: five goals, every exercise but the stretches has at least one, unknown goals are refused', async () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  assert.deepEqual(lib.goals.map((g) => g.name), ['Weight loss', 'Muscle gain', 'Conditioning', 'Cardiovascular']);
+  assert.deepEqual(lib.goals.map((g) => g.name), ['Weight loss', 'Toning', 'Muscle gain', 'Conditioning', 'Cardiovascular']);
   for (const x of lib.exercises) {
     if (/ stretches$/.test(x.equipment)) assert.equal(x.goals, undefined, `${x.name}: stretches suit every goal`);
     else assert.ok(x.goals?.length, `${x.name} has a goal`);
@@ -640,7 +640,19 @@ test('exercise library by goal: four goals, every exercise but the stretches has
   assert.ok(by('muscle-gain').includes('Bicep curl') && !by('muscle-gain').includes('Jumping jack'));
   assert.ok(by('weight-loss').includes('Kettlebell swing') && !by('weight-loss').includes('Concentration curl'));
   assert.ok(by('conditioning').includes('Forearm plank'));
+  assert.ok(by('toning').includes('Lateral raise') && by('toning').includes('Glute bridge') && !by('toning').includes('Rowing sprint'));
   assert.throws(() => cleanLibrary({ goals: [{ id: 'cardio', name: 'Cardio' }], exercises: [{ id: 1, name: 'A', goals: ['flexibility'] }] }), /unknown goal "flexibility"/);
   const { pageOf } = await import('../site/js/count.js');
   assert.equal(pageOf('#/exercises/goal/weight-loss'), 'exercises');
+});
+
+test('workouts by goal: every workout has goals from the library, cleaned and kept', () => {
+  const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
+  const ws = cleanWorkouts(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/workouts.json'), 'utf8'))).workouts;
+  const ids = new Set(lib.goals.map((g) => g.id));
+  for (const w of ws) assert.ok(w.goals.length && w.goals.every((g) => ids.has(g)), `${w.title} goals`);
+  assert.deepEqual(ws.find((w) => w.id === 16).goals, ['toning', 'muscle-gain']);
+  assert.deepEqual(ws.find((w) => w.id === 14).goals, ['weight-loss', 'conditioning', 'cardio']);
+  assert.deepEqual(cleanWorkouts({ workouts: [{ id: 1, title: 'A', goals: ['toning', 'toning', ''] }] }).workouts[0].goals, ['toning']);
+  assert.deepEqual(cleanWorkouts({ workouts: [{ id: 1, title: 'A' }] }).workouts[0].goals, []);
 });

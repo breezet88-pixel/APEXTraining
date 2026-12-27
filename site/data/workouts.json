@@ -6,6 +6,9 @@
       "title": "Bench Press",
       "description": "Block A \nE2mom x 6 Sets\n• Chest Press\nSet 1 - Empty Bar Set\nSet 2 - 8 Reps @ 70%\nSet 3 & 4 - 7 Reps @ 75%\nSet 5 & 6 - 6 Reps @ 80%\n\nBlock B\nE2mom x 6 Sets \n• Upright Row x 12 Reps\n• Shoulder Press x 12 Reps",
       "category": "Strength and Power",
+      "goals": [
+        "muscle-gain"
+      ],
       "level": "",
       "date": "2026-12-08",
       "time": "06:00",
@@ -103,6 +106,9 @@
       "title": "Split Squat",
       "description": "Warm up\nMobility x 5 mins. Focus on moves for the quads, ankles, glutes and lower back, 30-60s each move.\nPart of the warm up: 2 x empty bar sets.\n\nA) Every 2:30 x 4\n• Bulgarian split squat: 8 each side, then 7es, 6es, 5es. RPE 6-8/10.\nOption: use plates or a bench to elevate the rear foot. Regress to a regular split squat.\n\nB) E2MOM x 4\n• DB/KB front squat x 5\n• Sumo deadlift x 10\n\nC) 40:20 x 6\n• Single-arm DB or KB farmer hold, each side",
       "category": "Strength and Power",
+      "goals": [
+        "muscle-gain"
+      ],
       "level": "",
       "date": "2026-12-09",
       "time": "17:30",
@@ -243,6 +249,11 @@
       "title": "Hyrox Ladder: 30 sec to 2 min",
       "description": "Six blocks. Each block has 4 rounds that get longer: 30 sec, 1 min, 1 min 30 sec, then 2 min.\nRest after each round: 10 sec, 15 sec, 20 sec, then 25 sec before the next block.\nEvery round: do the reps of the exercise, then 1 burpee. Keep repeating until the time runs out.\n\nBlock 1: 10 squats + 1 burpee\nBlock 2: 20 mountain climbers + 1 burpee\nBlock 3: alternating lunges, 5 each side + 1 burpee\nBlock 4: Tyson push-up and shoulder tap x 10 + 1 burpee\nBlock 5: side lunges, 5 each side + 1 burpee\nBlock 6: 10 assisted knee tucks + 1 burpee",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "level": "",
       "date": "2026-12-09",
       "time": "18:30",
@@ -561,6 +572,11 @@
       "title": "Engine and Iron: 8 stations",
       "description": "8 stations, 3 rounds. 90 sec work, 10 sec rest to move to the next station. After all 8 stations, rest 1 min, then repeat. 3 rounds in total.\n\nCardio and strength take turns, so you can push hard on each one.\n\n1. Skillmill run\n2. Kettlebell swing\n3. Mountain climber\n4. Dumbbell thruster\n5. Assault bike\n6. Dumbbell bent-over row\n7. Dead bug\n8. SkiErg double-pole pull\n\nAbout 42 minutes. Warm up first with 5 minutes of easy cardio and mobility.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "level": "All levels",
       "date": "2026-12-10",
       "time": "",
@@ -724,6 +740,10 @@
       "title": "Reverse Pyramid: 2 min down to 30 sec",
       "description": "8 exercises, 4 rounds. Each round the work gets shorter:\nRound 1: 2 min per exercise\nRound 2: 90 sec per exercise\nRound 3: 60 sec per exercise\nRound 4: 30 sec per exercise\n5 sec between exercises. 1 min rest between rounds.\n\n1. Assault bike sprint\n2. Reverse burpee to dumbbell thruster\n3. Skillmill sled push\n4. Halo\n5. Side step squat\n6. SkiErg sprint\n7. Bicycle kick sit-ups\n8. Mountain climbers\n\nAbout 45 minutes. Pace the long rounds; the short rounds are all-out.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-11",
       "time": "",
@@ -965,6 +985,10 @@
       "title": "Pyramid Up: 1 min up to 2.5 min",
       "description": "6 exercises, 4 rounds. Each round the work gets longer:\nRound 1: 1 min per exercise\nRound 2: 90 sec per exercise\nRound 3: 2 min per exercise\nRound 4: 2.5 min per exercise\n5 sec between exercises. 1 min rest between rounds.\n\n1. Skillmill run\n2. Devil's press\n3. Side step squat\n4. SkiErg\n5. Crab walk with a dumbbell on the hips\n6. Assault bike sprint\n\nAbout 47 minutes. Go hard early, then settle into a pace you can hold for the long rounds.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-11",
       "time": "",
@@ -1167,6 +1191,11 @@
       "title": "Random 12: 40 sec on, 20 sec off",
       "description": "12 stations, 3 rounds. 40 sec work, 20 sec rest to get to the next station. After all 12, take a 2 min break, then go again. 3 rounds in total.\n\nA random mix: a cardio machine, legs, upper body and core take turns, so you can push hard on each one.\n\n1. SkiErg double-pole pull\n2. Front-rack reverse lunge\n3. Kettlebell half-kneeling press\n4. Sprawl\n5. Rowing sprint\n6. Dumbbell goblet squat\n7. Kettlebell floor press\n8. Hollow rock\n9. Assault bike sprint\n10. Dumbbell Romanian deadlift\n11. Dumbbell bent-over row\n12. Mountain climber\n\nAbout 40 minutes. Warm up first with 5 minutes of easy cardio and mobility.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "level": "All levels",
       "date": "2026-12-12",
       "time": "",
@@ -1379,6 +1408,11 @@
       "title": "8 x 2 min + Double Tabata finisher",
       "description": "8 exercises, 2 rounds, then a double Tabata finisher.\n2 min per exercise, 5 sec between exercises. 1 min rest after each round.\n\n1. SkiErg double-pole pull\n2. Man maker\n3. Skillmill run\n4. Reverse burpee\n5. Overhead plate lunge onto a step\n6. Assault bike\n7. Kettlebell swing step-in\n8. Alternating V-up\n\nDouble Tabata finisher (bodyweight): 40 sec on, 20 sec recovery, each exercise once.\n\n1. Air squat\n2. Push-up\n3. Plyo lunge (split jump)\n4. Straight-leg sit-up\n5. Tyson push-up shoulder tap\n6. Heel taps\n7. Inchworm\n8. Burpee\n\nAbout 43 minutes. Pace the 2 min efforts; the double Tabata is all-out.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "level": "All levels",
       "date": "2026-12-13",
       "time": "",
@@ -1695,6 +1729,10 @@
       "title": "AMRAP 10 x 4: pairs of 10",
       "description": "4 blocks. Each block is an AMRAP 10: as many rounds as you can in 10 minutes.\nDo 10 of the first exercise, then 10 of the second, then back to the first, until the 10 minutes are up. Count your rounds.\n1 min rest between blocks.\n\nBlock 1\nSkiErg double-pole pull (10 cals)\nDumbbell chest press (10 reps)\n\nBlock 2\nSkillmill walking lunge (10 reps)\nStep touch burpee (10 reps)\n\nBlock 3\nPlate Russian twist (10 reps)\nAssault bike (10 cals)\n\nBlock 4\nInchworm with kettlebell raise (10 reps)\nAlternating V-up (10 reps)\n\nAbout 43 minutes. On the machines, 10 means 10 calories.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-14",
       "time": "",
@@ -1915,6 +1953,11 @@
       "title": "Bodyweight Burner: 8 moves, 4 rounds",
       "description": "No equipment: just you and a mat.\n\n8 exercises, 4 rounds. 45 sec work, 15 sec rest to get to the next one. After all 8, take a 1.5 min break, then go again.\n\n1. Jumping jack\n2. Air squat\n3. Push-up\n4. Reverse lunge\n5. Mountain climber\n6. Glute bridge\n7. Burpee\n8. Dead bug\n\nAbout 36 minutes. Cardio, legs, upper body and core take turns, so you can keep working hard.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "level": "All levels",
       "date": "2026-12-14",
       "time": "",
@@ -2058,6 +2101,11 @@
       "title": "Bodyweight Strength and Core: 8 moves",
       "description": "No equipment: just you and a mat.\n\n8 exercises in 2 blocks: 40 sec work, 20 sec rest, 4 rounds of each block. 1 min break between blocks. Then a Tabata finisher.\n\nBlock 1: Legs and upper body\nReverse lunge to knee drive\nPush-up\nSquat jump\nPike push-up\n\nBlock 2: Core\nHollow rock\nCommando plank\nSide plank hip dip\nPlank knee to elbow\n\nTabata finisher: 20 sec on, 10 sec off, 8 rounds\nSquat jump and Plank knee to elbow, taking turns\n\nAbout 37 minutes.",
       "category": "Conditioning",
+      "goals": [
+        "toning",
+        "muscle-gain",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-14",
       "time": "",
@@ -2239,6 +2287,10 @@
       "title": "Full Body Ladder: 30 sec to 2 min",
       "description": "Full body, 4 blocks. Each block has 2 exercises (A and B) and 4 rounds. You alternate A and B, and each round is longer and a little easier:\nRound 1: A for 30 sec, then B for 30 sec (hardest)\nRound 2: A for 1 min, then B for 1 min\nRound 3: A for 90 sec, then B for 90 sec\nRound 4: A for 2 min, then B for 2 min (lightest)\nNo rest inside a block: go straight from A to B and on to the next round. After both 2 min exercises, rest 1 min, then start the next block.\n\nBlock 1: Mountain climbers + Goblet squats\nBlock 2: Sprawls + Lunges\nBlock 3: Jumping jacks + Kettlebell swings\nBlock 4: Push-ups + Sit-ups\n\nAbout 43 minutes on the timer.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-14",
       "time": "06:30",
@@ -2861,6 +2913,10 @@
       "title": "Accumulator Up and Down: 3 x 3",
       "description": "3 blocks, 3 exercises each. 1 min per exercise, straight from one exercise to the next. Each block builds up, then back down:\nRound 1: exercise 1, then rest 10 sec\nRound 2: exercises 1 and 2, then rest 10 sec\nRound 3: exercises 1, 2 and 3, then rest 30 sec\nRound 4: exercise 3, then rest 10 sec\nRound 5: exercises 3 and 2, then rest 10 sec\nRound 6: exercises 3, 2 and 1, then rest 1 min and start the next block\nYou do each exercise for 4 minutes in its block, so pace yourself.\n\nBlock 1, cardio: Burpees, Kettlebell swings, Lateral skater bounds\nBlock 2, legs: Goblet squats, Dumbbell Romanian deadlifts, Walking lunges\nBlock 3, upper body and core: Dumbbell overhead presses, Renegade rows, Russian twists\n\nAbout 42 minutes on the timer.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-18",
       "time": "06:30",
@@ -3324,6 +3380,11 @@
       "title": "Engine Builder: 6 x 2 min, 3 rounds",
       "description": "6 exercises, 2 min each, one straight after the other with no rest. Rest 1 min after all 6, then go again. 3 rounds.\n\n1. SkiErg (no SkiErg: water bottle swings with a 5 litre bottle filled with water)\n2. Skillmill run (no Skillmill: high knees or shuttle runs)\n3. Side hops over the step (no step: knee tucks)\n4. Assault bike (no bike: bicycle kicks on the floor)\n5. Reverse burpees\n6. Burpee broad jumps\n\nAt home all you need is a 5 litre water bottle and some floor space.\n\nAbout 38 minutes on the timer.",
       "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "level": "All levels",
       "date": "2026-12-20",
       "time": "09:00",
@@ -3472,6 +3533,11 @@
       "title": "Two-Hand Full Body EMOM: 2 x 25 min",
       "description": "Full body with dumbbells and a kettlebell only. Every exercise uses both hands on the weight, and both arms or both legs work together: no single-arm, single-leg or alternating moves.\n\nEMOM: every minute on the minute. At the start of each minute do the reps, then rest until the next minute starts. One round is 5 minutes, one exercise per minute. Pick a weight that lets you finish the reps in about 40 seconds.\n\nBlock A (lower body and power): 5 rounds, 25 minutes\n1. Kettlebell swing x 15\n2. Goblet squat x 12\n3. Dumbbell Romanian deadlift x 12\n4. Dumbbell thruster x 10\n5. Kettlebell sumo deadlift high pull x 12\n\nRest 1 minute.\n\nBlock B (upper body and core): 5 rounds, 25 minutes\n6. Dumbbell chest press (on the floor) x 12\n7. Dumbbell bent-over row x 12\n8. Dumbbell overhead press x 10\n9. Halo x 8 (4 each way)\n10. Russian twist x 20 (10 each side)\n\nAbout 51 minutes on the timer.",
       "category": "Strength and Power",
+      "goals": [
+        "toning",
+        "muscle-gain",
+        "conditioning"
+      ],
       "level": "All levels",
       "date": "2026-12-22",
       "time": "",
@@ -3676,6 +3742,10 @@
       "title": "8 x 8 x 8: 8 moves, 8 reps, 8 rounds",
       "description": "8 exercises, 8 reps each, 8 rounds, all with one dumbbell held in both hands (only the devil press uses one arm at a time). No timer: work through it at your own pace until all 8 rounds are done.\nOne round is 8 reps of every exercise, in order. Rest when you need to, then start the next round.\n\n1. Bent-over row\n2. Arm curls\n3. Shoulder press\n4. Standing skull crushers\n5. Squats\n6. Goblet forward lunges\n7. Twists\n8. Devil press (alternating arms)\n\nThat is 512 reps in total. Most people take about 40 to 50 minutes.",
       "category": "Strength and Power",
+      "goals": [
+        "toning",
+        "muscle-gain"
+      ],
       "level": "All levels",
       "date": "2026-12-27",
       "time": "",

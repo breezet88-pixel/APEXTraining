@@ -555,3 +555,5 @@ body.timer-full{overflow:hidden}
 .lib-by .chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .ex-goals{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .goal-chip{text-decoration:none;font-weight:700;font-size:.85rem}
+.goal-chips{align-items:center;margin-top:8px}
+.glance .ex-goals{margin:10px 0 0}

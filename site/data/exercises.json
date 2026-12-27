@@ -120,6 +120,12 @@
       "note": "Big moves that use lots of muscle and keep your heart rate up, so they burn the most energy. Pair them with good eating habits."
     },
     {
+      "id": "toning",
+      "name": "Toning",
+      "icon": "✨",
+      "note": "Lighter weights or your bodyweight, more reps, plus core work, to firm up and shape your arms, legs, glutes and stomach."
+    },
+    {
       "id": "muscle-gain",
       "name": "Muscle gain",
       "icon": "💪",
@@ -174,6 +180,7 @@
       "benefit": "Builds strong legs and a deeper, safer squat; holding the bell in front keeps your chest up.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -216,6 +223,7 @@
       "benefit": "Strengthens the legs side to side, which helps with changing direction and protects the knees and hips.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -257,6 +265,7 @@
       "muscles": "Upper back (lats, rhomboids), biceps, grip",
       "benefit": "Builds a strong back for better posture and pulling strength, one side at a time.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -382,6 +391,7 @@
       "muscles": "Shoulders, triceps, core, glutes",
       "benefit": "Builds pressing strength while kneeling stops you leaning back, so the core has to work.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -402,6 +412,7 @@
       "muscles": "Core, shoulders, chest, glutes",
       "benefit": "Strengthens the core against twisting while your arms and shoulders hold a plank.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -422,6 +433,7 @@
       "muscles": "Shoulders, upper back, core",
       "benefit": "Warms up and loosens the shoulders and builds control around the shoulder joint.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -469,6 +481,7 @@
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong, stable shoulders for pressing overhead, one arm at a time.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -490,6 +503,7 @@
       "benefit": "Strengthens the back of the legs and teaches a safe hip hinge for lifting from the floor.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -661,6 +675,7 @@
       "muscles": "Core (sides), shoulders, hamstrings, hips",
       "benefit": "Builds strong, steady shoulders and flexible hips and hamstrings.",
       "goals": [
+        "toning",
         "muscle-gain",
         "conditioning"
       ],
@@ -770,6 +785,7 @@
       "benefit": "Builds strong legs one side at a time and improves balance.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain",
         "conditioning"
       ],
@@ -792,6 +808,7 @@
       "benefit": "Builds balance and single-leg strength and helps keep the knees and hips healthy.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -840,6 +857,7 @@
       "benefit": "Builds the back and core together; your body has to stay still while one arm rows.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain",
         "conditioning"
       ],
@@ -883,6 +901,7 @@
       "muscles": "Glutes, hamstrings",
       "benefit": "Builds strong glutes, which help you run, jump and protect your lower back.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -903,6 +922,7 @@
       "muscles": "Lats, chest, triceps, core",
       "benefit": "Strengthens and stretches the lats and chest, and helps your arms go overhead.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -923,6 +943,7 @@
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong shoulders for pressing overhead.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -943,6 +964,7 @@
       "muscles": "Back of the shoulders, upper back (rhomboids)",
       "benefit": "Strengthens the muscles that pull your shoulders back, for better posture.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -964,6 +986,7 @@
       "benefit": "Builds leg strength and balance on one leg.",
       "goals": [
         "weight-loss",
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -984,6 +1007,7 @@
       "muscles": "Core (obliques), shoulders, glutes",
       "benefit": "Builds a strong, turning core, for throwing, swinging and twisting.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -1004,6 +1028,7 @@
       "muscles": "Core (obliques), abs, hip flexors",
       "benefit": "Strengthens the sides of your core for turning and twisting.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -1024,6 +1049,7 @@
       "muscles": "Calves",
       "benefit": "Builds strong calves and ankles for running, jumping and climbing stairs.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1044,6 +1070,7 @@
       "muscles": "Biceps",
       "benefit": "Builds the biceps, with your arm braced so the biceps do all the work.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1065,6 +1092,7 @@
       "benefit": "Strengthens the legs side to side and helps with changing direction.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1086,6 +1114,7 @@
       "benefit": "Builds the legs and the inner thighs, with a wide, stable stance.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1106,6 +1135,7 @@
       "muscles": "Chest, triceps, front of the shoulders",
       "benefit": "Builds pushing strength for the chest and arms, each side working on its own.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1126,6 +1156,7 @@
       "muscles": "Biceps, forearms",
       "benefit": "Builds arm strength for pulling and carrying.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1146,6 +1177,7 @@
       "muscles": "Front of the shoulders",
       "benefit": "Strengthens the front of the shoulders for lifting things up in front of you.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1166,6 +1198,7 @@
       "muscles": "Upper back (lats, rhomboids), biceps",
       "benefit": "Builds a strong back and better posture.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1186,6 +1219,7 @@
       "muscles": "Sides of the shoulders",
       "benefit": "Builds rounder, stronger shoulders and helps keep the shoulder joints healthy.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1227,6 +1261,7 @@
       "benefit": "Strengthens the back of the legs and teaches a safe hip hinge.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1269,6 +1304,7 @@
       "muscles": "Biceps, forearms (brachialis)",
       "benefit": "Builds the arms and forearms and a stronger grip.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1289,6 +1325,7 @@
       "muscles": "Shoulders (all three sides), triceps",
       "benefit": "Works the shoulders through a bigger range than a normal press.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1310,6 +1347,7 @@
       "benefit": "Builds single-leg strength, like climbing stairs or a hill with a load.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1351,6 +1389,7 @@
       "muscles": "Triceps",
       "benefit": "Builds the back of the arms for stronger pushing and pressing.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1371,6 +1410,7 @@
       "muscles": "Triceps",
       "benefit": "Isolates the back of the arms, building their strength and shape.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1391,6 +1431,7 @@
       "muscles": "Triceps",
       "benefit": "Builds the triceps with them stretched overhead, for strong pressing.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1411,6 +1452,7 @@
       "muscles": "Shoulders, upper back (traps)",
       "benefit": "Builds the shoulders and upper back.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1517,6 +1559,7 @@
       "muscles": "Chest, front of the shoulders",
       "benefit": "Builds and stretches the chest, with the floor keeping the shoulders safe.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -1925,6 +1968,7 @@
       "muscles": "Glutes, hamstrings",
       "benefit": "Builds strong glutes for running, jumping and a healthy lower back.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2499,6 +2543,7 @@
       "muscles": "Chest, triceps, shoulders, core",
       "benefit": "Builds upper-body strength anywhere, with no equipment.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2567,6 +2612,7 @@
       "muscles": "Abs, obliques",
       "benefit": "Strengthens the front and sides of your core.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2587,6 +2633,7 @@
       "muscles": "Glutes, hamstrings, core",
       "benefit": "Builds glute strength and a steady pelvis, one leg at a time.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2612,6 +2659,7 @@
       "muscles": "Deep core, abs",
       "benefit": "Teaches your core to stay still while your arms and legs move, which protects your back.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2632,6 +2680,7 @@
       "muscles": "Lower back, glutes, core, shoulders",
       "benefit": "Builds a steady core and spine; often used to help a sore back.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2657,6 +2706,7 @@
       "muscles": "Obliques, core (sides)",
       "benefit": "Strengthens the sides of your core and hips.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2683,6 +2733,7 @@
       "benefit": "Builds leg strength and a good squat pattern, anywhere.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2704,6 +2755,7 @@
       "benefit": "Builds single-leg strength and balance.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2724,6 +2776,7 @@
       "muscles": "Core, shoulders, chest",
       "benefit": "Builds a strong core and shoulders for push-ups and burpees.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2788,6 +2841,7 @@
       "muscles": "Calves",
       "benefit": "Builds strong calves and ankles for running and jumping.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2808,6 +2862,7 @@
       "muscles": "Triceps, chest, front of the shoulders",
       "benefit": "Builds the back of the arms using just your body weight.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -2828,6 +2883,7 @@
       "muscles": "Core, shoulders",
       "benefit": "Builds a core that resists twisting while you move.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2848,6 +2904,7 @@
       "muscles": "Abs, hip flexors",
       "benefit": "Builds a strong, solid core for gymnastics-style moves.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2868,6 +2925,7 @@
       "muscles": "Abs, obliques, hip flexors",
       "benefit": "Builds core endurance and control.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2888,6 +2946,7 @@
       "muscles": "Obliques, core",
       "benefit": "Strengthens the sides of the core while you hold a plank.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2931,6 +2990,7 @@
       "benefit": "Builds pushing strength and a core that resists twisting.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain",
         "conditioning"
       ],
@@ -2974,6 +3034,7 @@
       "muscles": "Abs, hip flexors",
       "benefit": "Builds core strength with your hands helping, so it suits all levels.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -2995,6 +3056,7 @@
       "benefit": "Builds side-to-side strength and stretches the inner thighs.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3016,6 +3078,7 @@
       "benefit": "Builds leg strength and balance on one leg.",
       "goals": [
         "weight-loss",
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3058,6 +3121,7 @@
       "muscles": "Core, glutes, lower back",
       "benefit": "Builds core control and balance.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3078,6 +3142,7 @@
       "muscles": "Obliques, shoulders, core",
       "benefit": "Strengthens the sides of the core and the shoulders.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3098,6 +3163,7 @@
       "muscles": "Obliques, core (sides), shoulders",
       "benefit": "Strengthens the sides of your core, which helps protect your back.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3118,6 +3184,7 @@
       "muscles": "Obliques, core, shoulders",
       "benefit": "Strengthens the sides of the core with more shoulder work than on the forearm.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3138,6 +3205,7 @@
       "muscles": "Core, shoulders",
       "benefit": "Builds a strong core that protects your back.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3158,6 +3226,7 @@
       "muscles": "Glutes, hamstrings",
       "benefit": "Wakes up and strengthens the glutes, which helps the lower back.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3179,6 +3248,7 @@
       "benefit": "Builds single-leg strength and is kinder to the knees than a forward lunge.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3199,6 +3269,7 @@
       "muscles": "Obliques, core, shoulders",
       "benefit": "Builds a strong, turning core.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3285,6 +3356,7 @@
       "muscles": "Abs, hip flexors",
       "benefit": "Builds core strength.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3305,6 +3377,7 @@
       "muscles": "Lower abs, hip flexors",
       "benefit": "Builds core endurance.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3325,6 +3398,7 @@
       "muscles": "Lower back, glutes, upper back",
       "benefit": "Strengthens the back of the body for good posture.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3345,6 +3419,7 @@
       "muscles": "Lower abs",
       "benefit": "Strengthens the lower part of the abs.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3365,6 +3440,7 @@
       "muscles": "Lower abs, hip flexors",
       "benefit": "Builds core strength and control.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3385,6 +3461,7 @@
       "muscles": "Quads, glutes",
       "benefit": "Builds leg endurance without any jumping or impact.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3405,6 +3482,7 @@
       "muscles": "Triceps, chest",
       "benefit": "Builds the triceps and the inside of the chest.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3425,6 +3503,7 @@
       "muscles": "Shoulders, triceps, upper chest",
       "benefit": "Builds shoulder strength with no weights, working towards handstands.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3467,6 +3546,7 @@
       "muscles": "Core, shoulders, triceps",
       "benefit": "Builds a strong core and shoulders that resist twisting.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3487,6 +3567,7 @@
       "muscles": "Glutes, hamstrings, core",
       "benefit": "Builds glute strength one side at a time and helps even out the two sides.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3617,6 +3698,7 @@
       "benefit": "Builds leg strength with one leg higher, working each side differently.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3870,6 +3952,7 @@
       "benefit": "Builds single-leg strength with the bell keeping your chest up.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3933,6 +4016,7 @@
       "benefit": "Builds strong legs and a deeper squat.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -3953,6 +4037,7 @@
       "muscles": "Core, shoulders",
       "benefit": "Builds a core that resists twisting while you hold a plank.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -3995,6 +4080,7 @@
       "muscles": "Glutes, hamstrings",
       "benefit": "Builds strong glutes for running, jumping and a healthy back.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4015,6 +4101,7 @@
       "muscles": "Lats, upper back, biceps",
       "benefit": "Builds a strong back, one side at a time.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4076,6 +4163,7 @@
       "muscles": "Upper back, lats, back of the shoulders, biceps",
       "benefit": "Builds a strong upper back for good posture, using just one dumbbell.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4096,6 +4184,7 @@
       "muscles": "Biceps, forearms",
       "benefit": "Builds stronger arms and grip with just one dumbbell.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4116,6 +4205,7 @@
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong shoulders and arms, and a steady core, with one heavier dumbbell.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4136,6 +4226,7 @@
       "muscles": "Triceps",
       "benefit": "Builds the backs of your arms, which help with every push and press.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4157,6 +4248,7 @@
       "benefit": "Builds strong legs and balance, one leg at a time.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4220,6 +4312,7 @@
       "muscles": "Front of the shoulders",
       "benefit": "Strengthens the front of the shoulders.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4370,6 +4463,7 @@
       "benefit": "Builds single-leg strength and balance.",
       "goals": [
         "weight-loss",
+        "toning",
         "conditioning",
         "cardio"
       ],
@@ -4392,6 +4486,7 @@
       "benefit": "Builds leg strength and fitness.",
       "goals": [
         "weight-loss",
+        "toning",
         "conditioning",
         "cardio"
       ],
@@ -4435,6 +4530,7 @@
       "muscles": "Outer hips (glute medius)",
       "benefit": "Strengthens the outer hips, which helps protect the knees.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4456,6 +4552,7 @@
       "benefit": "Builds leg strength with a band, gentle on the joints.",
       "goals": [
         "weight-loss",
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4476,6 +4573,7 @@
       "muscles": "Upper back, lats, biceps",
       "benefit": "Builds a strong back and better posture.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4496,6 +4594,7 @@
       "muscles": "Back of the shoulders, upper back",
       "benefit": "Improves posture and helps keep the shoulders healthy.",
       "goals": [
+        "toning",
         "muscle-gain"
       ],
       "key_points": [
@@ -4561,6 +4660,7 @@
       "benefit": "Builds the shoulders and triceps and coordination.",
       "goals": [
         "weight-loss",
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4582,6 +4682,7 @@
       "benefit": "Builds a strong core and shoulders.",
       "goals": [
         "weight-loss",
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4602,6 +4703,7 @@
       "muscles": "Obliques, core, shoulders",
       "benefit": "Strengthens the sides of the core while holding a plank.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4622,6 +4724,7 @@
       "muscles": "Upper abs",
       "benefit": "Builds strength in the top part of the abs.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4642,6 +4745,7 @@
       "muscles": "Obliques",
       "benefit": "Strengthens the sides of your core.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4705,6 +4809,7 @@
       "muscles": "Abs, hip flexors",
       "benefit": "Builds core strength and control.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4725,6 +4830,7 @@
       "muscles": "Abs",
       "benefit": "Builds the abs through a big range.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [
@@ -4831,6 +4937,7 @@
       "muscles": "Obliques, core",
       "benefit": "Strengthens the sides of your core under a load.",
       "goals": [
+        "toning",
         "conditioning"
       ],
       "key_points": [

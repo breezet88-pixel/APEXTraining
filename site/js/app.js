@@ -388,7 +388,7 @@ function groupedByDay(workouts, show1 = card) {
 
 // The Workout Library: every workout the coach has uploaded, newest first. Redo one, or download one or as many as you like.
 const picked = new Set(); // workouts ticked for download (kept while you move around the app)
-function listView() {
+function listView(goalPick = '') {
   setTab('workouts');
   setBanner('');
   const workouts = data.workouts;
@@ -400,6 +400,8 @@ function listView() {
   let from = ''; // '', 'own' or 'class'
   let type = '';
   let bare = false; // only workouts that need no equipment
+  const goals = (data.library.goals || []).filter((g) => workouts.some((w) => w.goals?.includes(g.id))); // only goals some workout has
+  let goal = goals.some((g) => g.id === goalPick) ? goalPick : '';
   let shown = [];
   const box = h('div');
   const bar = h('div', { class: 'dl-bar', role: 'region', 'aria-label': 'Download workouts' });
@@ -409,6 +411,7 @@ function listView() {
   const anyBare = workouts.some((w) => noKit(kitOf(w))) && workouts.some((w) => !noKit(kitOf(w)));
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show' });
   const typeChips = h('div', { class: 'chips type-tiles', role: 'group', 'aria-label': 'Workout type' });
+  const goalChips = h('div', { class: 'chips goal-chips', role: 'group', 'aria-label': 'Goal' });
   const chip = (value, on, label, pick) => h('button', { class: `chip${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => { pick(value); draw(); } }, label);
   const get = async (list, btn) => {
     if (btn) btn.disabled = true;
@@ -439,7 +442,7 @@ function listView() {
       h('button', { class: 'btn ghost small', type: 'button', 'aria-label': `Download ${w.title}`, onclick: (e) => get([w], e.currentTarget) }, '⬇ Download')));
   const draw = () => {
     const q = query.toLowerCase();
-    shown = workouts.filter((w) => (!from || w.kind === from) && (!type || w.category === type) && (!bare || noKit(kitOf(w)))
+    shown = workouts.filter((w) => (!from || w.kind === from) && (!type || w.category === type) && (!bare || noKit(kitOf(w))) && (!goal || w.goals?.includes(goal))
       && (!q || [w.title, w.category, w.level, w.description, w.club, niceDate(w.date), ...w.exercises.map((e) => e.name), ...kitOf(w).map((k) => k.item)].join(' ').toLowerCase().includes(q)));
     fill(box, shown.length ? groupedByDay(shown, pickCard) : h('p', { class: 'muted pad' }, workouts.length ? 'No workouts match.' : `No workouts yet. ${SITE.coach} adds new workouts regularly.`));
     fill(chips, kinds.size > 1 ? [['', 'All workouts'], ['own', `⭐ ${firstName()}’s workouts`], ['class', '🏟️ From classes']].map(([v, label]) => chip(v, v === from, label, (x) => { from = x; })) : null,
@@ -449,6 +452,8 @@ function listView() {
       ? h('button', { class: `type-tile has-wm${c === type ? ' on' : ''}`, 'aria-pressed': c === type ? 'true' : 'false', onclick: () => { type = c === type ? '' : c; draw(); } },
         wm(ART.types[c]), h('span', {}, typeLabel(c)))
       : chip(c, c === type, c ? typeLabel(c) : 'All types', (v) => { type = v; }))));
+    fill(goalChips, h('span', { class: 'lib-by-label' }, '🎯 Goal:'), chip('', !goal, 'All', () => { goal = ''; }),
+      goals.map((g) => chip(g.id, g.id === goal, `${g.icon ? `${g.icon} ` : ''}${g.name}`, (v) => { goal = v; })));
     drawBar();
   };
   show(
@@ -460,7 +465,8 @@ function listView() {
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search by name, type, exercise or equipment', 'aria-label': 'Search workouts', oninput: (e) => { query = e.target.value; draw(); } }),
       kinds.size > 1 || anyBare ? chips : null,
-      types.length > 1 ? typeChips : null),
+      types.length > 1 ? typeChips : null,
+      goals.length ? goalChips : null),
     box,
     workouts.length ? bar : null,
     status,
@@ -523,7 +529,7 @@ function detailView(id, openLog = false) {
         : w.kind === 'mine' ? h('p', { class: 'class-line' }, 'Your own workout, saved on this phone', w.date ? ` · ${niceDate(w.date)}` : '')
         : h('p', { class: 'class-line' }, `By ${SITE.coach}`, w.date ? ` · ${niceDate(w.date)}` : ''),
       w.kind === 'mine' ? mineActions(w) : null,
-      h('section', { class: 'glance has-wm' }, wm(ART.types[w.category]), h('h2', {}, '⚡ At a glance'), kv(plan.glance, 'glance-facts')),
+      h('section', { class: 'glance has-wm' }, wm(ART.types[w.category]), h('h2', {}, '⚡ At a glance'), kv(plan.glance, 'glance-facts'), goodFor(w.goals, 'workouts')),
       kitView(w),
       timerPanel(w),
       w.kind === 'mine' ? null : workoutActions(w),
@@ -1267,6 +1273,12 @@ function sourceLinks(list) {
   return h('p', { class: 'muted note' }, 'Guidance: ', list.map((s, i) => [i ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title)]));
 }
 
+// "Good for: 🔥 Weight loss ⚡ Conditioning": each goal opens the workouts or exercises for that goal
+function goodFor(ids, where) {
+  const list = (data.library.goals || []).filter((g) => ids?.includes(g.id));
+  return list.length ? h('p', { class: 'ex-goals' }, h('b', {}, '🎯 Good for: '), list.map((g) =>
+    h('a', { class: 'chip goal-chip', href: `#/${where}/goal/${g.id}` }, `${g.icon ? `${g.icon} ` : ''}${g.name}`))) : null;
+}
 // The library can be viewed by equipment or by goal; the choice is remembered on the phone
 const LIB_BY = 'apex.libby';
 const libBy = () => { try { return localStorage.getItem(LIB_BY) === 'goal' ? 'goal' : 'equipment'; } catch { return 'equipment'; } };
@@ -1347,8 +1359,7 @@ function exerciseView(id) {
       x.muscles || x.benefit ? h('div', { class: 'stretch-info' },
         x.muscles ? h('p', {}, h('b', {}, '💪 Muscles: '), x.muscles) : null,
         x.benefit ? h('p', {}, h('b', {}, '✅ Why it helps: '), x.benefit) : null) : null,
-      x.goals?.length ? h('p', { class: 'ex-goals' }, h('b', {}, 'Good for: '), (data.library.goals || []).filter((g) => x.goals.includes(g.id)).map((g) =>
-        h('a', { class: 'chip goal-chip', href: `#/exercises/goal/${g.id}` }, `${g.icon ? `${g.icon} ` : ''}${g.name}`))) : null,
+      goodFor(x.goals, 'exercises'),
       x.key_points?.length ? [h('h2', {}, '🎯 Key points'), keyPointList(x.key_points)] : null,
       h('h2', {}, '📝 How to do it'),
       h('p', {}, x.movement),
@@ -1431,6 +1442,7 @@ async function route() {
   else if (!data) offlineView();                       // offline and nothing cached: show what is saved
   else if (path === '/' || path === '') homeView();
   else if (path === '/workouts') listView();
+  else if ((m = path.match(/^\/workouts\/goal\/([a-z-]{1,40})$/))) listView(m[1]);
   else if (path === '/build') buildView();
   else if ((m = path.match(/^\/build\/(\d+)$/))) buildView(Number(m[1]));
   else if (path === '/week' || path === '/classes') weekView();

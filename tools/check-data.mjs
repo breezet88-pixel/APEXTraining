@@ -24,6 +24,13 @@ export function checkData(siteDir = SITE_DIR) {
       if (wrong.length) throw new Error(`Workout ${w.id} ${key}: ${wrong.join(', ')} not in ${group}.`);
     }
   }
+  // every workout says which goals it suits, from the library's goals
+  const goalIds = new Set(library.goals.map((g) => g.id));
+  for (const w of workouts.workouts) {
+    if (!w.goals.length) throw new Error(`Workout ${w.id} (${w.title}) has no goals.`);
+    const bad = w.goals.filter((g) => !goalIds.has(g));
+    if (bad.length) throw new Error(`Workout ${w.id} has unknown goals: ${bad.join(', ')}`);
+  }
   // every exercise except the stretches is listed under at least one goal (the library's "View by: Goal")
   const noGoal = library.exercises.filter((x) => !/ stretches$/.test(x.equipment) && !x.goals?.length).map((x) => x.name);
   if (noGoal.length) throw new Error(`Exercises with no goal: ${noGoal.join(', ')}`);
