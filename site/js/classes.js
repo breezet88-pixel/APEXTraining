@@ -5,7 +5,8 @@
 //     types:  [{ name, description }],
 //     weekly: [{ day: 0-6 (0 = Sunday), time: 'HH:MM', type, club }],
 //     extra:  [{ date: 'YYYY-MM-DD', time: 'HH:MM', type, club }],      <- ad hoc classes
-//     cancelled: [{ date: 'YYYY-MM-DD', time: 'HH:MM' }] }              <- a weekly class not on that day
+//     cancelled: [{ date: 'YYYY-MM-DD', time: 'HH:MM' }],               <- a weekly class not on that day
+//     away: [{ from: 'YYYY-MM-DD', to: 'YYYY-MM-DD', note }] }           <- the coach is on leave: no classes from..to (both days included)
 
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Monday first
@@ -16,9 +17,12 @@ export function addDays(day, n) {
   return d.toISOString().slice(0, 10);
 }
 
-// Every class on a date: the weekly timetable for that weekday plus ad hoc classes, in time order.
+// The coach's leave that covers a date, if any
+export const awayOn = (classes, day) => (classes?.away || []).find((a) => a.from <= day && day <= a.to) || null;
+
+// Every class on a date: the weekly timetable for that weekday plus ad hoc classes, in time order. None while the coach is on leave.
 export function classesOn(classes, day) {
-  if (!classes || !day) return [];
+  if (!classes || !day || awayOn(classes, day)) return [];
   const wd = weekdayOf(day);
   const list = [
     ...(classes.extra || []).filter((c) => c.date === day).map((c) => ({ date: day, time: c.time, type: c.type, club: c.club, place: c.place || '', adhoc: true })),

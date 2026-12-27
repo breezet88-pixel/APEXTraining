@@ -335,7 +335,16 @@ export function cleanClasses(data) {
     if (!TIME.test(time)) fail(`Cancelled class ${i + 1}: the time must look like 06:00.`);
     return { date, time };
   }).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
-  return { version: 1, types, weekly, extra, cancelled };
+  // the coach on leave: no classes from..to (both days included)
+  const away = list(data.away, 50, 'Leave').map((a, i) => {
+    const from = text(a?.from, 10, `Leave ${i + 1} first day`, true);
+    const to = text(a?.to, 10, `Leave ${i + 1} last day`, true);
+    if (!validDay(from) || !validDay(to)) fail(`Leave ${i + 1}: the dates are not real dates.`);
+    if (to < from) fail(`Leave ${i + 1}: the last day is before the first day.`);
+    const note = text(a?.note, 300, `Leave ${i + 1} note`);
+    return { from, to, ...(note ? { note } : {}) };
+  }).sort((a, b) => a.from.localeCompare(b.from));
+  return { version: 1, types, weekly, extra, cancelled, away };
 }
 
 function httpsUrl(v, label, placeholder) {

@@ -5,7 +5,7 @@
 import { SITE, ART, kitArt } from './config.js';
 import { hardRefresh, h, fill, metaLine, libraryIndex, resolveWorkout, nowIn, searchLibrary, closeMatches, HEALTH_NOTE, STRETCH_HOW, moveOfDay, saDay, msToSaMidnight } from './common.js';
 import { buildWorkoutPage, buildWorkoutsPage, fileName, manyFileName } from './download.js';
-import { typeInfo, classesOn, addDays, weekdayOf } from './classes.js';
+import { typeInfo, classesOn, addDays, weekdayOf, awayOn } from './classes.js';
 import { buildSegments, timerSummary, totalSeconds, secLabel, spokenFor, blockName, halfwayAt, timerName, COUNTDOWN_SEC, aboutTime } from './timer.js';
 import { kitOf, noKit } from './kit.js';
 import { countingOn, countVisit, countingOff, setCounting } from './count.js';
@@ -722,7 +722,7 @@ function inPerson() {
   const text = (tap) => [h('span', { class: 'in-icon', 'aria-hidden': 'true' }, '📅'),
     h('span', {}, h('span', { class: 'kicker' }, `Train with ${firstName()} in person`),
       h('strong', {}, `${firstName()} also coaches classes at ${where}.`),
-      h('span', { class: 'sub' }, [c ? `Next: ${c.type}, ${c.when} ${c.time}.` : '', tap].filter(Boolean).join(' ')))];
+      h('span', { class: 'sub' }, [awayOn(data.classes, nowIn(SITE.timezone).date) ? `${firstName()} is on leave.` : '', c ? `Next: ${c.type}, ${c.when} ${c.time}.` : '', tap].filter(Boolean).join(' ')))];
   if (!vaLink()) return h('a', { class: 'move in-person', href: '#/week' }, text('Tap to see the classes.'));
   return h('div', { class: 'move in-person has-links' }, h('div', { class: 'in-top' }, text('')),
     h('div', { class: 'actions' }, vaButton(), h('a', { class: 'btn ghost small', href: '#/week' }, 'This week’s timetable')));
@@ -765,12 +765,24 @@ function musicView() {
 // ---------- this week: the coach's classes, Monday to Sunday ----------
 function nextClass() {
   const now = nowIn(SITE.timezone);
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 90; i++) { // up to 90 days ahead, so a class after the coach's leave is found
     const day = addDays(now.date, i);
     const c = classesOn(data.classes, day).find((x) => i > 0 || x.time >= now.time);
-    if (c) return { ...c, when: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : niceDate(day).split(',')[0], dateText: niceDate(day) };
+    if (c) return { ...c, when: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : dayMonth(day), dateText: niceDate(day) };
   }
   return null;
+}
+// "Mon 12 Jan"
+const dayMonth = (d) => new Intl.DateTimeFormat('en-ZA', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(`${d}T00:00:00Z`)).replace(',', '');
+// The coach is on leave today (or the leave starts within the week shown): what to tell members
+function leaveNote(days) {
+  const a = days.map((d) => awayOn(data.classes, d)).find(Boolean);
+  if (!a) return null;
+  const c = nextClass();
+  const back = addDays(a.to, 1);
+  return h('p', { class: 'leave-note' }, h('strong', {}, `🌴 ${firstName()} is on leave. `),
+    `No classes until ${dayMonth(back)}.`, c && c.date >= back ? ` First class back: ${c.type}, ${dayMonth(c.date)} at ${c.time}, ${c.club}.` : '',
+    a.note ? ` ${a.note}` : '', ' Every workout in this app is still here, free, any time.');
 }
 // This week or next week ("#/classes/next"), Monday to Sunday in South African time
 function weekView(next = false) {
@@ -788,6 +800,7 @@ function weekView(next = false) {
       h('a', { href: '#/classes', class: next ? '' : 'on', 'aria-current': next ? null : 'page' }, 'This week'),
       h('a', { href: '#/classes/next', class: next ? 'on' : '', 'aria-current': next ? 'page' : null }, 'Next week →')),
     h('p', { class: 'muted' }, `${shortDay(days[0])} to ${shortDay(days[6])}. `, count ? `${SITE.coach} also coaches classes in person: ${count} ${which}. Tap one to see what it is.` : `No classes on the timetable ${which}.`),
+    leaveNote(days.filter((d) => d >= now.date)),
     vaLink() ? h('div', { class: 'actions' }, vaButton()) : null,
     h('p', { class: 'muted note' }, 'Can’t make a class, or not a member of the gym? Every workout in this app is for everyone, free, under Workouts.'),
     days.map((d) => {
@@ -806,7 +819,7 @@ function weekView(next = false) {
             t?.description ? h('p', {}, t.description) : h('p', { class: 'muted' }, `Ask ${SITE.coach} about this class.`),
             h('div', { class: 'actions' },
               t?.link ? h('a', { class: 'btn ghost', href: t.link, target: '_blank', rel: 'noopener noreferrer' }, 'Virgin Active page') : null));
-        }) : h('p', { class: 'muted rest' }, '😴 No classes'));
+        }) : h('p', { class: 'muted rest' }, awayOn(data.classes, d) ? `🌴 No classes: ${firstName()} is on leave` : '😴 No classes'));
     }));
 }
 

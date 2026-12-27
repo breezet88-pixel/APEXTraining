@@ -57,7 +57,7 @@ test('class schedule: the coach\'s timetable loads, bad entries are refused', ()
     [{ types: [{ name: 'Grid' }, { name: 'grid' }] }, /twice/],
   ];
   for (const [data, msg] of bad) assert.throws(() => cleanClasses(data), msg, JSON.stringify(data));
-  assert.deepEqual(cleanClasses(undefined), { version: 1, types: [], weekly: [], extra: [], cancelled: [] });
+  assert.deepEqual(cleanClasses(undefined), { version: 1, types: [], weekly: [], extra: [], cancelled: [], away: [] });
   assert.equal(validDay('2026-11-20'), true);
   assert.equal(validDay('2026-13-01'), false);
 });
@@ -655,4 +655,17 @@ test('workouts by goal: every workout has goals from the library, cleaned and ke
   assert.deepEqual(ws.find((w) => w.id === 14).goals, ['weight-loss', 'conditioning', 'cardio']);
   assert.deepEqual(cleanWorkouts({ workouts: [{ id: 1, title: 'A', goals: ['toning', 'toning', ''] }] }).workouts[0].goals, ['toning']);
   assert.deepEqual(cleanWorkouts({ workouts: [{ id: 1, title: 'A' }] }).workouts[0].goals, []);
+});
+
+test('coach on leave: no classes on those days, the next class is the first one back', async () => {
+  const { classesOn, awayOn } = await import('../site/js/classes.js');
+  const c = cleanClasses({ types: [{ name: 'Grid' }], weekly: [{ day: 2, time: '06:30', type: 'Grid', club: 'Gym' }], away: [{ from: '2026-12-27', to: '2027-01-11' }] });
+  assert.deepEqual(c.away, [{ from: '2026-12-27', to: '2027-01-11' }]);
+  assert.equal(classesOn(c, '2026-12-28').length, 0);
+  assert.equal(classesOn(c, '2027-01-05').length, 0);
+  assert.equal(classesOn(c, '2027-01-12').length, 1);
+  assert.ok(awayOn(c, '2027-01-11') && !awayOn(c, '2027-01-12'));
+  assert.throws(() => cleanClasses({ away: [{ from: '2027-01-11', to: '2026-12-27' }] }), /before the first day/);
+  const live = cleanClasses(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/classes.json'), 'utf8')));
+  assert.ok(awayOn(live, '2027-01-11') && classesOn(live, '2027-01-12').length, 'classes start again on Mon 12 Jan 2027');
 });
