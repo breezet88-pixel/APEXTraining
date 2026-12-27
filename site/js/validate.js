@@ -249,8 +249,18 @@ export function cleanLibrary(data) {
       image_cue: text(e.image_cue, 1000, `${label} image cue`),
       image,
       sources: sources(e.sources, label),
+      ...(Array.isArray(e.goals) && e.goals.length ? { goals: [...new Set(e.goals.map((x) => text(x, 40, `${label} goal`)))] } : {}),
     };
   });
+  // goals (weight loss, muscle gain…): another way to group the exercises; an exercise can suit more than one
+  const goals = (Array.isArray(data.goals) ? data.goals : []).map((q, i) => ({
+    id: text(q?.id, 40, `Goal ${i + 1} id`, true),
+    name: text(q?.name, 40, `Goal ${i + 1} name`, true),
+    icon: text(q?.icon, 8, `Goal ${i + 1} icon`),
+    note: text(q?.note, 300, `Goal ${i + 1} note`),
+  }));
+  const goalIds = new Set(goals.map((q) => q.id));
+  for (const e of exercises) for (const x of e.goals || []) if (!goalIds.has(x)) fail(`${e.name}: unknown goal "${x}".`);
   const ids = new Set();
   for (const e of exercises) { if (ids.has(e.id)) fail(`Two library exercises share id ${e.id}.`); ids.add(e.id); }
   return {
@@ -261,6 +271,7 @@ export function cleanLibrary(data) {
       note: text(q?.note, 600, `Equipment ${i + 1} note`),
       sources: sources(q?.sources, `Equipment ${i + 1}`),
     })),
+    goals,
     exercises,
   };
 }

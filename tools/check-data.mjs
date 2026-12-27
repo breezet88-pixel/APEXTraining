@@ -24,6 +24,9 @@ export function checkData(siteDir = SITE_DIR) {
       if (wrong.length) throw new Error(`Workout ${w.id} ${key}: ${wrong.join(', ')} not in ${group}.`);
     }
   }
+  // every exercise except the stretches is listed under at least one goal (the library's "View by: Goal")
+  const noGoal = library.exercises.filter((x) => !/ stretches$/.test(x.equipment) && !x.goals?.length).map((x) => x.name);
+  if (noGoal.length) throw new Error(`Exercises with no goal: ${noGoal.join(', ')}`);
   const used = new Set([...usedImages(workouts, library), ...classes.types.map((t) => t.image).filter(Boolean), ...artImages()]);
   const stored = fs.readdirSync(path.join(siteDir, 'images')).map((f) => `images/${f}`).filter((p) => IMAGE_PATH.test(p));
   const missing = [...used].filter((p) => !stored.includes(p));

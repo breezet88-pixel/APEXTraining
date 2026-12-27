@@ -548,3 +548,10 @@ body.timer-full{overflow:hidden}
 .merch-item h2{margin:6px 0 4px;font-size:1rem}
 .merch-item .sub{margin:0 0 8px;color:var(--muted);font-size:.8rem}
 .merch-item .soon-pill{margin:0}
+/* exercise library: view by equipment or by goal */
+.lib-by{align-items:center;margin-top:10px}
+.lib-by-label{font-weight:700;font-size:.9rem;color:var(--muted)}
+.lib-by .chip{min-height:40px;font-weight:700}
+.lib-by .chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.ex-goals{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.goal-chip{text-decoration:none;font-weight:700;font-size:.85rem}

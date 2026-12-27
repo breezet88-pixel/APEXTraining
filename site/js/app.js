@@ -1267,16 +1267,25 @@ function sourceLinks(list) {
   return h('p', { class: 'muted note' }, 'Guidance: ', list.map((s, i) => [i ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title)]));
 }
 
-function libraryView() {
+// The library can be viewed by equipment or by goal; the choice is remembered on the phone
+const LIB_BY = 'apex.libby';
+const libBy = () => { try { return localStorage.getItem(LIB_BY) === 'goal' ? 'goal' : 'equipment'; } catch { return 'equipment'; } };
+function libraryView(goalOpen = '') {
   setTab('exercises');
   setBanner('');
   const lib = data.library;
   const groups = (lib.equipment || []).map((q) => q.name);
   for (const x of lib.exercises) if (x.equipment && !groups.includes(x.equipment)) groups.push(x.equipment);
+  const goals = lib.goals || [];
+  let by = goals.length && (goalOpen || libBy() === 'goal') ? 'goal' : 'equipment';
   let query = '';
   const group = ''; // every group shows, each as its own drop-down
   const list = h('div');
   const online = h('div');
+  const byChips = h('div', { class: 'chips lib-by', role: 'group', 'aria-label': 'View the exercises by' });
+  const drawBy = () => fill(byChips, h('span', { class: 'lib-by-label' }, 'View by:'), [['equipment', '🏋️ Equipment'], ['goal', '🎯 Goal']].map(([k, label]) =>
+    h('button', { type: 'button', class: `chip${by === k ? ' on' : ''}`, 'aria-pressed': String(by === k),
+      onclick: () => { by = k; goalOpen = ''; try { localStorage.setItem(LIB_BY, k); } catch { /* private window */ } drawBy(); draw(); } }, label)));
   const draw = () => {
     const q = query.trim();
     // the library's exercises by name (other names and plurals work too); best matches first
@@ -1285,17 +1294,18 @@ function libraryView() {
       x.image ? h('img', { src: x.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, / stretches$/.test(x.equipment) ? '🧘' : '🏋️'),
       h('div', { class: 'card-body' }, h('h3', {}, x.name), x.summary ? h('p', { class: 'muted summary' }, x.summary) : null,
         x.muscles ? h('p', { class: 'card-muscles' }, '💪 ', x.muscles) : null));
-    const sections = groups.filter((g) => !group || g === group).map((g) => {
-      const items = shown.filter((x) => x.equipment === g);
-      if (!items.length) return null;
-      const note = lib.equipment?.find((x) => x.name === g)?.note;
-      // a drop-down per group: closed until tapped, open when searching
-      return h('details', { class: 'lib-group lib-drop', open: !!q },
-        h('summary', { class: ART.groups[g] ? 'has-wm' : null }, wm(ART.groups[g]), h('h2', { class: 'group-head' },
-          h('span', { class: 'group-name' }, g), h('span', { class: 'chip-n' }, String(items.length)))),
-        note ? h('p', { class: 'muted note' }, note) : null,
-        h('div', { class: 'grid lib-grid' }, items.map(card)));
-    });
+    // a drop-down per group: closed until tapped, open when searching
+    const drop = (title, items, note, art, open) => items.length ? h('details', { class: 'lib-group lib-drop', open: !!q || open },
+      h('summary', { class: art ? 'has-wm' : null }, wm(art), h('h2', { class: 'group-head' },
+        h('span', { class: 'group-name' }, title), h('span', { class: 'chip-n' }, String(items.length)))),
+      note ? h('p', { class: 'muted note' }, note) : null,
+      h('div', { class: 'grid lib-grid' }, items.map(card))) : null;
+    const byKit = (g, note) => drop(g, shown.filter((x) => x.equipment === g), note ?? lib.equipment?.find((x) => x.name === g)?.note, ART.groups[g]);
+    // by goal: the four goals (an exercise can be in more than one), then the stretches, which suit every goal
+    const sections = by === 'goal'
+      ? [...goals.map((g) => drop(`${g.icon ? `${g.icon} ` : ''}${g.name}`, shown.filter((x) => x.goals?.includes(g.id)), g.note, null, g.id === goalOpen)),
+        ...groups.filter((g) => / stretches$/.test(g)).map((g) => byKit(g, `For every goal. ${lib.equipment?.find((x) => x.name === g)?.note || ''}`.trim()))]
+      : groups.filter((g) => !group || g === group).map((g) => byKit(g));
     const close = shown.length || !q ? [] : closeMatches(lib.exercises, q, group);
     // not in the library: search Google for it, and show anything similar that is
     fill(list, sections.some(Boolean) ? sections : q ? h('div', { class: 'not-found' },
@@ -1312,9 +1322,11 @@ function libraryView() {
     lib.guide?.intro ? h('details', { class: 'about' }, h('summary', {}, 'About these exercises'), h('p', { class: 'muted' }, lib.guide.intro)) : null,
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', placeholder: 'Search exercises', 'aria-label': 'Search exercises', oninput: (e) => { query = e.target.value; draw(); } }),
-      online),
+      online, goals.length ? byChips : null),
     list);
+  drawBy();
   draw();
+  if (goalOpen) setTimeout(() => list.querySelector('details[open]')?.scrollIntoView({ block: 'start' }), 0); // after the page's scroll to the top
 }
 
 function exerciseView(id) {
@@ -1335,6 +1347,8 @@ function exerciseView(id) {
       x.muscles || x.benefit ? h('div', { class: 'stretch-info' },
         x.muscles ? h('p', {}, h('b', {}, '💪 Muscles: '), x.muscles) : null,
         x.benefit ? h('p', {}, h('b', {}, '✅ Why it helps: '), x.benefit) : null) : null,
+      x.goals?.length ? h('p', { class: 'ex-goals' }, h('b', {}, 'Good for: '), (data.library.goals || []).filter((g) => x.goals.includes(g.id)).map((g) =>
+        h('a', { class: 'chip goal-chip', href: `#/exercises/goal/${g.id}` }, `${g.icon ? `${g.icon} ` : ''}${g.name}`))) : null,
       x.key_points?.length ? [h('h2', {}, '🎯 Key points'), keyPointList(x.key_points)] : null,
       h('h2', {}, '📝 How to do it'),
       h('p', {}, x.movement),
@@ -1423,6 +1437,7 @@ async function route() {
   else if (path === '/week/next' || path === '/classes/next') weekView(true);
   else if (path === '/music') musicView();
   else if (path === '/exercises') libraryView();
+  else if ((m = path.match(/^\/exercises\/goal\/([a-z-]{1,40})$/))) libraryView(m[1]);
   else if ((m = path.match(/^\/e\/(\d+)$/))) exerciseView(Number(m[1]));
   else if (path === '/support') supportView();
   else if (path === '/apparel' || path === '/merch') merchView();

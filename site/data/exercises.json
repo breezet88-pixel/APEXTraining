@@ -112,6 +112,32 @@
       "sources": []
     }
   ],
+  "goals": [
+    {
+      "id": "weight-loss",
+      "name": "Weight loss",
+      "icon": "🔥",
+      "note": "Big moves that use lots of muscle and keep your heart rate up, so they burn the most energy. Pair them with good eating habits."
+    },
+    {
+      "id": "muscle-gain",
+      "name": "Muscle gain",
+      "icon": "💪",
+      "note": "Strength moves with a weight or your bodyweight. Go slow and controlled, and add weight as you get stronger."
+    },
+    {
+      "id": "conditioning",
+      "name": "Conditioning",
+      "icon": "⚡",
+      "note": "Power, full-body and core moves that build fitness you can keep up for longer, round after round."
+    },
+    {
+      "id": "cardio",
+      "name": "Cardiovascular",
+      "icon": "❤️",
+      "note": "Moves that work your heart and lungs: machines, running, skipping and jumping."
+    }
+  ],
   "exercises": [
     {
       "id": 1,
@@ -120,6 +146,10 @@
       "summary": "Push your hips back, then snap them forwards to swing the bell up to chest height with long arms.",
       "muscles": "Glutes, hamstrings, lower back, core, grip",
       "benefit": "Builds powerful hips and fitness at the same time, and teaches you to lift with your hips, not your back.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge: push the hips back, don't squat down",
         "Snap the hips forwards to float the bell to chest height",
@@ -142,6 +172,10 @@
       "summary": "Hold the bell at your chest, sit down between your heels with your chest up, then stand.",
       "muscles": "Quads, glutes, core, upper back",
       "benefit": "Builds strong legs and a deeper, safer squat; holding the bell in front keeps your chest up.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Hold the bell close at chest height",
         "Sit between the heels; knees follow the toes",
@@ -159,6 +193,10 @@
       "summary": "With the bell beside one foot, push your hips back, grab it and stand tall with level shoulders.",
       "muscles": "Glutes, hamstrings, quads, core (sides), grip",
       "benefit": "Builds a strong pick-up from the floor while your core works to keep you from leaning.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bell beside the foot, hips back, back long",
         "Stand up keeping the shoulders level; don't lean towards the bell",
@@ -176,6 +214,10 @@
       "summary": "Hold the bell at your chest, take a big step to the side and sit into that hip, then push back.",
       "muscles": "Inner thighs (adductors), glutes, quads",
       "benefit": "Strengthens the legs side to side, which helps with changing direction and protects the knees and hips.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Big step to the side; that knee bends, the other leg stays straight",
         "Sit the hips back with both feet flat",
@@ -193,6 +235,10 @@
       "summary": "With the bell at one shoulder, step back and lower the back knee, then push up through the front foot.",
       "muscles": "Quads, glutes, core, shoulder",
       "benefit": "Builds single-leg strength and balance while your core works to keep you upright.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bell racked at the shoulder, wrist straight, elbow by the ribs",
         "Step back and lower the back knee towards the floor",
@@ -210,6 +256,9 @@
       "summary": "Hinge forwards with a hand on your front thigh and row the bell to your hip.",
       "muscles": "Upper back (lats, rhomboids), biceps, grip",
       "benefit": "Builds a strong back for better posture and pulling strength, one side at a time.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hinge with a flat back, free hand on the front thigh",
         "Pull the elbow back towards the hip",
@@ -227,6 +276,9 @@
       "summary": "Lie on your back, lower the bell until your upper arm touches the floor, then press it straight up.",
       "muscles": "Chest, triceps, front of the shoulders",
       "benefit": "Builds pushing strength with less strain on the shoulders, because the floor stops the arm going too low.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Wrist straight, bell above the shoulder",
         "Lower until the upper arm just touches the mat, elbow angled from the body",
@@ -244,6 +296,11 @@
       "summary": "Hold one bell at your side and walk tall without leaning.",
       "muscles": "Core (sides), grip, shoulders, upper back",
       "benefit": "Trains your core to keep you straight under a load on one side, like carrying shopping bags.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Tall posture, shoulders and hips level",
         "Don't lean away from or towards the bell",
@@ -261,6 +318,10 @@
       "summary": "Hold a heavy bell in each hand and stand tall without moving.",
       "muscles": "Grip, forearms, shoulders, upper back, core",
       "benefit": "Builds a strong grip and good standing posture under load.",
+      "goals": [
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Stand tall, shoulders back and level",
         "Tight grip, arms straight by your sides",
@@ -278,6 +339,10 @@
       "summary": "Hold one heavy bell at your side and stand tall without leaning.",
       "muscles": "Core (sides), grip, shoulders",
       "benefit": "Trains your core not to lean when the weight is on one side.",
+      "goals": [
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Stand tall, shoulders and hips level",
         "Don’t lean towards or away from the bell",
@@ -295,6 +360,10 @@
       "summary": "Hold a bell at your shoulder, stand tall and lift one knee at a time to hip height.",
       "muscles": "Core, hip flexors, shoulder, upper back",
       "benefit": "Builds balance and a strong, steady core while you stand and move under a load.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Bell racked at the shoulder and kept still",
         "Lift each knee to hip height slowly",
@@ -312,6 +381,9 @@
       "summary": "Kneel on one knee, brace and press the bell straight overhead, then lower it slowly.",
       "muscles": "Shoulders, triceps, core, glutes",
       "benefit": "Builds pressing strength while kneeling stops you leaning back, so the core has to work.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Back knee under the hip, front foot flat",
         "Squeeze the glute of the back leg and brace",
@@ -329,6 +401,9 @@
       "summary": "In a high plank, reach under your body and drag the bell to the other side, keeping your hips still.",
       "muscles": "Core, shoulders, chest, glutes",
       "benefit": "Strengthens the core against twisting while your arms and shoulders hold a plank.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Feet wide, hips square to the floor",
         "Reach under the body and drag the bell across",
@@ -346,6 +421,9 @@
       "summary": "Hold a light bell upside down at your chest and circle it around your head.",
       "muscles": "Shoulders, upper back, core",
       "benefit": "Warms up and loosens the shoulders and builds control around the shoulder joint.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Light bell held upside down at the chest",
         "Circle it close around the head, shoulder to shoulder",
@@ -368,6 +446,11 @@
       "summary": "Hinge to grab the bell, drive your hips and guide it up to rest on your forearm at your shoulder.",
       "muscles": "Glutes, hamstrings, upper back, shoulders, grip",
       "benefit": "Builds explosive hip power and teaches you to bring the bell to your shoulder smoothly.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge to start, bell close to the body",
         "Drive the hips; elbow stays near the ribs",
@@ -385,6 +468,9 @@
       "summary": "With the bell at your shoulder, brace and press it straight overhead, then lower it slowly.",
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong, stable shoulders for pressing overhead, one arm at a time.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Bell racked at the shoulder, wrist straight",
         "Brace the stomach and squeeze the glutes",
@@ -402,6 +488,10 @@
       "summary": "Hold the bell at your thighs, push your hips back to lower it down your legs, then stand tall.",
       "muscles": "Hamstrings, glutes, lower back",
       "benefit": "Strengthens the back of the legs and teaches a safe hip hinge for lifting from the floor.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Soft knees; push the hips back",
         "Bell stays close to the legs",
@@ -419,6 +509,11 @@
       "summary": "Hinge and hike the bell back, drive the hips forward, then pull it to chest height with the elbow high.",
       "muscles": "Glutes, hamstrings, upper back, shoulders",
       "benefit": "Builds explosive hip power and a strong upper back.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge at the hips with a flat back",
         "Snap the hips forward to float the bell",
@@ -436,6 +531,11 @@
       "summary": "Clean the bell to your shoulder, press it overhead, lower it back to the shoulder, then swing it down.",
       "muscles": "Glutes, hamstrings, shoulders, triceps, core",
       "benefit": "A full-body move that builds power and pressing strength together.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge and clean the bell close to the body",
         "Rack it at the shoulder, wrist straight, then press straight up",
@@ -453,6 +553,10 @@
       "summary": "Stand over the bell, hinge to grip it, then stand tall by driving the hips forward.",
       "muscles": "Glutes, hamstrings, quads, lower back, grip",
       "benefit": "Teaches you to lift weight from the floor safely, using your legs and hips.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bell between the feet, under the hips",
         "Hinge with a flat back, shins nearly vertical",
@@ -470,6 +574,10 @@
       "summary": "Hike the bell back with one hand, snap the hips forward to float it to chest height, and let it swing back.",
       "muscles": "Glutes, hamstrings, core, shoulder, grip",
       "benefit": "Builds hip power and makes your core resist twisting, one side at a time.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge, don't squat; flat back",
         "Snap the hips: the arm only guides the bell",
@@ -487,6 +595,11 @@
       "summary": "Swing the bell back, drive the hips and pull it close so it lands on the back of the wrist overhead.",
       "muscles": "Glutes, hamstrings, shoulders, upper back, core",
       "benefit": "Builds explosive power from the floor to overhead and boosts fitness.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hike back, then drive the hips hard",
         "Keep the bell close: elbow high, then punch up",
@@ -504,6 +617,11 @@
       "summary": "Hold the bell at your chest, squat down, then drive up and press it overhead in one move.",
       "muscles": "Quads, glutes, shoulders, triceps, core",
       "benefit": "A full-body move that builds leg and shoulder strength and gets your heart going.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Bell in the rack or held by the horns at the chest",
         "Squat deep with the chest up",
@@ -521,6 +639,10 @@
       "summary": "Lying down with the bell pressed up, stand up step by step while keeping it overhead, then reverse.",
       "muscles": "Core, shoulders, glutes, hips",
       "benefit": "Builds strong, steady shoulders and teaches your whole body to work together.",
+      "goals": [
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Eyes on the bell, arm locked the whole time",
         "Move one step at a time: elbow, hand, bridge, kneel, stand",
@@ -538,6 +660,10 @@
       "summary": "With the bell locked overhead, push the hips out to the side and reach your free hand down your leg.",
       "muscles": "Core (sides), shoulders, hamstrings, hips",
       "benefit": "Builds strong, steady shoulders and flexible hips and hamstrings.",
+      "goals": [
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Arm locked, eyes on the bell",
         "Push the hips back and out to the bell side",
@@ -555,6 +681,9 @@
       "summary": "In a half squat, pass the bell between your legs in a figure-8 from one hand to the other.",
       "muscles": "Core, glutes, hamstrings, grip",
       "benefit": "Builds core strength and coordination as you pass the bell around your legs.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hinge with a flat back, knees soft",
         "Pass the bell between the legs, front to back",
@@ -572,6 +701,9 @@
       "summary": "With two bells on the floor between wide feet, hinge over and row one bell at a time to your hip.",
       "muscles": "Upper back (lats), biceps, core, hamstrings",
       "benefit": "Builds a strong back while your core holds you steady in a hinge.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Wide stance, hinge with a flat back",
         "Pull the elbow back towards the hip",
@@ -589,6 +721,9 @@
       "summary": "With the bell racked at the shoulder, dip the knees, then drive up and press it overhead.",
       "muscles": "Shoulders, triceps, quads, glutes",
       "benefit": "Uses a leg drive to press more weight overhead, building power and shoulder strength.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Bell racked, wrist straight, elbow down",
         "Short dip, then drive through the heels",
@@ -606,6 +741,11 @@
       "summary": "Squat with dumbbells at your shoulders, then drive up and press them overhead in one move.",
       "muscles": "Quads, glutes, shoulders, triceps, core",
       "benefit": "A full-body move that builds strength and fitness together.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Squat with the heels down and chest up",
         "Use the drive out of the squat to press overhead",
@@ -628,6 +768,11 @@
       "summary": "Hold dumbbells at your sides and lunge forwards step after step, back knee towards the floor.",
       "muscles": "Quads, glutes, hamstrings, core, grip",
       "benefit": "Builds strong legs one side at a time and improves balance.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Long step; lower the back knee towards the floor",
         "Front knee over the ankle, torso upright",
@@ -645,6 +790,10 @@
       "summary": "Stand on one leg and hinge forwards as the other leg reaches back, then return to standing.",
       "muscles": "Hamstrings, glutes, core",
       "benefit": "Builds balance and single-leg strength and helps keep the knees and hips healthy.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Soft standing knee, hips square to the floor",
         "Hinge forwards as the back leg reaches behind",
@@ -662,6 +811,11 @@
       "summary": "Hold a heavy dumbbell in each hand and walk tall with small steps.",
       "muscles": "Grip, forearms, shoulders, upper back, core",
       "benefit": "Builds a strong grip, steady posture and work capacity for carrying things in everyday life.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Stand tall with shoulders back and level",
         "Tight grip, weights clear of the legs",
@@ -684,6 +838,11 @@
       "summary": "In a plank on the dumbbells, row one to your ribs, lower it, then row the other.",
       "muscles": "Upper back (lats), core, chest, shoulders",
       "benefit": "Builds the back and core together; your body has to stay still while one arm rows.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Feet wide for balance, hands under the shoulders",
         "Row one dumbbell to the ribs",
@@ -701,6 +860,11 @@
       "summary": "Set the dumbbells down, step back to a plank and in again, then stand up holding them.",
       "muscles": "Full body: chest, core, glutes, hamstrings",
       "benefit": "Builds fitness and strength together: a burpee followed by a lift from the floor.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge or squat to set the dumbbells down",
         "Step back to a plank, then step in again",
@@ -718,6 +882,9 @@
       "summary": "Lie with a dumbbell across your hips and push through your heels to lift your hips.",
       "muscles": "Glutes, hamstrings",
       "benefit": "Builds strong glutes, which help you run, jump and protect your lower back.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbell across the hips, feet flat",
         "Push through the heels to lift the hips",
@@ -735,6 +902,9 @@
       "summary": "Lie on your back holding one dumbbell above your chest and lower it behind your head with soft elbows.",
       "muscles": "Lats, chest, triceps, core",
       "benefit": "Strengthens and stretches the lats and chest, and helps your arms go overhead.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hold one end of a light dumbbell with both hands",
         "Lower behind the head with soft elbows, ribs down",
@@ -752,6 +922,9 @@
       "summary": "With dumbbells at your shoulders, brace and press both straight overhead, then lower slowly.",
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong shoulders for pressing overhead.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbells at the shoulders, stomach braced",
         "Press both straight up until the arms are straight",
@@ -769,6 +942,9 @@
       "summary": "Hinge forwards with a flat back and open your arms wide to the sides, then lower slowly.",
       "muscles": "Back of the shoulders, upper back (rhomboids)",
       "benefit": "Strengthens the muscles that pull your shoulders back, for better posture.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hinge forwards with a flat back and soft knees",
         "Open the arms wide with a small bend in the elbows",
@@ -786,6 +962,10 @@
       "summary": "Step back into a lunge, then drive up and lift that knee to hip height.",
       "muscles": "Quads, glutes, hip flexors, core",
       "benefit": "Builds leg strength and balance on one leg.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Step back into a lunge, front foot planted",
         "Drive up and lift the back knee to hip height",
@@ -803,6 +983,9 @@
       "summary": "Hold one dumbbell at your shoulder and chop it diagonally across your body to the opposite knee.",
       "muscles": "Core (obliques), shoulders, glutes",
       "benefit": "Builds a strong, turning core, for throwing, swinging and twisting.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Start at one shoulder, finish outside the opposite knee",
         "Turn the hips and shoulders together; pivot the feet",
@@ -820,6 +1003,9 @@
       "summary": "Sit leaning back with a long spine and turn your chest from side to side.",
       "muscles": "Core (obliques), abs, hip flexors",
       "benefit": "Strengthens the sides of your core for turning and twisting.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Lean back with a long spine and braced stomach",
         "Turn the chest, not just the arms",
@@ -837,6 +1023,9 @@
       "summary": "Hold dumbbells at your sides, rise high onto your toes, then lower your heels slowly.",
       "muscles": "Calves",
       "benefit": "Builds strong calves and ankles for running, jumping and climbing stairs.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Stand tall, dumbbells by the sides",
         "Rise high onto the balls of the feet and pause",
@@ -854,6 +1043,9 @@
       "summary": "Seated, brace your upper arm against your inner thigh and curl the dumbbell to your shoulder.",
       "muscles": "Biceps",
       "benefit": "Builds the biceps, with your arm braced so the biceps do all the work.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Back of the upper arm against the inner thigh",
         "Curl to the shoulder without moving the upper arm",
@@ -871,6 +1063,10 @@
       "summary": "Hold the dumbbells at your chest, take a big step to the side and sit into that hip, then push back.",
       "muscles": "Inner thighs (adductors), glutes, quads",
       "benefit": "Strengthens the legs side to side and helps with changing direction.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbells held close at the chest",
         "Wide step to the side; sit the hips back, other leg straight",
@@ -888,6 +1084,10 @@
       "summary": "Stand wide with toes out, hold one dumbbell between your legs and squat with knees out.",
       "muscles": "Inner thighs, glutes, quads",
       "benefit": "Builds the legs and the inner thighs, with a wide, stable stance.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Wide stance, toes turned out",
         "Push the knees out over the toes as you lower",
@@ -905,6 +1105,9 @@
       "summary": "Lie on your back, lower the dumbbells until your upper arms touch the floor, then press up.",
       "muscles": "Chest, triceps, front of the shoulders",
       "benefit": "Builds pushing strength for the chest and arms, each side working on its own.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Upper arms at about 45 degrees from the body",
         "Lower until the upper arms touch the floor",
@@ -922,6 +1125,9 @@
       "summary": "Keep your elbows by your sides and curl the dumbbells up to your shoulders, then lower slowly.",
       "muscles": "Biceps, forearms",
       "benefit": "Builds arm strength for pulling and carrying.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Elbows stay by the sides",
         "Curl up, squeeze, then lower slowly",
@@ -939,6 +1145,9 @@
       "summary": "Raise the dumbbells forwards to shoulder height with nearly straight arms, then lower slowly.",
       "muscles": "Front of the shoulders",
       "benefit": "Strengthens the front of the shoulders for lifting things up in front of you.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Light dumbbells, small bend in the elbows",
         "Raise to shoulder height only",
@@ -956,6 +1165,9 @@
       "summary": "Hinge forwards with a flat back and row both dumbbells to your lower ribs.",
       "muscles": "Upper back (lats, rhomboids), biceps",
       "benefit": "Builds a strong back and better posture.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hinge with a flat back, chest well forwards",
         "Pull the dumbbells to the lower ribs, elbows close",
@@ -973,6 +1185,9 @@
       "summary": "Raise the dumbbells out to the sides to shoulder height, then lower slowly.",
       "muscles": "Sides of the shoulders",
       "benefit": "Builds rounder, stronger shoulders and helps keep the shoulder joints healthy.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Light dumbbells, small bend in the elbows",
         "Raise out to the sides to shoulder height",
@@ -990,6 +1205,9 @@
       "summary": "With dumbbells at your shoulders, dip your knees, then drive up and press them overhead.",
       "muscles": "Shoulders, triceps, quads, glutes",
       "benefit": "Uses a leg drive to press heavier overhead, building power.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbells at the shoulders, torso tall",
         "Short dip at the knees, then drive up hard",
@@ -1007,6 +1225,10 @@
       "summary": "Hold the dumbbells at your thighs, push your hips back to lower them down your legs, then stand tall.",
       "muscles": "Hamstrings, glutes, lower back",
       "benefit": "Strengthens the back of the legs and teaches a safe hip hinge.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Soft knees; push the hips back",
         "Dumbbells slide close down the thighs",
@@ -1024,6 +1246,11 @@
       "summary": "Plank on the dumbbells, row each side, jump your feet in, clean them to your shoulders and press overhead.",
       "muscles": "Full body: chest, back, legs, shoulders, core",
       "benefit": "A hard full-body move that builds strength and fitness at the same time.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Plank on the dumbbells, feet wide; row one side then the other",
         "Step or jump the feet in, then clean the dumbbells to the shoulders",
@@ -1041,6 +1268,9 @@
       "summary": "Hold the dumbbells with palms facing in and curl them to your shoulders, keeping the elbows at your sides.",
       "muscles": "Biceps, forearms (brachialis)",
       "benefit": "Builds the arms and forearms and a stronger grip.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Palms face each other the whole time",
         "Elbows stay pinned to your sides",
@@ -1058,6 +1288,9 @@
       "summary": "Start with the dumbbells at your shoulders, palms facing you, then rotate the palms forward as you press overhead.",
       "muscles": "Shoulders (all three sides), triceps",
       "benefit": "Works the shoulders through a bigger range than a normal press.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Start palms facing you at shoulder height",
         "Turn the palms forward as you press up",
@@ -1075,6 +1308,10 @@
       "summary": "Holding dumbbells at your sides, step onto a box or bench, stand tall, then step back down.",
       "muscles": "Quads, glutes",
       "benefit": "Builds single-leg strength, like climbing stairs or a hill with a load.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Whole foot on the step",
         "Push through the top foot; don't bounce off the back foot",
@@ -1092,6 +1329,10 @@
       "summary": "With your back foot on a bench, lower your back knee towards the floor, then push up through the front foot.",
       "muscles": "Quads, glutes, hip flexors (back leg)",
       "benefit": "Builds strong legs one side at a time and stretches the front of the back hip.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Back foot laces down on the bench",
         "Front knee over the ankle, chest up",
@@ -1109,6 +1350,9 @@
       "summary": "Lying on your back, bend at the elbows to lower the dumbbells beside your head, then straighten your arms.",
       "muscles": "Triceps",
       "benefit": "Builds the back of the arms for stronger pushing and pressing.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Upper arms stay still and vertical",
         "Bend only at the elbows",
@@ -1126,6 +1370,9 @@
       "summary": "Hinge forward with your elbow high and close to your side, then straighten your arm back.",
       "muscles": "Triceps",
       "benefit": "Isolates the back of the arms, building their strength and shape.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hinge with a flat back",
         "Elbow high and still by your side",
@@ -1143,6 +1390,9 @@
       "summary": "Hold one dumbbell overhead with both hands, lower it behind your head, then straighten your arms.",
       "muscles": "Triceps",
       "benefit": "Builds the triceps with them stretched overhead, for strong pressing.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Elbows point forward and stay close",
         "Lower behind the head slowly",
@@ -1160,6 +1410,9 @@
       "summary": "Hold the dumbbells in front of your thighs and pull them up to chest height, elbows leading.",
       "muscles": "Shoulders, upper back (traps)",
       "benefit": "Builds the shoulders and upper back.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Elbows lead and stay above the hands",
         "Pull to mid-chest, not higher",
@@ -1177,6 +1430,9 @@
       "summary": "Hold the dumbbells at your sides and lift your shoulders straight up to your ears, then lower.",
       "muscles": "Upper back and neck (traps)",
       "benefit": "Builds the traps for strong shoulders and carrying.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Arms long and relaxed",
         "Lift the shoulders straight up, no rolling",
@@ -1194,6 +1450,11 @@
       "summary": "From a squat with the dumbbell between your feet, explode up and pull it overhead in one move.",
       "muscles": "Glutes, hamstrings, shoulders, upper back",
       "benefit": "Builds explosive power from the floor to overhead, one side at a time.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge to the dumbbell, flat back",
         "Drive the hips and keep the dumbbell close",
@@ -1211,6 +1472,11 @@
       "summary": "Hinge to grab one dumbbell between your feet, drive your hips and pull it up to rest at your shoulder.",
       "muscles": "Glutes, hamstrings, upper back, shoulder, grip",
       "benefit": "Builds explosive hip power and coordination, one arm at a time.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Flat back as you hinge down",
         "Drive the hips, keep the bell close",
@@ -1228,6 +1494,11 @@
       "summary": "Do a burpee with your hands on the dumbbells, then swing them from the floor to overhead in one move.",
       "muscles": "Full body: chest, glutes, hamstrings, shoulders",
       "benefit": "A hard full-body move that builds power and fitness.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Chest to the floor between the dumbbells",
         "Jump the feet in, hinge with a flat back",
@@ -1245,6 +1516,9 @@
       "summary": "Lying on your back, open your arms out wide with a slight bend, then bring the dumbbells back together above your chest.",
       "muscles": "Chest, front of the shoulders",
       "benefit": "Builds and stretches the chest, with the floor keeping the shoulders safe.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Soft elbows, fixed angle",
         "Lower until the upper arms touch the floor",
@@ -1262,6 +1536,10 @@
       "summary": "With a dumbbell at each shoulder and elbows up, squat down and stand back up.",
       "muscles": "Quads, glutes, core, upper back",
       "benefit": "Builds strong legs with an upright chest, which is good for the lower back.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbells resting on the fronts of the shoulders, elbows up",
         "Squat with the chest up and heels down",
@@ -1279,6 +1557,10 @@
       "summary": "With the bar over your feet, hips back and back flat, push the floor away to stand tall.",
       "muscles": "Glutes, hamstrings, quads, back, grip",
       "benefit": "Builds whole-body strength and teaches you to lift heavy things safely.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bar close to the shins, hips back, back flat",
         "Brace, then push the floor away to stand",
@@ -1301,6 +1583,10 @@
       "summary": "Hold the bar at your thighs, push your hips back to slide it down your legs, then stand tall.",
       "muscles": "Hamstrings, glutes, lower back",
       "benefit": "Strengthens the back of the legs and teaches a safe hip hinge.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Soft knees; push the hips back",
         "Bar slides close down the thighs",
@@ -1318,6 +1604,9 @@
       "summary": "Hinge forwards with a flat back and row the bar to your stomach.",
       "muscles": "Upper back (lats, rhomboids), biceps, lower back",
       "benefit": "Builds a strong back and posture.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hinge with soft knees and a flat back",
         "Pull the bar to the upper stomach, elbows back",
@@ -1340,6 +1629,10 @@
       "summary": "With the bar on the front of your shoulders and elbows high, squat down and stand back up.",
       "muscles": "Quads, glutes, core, upper back",
       "benefit": "Builds leg strength with an upright chest.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Elbows high, bar on the front of the shoulders",
         "Squat with the chest up and heels down",
@@ -1357,6 +1650,9 @@
       "summary": "With the bar at your shoulders, dip your knees, then drive up and press it overhead.",
       "muscles": "Shoulders, triceps, legs",
       "benefit": "Uses a leg drive to press heavier overhead, building power.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Short dip at the knees, torso tall",
         "Drive with the legs, then finish with the arms",
@@ -1374,6 +1670,11 @@
       "summary": "Front squat, then drive up and press the bar overhead in one move.",
       "muscles": "Quads, glutes, shoulders, triceps, core",
       "benefit": "A full-body move that builds strength and fitness together.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Front squat with elbows high and heels down",
         "Drive up and press overhead in one movement",
@@ -1396,6 +1697,10 @@
       "summary": "With the bar on your upper back, push your hips back and squat, then stand tall.",
       "muscles": "Quads, glutes, hamstrings, core, back",
       "benefit": "Builds strong legs and hips, one of the best moves for overall strength.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bar on the upper back, not the neck",
         "Hips back, knees over the toes, chest up",
@@ -1413,6 +1718,9 @@
       "summary": "With the bar at your shoulders, brace and press it straight overhead, keeping your legs straight.",
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong shoulders and a steady core for pressing overhead.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Brace the stomach and squeeze the glutes",
         "Press straight up, moving the head out of the way",
@@ -1430,6 +1738,10 @@
       "summary": "With the bar on your upper back, step back and lower the back knee, then push up.",
       "muscles": "Quads, glutes, core",
       "benefit": "Builds single-leg strength and balance under a load.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bar on the upper back, taken from a rack",
         "Step back and lower the back knee towards the floor",
@@ -1447,6 +1759,11 @@
       "summary": "From mid-thigh, drive your hips and legs, then pull under and catch the bar on your shoulders.",
       "muscles": "Glutes, hamstrings, upper back, shoulders",
       "benefit": "Builds explosive power and speed.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Start at mid-thigh with straight arms",
         "Drive the hips and legs, keeping the bar close",
@@ -1464,6 +1781,11 @@
       "summary": "Pull a light bar from the floor in one fast move and catch it on the front of your shoulders.",
       "muscles": "Glutes, hamstrings, quads, upper back, shoulders",
       "benefit": "Builds explosive power from the floor and whole-body coordination.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Bar over the middle of the feet, flat back",
         "Push the floor away, then drive the hips",
@@ -1481,6 +1803,10 @@
       "summary": "With a wide stance and hands inside your knees, push the floor away to stand up with the bar.",
       "muscles": "Glutes, inner thighs, hamstrings, back",
       "benefit": "Builds hip and leg strength with a wide stance that is easier on the back for many people.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Wide stance, toes out, bar over the mid-foot",
         "Knees out, chest up, back flat",
@@ -1498,6 +1824,9 @@
       "summary": "With the bar on your upper back, push your hips back and lower your chest, then stand up.",
       "muscles": "Hamstrings, glutes, lower back",
       "benefit": "Strengthens the back of the body and teaches a safe hip hinge.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Bar on the upper back, not the neck",
         "Soft knees, push the hips back",
@@ -1515,6 +1844,9 @@
       "summary": "Hold the bar with palms up at arm's length, curl it to your shoulders, then lower slowly.",
       "muscles": "Biceps, forearms",
       "benefit": "Builds arm strength, with both arms working together.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Elbows pinned to your sides",
         "Curl without swinging the body",
@@ -1532,6 +1864,9 @@
       "summary": "Lying on a bench, lower the bar to your chest, then press it back up to straight arms.",
       "muscles": "Chest, triceps, front of the shoulders",
       "benefit": "Builds upper-body pushing strength.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Feet flat, shoulder blades squeezed together",
         "Lower the bar to the lower chest, elbows about 45 degrees",
@@ -1549,6 +1884,9 @@
       "summary": "Lying on the floor, lower the bar to your chest until your upper arms touch the floor, then press up.",
       "muscles": "Chest, triceps",
       "benefit": "Builds pushing strength with less strain on the shoulders.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hands just wider than the shoulders",
         "Elbows about 45 degrees from the body",
@@ -1566,6 +1904,9 @@
       "summary": "With the bar on your upper back and one foot forward, lower your back knee towards the floor, then push up.",
       "muscles": "Quads, glutes",
       "benefit": "Builds single-leg strength and balance.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Long split stance, feet hip-width",
         "Lower straight down, chest tall",
@@ -1583,6 +1924,9 @@
       "summary": "With your upper back on a bench and the bar across your hips, drive your hips up until your body is level.",
       "muscles": "Glutes, hamstrings",
       "benefit": "Builds strong glutes for running, jumping and a healthy lower back.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Upper back on the bench, bar padded across the hips",
         "Feet flat, shins vertical at the top",
@@ -1600,6 +1944,11 @@
       "summary": "Pull the bar from the floor to your shoulders in one move, then press it overhead.",
       "muscles": "Full body: legs, hips, back, shoulders",
       "benefit": "Builds explosive power and pressing strength in one move.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Bar close, flat back off the floor",
         "Jump the hips through, catch on the shoulders",
@@ -1617,6 +1966,11 @@
       "summary": "Start walking on the belt, then build to a run with tall posture.",
       "muscles": "Legs, heart and lungs",
       "benefit": "Builds fitness and running speed, with less pounding than running on the road.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Start walking, then build to a run",
         "Stand tall, head in line with the body",
@@ -1634,6 +1988,11 @@
       "summary": "Hold the rails and drive your knees up to hip height with short steps.",
       "muscles": "Hip flexors, quads, calves, core",
       "benefit": "Raises your heart rate fast and builds quick, powerful legs.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hold the rails for support",
         "Lift the knees towards hip height",
@@ -1651,6 +2010,11 @@
       "summary": "Hold the high handles, lean in with a braced back and drive the belt back with each foot.",
       "muscles": "Quads, glutes, calves, core",
       "benefit": "Builds leg drive and power, like pushing a heavy sled.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hands on the high handles, resistance you can manage",
         "Lean in with a braced, long back",
@@ -1668,6 +2032,11 @@
       "summary": "Hold the low handles, lean in further and drive the belt back with short, powerful steps.",
       "muscles": "Quads, glutes, calves, core",
       "benefit": "Builds strong legs and pushing power in a low, driving position.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hands on the low handles",
         "Deeper forward lean, back long",
@@ -1690,6 +2059,11 @@
       "summary": "With the belt slow, turn sideways and shuffle without crossing your feet.",
       "muscles": "Outer hips, inner thighs, calves",
       "benefit": "Builds quick feet and side-to-side movement.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Experienced users only; start with the belt stopped",
         "Knees bent, feet never cross",
@@ -1712,6 +2086,11 @@
       "summary": "Run on the Skillmill with the parachute resistance on, driving hard against the pull.",
       "muscles": "Legs, glutes, heart and lungs",
       "benefit": "Builds running power and speed against resistance.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Lean slightly forward from the ankles",
         "Short, powerful steps",
@@ -1729,6 +2108,10 @@
       "summary": "Face away from the console and walk backwards on the belt, pushing through the balls of your feet.",
       "muscles": "Quads, calves",
       "benefit": "Strengthens the quads and is kind to the knees.",
+      "goals": [
+        "weight-loss",
+        "cardio"
+      ],
       "key_points": [
         "Hold the handles before you start",
         "Small steps, push through the balls of the feet",
@@ -1746,6 +2129,11 @@
       "summary": "Reach the handles up high, then hinge and pull both down to your thighs.",
       "muscles": "Lats, triceps, core, glutes",
       "benefit": "Builds fitness while strengthening the back, arms and core.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Start with handles above eye level, elbows bent",
         "Hinge and pull both handles down to the thighs",
@@ -1768,6 +2156,11 @@
       "summary": "Pull one handle down as the other rises, in a steady rhythm.",
       "muscles": "Lats, shoulders, triceps, core",
       "benefit": "Builds fitness and upper-body endurance in a steady rhythm.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Soft knees, torso controlled",
         "Pull one handle down as the other rises",
@@ -1794,6 +2187,11 @@
       "summary": "Stand with one foot in front, hinge and pull both handles down to your thighs.",
       "muscles": "Lats, triceps, core, legs",
       "benefit": "Builds pulling power and balance from a staggered stance.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "One foot slightly in front",
         "Hinge and pull both handles to the thighs",
@@ -1816,6 +2214,11 @@
       "summary": "Pull the SkiErg handles down hard and fast for a short, all-out effort.",
       "muscles": "Lats, triceps, core, legs",
       "benefit": "Builds top-end fitness in short, hard bursts.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hinge as you pull, arms then hips",
         "Drive the handles past the hips",
@@ -1833,6 +2236,11 @@
       "summary": "Hold one handle and pull it down past your hip, hinging slightly, then change arms.",
       "muscles": "Lats, triceps, core (sides)",
       "benefit": "Works each side of the back on its own and makes the core resist twisting.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Brace: don't twist to the side",
         "Pull down and back past the hip",
@@ -1850,6 +2258,11 @@
       "summary": "Push with the legs, lean back slightly, then pull the handle to your lower ribs; reverse to return.",
       "muscles": "Legs, back, arms, core",
       "benefit": "Full-body fitness that is easy on the joints.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Legs, then body, then arms",
         "Handle to the lower ribs, elbows past the body",
@@ -1867,6 +2280,11 @@
       "summary": "Row at maximum effort for a short burst, with a strong leg drive on every stroke.",
       "muscles": "Legs, back, arms, core",
       "benefit": "Builds top-end fitness and power in short bursts.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Big leg push every stroke",
         "Fast hands back, controlled slide forward",
@@ -1884,6 +2302,11 @@
       "summary": "With the sandbag across your shoulders, step forward into a lunge and keep walking lunge after lunge.",
       "muscles": "Quads, glutes, core, upper back",
       "benefit": "Builds leg strength and a steady core under an awkward load.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Bag secure across the upper back",
         "Back knee gently touches the floor",
@@ -1901,6 +2324,11 @@
       "summary": "Hinge to grip the bag, then drive your hips forward to pop it onto your chest.",
       "muscles": "Glutes, hamstrings, back, grip",
       "benefit": "Builds real-world strength for lifting awkward things.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge with a flat back over the bag",
         "Drive the hips and pull it close",
@@ -1918,6 +2346,11 @@
       "summary": "Hug the sandbag tight to your chest and walk with short, steady steps.",
       "muscles": "Arms, upper back, core, legs",
       "benefit": "Builds whole-body strength and grip for carrying awkward loads.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hug the bag high and tight",
         "Stand tall, stomach braced",
@@ -1935,6 +2368,10 @@
       "summary": "Squat with the ball at your chest, then drive up and throw it to the target on the wall; catch and repeat.",
       "muscles": "Quads, glutes, shoulders, core",
       "benefit": "Builds leg power and fitness together.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Ball at the chest, squat below parallel",
         "Drive up and throw in one move",
@@ -1952,6 +2389,10 @@
       "summary": "Lift the ball overhead, then slam it into the floor as hard as you can and pick it up again.",
       "muscles": "Lats, core, shoulders",
       "benefit": "Builds power and is a great way to let off steam.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Reach tall with the ball overhead",
         "Slam down with the whole body",
@@ -1969,6 +2410,11 @@
       "summary": "Squat down, swing your arms and jump straight up, then land softly.",
       "muscles": "Quads, glutes, calves",
       "benefit": "Builds explosive leg power and gets your heart going.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Squat down, swing the arms",
         "Jump straight up",
@@ -1986,6 +2432,11 @@
       "summary": "Push off one leg and bound sideways, landing softly on the other foot.",
       "muscles": "Glutes, outer hips, quads, calves",
       "benefit": "Builds power and balance side to side.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Push off sideways from one leg",
         "Land softly on the other foot with a bent knee",
@@ -2003,6 +2454,11 @@
       "summary": "Put your hands down, step or jump back to a plank, jump your feet in and stand with a small jump.",
       "muscles": "Full body: chest, arms, legs, core",
       "benefit": "Builds whole-body fitness and strength with no equipment.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hands down, step or jump back to a plank",
         "Straight arms in the plank, hips level",
@@ -2020,6 +2476,11 @@
       "summary": "In a high plank, drive your knees to your chest one at a time.",
       "muscles": "Core, shoulders, hip flexors",
       "benefit": "Builds core strength and raises your heart rate.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Shoulders over the hands",
         "Drive the knees to the chest one at a time",
@@ -2037,6 +2498,9 @@
       "summary": "In a plank, lower your chest to the floor with your body straight, then push back up.",
       "muscles": "Chest, triceps, shoulders, core",
       "benefit": "Builds upper-body strength anywhere, with no equipment.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Body straight from head to heels",
         "Elbows angled back, not flared wide",
@@ -2054,6 +2518,10 @@
       "summary": "Fold forwards, walk your hands out to a plank, then walk them back and stand.",
       "muscles": "Hamstrings, shoulders, core",
       "benefit": "Warms up the whole body and stretches the back of the legs.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Hinge and place the hands down",
         "Walk the hands out to a plank",
@@ -2071,6 +2539,11 @@
       "summary": "With your knees just off the floor, crawl moving the opposite hand and foot together.",
       "muscles": "Shoulders, core, quads",
       "benefit": "Builds core strength, coordination and shoulder stability.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Knees hover just off the floor",
         "Move the opposite hand and foot together",
@@ -2093,6 +2566,9 @@
       "summary": "Lying down, turn one shoulder towards the opposite knee while the other leg reaches long.",
       "muscles": "Abs, obliques",
       "benefit": "Strengthens the front and sides of your core.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hands light on the head: don't pull the neck",
         "Turn the shoulder towards the opposite knee",
@@ -2110,6 +2586,9 @@
       "summary": "Lift your hips into a bridge, then lift one foot at a time while keeping your hips level.",
       "muscles": "Glutes, hamstrings, core",
       "benefit": "Builds glute strength and a steady pelvis, one leg at a time.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Lift the hips into a bridge",
         "Lift one foot a little at a time",
@@ -2132,6 +2611,9 @@
       "summary": "Lying on your back, reach the opposite arm and leg away slowly, keeping your back down.",
       "muscles": "Deep core, abs",
       "benefit": "Teaches your core to stay still while your arms and legs move, which protects your back.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Lower back stays gently pressed to the floor",
         "Reach the opposite arm and leg away slowly",
@@ -2149,6 +2631,9 @@
       "summary": "On hands and knees, reach the opposite arm and leg long, then switch.",
       "muscles": "Lower back, glutes, core, shoulders",
       "benefit": "Builds a steady core and spine; often used to help a sore back.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hands under the shoulders, knees under the hips",
         "Reach the opposite arm and leg long",
@@ -2171,6 +2656,9 @@
       "summary": "In a forearm side plank, lower your hips a little, then lift them back into line.",
       "muscles": "Obliques, core (sides)",
       "benefit": "Strengthens the sides of your core and hips.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Elbow under the shoulder",
         "Lift the hips into a straight line",
@@ -2193,6 +2681,10 @@
       "summary": "Push your hips back and squat with your heels down and chest up, then stand.",
       "muscles": "Quads, glutes",
       "benefit": "Builds leg strength and a good squat pattern, anywhere.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Hips back, chest up",
         "Knees follow the toes, heels down",
@@ -2210,6 +2702,10 @@
       "summary": "Step forwards and lower until both knees bend, then push back to standing.",
       "muscles": "Quads, glutes",
       "benefit": "Builds single-leg strength and balance.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Long step; both knees bend",
         "Front knee over the ankle, chest lifted",
@@ -2227,6 +2723,9 @@
       "summary": "Hold a straight-arm plank with your body in a line from head to heels.",
       "muscles": "Core, shoulders, chest",
       "benefit": "Builds a strong core and shoulders for push-ups and burpees.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hands under the shoulders, body in a straight line",
         "Brace the stomach and squeeze the glutes",
@@ -2244,6 +2743,11 @@
       "summary": "Jump your feet out as your arms go up, then jump back in as they come down.",
       "muscles": "Calves, shoulders, whole body",
       "benefit": "Warms up the whole body and raises your heart rate.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Jump the feet out as the arms go up",
         "Land softly on the balls of the feet",
@@ -2261,6 +2765,11 @@
       "summary": "Run on the spot, driving your knees up to hip height.",
       "muscles": "Hip flexors, quads, calves",
       "benefit": "Raises your heart rate fast and builds quick feet.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Knees up towards hip height",
         "Light, quick feet",
@@ -2278,6 +2787,9 @@
       "summary": "Rise high onto your toes, pause, then lower your heels slowly.",
       "muscles": "Calves",
       "benefit": "Builds strong calves and ankles for running and jumping.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Tall posture; hold a wall for balance if needed",
         "Rise high and pause",
@@ -2295,6 +2807,9 @@
       "summary": "With hands on a bench behind you, bend your elbows to lower your hips, then press up.",
       "muscles": "Triceps, chest, front of the shoulders",
       "benefit": "Builds the back of the arms using just your body weight.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Use a stable bench or box",
         "Bend the elbows straight back, back close to the bench",
@@ -2312,6 +2827,9 @@
       "summary": "In a high plank with feet wide, tap each shoulder with the opposite hand.",
       "muscles": "Core, shoulders",
       "benefit": "Builds a core that resists twisting while you move.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Feet wide, hands under the shoulders",
         "Tap the opposite shoulder with one hand at a time",
@@ -2329,6 +2847,9 @@
       "summary": "Lie in a hollow shape with arms and legs long and rock from your back to your hips.",
       "muscles": "Abs, hip flexors",
       "benefit": "Builds a strong, solid core for gymnastics-style moves.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Lower back stays pressed into the mat",
         "Arms and legs long, shoulders off the floor",
@@ -2346,6 +2867,9 @@
       "summary": "Sit leaning back with feet up, kick your legs quickly and turn your chest side to side.",
       "muscles": "Abs, obliques, hip flexors",
       "benefit": "Builds core endurance and control.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Sit tall and lean back slightly; feet off the floor",
         "Small, quick kicks with the legs",
@@ -2363,6 +2887,9 @@
       "summary": "In a forearm plank, rotate your hips to dip one side towards the floor, then the other.",
       "muscles": "Obliques, core",
       "benefit": "Strengthens the sides of the core while you hold a plank.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Elbows under the shoulders, body in a straight line",
         "Rotate the hips to lower one side towards the floor",
@@ -2380,6 +2907,11 @@
       "summary": "In a high plank, drive each knee across towards the opposite elbow.",
       "muscles": "Obliques, core, shoulders",
       "benefit": "Works the core and sides while raising your heart rate.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Shoulders over the hands, body straight",
         "Drive each knee towards the opposite elbow",
@@ -2397,6 +2929,11 @@
       "summary": "Do a push-up, then tap each shoulder with the opposite hand.",
       "muscles": "Chest, triceps, core, shoulders",
       "benefit": "Builds pushing strength and a core that resists twisting.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Body straight from head to heels",
         "Do a push-up, then tap each shoulder",
@@ -2414,6 +2951,11 @@
       "summary": "From a plank, push the hips up and back, swoop the chest forward low between the hands, push up into a plank, then tap a shoulder.",
       "muscles": "Chest, shoulders, triceps, core",
       "benefit": "Builds pushing strength and shoulder control through a big range.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Hips up and back, then swoop forward low",
         "Chest close to the floor as you come through",
@@ -2431,6 +2973,9 @@
       "summary": "Sit leaning back on your hands, pull the knees in to the chest, then push the legs back out.",
       "muscles": "Abs, hip flexors",
       "benefit": "Builds core strength with your hands helping, so it suits all levels.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hands on the floor behind the hips, chest up",
         "Pull the knees in towards the chest",
@@ -2448,6 +2993,10 @@
       "summary": "Take a big step to the side and sit into that hip with the other leg straight, then push back.",
       "muscles": "Inner thighs, glutes, quads",
       "benefit": "Builds side-to-side strength and stretches the inner thighs.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Wide step to the side; sit the hips back",
         "Bent knee over the toes, other leg straight",
@@ -2465,6 +3014,10 @@
       "summary": "Step back into a lunge, then drive up and lift that knee to hip height.",
       "muscles": "Quads, glutes, hip flexors, core",
       "benefit": "Builds leg strength and balance on one leg.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Step back and lower the back knee towards the floor",
         "Drive up and lift that knee to hip height",
@@ -2482,6 +3035,11 @@
       "summary": "From a high plank, jump your feet out and in, then lift your hips up into a pike.",
       "muscles": "Core, shoulders, hamstrings",
       "benefit": "Builds core strength and fitness, with a stretch for the back of the legs.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Jump the feet out and in from a high plank",
         "Then lift the hips up into a pike",
@@ -2499,6 +3057,9 @@
       "summary": "Reach the opposite arm and leg long, then bring the elbow and knee together under you.",
       "muscles": "Core, glutes, lower back",
       "benefit": "Builds core control and balance.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Reach the opposite arm and leg long, back flat",
         "Draw the elbow and knee in under the body",
@@ -2516,6 +3077,9 @@
       "summary": "In a side plank, dip your hips, then lift them high as you reach your top arm up.",
       "muscles": "Obliques, shoulders, core",
       "benefit": "Strengthens the sides of the core and the shoulders.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hand under the shoulder, body in a straight line",
         "Dip the hips towards the floor, then lift them high",
@@ -2533,6 +3097,9 @@
       "summary": "Lie on your side, prop up on one forearm and lift your hips so your body forms a straight line.",
       "muscles": "Obliques, core (sides), shoulders",
       "benefit": "Strengthens the sides of your core, which helps protect your back.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Elbow under the shoulder",
         "Body straight from head to feet",
@@ -2550,6 +3117,9 @@
       "summary": "Lie on your side, push up onto one straight arm and lift your hips so your body forms a straight line.",
       "muscles": "Obliques, core, shoulders",
       "benefit": "Strengthens the sides of the core with more shoulder work than on the forearm.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hand under the shoulder, arm straight",
         "Body straight from head to feet",
@@ -2567,6 +3137,9 @@
       "summary": "Hold a plank on your forearms with your body in a straight line from head to heels.",
       "muscles": "Core, shoulders",
       "benefit": "Builds a strong core that protects your back.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Elbows under the shoulders",
         "Brace the stomach and squeeze the glutes",
@@ -2584,6 +3157,9 @@
       "summary": "Lie on your back with knees bent, push through your heels to lift your hips, then lower.",
       "muscles": "Glutes, hamstrings",
       "benefit": "Wakes up and strengthens the glutes, which helps the lower back.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Feet flat, hip-width, close to the hips",
         "Push through the heels and squeeze the glutes",
@@ -2601,6 +3177,10 @@
       "summary": "Step one foot back, lower until both knees are bent, then push through the front foot to stand.",
       "muscles": "Quads, glutes",
       "benefit": "Builds single-leg strength and is kinder to the knees than a forward lunge.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Step back far enough for two right angles at the knees",
         "Front knee stays over the ankle",
@@ -2618,6 +3198,9 @@
       "summary": "Clasp your hands with straight arms, chop them down towards your knees as you squat, then lift them back to shoulder height.",
       "muscles": "Obliques, core, shoulders",
       "benefit": "Builds a strong, turning core.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Arms long, hands clasped",
         "Sit back into a squat as the hands come down",
@@ -2635,6 +3218,11 @@
       "summary": "Do a burpee, then jump forward as far as you can with both feet and land softly.",
       "muscles": "Full body, legs",
       "benefit": "Builds explosive power and fitness.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Chest to the floor in the burpee",
         "Swing the arms and jump forward",
@@ -2652,6 +3240,11 @@
       "summary": "Jump straight up and bring your knees to your chest, then land softly.",
       "muscles": "Quads, glutes, calves, core",
       "benefit": "Builds explosive jumping power.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Quick dip, then jump up",
         "Pull the knees up to the chest",
@@ -2669,6 +3262,11 @@
       "summary": "From a lunge, jump up and swap legs in the air to land in a lunge on the other side.",
       "muscles": "Quads, glutes, calves",
       "benefit": "Builds leg power and raises your heart rate fast.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Start in a lunge, chest up",
         "Jump up and switch legs",
@@ -2686,6 +3284,9 @@
       "summary": "Lying with knees bent, curl your body all the way up to sitting, then lower slowly.",
       "muscles": "Abs, hip flexors",
       "benefit": "Builds core strength.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Feet flat, knees bent",
         "Curl up, don't pull on the neck",
@@ -2703,6 +3304,9 @@
       "summary": "Lying on your back with your legs straight and just off the floor, kick them up and down in small, quick movements.",
       "muscles": "Lower abs, hip flexors",
       "benefit": "Builds core endurance.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Lower back pressed into the mat",
         "Legs straight, just off the floor",
@@ -2720,6 +3324,9 @@
       "summary": "Lie face down and lift your arms, chest and legs off the floor at the same time, then lower.",
       "muscles": "Lower back, glutes, upper back",
       "benefit": "Strengthens the back of the body for good posture.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Arms long in front, legs long",
         "Lift everything a little, squeeze the glutes",
@@ -2737,6 +3344,9 @@
       "summary": "Lying with knees bent up, curl your hips off the floor towards your chest, then lower slowly.",
       "muscles": "Lower abs",
       "benefit": "Strengthens the lower part of the abs.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Knees bent at 90 degrees",
         "Curl the hips up, don't swing",
@@ -2754,6 +3364,9 @@
       "summary": "Lying on your back with straight legs, lift them up to vertical, then lower them slowly.",
       "muscles": "Lower abs, hip flexors",
       "benefit": "Builds core strength and control.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Lower back pressed down",
         "Legs straight and together",
@@ -2771,6 +3384,9 @@
       "summary": "Lean your back against a wall and slide down until your knees are bent at 90 degrees; hold.",
       "muscles": "Quads, glutes",
       "benefit": "Builds leg endurance without any jumping or impact.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Back flat against the wall",
         "Knees over the ankles, thighs level",
@@ -2788,6 +3404,9 @@
       "summary": "Do a push-up with your hands together under your chest, thumbs and fingers touching.",
       "muscles": "Triceps, chest",
       "benefit": "Builds the triceps and the inside of the chest.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hands together in a diamond under the chest",
         "Elbows close to the body",
@@ -2805,6 +3424,9 @@
       "summary": "With your hips high in an upside-down V, bend your elbows to lower your head towards the floor, then press up.",
       "muscles": "Shoulders, triceps, upper chest",
       "benefit": "Builds shoulder strength with no weights, working towards handstands.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hips high, body like an upside-down V",
         "Lower the head between the hands",
@@ -2822,6 +3444,11 @@
       "summary": "From a squat with your hands on the floor, jump your feet back to a plank, then jump them back in.",
       "muscles": "Full body, core, legs",
       "benefit": "Builds fitness and core strength: a burpee without the jump.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hands under the shoulders",
         "Jump back to a straight plank",
@@ -2839,6 +3466,9 @@
       "summary": "Move from a forearm plank to a high plank one arm at a time, then back down.",
       "muscles": "Core, shoulders, triceps",
       "benefit": "Builds a strong core and shoulders that resist twisting.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Feet wide for balance",
         "Up one hand at a time, then down one elbow at a time",
@@ -2856,6 +3486,9 @@
       "summary": "Lying with one foot on the floor and the other leg lifted, push through the heel to lift your hips.",
       "muscles": "Glutes, hamstrings, core",
       "benefit": "Builds glute strength one side at a time and helps even out the two sides.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "One foot flat, the other leg straight",
         "Push through the heel, hips level",
@@ -2873,6 +3506,11 @@
       "summary": "Push and pull the handles while you pedal, so your arms and legs drive the fan together.",
       "muscles": "Whole body, heart and lungs",
       "benefit": "Builds fitness hard and fast, with no impact on the joints.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Sit tall, seat at hip height",
         "Push and pull the arms in time with the legs",
@@ -2890,6 +3528,11 @@
       "summary": "Feet still on the foot pegs; only your arms push and pull the handles to drive the fan.",
       "muscles": "Shoulders, chest, back, arms",
       "benefit": "Builds upper-body fitness while the legs rest.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Feet on the foot pegs, legs still",
         "Push one handle away as you pull the other back",
@@ -2907,6 +3550,11 @@
       "summary": "Hands rest on the middle of the frame, not the moving handles; only your legs pedal to drive the fan.",
       "muscles": "Quads, glutes, calves",
       "benefit": "Builds leg fitness while the arms rest.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hands on the frame, not the moving handles",
         "Push down through the whole foot",
@@ -2924,6 +3572,11 @@
       "summary": "An all-out effort on the assault bike: arms and legs together, as fast as you can.",
       "muscles": "Whole body, heart and lungs",
       "benefit": "Builds top-end fitness in short, all-out bursts.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Arms and legs drive together",
         "Hit top speed in the first few seconds",
@@ -2941,6 +3594,10 @@
       "summary": "Sit back onto a step and roll back with dumbbells at your shoulders, rock up into a squat, then drive up and press them overhead.",
       "muscles": "Full body, core, legs, shoulders",
       "benefit": "A full-body move that builds core strength, leg drive and pressing.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Dumbbells stay at your shoulders as you roll",
         "Rock forwards onto your feet into a deep squat",
@@ -2958,6 +3615,10 @@
       "summary": "One foot up on a step, one on the floor: squat down and stand back up, then switch sides.",
       "muscles": "Quads, glutes, inner thighs",
       "benefit": "Builds leg strength with one leg higher, working each side differently.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "One foot on the step, one on the floor",
         "Hips back, chest up, knees over the toes",
@@ -2975,6 +3636,11 @@
       "summary": "Drop your hands to the floor, kick your feet back and sink the hips, then jump your feet in and stand up fast.",
       "muscles": "Full body, core, hips",
       "benefit": "Builds fitness and quick reactions: drop to the floor and get up fast.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hands down, then kick both feet back",
         "Hips sink low, chest up off the floor",
@@ -2992,6 +3658,11 @@
       "summary": "Hop side to side with both feet together, landing softly each time.",
       "muscles": "Calves, outer hips",
       "benefit": "Builds quick feet and springy ankles.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Feet together, small bend in the knees",
         "Land softly on the balls of your feet",
@@ -3009,6 +3680,11 @@
       "summary": "Swing your arms back, jump forwards as far as you can with both feet, and land softly in a squat.",
       "muscles": "Glutes, quads, hamstrings, calves",
       "benefit": "Builds explosive power forwards.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Swing the arms back, then drive them forwards",
         "Push off both feet, jump out and up",
@@ -3026,6 +3702,11 @@
       "summary": "From a low squat, jump up and spread your arms and legs wide like a star, then land softly back in the squat.",
       "muscles": "Legs, shoulders, whole body",
       "benefit": "Builds explosive power and raises your heart rate.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Start in a quarter squat, hands low",
         "Explode up, arms and legs out wide",
@@ -3043,6 +3724,10 @@
       "summary": "Hold the ball at your chest, squat down, then stand and press it overhead.",
       "muscles": "Quads, glutes, shoulders",
       "benefit": "Builds leg and shoulder strength together.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Ball close to your chest, elbows under it",
         "Squat down with the chest up",
@@ -3060,6 +3745,9 @@
       "summary": "Side-on to a wall, rotate away with the ball, then turn and throw it hard into the wall and catch it.",
       "muscles": "Obliques, core, hips, shoulders",
       "benefit": "Builds power for turning, throwing and swinging.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Stand side-on to a solid wall",
         "Load the ball at your back hip",
@@ -3077,6 +3765,11 @@
       "summary": "Hold the bar overhead with a wide grip and arms locked, then squat down and stand up.",
       "muscles": "Legs, shoulders, upper back, core",
       "benefit": "Builds mobility, balance and strength through the whole body.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Wide grip, arms locked straight overhead",
         "Bar stays over the middle of your feet",
@@ -3094,6 +3787,9 @@
       "summary": "Hold the bar at arm's length and lift your shoulders straight up towards your ears, then lower slowly.",
       "muscles": "Upper back and neck (traps)",
       "benefit": "Builds the traps for strong shoulders and carrying.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Arms long, the shoulders do the work",
         "Lift straight up, no rolling",
@@ -3111,6 +3807,9 @@
       "summary": "Pull the bar up close to your body to chest height, elbows high, then lower it slowly.",
       "muscles": "Shoulders, upper back (traps)",
       "benefit": "Builds the shoulders and upper back.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hands about shoulder-width apart",
         "Lead with the elbows, bar close to the body",
@@ -3128,6 +3827,10 @@
       "summary": "With the bar on your upper back, lunge forwards step after step.",
       "muscles": "Quads, glutes, core",
       "benefit": "Builds single-leg strength and balance under a load.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bar on the upper back, chest up",
         "Back knee lowers towards the floor",
@@ -3145,6 +3848,9 @@
       "summary": "On a bench set to an incline, lower the bar to your upper chest, then press it back up.",
       "muscles": "Upper chest, shoulders, triceps",
       "benefit": "Builds the upper chest and pressing strength.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Bench at about 30 to 45 degrees",
         "Lower to the top of your chest",
@@ -3162,6 +3868,10 @@
       "summary": "Hold the kettlebell at your chest, step back into a lunge, then push back up to standing.",
       "muscles": "Quads, glutes, core",
       "benefit": "Builds single-leg strength with the bell keeping your chest up.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Bell held by the horns, close to the chest",
         "Step back and lower the back knee",
@@ -3179,6 +3889,9 @@
       "summary": "Hold the kettlebell upside down by the handle and press it overhead without letting it tip.",
       "muscles": "Shoulders, forearms, grip, core",
       "benefit": "Builds very steady shoulders and a strong grip.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Grip hard, bell upside down",
         "Wrist straight, elbow under the bell",
@@ -3196,6 +3909,11 @@
       "summary": "From a wide stance, drive the bell up from the floor and pull it to your chest with the elbows high.",
       "muscles": "Glutes, legs, upper back, shoulders",
       "benefit": "Builds power from the floor and fitness.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Wide stance, toes out, bell between the feet",
         "Drive up through the legs first",
@@ -3213,6 +3931,10 @@
       "summary": "Hold one dumbbell upright at your chest and squat down, then stand back up.",
       "muscles": "Quads, glutes, core",
       "benefit": "Builds strong legs and a deeper squat.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbell held upright against your chest",
         "Chest up, elbows inside the knees",
@@ -3230,6 +3952,9 @@
       "summary": "In a high plank, reach under your body and drag the dumbbell to the other side, then switch hands.",
       "muscles": "Core, shoulders",
       "benefit": "Builds a core that resists twisting while you hold a plank.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "High plank, feet wide for balance",
         "Hips stay level, no twisting",
@@ -3247,6 +3972,11 @@
       "summary": "Hold the dumbbells locked overhead and lunge forwards step after step.",
       "muscles": "Quads, glutes, shoulders, core",
       "benefit": "Builds legs, shoulder stability and balance all at once.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Arms locked straight overhead",
         "Ribs down, core braced, stand tall",
@@ -3264,6 +3994,9 @@
       "summary": "Upper back on a bench, dumbbell on your hips: drive your hips up until your body is flat, then lower.",
       "muscles": "Glutes, hamstrings",
       "benefit": "Builds strong glutes for running, jumping and a healthy back.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Upper back on the bench edge",
         "Feet flat, knees over the ankles at the top",
@@ -3281,6 +4014,9 @@
       "summary": "With one knee and hand on a bench, row the dumbbell up to your hip, then lower it.",
       "muscles": "Lats, upper back, biceps",
       "benefit": "Builds a strong back, one side at a time.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Knee and hand on the bench, back flat",
         "Pull the dumbbell to your hip",
@@ -3298,6 +4034,10 @@
       "summary": "Hold the dumbbells at your sides, push your hips back and lower them down your legs, then stand tall.",
       "muscles": "Glutes, hamstrings, back, grip",
       "benefit": "Builds lifting strength and teaches a safe hip hinge.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Hips back, back flat",
         "Dumbbells stay close to your legs",
@@ -3315,6 +4055,9 @@
       "summary": "On a bench set to an incline, press the dumbbells up from your shoulders until your arms are straight.",
       "muscles": "Upper chest, shoulders, triceps",
       "benefit": "Builds the upper chest and pressing strength.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Bench at about 30 to 45 degrees",
         "Dumbbells start at the shoulders",
@@ -3332,6 +4075,9 @@
       "summary": "Hinge forward with a flat back, holding one dumbbell with both hands, and row it up to your lower ribs.",
       "muscles": "Upper back, lats, back of the shoulders, biceps",
       "benefit": "Builds a strong upper back for good posture, using just one dumbbell.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hinge from the hips, flat back, knees soft",
         "Both hands on the one dumbbell, arms long",
@@ -3349,6 +4095,9 @@
       "summary": "Hold one dumbbell by the handle with both hands and curl it up to your chest, elbows by your sides.",
       "muscles": "Biceps, forearms",
       "benefit": "Builds stronger arms and grip with just one dumbbell.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Both hands on the handle, arms straight",
         "Elbows stay by your sides",
@@ -3366,6 +4115,9 @@
       "summary": "Hold one heavier dumbbell with both hands and press it straight overhead.",
       "muscles": "Shoulders, triceps, upper back, core",
       "benefit": "Builds strong shoulders and arms, and a steady core, with one heavier dumbbell.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbell at your chest, then held level in front of your face",
         "Ribs down, squeeze your glutes",
@@ -3383,6 +4135,9 @@
       "summary": "Standing, hold one dumbbell overhead with both hands, bend only your elbows to lower it behind your head, then straighten.",
       "muscles": "Triceps",
       "benefit": "Builds the backs of your arms, which help with every push and press.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Arms straight overhead, both hands on the dumbbell",
         "Upper arms stay still, elbows point up",
@@ -3400,6 +4155,10 @@
       "summary": "Hold one dumbbell at your chest, step forwards into a lunge, then push back to standing.",
       "muscles": "Quads, glutes, hamstrings, core",
       "benefit": "Builds strong legs and balance, one leg at a time.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Dumbbell held upright at your chest",
         "Big step forwards, back knee drops towards the floor",
@@ -3417,6 +4176,10 @@
       "summary": "A burpee with one hand on a dumbbell, then swing it from the floor to overhead with that arm. Switch arms every rep.",
       "muscles": "Full body: chest, glutes, hamstrings, shoulders, core",
       "benefit": "A hard full-body move that builds power and fitness with one dumbbell.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "One hand on the dumbbell, chest down to the floor",
         "Jump the feet in, flat back",
@@ -3434,6 +4197,11 @@
       "summary": "Lift a weight plate from the floor to your chest, then press it overhead.",
       "muscles": "Full body, legs, shoulders",
       "benefit": "Builds full-body strength and fitness.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Squat down, back flat, grip the plate at the sides",
         "Drive up and bring it to your chest",
@@ -3451,6 +4219,9 @@
       "summary": "Hold a plate at the sides and raise it in front of you to eye level with straight arms, then lower slowly.",
       "muscles": "Front of the shoulders",
       "benefit": "Strengthens the front of the shoulders.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Hands at the sides of the plate",
         "Arms nearly straight, no swinging",
@@ -3468,6 +4239,9 @@
       "summary": "Hang from a bar and lift your knees up towards your chest, then lower them slowly.",
       "muscles": "Lower abs, hip flexors, grip",
       "benefit": "Builds core strength and a strong grip.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hang with straight arms, shoulders engaged",
         "Lift the knees to hip height or higher",
@@ -3485,6 +4259,9 @@
       "summary": "Hang under a bar set at waist height with your body straight, and pull your chest up to the bar.",
       "muscles": "Upper back, lats, biceps",
       "benefit": "Builds pulling strength, working towards pull-ups.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Bar at about waist height",
         "Body straight from head to heels",
@@ -3502,6 +4279,11 @@
       "summary": "Lift both ropes high overhead, then slam them down into the floor as hard as you can.",
       "muscles": "Shoulders, core, lats",
       "benefit": "Builds power and fitness with no impact on the legs.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Athletic stance, knees bent",
         "Lift both ropes high overhead",
@@ -3519,6 +4301,11 @@
       "summary": "Move your arms up and down one after the other, fast, to make waves in the ropes.",
       "muscles": "Shoulders, arms, core",
       "benefit": "Builds shoulder endurance and fitness.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Athletic stance, knees bent, chest up",
         "Arms take turns, up and down",
@@ -3536,6 +4323,11 @@
       "summary": "Facing the sled, pull the rope in hand over hand to bring the sled towards you.",
       "muscles": "Back, arms, grip, legs",
       "benefit": "Builds pulling strength and grip.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Low, wide stance, hips back",
         "Pull hand over hand",
@@ -3553,6 +4345,12 @@
       "summary": "Lean into the sled posts and drive it forwards with short, powerful steps.",
       "muscles": "Quads, glutes, calves, core",
       "benefit": "Builds leg drive and fitness.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hands on the posts, arms long or bent",
         "Lean in, body in a straight line",
@@ -3570,6 +4368,11 @@
       "summary": "Step up onto a box and drive the other knee up high, then step back down.",
       "muscles": "Quads, glutes, hip flexors",
       "benefit": "Builds single-leg strength and balance.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Whole foot on the box",
         "Push through the top leg to stand",
@@ -3587,6 +4390,11 @@
       "summary": "Step up onto the box and down the other side, then turn and go back over.",
       "muscles": "Quads, glutes",
       "benefit": "Builds leg strength and fitness.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Whole foot on the box",
         "Stand tall at the top",
@@ -3604,6 +4412,11 @@
       "summary": "Swing your arms and jump onto the box, land softly, stand tall, then step down.",
       "muscles": "Quads, glutes, calves",
       "benefit": "Builds explosive jumping power, with a softer landing on the box.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Swing the arms and jump with both feet",
         "Land softly with the whole foot on the box",
@@ -3621,6 +4434,9 @@
       "summary": "With a band around your legs, stay in a half squat and step sideways, keeping tension on the band.",
       "muscles": "Outer hips (glute medius)",
       "benefit": "Strengthens the outer hips, which helps protect the knees.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Band just above the knees",
         "Half squat, chest up",
@@ -3638,6 +4454,10 @@
       "summary": "Stand on a long band with the top at your shoulders, then squat down and stand back up.",
       "muscles": "Quads, glutes",
       "benefit": "Builds leg strength with a band, gentle on the joints.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Stand on the band, feet shoulder-width",
         "Band held at your shoulders",
@@ -3655,6 +4475,9 @@
       "summary": "With a band anchored in front of you, pull the handles to your ribs and squeeze your shoulder blades.",
       "muscles": "Upper back, lats, biceps",
       "benefit": "Builds a strong back and better posture.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Band anchored at chest height",
         "Slight squat, chest up",
@@ -3672,6 +4495,9 @@
       "summary": "Hold a band in front of your chest with straight arms and pull it apart until it touches your chest.",
       "muscles": "Back of the shoulders, upper back",
       "benefit": "Improves posture and helps keep the shoulders healthy.",
+      "goals": [
+        "muscle-gain"
+      ],
       "key_points": [
         "Arms straight at shoulder height",
         "Pull the band apart wide",
@@ -3689,6 +4515,11 @@
       "summary": "Skip with a light jog step, landing on one foot at a time as the rope passes under.",
       "muscles": "Calves, heart and lungs",
       "benefit": "Builds fitness and footwork with a light, running rhythm.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Elbows close, turn the rope with the wrists",
         "One foot at a time, like jogging",
@@ -3706,6 +4537,11 @@
       "summary": "Jump with both feet once for every turn of the rope.",
       "muscles": "Calves, shoulders, heart and lungs",
       "benefit": "Builds fitness, timing and springy ankles.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Elbows close, turn the rope with the wrists",
         "Small jumps, both feet together",
@@ -3723,6 +4559,10 @@
       "summary": "Sit with your hands behind you, lift your hips and walk forwards and backwards on your hands and feet.",
       "muscles": "Triceps, shoulders, glutes, core",
       "benefit": "Builds the shoulders and triceps and coordination.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Hands behind you, fingers pointing to your feet",
         "Lift the hips just off the floor",
@@ -3740,6 +4580,10 @@
       "summary": "Go from a forearm plank up to a high plank one hand at a time, then back down one elbow at a time.",
       "muscles": "Core, shoulders, triceps",
       "benefit": "Builds a strong core and shoulders.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Feet a little wide for balance",
         "Up one hand at a time, down one elbow at a time",
@@ -3757,6 +4601,9 @@
       "summary": "In a high plank, bring one knee forwards towards the elbow on the same side, then switch.",
       "muscles": "Obliques, core, shoulders",
       "benefit": "Strengthens the sides of the core while holding a plank.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Hands under the shoulders, body straight",
         "Knee comes forwards towards the same-side elbow",
@@ -3774,6 +4621,9 @@
       "summary": "Lie on your back with your legs straight up, then crunch up and reach your hands towards your toes.",
       "muscles": "Upper abs",
       "benefit": "Builds strength in the top part of the abs.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Legs straight up, lower back on the mat",
         "Reach up to the toes with both hands",
@@ -3791,6 +4641,9 @@
       "summary": "Lie with your knees bent and shoulders lifted, then reach side to side to tap each heel.",
       "muscles": "Obliques",
       "benefit": "Strengthens the sides of your core.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Knees bent, feet flat, shoulders off the mat",
         "Reach sideways to touch one heel, then the other",
@@ -3808,6 +4661,11 @@
       "summary": "Hold a plate overhead with straight arms and lunge forwards onto a step, then push back to standing.",
       "muscles": "Quads, glutes, shoulders, core",
       "benefit": "Builds legs, shoulder stability and balance.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain",
+        "conditioning"
+      ],
       "key_points": [
         "Plate locked out overhead, ribs down",
         "Lunge forwards with the whole foot on the step",
@@ -3825,6 +4683,10 @@
       "summary": "Feet together, step one foot out wide as you hike the kettlebell back, swing it to chest height, then step back in.",
       "muscles": "Glutes, hamstrings, core",
       "benefit": "Builds hip power and coordination, with a step each rep.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Step out wide as the bell goes back between your legs",
         "Snap the hips to float the bell to chest height",
@@ -3842,6 +4704,9 @@
       "summary": "Lying flat, lift one straight leg and reach both hands up to meet it, then lower and switch legs.",
       "muscles": "Abs, hip flexors",
       "benefit": "Builds core strength and control.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Start lying flat, legs straight",
         "Lift one straight leg and your shoulders together",
@@ -3859,6 +4724,9 @@
       "summary": "Lie on your back with your legs straight up in the air, then crunch up and reach your hands towards your toes.",
       "muscles": "Abs",
       "benefit": "Builds the abs through a big range.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Legs straight up, together and still",
         "Lift your shoulders and reach for your toes",
@@ -3876,6 +4744,11 @@
       "summary": "Squat down, roll back onto your shoulders, rock forwards onto your feet and jump up.",
       "muscles": "Core, legs",
       "benefit": "Builds core strength and fitness: roll back, then stand up without your hands.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Sit back low and roll onto your upper back",
         "Rock forwards with momentum, feet under you",
@@ -3893,6 +4766,10 @@
       "summary": "With the belt free to move, do slow walking lunges on the Skillmill, pushing the belt back with each step.",
       "muscles": "Quads, glutes",
       "benefit": "Builds single-leg strength and balance on a moving belt.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Belt free (no brake), stand tall in the middle",
         "Long step forwards, back knee lowers towards the belt",
@@ -3910,6 +4787,10 @@
       "summary": "Hands on hips, step one foot back on the free belt into a lunge, sweeping the belt back, then step up and switch legs.",
       "muscles": "Quads, glutes, hamstrings",
       "benefit": "Builds single-leg strength and balance, and the moving belt makes every lunge work harder.",
+      "goals": [
+        "weight-loss",
+        "muscle-gain"
+      ],
       "key_points": [
         "Belt free (no brake), hands on hips, stand tall",
         "Step one foot back and sweep the belt back as you lower into the lunge",
@@ -3927,6 +4808,11 @@
       "summary": "Hands on the step, jump back to a plank and in again, stand up, then tap a foot on top of the step.",
       "muscles": "Full body, legs, core",
       "benefit": "Builds fitness and leg drive.",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
       "key_points": [
         "Hands on the edge of the step, jump the feet back to a plank",
         "Jump the feet in and stand up tall",
@@ -3944,6 +4830,9 @@
       "summary": "Sit leaning back holding a weight plate at your chest and turn it from side to side.",
       "muscles": "Obliques, core",
       "benefit": "Strengthens the sides of your core under a load.",
+      "goals": [
+        "conditioning"
+      ],
       "key_points": [
         "Lean back with a long spine, chest up",
         "Turn your chest and the plate to each side",
@@ -3961,6 +4850,10 @@
       "summary": "Walk your hands out to a plank and back, then pick up the kettlebell and stand up tall with it.",
       "muscles": "Hamstrings, core, shoulders, glutes",
       "benefit": "Stretches the back of the legs and builds the core and hips.",
+      "goals": [
+        "weight-loss",
+        "conditioning"
+      ],
       "key_points": [
         "Bell on the floor between your feet",
         "Fold forwards and walk the hands out to a plank, then back",

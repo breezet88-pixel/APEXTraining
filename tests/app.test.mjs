@@ -627,3 +627,20 @@ test('a workout with no timer says so at a glance, with its rounds and reps', ()
   const mixed = Object.fromEntries(workoutPlan({ timer: { type: '' }, exercises: [{ name: 'A', sets: '3', reps: '10' }, { name: 'B', sets: '4', reps: '10' }] }).glance);
   assert.equal(mixed.Rounds, undefined);
 });
+
+test('exercise library by goal: four goals, every exercise but the stretches has at least one, unknown goals are refused', async () => {
+  const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
+  assert.deepEqual(lib.goals.map((g) => g.name), ['Weight loss', 'Muscle gain', 'Conditioning', 'Cardiovascular']);
+  for (const x of lib.exercises) {
+    if (/ stretches$/.test(x.equipment)) assert.equal(x.goals, undefined, `${x.name}: stretches suit every goal`);
+    else assert.ok(x.goals?.length, `${x.name} has a goal`);
+  }
+  const by = (id) => lib.exercises.filter((x) => x.goals?.includes(id)).map((x) => x.name);
+  assert.ok(by('cardio').includes('Rowing') && by('cardio').includes('Burpee') && !by('cardio').includes('Bicep curl'));
+  assert.ok(by('muscle-gain').includes('Bicep curl') && !by('muscle-gain').includes('Jumping jack'));
+  assert.ok(by('weight-loss').includes('Kettlebell swing') && !by('weight-loss').includes('Concentration curl'));
+  assert.ok(by('conditioning').includes('Forearm plank'));
+  assert.throws(() => cleanLibrary({ goals: [{ id: 'cardio', name: 'Cardio' }], exercises: [{ id: 1, name: 'A', goals: ['flexibility'] }] }), /unknown goal "flexibility"/);
+  const { pageOf } = await import('../site/js/count.js');
+  assert.equal(pageOf('#/exercises/goal/weight-loss'), 'exercises');
+});

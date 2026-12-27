@@ -18,6 +18,7 @@ export function pageOf(path) {
   const p = String(path || '/').replace(/^#/, '');
   const m = p.match(/^\/([wet])\/(\d{1,9})(\/|$)/);
   if (m) return `${m[1]}:${m[2]}`;
+  if (/^\/exercises\/goal\/[a-z-]{1,40}$/.test(p)) return 'exercises';
   return { '/': 'home', '': 'home', '/week': 'week', '/classes': 'week', '/workouts': 'workouts', '/music': 'music', '/exercises': 'exercises',
     '/comments': 'comments', '/support': 'support', '/apparel': 'apparel', '/merch': 'apparel', '/progress': 'progress', '/privacy': 'privacy' }[p] || null;
 }
