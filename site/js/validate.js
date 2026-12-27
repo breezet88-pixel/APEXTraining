@@ -251,6 +251,8 @@ export function cleanLibrary(data) {
       image_cue: text(e.image_cue, 1000, `${label} image cue`),
       image,
       sources: sources(e.sources, label),
+      // another version of a library exercise (its id): each one's page links to the others
+      ...(intOrNull(e.variation_of, 1, 1e9, `${label} variation of`) ? { variation_of: Number(e.variation_of) } : {}),
       ...(Array.isArray(e.goals) && e.goals.length ? { goals: [...new Set(e.goals.map((x) => text(x, 40, `${label} goal`)))] } : {}),
     };
   });
@@ -265,6 +267,7 @@ export function cleanLibrary(data) {
   for (const e of exercises) for (const x of e.goals || []) if (!goalIds.has(x)) fail(`${e.name}: unknown goal "${x}".`);
   const ids = new Set();
   for (const e of exercises) { if (ids.has(e.id)) fail(`Two library exercises share id ${e.id}.`); ids.add(e.id); }
+  for (const e of exercises) if (e.variation_of && (!ids.has(e.variation_of) || e.variation_of === e.id)) fail(`${e.name}: is a variation of exercise ${e.variation_of}, which is not in the library.`);
   return {
     version: 1,
     guide: { intro: text(g.intro, 1500, 'Library introduction'), intro_sources: sources(g.intro_sources, 'Library introduction'), image_rules: text(g.image_rules, 1000, 'Picture rules') },

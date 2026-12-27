@@ -9,7 +9,7 @@ It runs entirely on **GitHub**, free, with no server to look after:
 | Part | Where it lives |
 |---|---|
 | Website | **GitHub Pages**, published from the `site/` folder |
-| Workout Library (`workouts.json`), class schedule (`classes.json`), exercise library (`exercises.json`, 277 exercises in 19 groups, including warm-up and cool-down stretches; every exercise except the stretches is also tagged with its goals: weight loss, toning, muscle gain, conditioning, cardiovascular; every workout has `goals` too), settings (`settings.json`: music, donations, social links, Virgin Active link) | files in `site/data/` in this repository |
+| Workout Library (`workouts.json`), class schedule (`classes.json`), exercise library (`exercises.json`, 281 exercises in 19 groups, including warm-up and cool-down stretches; every exercise except the stretches is also tagged with its goals: weight loss, toning, muscle gain, conditioning, cardiovascular; every workout has `goals` too), settings (`settings.json`: music, donations, social links, Virgin Active link) | files in `site/data/` in this repository |
 | Exercise pictures and demos | files in `site/images/` in this repository |
 | My progress (each member's logged workouts and best lifts), which workouts they have seen | only on the member's own phone |
 
@@ -27,6 +27,7 @@ Repository *Settings* → *Pages* → *Build and deployment* → Source: **GitHu
 - **Exercise library**: *View by: Equipment* or *Goal* (Weight loss, Toning, Muscle gain, Conditioning, Cardiovascular, then the stretches, which suit every goal); the choice is remembered on the phone. Each exercise page shows *Good for:* with its goals, and tapping one opens that goal (`#/exercises/goal/<id>`).
 - **Workouts by goal**: the Workouts page has a *🎯 Goal* filter, and each workout shows *Good for:* under *At a glance*; tapping a goal shows the workouts for it (`#/workouts/goal/<id>`). Every workout in `workouts.json` lists its `goals` (checked by `npm run check`).
 - **Leave**: `classes.json` `away: [{ from, to, note? }]` hides every class on those days (both included). The Classes page shows *🌴 Breeze is on leave. No classes until …* with the first class back, and home says *on leave* with the next class date.
+- **Variations**: a library exercise can have `variation_of: <id>` (another version of that exercise with its own demo). Each version's page shows *🔁 Variations* linking to the others.
 - **Class timer**: full screen with the current and next exercise and their demos; calls out each exercise, block, round, rest, *Halfway* and 3-2-1 in the phone's own voice (off with the sound button). Blocks, intervals, Tabata, EMOM, AMRAP, For time, ladders and rest ladders, with a recovery between blocks.
 - **Progress**: only the current week (Monday to Sunday, the days trained ticked, and that week's workouts), then the streaks that apply (weeks in a row, days in a row, best ever), then the best lifts used for % weights. Kept only on the phone, with a backup file.
 - **Classes**: the week's timetable with each class type's description and its Virgin Active page, plus a note that every workout in the app is for everyone.

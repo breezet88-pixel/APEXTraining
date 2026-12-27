@@ -157,8 +157,8 @@ test('donations and comments settings', () => {
 
 test('exercise library: the coach\'s 265 exercises load, with equipment groups and sources', () => {
   const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
-  assert.equal(lib.exercises.length, 277);
-  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 277);
+  assert.equal(lib.exercises.length, 281);
+  assert.equal(new Set(lib.exercises.map((e) => e.id)).size, 281);
   for (let id = 1; id <= 97; id++) {
     const x = lib.exercises.find((e) => e.id === id);
     assert.ok(x.image && x.movement && x.image_cue, `exercise ${id} has a picture, movement and image cue`);
@@ -166,7 +166,7 @@ test('exercise library: the coach\'s 265 exercises load, with equipment groups a
   const count = (q) => lib.exercises.filter((x) => x.equipment === q).length;
   assert.deepEqual(lib.equipment.map((q) => q.name), ['Warm-up stretches', 'Kettlebell', 'Dumbbell', 'Light barbell', 'Skillmill', 'SkiErg', 'Assault bike', 'Rower', 'Sandbag', 'Medicine ball',
     'Weight plate', 'Sled', 'Battle rope', 'Resistance band', 'Skipping rope', 'Box or step', 'Pull-up bar or rack', 'Mat and bodyweight', 'Cool-down stretches']);
-  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [26, 33, 53, 24, 9, 5, 4, 2, 3, 4, 4, 2, 2, 4, 2, 5, 2, 64, 29]);
+  assert.deepEqual(lib.equipment.map((q) => count(q.name)), [26, 33, 57, 24, 9, 5, 4, 2, 3, 4, 4, 2, 2, 4, 2, 5, 2, 64, 29]);
   assert.equal(lib.exercises[0].name, 'Kettlebell swing');
   assert.ok(!lib.exercises.some((e) => /around-the-world/i.test(e.name)), 'around the world is the Halo, not a second exercise');
   assert.equal(lib.exercises.at(-1).name, 'Kneeling toe stretch');
@@ -668,4 +668,12 @@ test('coach on leave: no classes on those days, the next class is the first one 
   assert.throws(() => cleanClasses({ away: [{ from: '2027-01-11', to: '2026-12-27' }] }), /before the first day/);
   const live = cleanClasses(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/classes.json'), 'utf8')));
   assert.ok(awayOn(live, '2027-01-11') && classesOn(live, '2027-01-12').length, 'classes start again on Mon 12 Jan 2027');
+});
+
+test('exercise variations: kept when cleaned, must point at a library exercise', () => {
+  const lib = cleanLibrary(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data/exercises.json'), 'utf8')));
+  const v = lib.exercises.filter((x) => x.variation_of).map((x) => [x.id, x.variation_of]);
+  assert.deepEqual(v, [[279, 274], [280, 276], [281, 277], [282, 278]]);
+  for (const [id, of] of v) assert.notEqual(lib.exercises.find((x) => x.id === id).image, lib.exercises.find((x) => x.id === of).image, 'each version has its own demo');
+  assert.throws(() => cleanLibrary({ exercises: [{ id: 1, name: 'A', variation_of: 9 }] }), /not in the library/);
 });

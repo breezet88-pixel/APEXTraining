@@ -1286,6 +1286,16 @@ function sourceLinks(list) {
   return h('p', { class: 'muted note' }, 'Guidance: ', list.map((s, i) => [i ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title)]));
 }
 
+// Other versions of the same exercise (linked with variation_of): the original and every variation of it
+function variationsOf(x) {
+  const base = x.variation_of || x.id;
+  const list = (data.library.exercises || []).filter((e) => e.id !== x.id && (e.id === base || e.variation_of === base));
+  if (!list.length) return null;
+  return h('section', { class: 'variations' }, h('h2', {}, '🔁 Variations'),
+    h('div', { class: 'grid lib-grid' }, list.map((e) => h('a', { class: 'card', href: `#/e/${e.id}` },
+      e.image ? h('img', { src: e.image, alt: '', loading: 'lazy' }) : h('div', { class: 'ph', 'aria-hidden': 'true' }, '🏋️'),
+      h('div', { class: 'card-body' }, h('h3', {}, e.name))))));
+}
 // "Good for: 🔥 Weight loss ⚡ Conditioning": each goal opens the workouts or exercises for that goal
 function goodFor(ids, where) {
   const list = (data.library.goals || []).filter((g) => ids?.includes(g.id));
@@ -1373,6 +1383,7 @@ function exerciseView(id) {
         x.muscles ? h('p', {}, h('b', {}, '💪 Muscles: '), x.muscles) : null,
         x.benefit ? h('p', {}, h('b', {}, '✅ Why it helps: '), x.benefit) : null) : null,
       goodFor(x.goals, 'exercises'),
+      variationsOf(x),
       x.key_points?.length ? [h('h2', {}, '🎯 Key points'), keyPointList(x.key_points)] : null,
       h('h2', {}, '📝 How to do it'),
       h('p', {}, x.movement),
