@@ -617,3 +617,13 @@ test('an accumulator that builds up and back down shows its rests and repeats at
   assert.deepEqual(work[5].again, ['Move 3', 'Move 2', 'Move 1']);
   assert.equal(totalSeconds(buildSegments(w.timer, named.exercises.map((e) => e.name))), 2490);
 });
+
+test('a workout with no timer says so at a glance, with its rounds and reps', () => {
+  const p = workoutPlan({ category: 'Strength and Power', timer: { type: '' }, exercises: [{ name: 'Row', sets: '8', reps: '8 reps' }, { name: 'Curl', sets: '8', reps: '8 reps' }] });
+  const g = Object.fromEntries(p.glance);
+  assert.equal(g.Timer, 'None: your own pace');
+  assert.equal(g.Rounds, '8');
+  assert.equal(g['Reps of each'], '8');
+  const mixed = Object.fromEntries(workoutPlan({ timer: { type: '' }, exercises: [{ name: 'A', sets: '3', reps: '10' }, { name: 'B', sets: '4', reps: '10' }] }).glance);
+  assert.equal(mixed.Rounds, undefined);
+});

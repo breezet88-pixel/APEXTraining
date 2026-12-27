@@ -112,6 +112,12 @@ export function workoutPlan(w) {
       if (!own) glance.push(['Blocks', '1']);
     }
   }
+  if (!t && names.length) { // no timer: done at your own pace; when every exercise has the same sets and reps, say them
+    glance.push(['Timer', 'None: your own pace']);
+    const same = (k) => { const v = (w.exercises || []).map((e) => String(e[k] || '').trim()); return v[0] && v.every((x) => x === v[0]) ? v[0] : ''; };
+    if (same('sets')) glance.push(['Rounds', same('sets')]);
+    if (same('reps')) glance.push(['Reps of each', same('reps').replace(/\s*reps?$/i, '')]);
+  }
   glance.push(['Exercises', String(new Set(names.map((x) => x.toLowerCase())).size)]); // the same exercise twice counts once
   if (total) glance.push(['Total time', aboutTime(total)]);
   else if (w.duration_min) glance.push(['Total time', `${w.duration_min} min`]);

@@ -3670,6 +3670,149 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 16,
+      "title": "8 x 8 x 8: 8 moves, 8 reps, 8 rounds",
+      "description": "8 exercises, 8 reps each, 8 rounds, all with one dumbbell. No timer: work through it at your own pace until all 8 rounds are done.\nOne round is 8 reps of every exercise, in order. Rest when you need to, then start the next round. For the one-arm moves (row, curl, press), swap arms every round.\n\n1. Bent-over row\n2. Arm curls\n3. Shoulder press\n4. Skull crushers\n5. Squats\n6. Lunges\n7. Twists\n8. Devil press\n\nThat is 512 reps in total. Most people take about 40 to 50 minutes.",
+      "category": "Strength and Power",
+      "level": "All levels",
+      "date": "2026-12-27",
+      "time": "09:00",
+      "club": "Virgin Active Rosebank",
+      "kind": "class",
+      "playlist": [],
+      "timer": {
+        "type": "",
+        "notes": "No timer: 8 rounds at your own pace. Warm up for 3 to 5 min before you start, and stretch after.",
+        "image": ""
+      },
+      "warmup": [
+        217,
+        249,
+        255,
+        222,
+        254,
+        251
+      ],
+      "cooldown": [
+        232,
+        233,
+        236,
+        245,
+        244,
+        268,
+        266,
+        240
+      ],
+      "kit": [
+        {
+          "item": "One dumbbell",
+          "instead": "No dumbbell? Use a filled water bottle (2 litre or bigger), or a backpack with books in it."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": null,
+      "published": true,
+      "updated_at": "2026-12-27T19:34:48.973Z",
+      "exercises": [
+        {
+          "library_id": 183,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "One dumbbell, one arm at a time: swap arms every round. Flat back, hand on a bench or your front thigh, row to your hip.",
+          "image": ""
+        },
+        {
+          "library_id": 64,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "One dumbbell: swap arms every round. Brace your elbow on your inner thigh, curl up, then lower slowly.",
+          "image": ""
+        },
+        {
+          "library_id": 77,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "One dumbbell at your shoulder: swap arms every round. Ribs down, press straight up.",
+          "image": ""
+        },
+        {
+          "library_id": 110,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "Lying on your back, hold one dumbbell with both hands. Only the elbows bend: lower it behind your head, then straighten.",
+          "image": ""
+        },
+        {
+          "library_id": 179,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "Hold the dumbbell upright at your chest. Sit deep, chest up, then stand.",
+          "image": ""
+        },
+        {
+          "library_id": 176,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "Hold the dumbbell at your chest. Step back into a lunge, then push up. Alternate legs.",
+          "image": ""
+        },
+        {
+          "library_id": 58,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "Hold the dumbbell with both hands. Each turn to a side counts as 1.",
+          "image": ""
+        },
+        {
+          "library_id": 116,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "8",
+          "reps": "8 reps",
+          "rest_sec": null,
+          "cues": "One dumbbell: hands on it, chest to the floor, jump the feet in, then swing it overhead with both hands.",
+          "image": ""
+        }
+      ]
     }
   ]
 }
