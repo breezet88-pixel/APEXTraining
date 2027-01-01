@@ -3883,6 +3883,146 @@
           "image": ""
         }
       ]
+    },
+    {
+      "id": 17,
+      "title": "Six by Two: 6 x 2 min, 4 rounds",
+      "description": "6 exercises, 2 minutes each, 4 rounds. 10 seconds rest between exercises and 1 minute rest between rounds.\nPace yourself: each move lasts 2 minutes, so pick a speed and a weight you can keep going with for the whole time.\n\n1. Skillmill run\n2. Dumbbell thruster\n3. SkiErg double-pole pull\n4. Dumbbell Romanian deadlift\n5. Push-up to shoulder tap\n6. Mountain climber\n\nAbout 54 minutes, plus the warm-up and cool-down: about an hour in all.",
+      "category": "Conditioning",
+      "goals": [
+        "weight-loss",
+        "conditioning",
+        "cardio"
+      ],
+      "level": "All levels",
+      "date": "2027-01-01",
+      "time": "",
+      "club": "",
+      "kind": "own",
+      "playlist": [],
+      "timer": {
+        "type": "intervals",
+        "work_sec": 120,
+        "rest_sec": 10,
+        "rounds": 4,
+        "round_rest_sec": 60,
+        "minutes": null,
+        "order": "circuit",
+        "notes": "Warm up for 3 to 5 min before you start, and stretch after.",
+        "image": ""
+      },
+      "warmup": [
+        256,
+        223,
+        224,
+        249,
+        254,
+        248
+      ],
+      "cooldown": [
+        232,
+        233,
+        234,
+        270,
+        235,
+        236,
+        258,
+        243
+      ],
+      "kit": [
+        {
+          "item": "A Skillmill",
+          "instead": "No Skillmill? Run outside, or do high knees on the spot."
+        },
+        {
+          "item": "A SkiErg",
+          "instead": "No SkiErg? Do dumbbell swings: hold one dumbbell with both hands and swing it like a kettlebell."
+        },
+        {
+          "item": "A pair of dumbbells",
+          "instead": "No dumbbells? Use two filled water bottles, or a backpack with books in it."
+        },
+        {
+          "item": "A mat",
+          "instead": "No mat? A towel, carpet or grass works fine."
+        },
+        {
+          "item": "Water and a towel",
+          "instead": ""
+        }
+      ],
+      "photos": [],
+      "duration_min": null,
+      "published": true,
+      "updated_at": "2027-01-01T09:15:06.256Z",
+      "exercises": [
+        {
+          "library_id": 31,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "A steady, strong pace you can hold for the full 2 minutes.\nNo Skillmill? Run outside, or high knees on the spot.",
+          "image": ""
+        },
+        {
+          "library_id": 13,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Squat, then drive up and press the dumbbells overhead in one move. Pick a weight you can keep moving for 2 minutes.",
+          "image": ""
+        },
+        {
+          "library_id": 36,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Steady, strong pulls: hinge at the hips and drive the handles to your thighs.\nNo SkiErg? Dumbbell swings with one dumbbell in both hands.",
+          "image": ""
+        },
+        {
+          "library_id": 87,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Soft knees, flat back, push your hips back, then stand tall and squeeze your glutes.",
+          "image": ""
+        },
+        {
+          "library_id": 79,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Push-up, then tap each shoulder. Drop to your knees when you need to and keep going.",
+          "image": ""
+        },
+        {
+          "library_id": 42,
+          "name": "",
+          "muscles": "",
+          "equipment": "",
+          "sets": "",
+          "reps": "2 min",
+          "rest_sec": null,
+          "cues": "Hands under your shoulders, drive the knees in fast. Slow down rather than stop.",
+          "image": ""
+        }
+      ]
     }
   ]
 }
